@@ -7,6 +7,8 @@ public class CountdownUI : MonoBehaviour
     [SerializeField] private float bigScale = 3.5f;     // 数字起始放大倍数
     [SerializeField] private float normalScale = 1f;
 
+    private GameObject _bannerGo;   // M9-D1：GAME! 横幅独立节点，避免复用顶部倒计时文本
+
     private void Awake()
     {
         if (label == null) label = GetComponent<TMP_Text>();
@@ -17,11 +19,21 @@ public class CountdownUI : MonoBehaviour
     // 【做什么】立即隐藏倒计时（离开对局 / 被中断时调用）
     public void Hide()
     {
+        DestroyBanner();
         if (label == null) return;
         label.text = "";
         label.transform.localScale = Vector3.one;
         label.rectTransform.anchoredPosition = Vector2.zero;
         label.color = Color.white;
+    }
+
+    private void DestroyBanner()
+    {
+        if (_bannerGo != null)
+        {
+            Object.Destroy(_bannerGo);
+            _bannerGo = null;
+        }
     }
 
     // 【做什么】播放 from→1 的数字 + FIGHT!
@@ -35,6 +47,63 @@ public class CountdownUI : MonoBehaviour
         label.text = "";
         label.transform.localScale = Vector3.one;
         label.rectTransform.anchoredPosition = Vector2.zero;
+    }
+
+    // 【做什么】M9-D1：比赛结束的 GAME! 横幅（不受 Time.timeScale 影响）
+    public System.Collections.IEnumerator PlayGameBanner(float dur)
+    {
+        if (label == null) yield break;
+
+        DestroyBanner();
+
+        // 独立节点：倒计时文本在顶部，GAME! 必须居中，不能复用同一个 RectTransform
+        _bannerGo = new GameObject("GameBanner", typeof(RectTransform), typeof(TextMeshProUGUI));
+        _bannerGo.transform.SetParent(label.transform.parent, false);
+        _bannerGo.transform.SetAsLastSibling();
+
+        var banner = _bannerGo.GetComponent<TextMeshProUGUI>();
+        banner.font = label.font;
+        banner.fontSharedMaterial = label.fontSharedMaterial;
+        banner.fontSize = label.fontSize;
+        banner.fontStyle = label.fontStyle;
+        banner.alignment = TextAlignmentOptions.Center;
+        banner.text = "GAME!";
+        banner.color = new Color(1f, 0.32f, 0.18f);   // 红橙
+        banner.raycastTarget = false;
+        banner.enableWordWrapping = false;
+        banner.overflowMode = TextOverflowModes.Overflow;
+
+        var rt = banner.rectTransform;
+        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = Vector2.zero;
+        rt.sizeDelta = new Vector2(1200f, 300f);
+        rt.localScale = Vector3.one;
+
+        float t = 0f;
+        while (t < dur)
+        {
+            t += Time.unscaledDeltaTime;
+            float k = Mathf.Clamp01(t / dur);
+
+            // 0→1 快速放大，随后缓落；末段轻微淡出
+            float pop = k < 0.18f
+                ? Mathf.Lerp(0.4f, 1.15f, k / 0.18f)
+                : Mathf.Lerp(1.15f, 1f, (k - 0.18f) / 0.82f);
+            float shake = (1f - k) * 0.18f;
+            Vector2 off = new Vector2(Mathf.Sin(Time.unscaledTime * 62f),
+                                      Mathf.Cos(Time.unscaledTime * 74f)) * shake;
+
+            banner.transform.localScale = Vector3.one * pop;
+            banner.rectTransform.anchoredPosition = off;
+
+            Color c = banner.color;
+            c.a = Mathf.Clamp01((dur - t) / 0.25f);   // 最后 0.25s 淡出
+            banner.color = c;
+            yield return null;
+        }
+
+        DestroyBanner();
     }
 
     // 数字：由大到小收缩，进入瞬间抖动（衰减）

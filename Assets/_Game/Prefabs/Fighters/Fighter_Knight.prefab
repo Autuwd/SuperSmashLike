@@ -44,7 +44,7 @@ Animator:
   m_GameObject: {fileID: 370582341382026648}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 38bf676fa9d14734b92f82651d68c53d, type: 2}
-  m_Controller: {fileID: 9100000, guid: 86c4c9e016a4af74da191ea5dc812884, type: 2}
+  m_Controller: {fileID: 9100000, guid: db33c2c69936f47468c02226cca9ed70, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -181,6 +181,12 @@ MonoBehaviour:
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    rangedAttack: 0
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
     inputCommand: 
@@ -526,6 +532,12 @@ MonoBehaviour:
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    rangedAttack: 0
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
     inputCommand: 
@@ -562,6 +574,12 @@ MonoBehaviour:
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    rangedAttack: 0
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
     inputCommand: 
@@ -575,6 +593,9 @@ MonoBehaviour:
   knockbackVelocity: {x: 0, y: 0}
   isInKnockback: 0
   hitReactKnockSpeedThreshold: 3
+  lastAttackerPlayerId: -1
+  hitFlashDuration: 0.07
+  knockbackTrailMinSpeed: 6
   gravityScale: 2.2
   fastFallMultiplier: 3
   jumpBufferTime: 0.1
@@ -588,6 +609,7 @@ MonoBehaviour:
   shieldBreakStunDuration: 3
   techBounceSpeed: 6
   techInvincibleTime: 0.5
+  debugInvincible: 0
   throwKnockbackScale: 0.35
   throwClearDist: 0.75
   throwSlamLift: 0.6
@@ -604,9 +626,17 @@ MonoBehaviour:
   respawnTimer: 0
   respawnLockTime: 1.6
   remainingStocks: 3
+  matchKills: 0
+  matchDeaths: 0
+  matchDamageDealt: 0
+  matchDamageTaken: 0
+  matchMaxCombo: 0
+  matchParryCount: 0
+  matchTechCount: 0
   velocity: {x: 0, y: 0}
   grabTarget: {fileID: 0}
   grabber: {fileID: 0}
+  knockbackStartupGraceSeconds: 0.12
   hitboxActivatedThisAttack: 0
   heavyStunDuration: 1.1
 --- !u!114 &2503629124996281800

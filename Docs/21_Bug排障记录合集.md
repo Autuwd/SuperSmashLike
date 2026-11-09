@@ -333,6 +333,52 @@ SetShielding 加**状态变化检测**（仅盾状态真实变化才 `Transition
 |---|---|
 | 动画自切修复落地 | ⏳ 待执行：勾掉 10 条 AnyState 转换的 `Can Transition To Self`（或改普通转换 / CrossFade）→ 动画正常 → 跑 S1 验证清单 → 收 S1 |
 
+## Part C · M10 打磨期（2026-10-21）
+
+### C1 · 暂停被 Hitstop 解除（Time.timeScale 多所有权）
+
+【现象】Hitstop 期间按 Esc 打开暂停菜单，菜单仍开着，但角色恢复流动（时标被写回 1）。
+
+【根因一句话】`Time.timeScale` 有多个直写点（`PauseGame` / `ResumeGame` / `Rematch` / `ReturnToTitle` / Hitstop 结束恢复），Hitstop 结束时恢复捕获值，覆盖了暂停要求的 0。
+
+【解决方案】统一走 `GameManager.ApplyTimeScale()`：Paused 或 externalFreeze 时写 0，否则写 `BaseTimeScale`；上述四个直写点全部改为调用它。
+
+【可复用知识点】时标是全局共享状态，必须有唯一写入口（单一所有权）；任何子系统只声明「冻结/解冻」，不直接写 timeScale。
+
+### C2 · MatchManager 每帧 FindAll 产生持续 GC
+
+【现象】4 人局长跑时 GC 持续分配（实测约 3.77 KB/帧）。
+
+【根因一句话】Stock 存活判定每帧调用 `allPlayers.FindAll(p => ...)`，每次都 new List + 闭包。
+
+【解决方案】新增 `_aliveScratch` 复用容器，循环内 `Clear()` + 条件 `Add()`，判定改用 for 遍历。
+
+【可复用知识点】热路径禁用 LINQ / FindAll / ToList；容器复用，避免每帧托管分配。
+
+### C3 · SpriteAtlas.GetSprites 只接受 Sprite[]
+
+【现象】编译错误 CS1503：cannot convert from `UnityEngine.Object[]` to `UnityEngine.Sprite[]`。
+
+【解决方案】移除旧成员前先 `var existing = new Sprite[atlas.spriteCount]; atlas.GetSprites(existing);`，再 `SpriteAtlasExtensions.Remove(atlas, existing)`（Remove 接受 Object[]）。
+
+【可复用知识点】`SpriteAtlas.GetSprites(Sprite[])` 的形参是 Sprite[]；图集成员移除用 Object[]。
+
+### C4 · Editor 脚本的 Debug 歧义与 ProfilerRecorder 命名空间
+
+【现象】① CS0104：`Debug` 在 `System.Diagnostics` 与 `UnityEngine` 间歧义；② CS0234：`UnityEngine.Profiling.ProfilerRecorder` 不存在。
+
+【解决方案】① 移除 `using System.Diagnostics;`，改用全限定 `System.Diagnostics.Stopwatch`；② 改用 `Unity.Profiling.ProfilerRecorder` / `Unity.Profiling.ProfilerCategory`。
+
+【可复用知识点】Editor 脚本引用 `System.Diagnostics` 会与 `UnityEngine.Debug` 冲突；ProfilerRecorder 属于 `Unity.Profiling`（Unity.Profiling.Core），不是 `UnityEngine.Profiling`（后者只有 Profiler）。
+
+### C5 · 编辑器开启时不能另起 batchmode 构建
+
+【现象】用 `-batchmode -executeMethod` 构建时工程被已开编辑器锁住，构建进程无法启动。
+
+【解决方案】把构建入口做成编辑器内静态方法（`BuildScript.BuildWindows`），由 MCP `script-execute` 或菜单触发；构建期间该调用会超时（本次 145 秒），但编辑器内构建继续并产出报告，轮询 `Builds/build_report.json` 即可。
+
+【可复用知识点】Unity 工程同一时间只允许一个进程持有；构建自动化要么关闭编辑器走 batchmode，要么在编辑器内执行。
+
 ---
 
 *记录人：Sora（开发导师）与主人的联合调试*

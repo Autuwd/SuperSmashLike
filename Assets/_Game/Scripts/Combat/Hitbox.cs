@@ -1,4 +1,4 @@
-﻿using SuperSmashLike.Core;
+using SuperSmashLike.Core;
 using SuperSmashLike.Managers;
 using UnityEngine;
 
@@ -116,6 +116,11 @@ namespace SuperSmashLike.Combat
             // 确认碰撞到的是受击框，且不是自己（避免自伤）
             if (hurtbox == null || hurtbox.owner == owner) return;
 
+            // 【M11-D5】团队赛友军伤害：同队互不造成伤害
+            // 【为什么放在这里】ApplyDamage 之前拦下 —— 避免盾反/破盾/音效/特效等
+            //   一整套副作用被"友军误伤"触发；比在 ApplyDamage 内早退更干净。
+            if (IsFriendlyFireBlocked(hurtbox.owner)) return;
+
             // 【M8-D2】先快照命中确认态，再调 ApplyDamage —— ApplyDamage 会让被击者进受击/击飞态，
             //   无敌/举盾（盾反/破盾走护盾音效分支）等情况不算"真正打中人"，不播分级命中音，
             //   避免与 ShieldHit/Parry/ShieldBreak 叠加
@@ -128,20 +133,39 @@ namespace SuperSmashLike.Combat
             // 1. 对目标斗士应用伤害（统一伤害流程入口）
             hurtbox.owner.ApplyDamage(attackData, owner);
 
-            // 1.5 【M8-D2】分级命中音：>=16 重击 / >=9 中击 / 其余轻击；attackData 缺失时不播
-            if (hitConfirmed && attackData != null)
-                AudioManager.Sfx(SelectHitSfx(attackData.damage), HitSfxVolume);
+            // 1.2 【M10-D1】命中闪白：贴图整体短暂换成纯白材质（由被击方恢复原材质）
+            if (hitConfirmed) hitTarget.FlashHit();
 
-            // 2. 打击感：震屏（重击震得厉害 —— 强度/时长后续可挂到 AttackData）
+            float damage = attackData != null ? attackData.damage : 0f;
+
+            // 1.5 【M8-D2 / M10-D1】命中音：优先用 AttackData.hitSound 逐招覆盖；
+            //     没配则回落到按伤害分级：>=16 重击 / >=9 中击 / 其余轻击
+            if (hitConfirmed && attackData != null)
+            {
+                if (attackData.hitSound != null)
+                {
+                    var am = AudioManager.Instance;
+                    if (am != null) am.PlaySFX(attackData.hitSound, HitSfxVolume, Random.Range(0.95f, 1.05f));
+                }
+                else
+                    AudioManager.Sfx(SelectHitSfx(damage), HitSfxVolume);
+            }
+
+            // 2. 打击感：震屏（伤害越高越强，0.15~0.5）；重击额外闪白一帧
             Camera cam = Camera.main;
             if (cam != null && cam.TryGetComponent<CameraManager>(out var camMgr))
-                camMgr.Shake(0.3f, 0.15f);
-
-            // 3. 打击感：命中特效（在 AttackData 资产里配）
-            if (attackData != null && attackData.hitEffectPrefab != null)
             {
-                GameObject fx = Instantiate(attackData.hitEffectPrefab, other.transform.position, Quaternion.identity);
-                Destroy(fx, 0.1f);   // 短暂显示后清理（特效自身有生命周期时也应保留这层兜底）
+                float intensity = Mathf.Clamp(0.15f + damage * 0.012f, 0.15f, 0.5f);
+                camMgr.Shake(intensity, 0.15f);
+                if (hitConfirmed && damage >= 16f) camMgr.FlashWhite(0.06f);
+            }
+
+            // 3. 【M10-D1】命中特效：走 VfxManager 池化（禁止运行时 Instantiate）；
+            //    AttackData.hitEffectPrefab 非空则逐招覆盖，否则按伤害分级选默认特效
+            if (hitConfirmed && attackData != null)
+            {
+                Vector3 hitPos = other.ClosestPoint(transform.position);   // 受击框上离判定框最近的点
+                VfxManager.Instance.SpawnHit(hitPos, damage, attackData.hitEffectPrefab);
             }
 
             OnHit?.Invoke(hurtbox.owner);
@@ -149,6 +173,30 @@ namespace SuperSmashLike.Combat
             // 4. 打击感：Hitstop（格斗游戏的 hit freeze）
             if (attackData != null && GameManager.Instance.gameSettings.hitstopScale > 0f)
                 StartCoroutine(HitstopRoutine());
+        }
+
+        // 【做什么】M11-D5 团队赛：判断这次命中是否属于友军误伤（应被忽略）
+        // 【规则】开启团队模式且关闭友军伤害时，同队（TeamOf 相同）的双方不互相伤害
+        // 【注意】TeamOf 由 MatchManager 按 playerID 写入；未初始化时退回"红蓝各半"默认
+        // 【注意】必须是实例方法 —— 要读本 Hitbox 的 owner（攻击方）
+        private bool IsFriendlyFireBlocked(FighterController target)
+        {
+            if (target == null || owner == null) return false;
+
+            var gm = GameManager.Instance;
+            if (gm == null || gm.gameSettings == null) return false;
+            if (!gm.gameSettings.enableTeamMode) return false;
+            if (gm.gameSettings.enableFriendlyFire) return false;
+
+            var cm = CompetitionManager.Instance;
+            int[] team = (cm != null) ? cm.TeamOf : null;
+            if (team == null || team.Length < 2) return false;
+
+            int a = owner.playerID;
+            int b = target.playerID;
+            if (a < 0 || b < 0 || a >= team.Length || b >= team.Length) return false;
+
+            return team[a] == team[b];
         }
 
         // 【做什么】冻结时间一小段再恢复

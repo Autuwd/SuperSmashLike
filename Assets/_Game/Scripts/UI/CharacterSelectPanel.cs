@@ -50,6 +50,9 @@ namespace SuperSmashLike.UI
         // 手柄归属槽位：单人=0(P1)，多人=1(P2)
         private int _gamepadPid = 1;
 
+        // 本局人类玩家数：单人时方向键+J/K 也要能操作 P1（与手柄一致）
+        private int _humanCount = 1;
+
         private readonly List<GameObject> _cards = new List<GameObject>();
         private readonly List<FighterData> _fighterList = new List<FighterData>();
 
@@ -94,12 +97,14 @@ namespace SuperSmashLike.UI
 
         private void Update()
         {
-            // 【统一返回】K / 小键盘2 / Esc / 手柄B → 返回主页（不受各玩家确认状态影响）
-            var gp = Gamepad.current;
-            bool back = Input.GetKeyDown(KeyCode.K) || Input.GetKeyDown(KeyCode.Escape)
-                     || Input.GetKeyDown(KeyCode.Keypad2)
-                     || (gp != null && gp.buttonEast.wasPressedThisFrame);
-            if (back && !IsMoveListOpen)
+            // 【同帧输入隔离】状态切换（如选图 K 返回选人）后，本面板可能在同一帧被启用；
+            // 若继续读取同一个 KeyDown，会立刻再退一级（选人 → 标题）。这里统一跳过该帧。
+            if (GameManager.Instance != null && GameManager.Instance.StateChangedThisFrame)
+                return;
+
+            // 【统一返回】Esc 始终回标题；K/小键盘2/B 由各输入分支处理，
+            // 避免"已确认的 P1 想按 K 取消自己"却被全局返回先吞掉。
+            if (!IsMoveListOpen && Input.GetKeyDown(KeyCode.Escape))
             {
                 CloseMoveList();
                 if (GameManager.Instance != null)
@@ -108,9 +113,10 @@ namespace SuperSmashLike.UI
             }
 
             // 按键与战斗键一一对应（见 Controls.inputactions）
-            HandlePlayerInput(0);  // P1: WASD 移动 + J=攻击(确认) K=必杀(取消) L=防御(随机) Space=跳跃(出招表)
-            HandlePlayerInput(1);  // P2: ↑←↓→ 移动 + 小键盘1=攻击(确认) 2=必杀(取消) 3=防御(随机) 0=跳跃(出招表)
-            HandleGamepadInput();  // 手柄: 单人=P1 / 多人=P2 + A=攻击(确认) X=必杀(出招表) LT=防御(随机) B=取消(返回标题)
+            HandlePlayerInput(0);  // P1: WASD（单人时也接受方向键）+ J=确认 K=取消 L=随机 Space=出招表
+            if (_humanCount > 1)
+                HandlePlayerInput(1);  // P2: ↑←↓→ + 小键盘1/2/3/0（多人时才启用，避免与单人方向键冲突）
+            HandleGamepadInput();  // 手柄: 单人=P1 / 多人=P2 + A=确认 X=出招表 LT=随机 B=取消/返回
 
             UpdateStartButton();
         }
@@ -200,6 +206,7 @@ namespace SuperSmashLike.UI
             }
 
             _cpuTotal = cpuCount;
+            _humanCount = humanCount;
             for (int i = 0; i < 4; i++)
             {
                 _active[i] = i < humanCount + cpuCount;
@@ -260,10 +267,10 @@ namespace SuperSmashLike.UI
             }
 
             // 出招表打开时：方向键归出招表切换 Tab（交由 MoveListUI 处理），
-            // 本面板不再移动卡牌；取消键(K/小键盘2)=返回，关闭出招表。
+            // 本面板不再移动卡牌；取消键(K/小键盘2/Esc)=返回，关闭出招表。
             if (IsMoveListOpen)
             {
-                bool kbCancel = Input.GetKeyDown(cancel);
+                bool kbCancel = Input.GetKeyDown(cancel) || Input.GetKeyDown(KeyCode.Escape);
                 if (pid == 1) kbCancel |= Input.GetKeyDown(KeyCode.Keypad2);
                 if (kbCancel || (Input.GetKeyDown(moves) && _moveListOwnerPid == pid))
                     CloseMoveList();
@@ -293,38 +300,48 @@ namespace SuperSmashLike.UI
             int count = _cards.Count;
             if (count == 0) return;
 
+            // 单人：方向键 + J/K 也归 P1（与手柄同一种操作方式）；
+            // 多人：方向键归 P2，不抢 P1 的 WASD。
+            bool singleKeyboard = pid == 0 && _humanCount <= 1;
+            bool leftDown = Input.GetKeyDown(left) || (singleKeyboard && Input.GetKeyDown(KeyCode.LeftArrow));
+            bool rightDown = Input.GetKeyDown(right) || (singleKeyboard && Input.GetKeyDown(KeyCode.RightArrow));
+            bool upDown = Input.GetKeyDown(up) || (singleKeyboard && Input.GetKeyDown(KeyCode.UpArrow));
+            bool downDown = Input.GetKeyDown(down) || (singleKeyboard && Input.GetKeyDown(KeyCode.DownArrow));
+
             bool moved = false;
-            if (Input.GetKeyDown(left))
+            if (leftDown)
             {
                 _highlightIndex[pid] = (_highlightIndex[pid] - 1 + count) % count;
                 moved = true;
             }
-            else if (Input.GetKeyDown(right))
+            else if (rightDown)
             {
                 _highlightIndex[pid] = (_highlightIndex[pid] + 1) % count;
                 moved = true;
             }
-            else if (Input.GetKeyDown(up))
+            else if (upDown)
             {
                 _highlightIndex[pid] = (_highlightIndex[pid] - gridCols + count) % count;
                 moved = true;
             }
-            else if (Input.GetKeyDown(down))
+            else if (downDown)
             {
                 _highlightIndex[pid] = (_highlightIndex[pid] + gridCols) % count;
                 moved = true;
             }
 
-                bool kbConfirmUnconfirmed = Input.GetKeyDown(confirm);
-                if (pid == 1) kbConfirmUnconfirmed |= Input.GetKeyDown(KeyCode.Keypad1);
-                if (kbConfirmUnconfirmed)
-                    ConfirmPlayer(pid);
-            else if (Input.GetKeyDown(reroll))
+            bool kbConfirmUnconfirmed = Input.GetKeyDown(confirm);
+            if (pid == 1) kbConfirmUnconfirmed |= Input.GetKeyDown(KeyCode.Keypad1);
+            if (singleKeyboard) kbConfirmUnconfirmed |= Input.GetKeyDown(KeyCode.Keypad1);
+
+            if (kbConfirmUnconfirmed)
+                ConfirmPlayer(pid);
+            else if (Input.GetKeyDown(reroll) || (singleKeyboard && Input.GetKeyDown(KeyCode.Keypad3)))
                 RandomizeFor(pid);
-            else if (Input.GetKeyDown(moves))
+            else if (Input.GetKeyDown(moves) || (singleKeyboard && Input.GetKeyDown(KeyCode.Keypad0)))
                 ShowMoveListFor(pid);
             else if (Input.GetKeyDown(cancel) || (pid == 1 && Input.GetKeyDown(KeyCode.Keypad2)))
-                BackToTitle();   // 未确认时按取消返回标题界面
+                CancelOrBack(pid);   // 已确认→取消自己；未确认→返回标题
 
             if (moved)
             {
@@ -378,11 +395,11 @@ namespace SuperSmashLike.UI
                 if (moved) { RefreshAllVisuals(); UpdatePlayerPreviews(); _gpNextMoveTime = Time.unscaledTime + GPRepeatDelay; }
             }
 
-            // 与战斗键对应：A=攻击(确认) / LT=防御(随机) / X=必杀(出招表) / B=取消(返回标题)
+            // 与战斗键对应：A=攻击(确认) / LT=防御(随机) / X=必杀(出招表) / B=取消或返回
             if (gp.buttonSouth.wasPressedThisFrame)        ConfirmPlayer(pid);   // A 确认
             else if (gp.leftTrigger.wasPressedThisFrame)   RandomizeFor(pid);    // LT 随机
             else if (gp.buttonWest.wasPressedThisFrame)    ShowMoveListFor(pid); // X 出招表
-            else if (gp.buttonEast.wasPressedThisFrame)    BackToTitle();        // B 返回标题
+            else if (gp.buttonEast.wasPressedThisFrame)    CancelOrBack(pid);    // B 取消自己/返回标题
         }
 
         #endregion
@@ -464,6 +481,22 @@ namespace SuperSmashLike.UI
             RefreshAllVisuals();
             UpdatePlayerPreviews();
             UpdateStartButton();
+        }
+
+        // 取消/返回：自己已确认 → 先取消自己；自己未确认 → 直接回标题。
+        // 【为什么】不能复用 BackToTitle 的“找第一个已确认玩家”逻辑 ——
+        //   P2 按取消会把 P1 的确认误取消。
+        private void CancelOrBack(int pid)
+        {
+            if (pid >= 0 && pid < 4 && _confirmed[pid])
+            {
+                CancelPlayer(pid);
+                return;
+            }
+
+            CloseMoveList();
+            if (GameManager.Instance != null)
+                GameManager.Instance.SwitchState(GameState.Title);
         }
 
         // 取消键：未确认 → 返回标题；已确认 → 取消当前玩家确认（不返回标题）
@@ -624,12 +657,41 @@ namespace SuperSmashLike.UI
 
             if (featureText != null && fd != null)
             {
-                // 填充体重/跳跃/移速/特性（字段不存在时用安全回退）
+                // 【M13·信息补全】原实现在三个独立文本框里只写了一个字段的内容：
+                //   WeightText / SpeedText 从未赋值 → 画面上"体重：""速度："后面是空的。
+                //   本版按面板里实际存在的三个子文本分发（用 featureText.transform.parent 定位）。
                 string weight = fd.weightClass.ToString();
                 float jump = fd.jumpForce;
                 float speed = fd.airSpeed;
-                featureText.text = $"特色：{weight} | 跳跃 {jump:F1} | 移速 {speed:F1}";
+
+                var parent = featureText.transform.parent;
+                sb_AssignStat(parent, "WeightText", $"体重：{weight}");
+                sb_AssignStat(parent, "SpeedText", $"跳跃 {jump:F1}　移速 {speed:F1}");
+                featureText.text = $"特性：{DescribeWeightStyle(fd.weightClass)}";
             }
+        }
+
+        /// <summary>按名字给面板下的某个 TMP 文本赋值（找不到就跳过，不报错）</summary>
+        private static void sb_AssignStat(Transform parent, string name, string value)
+        {
+            if (parent == null) return;
+            var t = parent.Find(name);
+            if (t == null) return;
+            var txt = t.GetComponent<TMP_Text>();
+            if (txt != null) txt.text = value;
+        }
+
+        /// <summary>把体重档位翻成一句"特性"描述（原实现直接拼了"Medium流"，读起来很怪）</summary>
+        private static string DescribeWeightStyle(WeightClass w)
+        {
+            switch (w)
+            {
+                case WeightClass.Light: return "轻量·灵活";
+                case WeightClass.Medium: return "均衡";
+                case WeightClass.Heavy: return "重量·抗击飞";
+                case WeightClass.SuperHeavy: return "超重·极耐打";
+            }
+            return "均衡";
         }
 
         private void UpdateStartButton()
@@ -670,6 +732,17 @@ namespace SuperSmashLike.UI
         {
             if (!AllConfirmed()) return;
             if (GameManager.Instance == null) return;
+
+            // 【M11-5】赛事/闯关/无尽单场：确认选人后交给 CompetitionManager 决定下一步
+            //   —— 对决式赛事起手本场；无尽先建难度/路线；都不再走 StageSelect/RuleSelect。
+            if (GameManager.Instance.competitionMatchRequested)
+            {
+                var cm = SuperSmashLike.Core.CompetitionManager.Instance;
+                if (cm != null) cm.ResolveSelectionFollowUp();
+                else GameManager.Instance.CancelCompetitionMatchRequest();
+                return;
+            }
+
             // M4-D2：全部角色确认后先进入「地图选择」，不再直接开赛
             GameManager.Instance.SwitchState(GameState.StageSelect);
         }

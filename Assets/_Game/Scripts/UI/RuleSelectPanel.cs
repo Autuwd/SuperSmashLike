@@ -76,6 +76,7 @@ namespace SuperSmashLike.UI
         private void Update()
         {
             if (GameManager.Instance == null) return;
+            if (GameManager.Instance.StateChangedThisFrame) return;
             if (GameManager.Instance.CurrentGameState != GameState.RuleSelect) return;
 
             var gp = Gamepad.current;

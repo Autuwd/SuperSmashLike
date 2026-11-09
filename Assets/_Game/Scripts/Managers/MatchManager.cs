@@ -39,6 +39,7 @@ namespace SuperSmashLike.Managers
         [Header("Settings")]
         public float countdownTime = 3f;         // 开局倒计时秒数
         public float gameOverDelay = 3f;         // 结束后延迟（用于播放胜利动画 / 重生等待）
+        public float gameBannerTime = 1.5f;      // 【M9-D1】GAME! 横幅时长（结束后进结算前）
 
         [Header("HUD")]
         [SerializeField] private GameObject hudPrefab;   // 拖 UI_HUD.prefab（含 DamageDisplay/StockDisplay）
@@ -70,11 +71,21 @@ namespace SuperSmashLike.Managers
         private bool _trainingMode;
         private bool _matchHadKo;   // 【M8-D2】本局是否出现过 Kill（KO 音已由 Kill 播过 → EndMatch 据此选收场音）
 
+        // ===== M9-D1 结算统计 =====
+        private float _matchStartTime;              // 比赛真正开始的时刻（用于时长）
+        private bool _endSequenceRunning;           // GAME! 过渡协程防重入
+        private Coroutine _endSequenceCoroutine;
+        private MatchStatsSnapshot _lastMatchStats; // 最近一场快照（结算面板消费）
+        public MatchStatsSnapshot LastMatchStats => _lastMatchStats;
+
         // 委托缓存（订阅/退订对称的关键）
         private readonly Dictionary<FighterController, System.Action<float, FighterController>> _damagedHandlers = new();
         private readonly Dictionary<FighterController, System.Action<FighterController, int>> _killedHandlers = new();
         private readonly HashSet<FighterController> _registeredFighters = new();   // 防重复注册
         private int[] _koCounts = new int[4];
+
+        // 【M10-D2】每帧存活检查复用容器：FindAll 会每帧 new List + 委托闭包，4 人局长期跑会持续产生 GC
+        private readonly List<FighterController> _aliveScratch = new();
 
         #endregion
 
@@ -83,6 +94,7 @@ namespace SuperSmashLike.Managers
         public System.Action<float> OnTimerUpdated;   // 计时更新（UI 监听刷新显示）
         public System.Action<int> OnPlayerScored;     // 玩家得分（当前无 Invoke 方，功能未实现）
         public System.Action<int> OnGameOver;         // 比赛结束（参数 = 胜者 ID，-1 表示平局/无胜者）
+        public System.Action OnMatchStart;            // 比赛正式开始（倒计时结束、可以动的那一刻）
 
         #endregion
 
@@ -129,7 +141,7 @@ namespace SuperSmashLike.Managers
             matchCoroutine = StartCoroutine(MatchFlow());
         }
 
-        // 【做什么】结束比赛：停表 + 广播结果 + 通知 GameManager 切结算
+        // 【做什么】结束比赛：先做统计快照 → 播 GAME! 过渡 → 广播结果 → 切结算
         // 【注意】**不要在这里注销斗士** —— 斗士是场景常驻对象，
         //   ActivePlayers 必须始终保留他们（相机跟随 / 帧数表 / 下一局都依赖）。
         //   历史 Bug：注销后无人重新注册 → "结算 → 再战" 时 ActivePlayers 空 →
@@ -142,9 +154,17 @@ namespace SuperSmashLike.Managers
             _matchStarted = false;   // 重置，允许重赛再次开赛
 
             IsMatchActive = false;
-            // 通知结算面板填充统计（顺带传 KO 统计）
-            if (OnGameOver != null) OnGameOver.Invoke(winnerID);
-            GameManager.Instance.EndMatch();   // 通知 GameManager 切换到结算状态
+
+            // 1) 先快照：此时斗士的伤害/命数/统计还没被 ResetMatchData 清掉
+            _lastMatchStats = BuildMatchStats(winnerID);
+
+            // M9-D2：正式对局写入本地历史（训练模式不记录）
+            if (!_trainingMode)
+                MatchHistoryStore.Add(_lastMatchStats);
+
+            // 2) 停表
+            foreach (var s in _stockDisplays) if (s != null) s.SetTimerRunning(false);
+            if (centerTimerText != null) centerTimerText.text = "00:00";
 
             // ===== 【M8-D2】结束收场音效 =====
             // 【重点】"是否有 KO"只用本类的 _matchHadKo 判定（在 OnFighterKilledHandler 置位），
@@ -154,6 +174,36 @@ namespace SuperSmashLike.Managers
                 AudioManager.Ui(SfxId.UiStart);
             else
                 AudioManager.Ui(SfxId.UiConfirm, 0.6f);
+
+            // 3) GAME! 过渡（1.5s）后再切结算；协程本身不依赖 Time.timeScale
+            if (!_endSequenceRunning)
+                _endSequenceCoroutine = StartCoroutine(EndMatchSequence());
+        }
+
+        // 【做什么】GAME! 过渡：冻结战斗 → 横幅 → 广播 OnGameOver → 进结算
+        private IEnumerator EndMatchSequence()
+        {
+            _endSequenceRunning = true;
+
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.externalFreeze = true;   // 冻结斗士输入/物理
+                GameManager.Instance.ApplyTimeScale();
+            }
+
+            if (countdownUI != null)
+                yield return countdownUI.PlayGameBanner(gameBannerTime);
+            else
+                yield return new WaitForSecondsRealtime(gameBannerTime);
+
+            int winnerID = _lastMatchStats != null ? _lastMatchStats.winnerId : -1;
+            OnGameOver?.Invoke(winnerID);
+
+            if (GameManager.Instance != null)
+                GameManager.Instance.EndMatch();   // 切到 Result（UI 显示结算面板）
+
+            _endSequenceRunning = false;
+            _endSequenceCoroutine = null;
         }
 
         // 【做什么】重生指定玩家（对外入口，当前由 OnPlayerOutOfBounds 走协程路径）
@@ -221,6 +271,10 @@ namespace SuperSmashLike.Managers
 
             // ===== 阶段2：比赛进行 =====
             IsMatchActive = true;
+            _matchStartTime = Time.time;   // M9-D1：记录时长起点
+
+            // 【第4期】入场表现：倒计时结束、斗士能动的那一刻广播，供表现层播放入场特效
+            OnMatchStart?.Invoke();
 
             if (SmashDebug.IsOn(DebugChannel.Match))
                 SmashDebug.Log(DebugChannel.Match, _trainingMode ? "训练模式开始" : "比赛开始");
@@ -248,9 +302,15 @@ namespace SuperSmashLike.Managers
                 if (settings.matchMode == GameSettings.MatchMode.Stock)
                 {
                     var allPlayers = GameManager.Instance.ActivePlayers;
-                    var playersInGame = allPlayers.FindAll(p =>
-                        p.StateMachine.CurrentState != FighterState.Dead
-                        || (p.StateMachine.CurrentState == FighterState.Dead && p.remainingStocks > 0));
+                    _aliveScratch.Clear();
+                    for (int i = 0; i < allPlayers.Count; i++)
+                    {
+                        var p = allPlayers[i];
+                        if (p == null) continue;
+                        var st = p.StateMachine.CurrentState;
+                        if (st != FighterState.Dead || p.remainingStocks > 0) _aliveScratch.Add(p);
+                    }
+                    var playersInGame = _aliveScratch;
 
                     // 诊断日志：每秒打印一次玩家状态
                     if (Time.frameCount % 60 == 0 && SmashDebug.IsOn(DebugChannel.Match))
@@ -262,7 +322,8 @@ namespace SuperSmashLike.Managers
                                 $"  P{p.playerID}: 状态={p.StateMachine.CurrentState} 命数={p.remainingStocks}");
                     }
 
-                    if (playersInGame.Count <= 1)
+                    // 【M11-D5】团队赛不走"存活≤1"判定（同队可能剩 2 人），改由 DecideTeamWinner 判
+                    if (playersInGame.Count <= 1 && !settings.enableTeamMode)
                     {
                         if (SmashDebug.IsOn(DebugChannel.Match))
                         {
@@ -272,17 +333,64 @@ namespace SuperSmashLike.Managers
                                     $"  幸存者 P{p.playerID} 状态={p.StateMachine.CurrentState} 命数={p.remainingStocks}");
                         }
 
-                        yield return new WaitForSeconds(gameOverDelay);
-
                         int winnerID = -1;
                         if (playersInGame.Count == 1) winnerID = playersInGame[0].playerID;
-                        EndMatch(winnerID);
+                        EndMatch(winnerID);   // GAME! 横幅由 EndMatchSequence 负责延迟
                         yield break;
+                    }
+
+                    // 【M11-D5】团队赛胜负：一方全员淘汰 → 另一方获胜
+                    // 【为什么单独判】普通规则用"存活 ≤1"结束，但团队赛允许 2 人同时存活
+                    //   （同队两人都活着 → 存活数 2，普通规则不会结束，必须按队伍判）
+                    if (settings.enableTeamMode)
+                    {
+                        int teamWinner = DecideTeamWinner();
+                        if (teamWinner >= 0)
+                        {
+                            EndMatch(teamWinner);
+                            yield break;
+                        }
                     }
                 }
 
                 yield return null;
             }
+        }
+
+        // 【做什么】M11-D5 团队赛胜负判定
+        // 【返回】获胜队伍的**代表 playerID**（该队第一个存活者）；-1 = 尚未分出胜负
+        // 【规则】一方全员淘汰（无命数且已死亡）→ 另一方获胜
+        private int DecideTeamWinner()
+        {
+            var cm = CompetitionManager.Instance;
+            int[] team = cm != null ? cm.TeamOf : null;
+            if (team == null || team.Length == 0) return -1;
+
+            var players = GameManager.Instance.ActivePlayers;
+            if (players == null || players.Count == 0) return -1;
+
+            // 统计每队存活人数
+            int aliveRed = 0, aliveBlue = 0;
+            int repRed = -1, repBlue = -1;
+
+            foreach (var p in players)
+            {
+                if (p == null) continue;
+
+                int id = p.playerID;
+                if (id < 0 || id >= team.Length) continue;
+
+                bool alive = p.StateMachine.CurrentState != FighterState.Dead
+                          || p.remainingStocks > 0;
+                if (!alive) continue;
+
+                if (team[id] == 0) { aliveRed++; if (repRed < 0) repRed = id; }
+                else { aliveBlue++; if (repBlue < 0) repBlue = id; }
+            }
+
+            if (aliveRed > 0 && aliveBlue == 0) return repRed;
+            if (aliveBlue > 0 && aliveRed == 0) return repBlue;
+            return -1;
         }
 
         // 【做什么】延迟重生：等 gameOverDelay 秒 → 重新注册 → 重绑事件 → Respawn → 同步 UI
@@ -545,6 +653,11 @@ namespace SuperSmashLike.Managers
 
                 ResetMatchData();                                // 按新规则复位命数/HUD/位置
                 BindPortraits();                                 // 绑定各玩家头像到菱形 HUD
+
+                // 【M11】赛事关卡特殊规则（低重力 / 巨大化 / 高速）在斗士生成后应用
+                if (CompetitionManager.Instance != null)
+                    CompetitionManager.Instance.ApplyPendingModifiersToFighters();
+
                 StartMatch();
                 _matchStarted = true;
             }
@@ -556,6 +669,75 @@ namespace SuperSmashLike.Managers
         #endregion
 
         #region 9. 私有工具
+
+        // 【做什么】中止 GAME! 过渡协程（返回标题/重开时防止旧协程把状态切回 Result）
+        private void StopEndSequence()
+        {
+            if (_endSequenceCoroutine != null)
+            {
+                StopCoroutine(_endSequenceCoroutine);
+                _endSequenceCoroutine = null;
+            }
+            _endSequenceRunning = false;
+        }
+
+        // 【做什么】把当前斗士统计聚合成一场比赛快照，并按名次排序
+        private MatchStatsSnapshot BuildMatchStats(int winnerID)
+        {
+            var gm = GameManager.Instance;
+            var gs = gm != null ? gm.gameSettings : settings;
+            var stage = gs != null ? gs.GetSelectedStage() : null;
+
+            var snapshot = new MatchStatsSnapshot
+            {
+                date = System.DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+                mode = gs != null ? gs.matchMode.ToString() : "",
+                stageName = stage != null ? stage.stageName : "",
+                durationSeconds = _matchStartTime > 0f ? Mathf.Max(0f, Time.time - _matchStartTime) : 0f,
+                winnerId = winnerID
+            };
+
+            var players = gm != null ? gm.ActivePlayers : null;
+            if (players != null)
+            {
+                foreach (var f in players)
+                {
+                    if (f == null) continue;
+                    snapshot.players.Add(new PlayerMatchStats
+                    {
+                        playerID = f.playerID,
+                        fighterName = f.fighterData != null ? f.fighterData.fighterName : f.name,
+                        isHuman = gm != null && f.playerID >= 0 && f.playerID < gm.playerCount,
+                        kills = f.matchKills,
+                        deaths = f.matchDeaths,
+                        damageDealt = f.matchDamageDealt,
+                        damageTaken = f.matchDamageTaken,
+                        maxCombo = f.matchMaxCombo,
+                        parryCount = f.matchParryCount,
+                        techCount = f.matchTechCount,
+                        stocksRemaining = f.remainingStocks,
+                        finalDamage = f.CurrentDamage
+                    });
+                }
+            }
+
+            // 排名：胜者优先 → 剩余命数多者 → 伤害低者 → 击杀多者 → playerID 小者
+            snapshot.players.Sort((a, b) =>
+            {
+                int wa = a.playerID == winnerID ? 1 : 0;
+                int wb = b.playerID == winnerID ? 1 : 0;
+                if (wa != wb) return wb.CompareTo(wa);
+                if (a.stocksRemaining != b.stocksRemaining) return b.stocksRemaining.CompareTo(a.stocksRemaining);
+                if (!Mathf.Approximately(a.finalDamage, b.finalDamage)) return a.finalDamage.CompareTo(b.finalDamage);
+                if (a.kills != b.kills) return b.kills.CompareTo(a.kills);
+                return a.playerID.CompareTo(b.playerID);
+            });
+
+            for (int i = 0; i < snapshot.players.Count; i++)
+                snapshot.players[i].rank = i + 1;
+
+            return snapshot;
+        }
 
         // 【做什么】随机取一个出生点（未配置时退回自身位置）
         private Transform GetRandomSpawnPoint()
@@ -638,6 +820,7 @@ namespace SuperSmashLike.Managers
             _matchStarted = false;
             _isMatchEnding = false;
             _trainingMode = false;
+            StopEndSequence();
             if (countdownUI != null) countdownUI.Hide();
         }
 
@@ -648,6 +831,8 @@ namespace SuperSmashLike.Managers
             IsMatchActive = false;
             _matchStarted = false;        // 关键：让下次进 Battle 能重新 StartMatch
             _isMatchEnding = false;
+            _matchStartTime = 0f;
+            StopEndSequence();
 
             if (countdownUI != null) countdownUI.Hide();   // 清掉残留的倒计时文字
 

@@ -114,16 +114,51 @@ namespace SuperSmashLike.Combat
         }
 
         // 【做什么】命中检测：打到对手 → 走统一伤害流程 → 回收自己
+        // 【M11-7】新增反射分支：若命中目标处于"反射型必杀"状态，
+        //   不造成伤害，而是把投射物掉头反弹，归属权转给反射者（反弹后能打原发射者）。
         private void OnTriggerEnter2D(Collider2D other)
         {
             var target = other.GetComponentInParent<FighterController>();
             if (target == null || owner == null || target == owner) return;   // 不打自己
             if (target.StateMachine.CurrentState == FighterState.Dead) return;
 
+            // ===== 反射判定 =====
+            if (TryReflect(target)) return;
+
             target.ApplyDamage(attackData, owner);
             // 特效（可选）：ObjectPooler.Instance.Spawn(impactFx, transform.position, Quaternion.identity)
             ObjectPooler.Instance.Despawn(gameObject);
         }
+
+        // 【做什么】尝试被反射；成功则掉头并转交归属权
+        // 【返回】true = 已反射（调用方不得再走伤害与回收）
+        // 【条件】目标当前攻击数据 specialKind == Reflect 且 canReflectProjectiles 为真
+        private bool TryReflect(FighterController target)
+        {
+            var fd = target.fighterData;
+            if (fd == null) return false;
+
+            // 目标必须在"反射型必杀"的动作中（正在出招且该招标记可反射）
+            var ad = target.attackData;
+            if (ad == null) return false;
+            if (ad.specialKind != SpecialKind.Reflect) return false;
+            if (!ad.canReflectProjectiles) return false;
+
+            // 掉头：速度反向，略微提速让反弹更有威胁
+            velocity = -velocity * ReflectSpeedBoost;
+            // 归属权转给反射者 → 反弹后可以伤害原发射者
+            owner = target;
+            // 重置存活计时，避免刚反弹就超时消失
+            timer = 0f;
+            lifeTime = Mathf.Max(lifeTime, 1.2f);
+
+            if (SmashDebug.IsOn(DebugChannel.Combat))
+                SmashDebug.Log(DebugChannel.Combat, $"[Reflect] {target.name} 反射了 {gameObject.name}");
+            return true;
+        }
+
+        // 反射后的速度增益
+        private const float ReflectSpeedBoost = 1.25f;
 
         // 【做什么】在 Scene 视图中绘制投射物的命中盒（仅编辑器可见）
         private void OnDrawGizmos()

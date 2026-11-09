@@ -1,6 +1,5 @@
 using SuperSmashLike.Core;
 using SuperSmashLike.Managers;
-using System.Reflection;
 using UnityEngine;
 
 // ============================================================
@@ -128,20 +127,10 @@ namespace SuperSmashLike.UI
 
             if (_resultsPanel)
             {
-                // 读取 KO 统计：MatchManager 的 _koCounts 是 private，改为 internal 或通过属性
-                // 简化：直接反射读取（临时方案，保持改动最小）
-                var mm = MatchManager.Instance;
-                int[] koArr = new int[4];
-                if (mm != null)
-                {
-                    var f = mm.GetType().GetField("_koCounts", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-                    if (f != null)
-                    {
-                        var arr = f.GetValue(mm) as int[];
-                        if (arr != null) System.Array.Copy(arr, koArr, koArr.Length);
-                    }
-                }
-                _resultsPanel.SetStats(winnerId, koArr, 4);
+                // M9-D1：直接消费 MatchManager 聚合好的快照（不再反射 private 字段）
+                var stats = MatchManager.Instance != null ? MatchManager.Instance.LastMatchStats : null;
+                if (stats != null) _resultsPanel.SetResults(stats);
+                else _resultsPanel.SetWinner(winnerId);
             }
         }
 

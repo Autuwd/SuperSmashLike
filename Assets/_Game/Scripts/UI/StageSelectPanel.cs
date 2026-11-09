@@ -54,6 +54,7 @@ namespace SuperSmashLike.UI
         private void Update()
         {
             if (GameManager.Instance == null) return;
+            if (GameManager.Instance.StateChangedThisFrame) return;
             if (GameManager.Instance.CurrentGameState != GameState.StageSelect) return;
             if (_stages.Count == 0) return;
 
@@ -117,8 +118,17 @@ namespace SuperSmashLike.UI
                 if (thumbnails.Length > i && thumbnails[i] != null)
                 {
                     thumbnails[i].enabled = has;
-                    thumbnails[i].sprite = has ? _stages[i].stageThumbnail : null;
-                    thumbnails[i].color = has ? Color.white : new Color(1f, 1f, 1f, 0.08f);
+                    var thumb = has ? _stages[i].stageThumbnail : null;
+                    thumbnails[i].sprite = thumb;
+                    // 【M13·修复】缩略图缺失时原来填纯白，在深色 UI 里是一块刺眼的白板。
+                    //   现在改为：有图 → 原色；无图 → 暖色暗底（与主题一致）
+                    if (thumb != null)
+                        thumbnails[i].color = Color.white;
+                    else
+                    {
+                        var t = UISkin.Theme;
+                        thumbnails[i].color = t != null ? t.cardAlt : new Color(0.129f, 0.098f, 0.075f, 0.95f);
+                    }
                 }
                 if (thumbNames.Length > i && thumbNames[i] != null)
                     thumbNames[i].text = has ? _stages[i].stageName : "";

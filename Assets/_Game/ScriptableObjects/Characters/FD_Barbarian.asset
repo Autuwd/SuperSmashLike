@@ -28,484 +28,586 @@ MonoBehaviour:
   weightClass: 3
   uiColor: {r: 0.17051923, g: 1, b: 0, a: 1}
   shieldMaxHPMultiplier: 1
+  aiArchetype: 0
+  aiTuning:
+    decisionIntervalMul: 1.3
+    attackCooldownMul: 0.8
+    strikeChanceMul: 1.55
+    guardChanceMul: 0.55
+    evadeChanceMul: 0.6
+    chaseChanceMul: 1.45
+    flankChanceMul: 0.4
+    pressureChanceMul: 1.5
+    punishChanceMul: 0.85
+    finisherBiasMul: 1.4
   jab1:
     animIndex: 0
-    attackName: Jab1
-    damage: 3
-    shieldDamage: 3
+    attackName: jab1
+    damage: 4.1
+    shieldDamage: 2.5
     knockbackAngle: 80
-    knockbackBase: 2.8
-    knockbackGrowth: 2
+    knockbackBase: 3.64
+    knockbackGrowth: 2.6
     hitstunOverride: -1
-    startupTime: 0.05
-    activeTime: 0.05
-    recoveryTime: 0.1
+    startupTime: 0.173
+    activeTime: 0.2
+    recoveryTime: 0.083
     hitstopDuration: 0.05
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 1793199471691246, guid: 5e219a54f48ed0a4aa9dc8af25f90c38, type: 3}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    hitboxOffset: {x: 0.8, y: 1.3}
-    hitboxSize: {x: 1.2, y: 0.6}
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 0.67, y: 1.16}
+    hitboxSize: {x: 1.6, y: 0.75}
     inputCommand: J
-    description: "\t\u5730\u9762\u65E0\u65B9\u5411\u65F6\u6309\u653B\u51FB\u952E\u3002\u8D77\u624B\u6700\u5FEB\u7684\u4E00\u62DB\uFF0C\u53EF\u8FDE\u7EED\u63A5\u51FA\u4E09\u8FDE\u6BB5\u3002"
-    moveIcon: {fileID: 0}
+    description: "\u5730\u9762\u65E0\u65B9\u5411\u65F6\u6309\u653B\u51FB\u952E\u3002\u8D77\u624B\u6700\u5FEB\u7684\u4E00\u62DB\uFF0C\u53EF\u8FDE\u7EED\u63A5\u51FA\u4E09\u8FDE\u6BB5\u3002"
+    moveIcon: {fileID: 21300000, guid: aa62d2d7e8b47455b28a4c26bda4fa4b, type: 3}
   jab2:
-    animIndex: 0
-    attackName: Jab2
-    damage: 3
-    shieldDamage: 3
+    animIndex: 1
+    attackName: jab2
+    damage: 4.1
+    shieldDamage: 2.5
     knockbackAngle: 80
-    knockbackBase: 4.2
-    knockbackGrowth: 2.5
+    knockbackBase: 5.46
+    knockbackGrowth: 3.25
     hitstunOverride: -1
-    startupTime: 0.05
-    activeTime: 0.05
-    recoveryTime: 0.1
+    startupTime: 0.347
+    activeTime: 0.2
+    recoveryTime: 0.042
     hitstopDuration: 0.05
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 1793199471691246, guid: 5e219a54f48ed0a4aa9dc8af25f90c38, type: 3}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    hitboxOffset: {x: 0.8, y: 1.3}
-    hitboxSize: {x: 1.2, y: 0.6}
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 0.79, y: 1.1}
+    hitboxSize: {x: 1.76, y: 0.68}
     inputCommand: "J\uFF08\u8FDE\u6309\u7B2C\u4E8C\u4E0B\uFF09"
     description: "\u4E09\u8FDE\u6BB5\u7B2C 2 \u6BB5\u3002\u5224\u5B9A\u6301\u7EED\u4E0E
       Jab1 \u76F8\u540C\uFF0C\u8D77\u624B\u66F4\u6162\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: a5560c272abef25014fd386a2bba381b, type: 3}
   jab3:
-    animIndex: 0
-    attackName: Jab3
-    damage: 5
-    shieldDamage: 3
-    knockbackAngle: 70
-    knockbackBase: 8.4
-    knockbackGrowth: 4
+    animIndex: 2
+    attackName: jab3
+    damage: 6.9
+    shieldDamage: 4.1
+    knockbackAngle: 50
+    knockbackBase: 10.92
+    knockbackGrowth: 5.2
     hitstunOverride: -1
-    startupTime: 0.08
-    activeTime: 0.05
-    recoveryTime: 0.15
+    startupTime: 0.26
+    activeTime: 0.333
+    recoveryTime: 0.167
     hitstopDuration: 0.05
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 1793199471691246, guid: 5e219a54f48ed0a4aa9dc8af25f90c38, type: 3}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    hitboxOffset: {x: 1, y: 1.3}
-    hitboxSize: {x: 1.4, y: 0.7}
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 1.32, y: 1.1}
+    hitboxSize: {x: 1.62, y: 0.81}
     inputCommand: "J\uFF08\u8FDE\u6309\u7B2C\u4E09\u4E0B\uFF09"
     description: "\u4E09\u8FDE\u6BB5\u6700\u540E\u4E00\u6BB5\uFF0C\u6536\u62DB\u6700\u957F\uFF0C\u4E4B\u540E\u4E0D\u80FD\u518D\u63A5
       Jab\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: 6a46b53759d4819bb654e0fea69604a6, type: 3}
   tiltSide:
-    animIndex: 0
-    attackName: SideTilt
-    damage: 8
-    shieldDamage: 3
+    animIndex: 10
+    attackName: tiltSide
+    damage: 8.3
+    shieldDamage: 5
     knockbackAngle: 40
-    knockbackBase: 8.4
-    knockbackGrowth: 5
+    knockbackBase: 10.92
+    knockbackGrowth: 6.5
     hitstunOverride: -1
-    startupTime: 0.1
-    activeTime: 0.07
-    recoveryTime: 0.2
+    startupTime: 0.563
+    activeTime: 0.1
+    recoveryTime: 0.417
     hitstopDuration: 0.05
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 1793199471691246, guid: 5e219a54f48ed0a4aa9dc8af25f90c38, type: 3}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    hitboxOffset: {x: 0.9, y: 0.6}
-    hitboxSize: {x: 1.2, y: 0.7}
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 0.9, y: 1}
+    hitboxSize: {x: 1.62, y: 0.81}
     inputCommand: "\u2190/\u2192 + J"
     description: "\u6A2A\u5411\u5F3A\u653B\u51FB\u3002\u524D\u540E\u662F\u540C\u4E00\u62DB\uFF0C\u51FA\u62DB\u65B9\u5411\u968F\u671D\u5411\u53D8\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: f78bdd0ef14ad8a4749a9b009aae48c6, type: 3}
   tiltUp:
-    animIndex: 0
-    attackName: UpTilt
-    damage: 7
-    shieldDamage: 3
+    animIndex: 11
+    attackName: tiltUp
+    damage: 8.3
+    shieldDamage: 5
     knockbackAngle: 90
-    knockbackBase: 9.8
-    knockbackGrowth: 4.5
+    knockbackBase: 12.74
+    knockbackGrowth: 5.85
     hitstunOverride: -1
-    startupTime: 0.1
-    activeTime: 0.08
-    recoveryTime: 0.2
+    startupTime: 0.347
+    activeTime: 0.367
+    recoveryTime: 0.042
     hitstopDuration: 0.05
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    hitboxOffset: {x: 0, y: 1.4}
-    hitboxSize: {x: 0.9, y: 1.1}
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 0.51, y: 1.54}
+    hitboxSize: {x: 1.5, y: 1}
     inputCommand: "\u2191 + J"
     description: "\u4E0A\u6311\u5F3A\u653B\u51FB\uFF0C\u51FB\u98DE\u89D2\u5EA6\u5927\uFF0C\u53EF\u628A\u5BF9\u624B\u6253\u6D6E\u7A7A\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: 1a8cf62c535e1782ab0587314b42ac5c, type: 3}
   tiltDown:
-    animIndex: 0
-    attackName: DownTilt
-    damage: 6
-    shieldDamage: 3
+    animIndex: 12
+    attackName: tiltDown
+    damage: 5.5
+    shieldDamage: 3.3
     knockbackAngle: 0
-    knockbackBase: 8.4
-    knockbackGrowth: 4
+    knockbackBase: 10.92
+    knockbackGrowth: 5.2
     hitstunOverride: -1
-    startupTime: 0.08
-    activeTime: 0.07
-    recoveryTime: 0.17
+    startupTime: 0.867
+    activeTime: 0.167
+    recoveryTime: 0.083
     hitstopDuration: 0.05
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    hitboxOffset: {x: 0, y: 0.2}
-    hitboxSize: {x: 1.1, y: 0.6}
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 0.68, y: 0.88}
+    hitboxSize: {x: 1.62, y: 1.67}
     inputCommand: "\u2193 + J"
     description: "\u4E0B\u5F3A\u653B\u51FB\u3002\u5730\u9762\u51FA\u62DB\u65F6\u9644\u5E26\u5C0F\u8DF3\uFF08\u7A7A\u4E2D\u6309\u4E0B\u5219\u53D8\u6210
       AirD\uFF09\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: c537084d2c413a5d7f8ef039d3a64932, type: 3}
   smashSide:
-    animIndex: 0
-    attackName: SmashSide
-    damage: 15
-    shieldDamage: 3
+    animIndex: 20
+    attackName: smashSide
+    damage: 11
+    shieldDamage: 6.6
     knockbackAngle: 45
-    knockbackBase: 14
-    knockbackGrowth: 8
+    knockbackBase: 18.2
+    knockbackGrowth: 10.4
     hitstunOverride: -1
-    startupTime: 0.3
-    activeTime: 0.07
-    recoveryTime: 0.3
+    startupTime: 0.563
+    activeTime: 0.1
+    recoveryTime: 0.417
     hitstopDuration: 0.08
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    hitboxOffset: {x: 1.1, y: 0.6}
-    hitboxSize: {x: 1.5, y: 0.9}
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 0.9, y: 1}
+    hitboxSize: {x: 1.62, y: 0.81}
     inputCommand: "\u2190/\u2192 + J\uFF08\u957F\u6309\uFF09"
     description: "\u6A2A\u5411\u84C4\u529B\u653B\u51FB\uFF0C\u4F24\u5BB3\u9AD8\u4E8E
       SideTilt\u3002\u524D\u540E\u540C\u62DB\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: bf07cd3e5537e8381e60e6673f938e5b, type: 3}
   smashUp:
-    animIndex: 0
-    attackName: SmashUp
-    damage: 14
-    shieldDamage: 3
+    animIndex: 21
+    attackName: smashUp
+    damage: 11
+    shieldDamage: 6.6
     knockbackAngle: 90
-    knockbackBase: 15.4
-    knockbackGrowth: 7.5
+    knockbackBase: 20.02
+    knockbackGrowth: 9.75
     hitstunOverride: -1
-    startupTime: 0.28
-    activeTime: 0.08
-    recoveryTime: 0.28
+    startupTime: 0.347
+    activeTime: 0.367
+    recoveryTime: 0.042
     hitstopDuration: 0.08
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    hitboxOffset: {x: 0, y: 1.7}
-    hitboxSize: {x: 1, y: 1.4}
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 0.51, y: 1.54}
+    hitboxSize: {x: 1.5, y: 1}
     inputCommand: "\u2191 + J\uFF08\u957F\u6309\uFF09"
     description: "\u4E0A\u65B9\u5411\u84C4\u529B\u653B\u51FB\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: 4ba13f245f61393e0aee7984984ace96, type: 3}
   smashDown:
-    animIndex: 0
-    attackName: SmashDown
-    damage: 13
-    shieldDamage: 3
+    animIndex: 22
+    attackName: smashDown
+    damage: 5.5
+    shieldDamage: 3.3
     knockbackAngle: 0
-    knockbackBase: 14
-    knockbackGrowth: 7
+    knockbackBase: 18.2
+    knockbackGrowth: 9.1
     hitstunOverride: -1
-    startupTime: 0.25
-    activeTime: 0.07
-    recoveryTime: 0.3
+    startupTime: 0.867
+    activeTime: 0.167
+    recoveryTime: 0.083
     hitstopDuration: 0.08
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    hitboxOffset: {x: 0, y: -0.3}
-    hitboxSize: {x: 1.2, y: 0.7}
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 0.68, y: 0.88}
+    hitboxSize: {x: 1.62, y: 1.67}
     inputCommand: "\u2193 + J\uFF08\u957F\u6309\uFF09"
     description: "\u4E0B\u65B9\u5411\u84C4\u529B\u653B\u51FB\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: addd4ca94dab02ff9a141862c6e3fa5e, type: 3}
   aerialNeutral:
-    animIndex: 0
-    attackName: AirN
-    damage: 8
-    shieldDamage: 3
+    animIndex: 30
+    attackName: aerialNeutral
+    damage: 11
+    shieldDamage: 6.6
     knockbackAngle: 70
-    knockbackBase: 9.8
-    knockbackGrowth: 4
+    knockbackBase: 3.64
+    knockbackGrowth: 2.6
     hitstunOverride: -1
-    startupTime: 0.08
-    activeTime: 0.15
-    recoveryTime: 0.15
+    startupTime: 0.173
+    activeTime: 0.067
+    recoveryTime: 0.167
     hitstopDuration: 0.05
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    hitboxOffset: {x: 0, y: 1}
-    hitboxSize: {x: 1.6, y: 0.8}
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 0.52, y: 1.56}
+    hitboxSize: {x: 1.12, y: 0.78}
     inputCommand: "\u7A7A\u4E2D J"
     description: "\u7A7A\u4E2D\u65E0\u65B9\u5411\u653B\u51FB\uFF0C\u7A7A\u4E2D\u4E94\u62DB\u91CC\u8D77\u624B\u6700\u5FEB\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: a0322b04f850f09cef9f4f7b25a27e4e, type: 3}
   aerialForward:
-    animIndex: 0
-    attackName: AirF
-    damage: 10
-    shieldDamage: 3
+    animIndex: 31
+    attackName: aerialForward
+    damage: 13.8
+    shieldDamage: 8.3
     knockbackAngle: 50
-    knockbackBase: 11.2
-    knockbackGrowth: 5.5
+    knockbackBase: 3.64
+    knockbackGrowth: 2.6
     hitstunOverride: -1
-    startupTime: 0.1
+    startupTime: 0.433
     activeTime: 0.1
-    recoveryTime: 0.18
+    recoveryTime: 0.375
     hitstopDuration: 0.05
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    hitboxOffset: {x: 0.9, y: 0.9}
-    hitboxSize: {x: 1.2, y: 0.7}
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 0.7, y: 1.42}
+    hitboxSize: {x: 1.62, y: 1.15}
     inputCommand: "\u7A7A\u4E2D \u2190/\u2192 + J"
     description: "\u7A7A\u4E2D\u671D\u5411\u524D\u65B9\u653B\u51FB\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: 8e3e6c43a25ac1ceeb3a0d2ae16cd491, type: 3}
   aerialBack:
-    animIndex: 0
-    attackName: AirB
-    damage: 10
-    shieldDamage: 3
+    animIndex: 32
+    attackName: aerialBack
+    damage: 13.8
+    shieldDamage: 8.3
     knockbackAngle: 60
-    knockbackBase: 11.2
-    knockbackGrowth: 5.5
+    knockbackBase: 3.64
+    knockbackGrowth: 2.6
     hitstunOverride: -1
-    startupTime: 0.1
+    startupTime: 0.433
     activeTime: 0.1
-    recoveryTime: 0.18
+    recoveryTime: 0.375
     hitstopDuration: 0.05
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    hitboxOffset: {x: 0.9, y: 0.9}
-    hitboxSize: {x: 1.2, y: 0.7}
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 0.7, y: 1.42}
+    hitboxSize: {x: 1.62, y: 1.15}
     inputCommand: "\u7A7A\u4E2D \u2190/\u2192 + J"
     description: "\u7A7A\u4E2D\u671D\u5411\u540E\u65B9\u653B\u51FB\u3002\u4E0E AirF
       \u540C\u6309\u952E\uFF0C\u9760\u65B9\u5411\u533A\u5206\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: dc6daf985f828485b85e375b2c318226, type: 3}
   aerialUp:
-    animIndex: 0
-    attackName: AirU
-    damage: 8
-    shieldDamage: 3
+    animIndex: 33
+    attackName: aerialUp
+    damage: 11
+    shieldDamage: 6.6
     knockbackAngle: 90
-    knockbackBase: 9.8
-    knockbackGrowth: 4.5
+    knockbackBase: 3.64
+    knockbackGrowth: 2.6
     hitstunOverride: -1
-    startupTime: 0.08
-    activeTime: 0.15
-    recoveryTime: 0.2
+    startupTime: 0.303
+    activeTime: 0.133
+    recoveryTime: 0.25
     hitstopDuration: 0.05
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    hitboxOffset: {x: 0, y: 1.6}
-    hitboxSize: {x: 0.8, y: 1.2}
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 0.13, y: 1.6}
+    hitboxSize: {x: 1.65, y: 1.62}
     inputCommand: "\u7A7A\u4E2D \u2191 + J"
     description: "\u7A7A\u4E2D\u5411\u4E0A\u653B\u51FB\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: 3e3e95f22dc65cf8a8643a4c8c6ada2f, type: 3}
   aerialDown:
-    animIndex: 0
-    attackName: AirD
-    damage: 9
-    shieldDamage: 3
+    animIndex: 34
+    attackName: aerialDown
+    damage: 12.4
+    shieldDamage: 7.4
     knockbackAngle: 0
-    knockbackBase: 11.2
-    knockbackGrowth: 5
+    knockbackBase: 3.64
+    knockbackGrowth: 2.6
     hitstunOverride: -1
-    startupTime: 0.1
-    activeTime: 0.15
-    recoveryTime: 0.12
+    startupTime: 0.477
+    activeTime: 0.2
+    recoveryTime: 0.125
     hitstopDuration: 0.05
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    hitboxOffset: {x: 0, y: 0.3}
-    hitboxSize: {x: 1, y: 0.6}
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 0.82, y: 1.08}
+    hitboxSize: {x: 1.55, y: 0.81}
     inputCommand: "\u7A7A\u4E2D \u2193 + J"
     description: "\u7A7A\u4E2D\u5411\u4E0B\u653B\u51FB\uFF0C\u7528\u4E8E\u5FEB\u901F\u4E0B\u5760\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: e4225bc2b0bb8cac439b7d4a1ad55340, type: 3}
   specialNeutral:
-    animIndex: 0
-    attackName: SpecialN
-    damage: 5
-    shieldDamage: 3
+    animIndex: 40
+    attackName: specialNeutral
+    damage: 11
+    shieldDamage: 6.6
     knockbackAngle: 20
-    knockbackBase: 0.84
-    knockbackGrowth: 1
+    knockbackBase: 9.1
+    knockbackGrowth: 5.2
     hitstunOverride: -1
     startupTime: 0.1
     activeTime: 0.1
     recoveryTime: 0.2
-    hitstopDuration: 0.05
+    hitstopDuration: 0.06
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 1833268098726028, guid: 402e410ceffd92a43be5605892f25dfb, type: 3}
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 14
-    hitboxOffset: {x: 0, y: 0}
-    hitboxSize: {x: 0, y: 0}
+    specialUpDistance: 12
+    specialKind: 3
+    chargeMaxMultiplier: 2.5
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 1.05, y: 1.1}
+    hitboxSize: {x: 1.62, y: 1.08}
     inputCommand: K
     description: "\u4E2D\u6027\u5FC5\u6740\uFF1A\u7838\u51FA\u4E00\u9053\u51B2\u51FB\u6CE2\u653B\u51FB\u524D\u65B9\u654C\u4EBA\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: 55b2207e62f45cadde39e942ee4c6e0a, type: 3}
   specialSide:
-    animIndex: 0
-    attackName: SpecialS
-    damage: 5
-    shieldDamage: 3
+    animIndex: 41
+    attackName: specialSide
+    damage: 13.8
+    shieldDamage: 8.3
     knockbackAngle: 45
-    knockbackBase: 8.4
-    knockbackGrowth: 5
+    knockbackBase: 12.74
+    knockbackGrowth: 7.15
     hitstunOverride: -1
     startupTime: 0.1
     activeTime: 0.1
     recoveryTime: 0.2
-    hitstopDuration: 0.05
+    hitstopDuration: 0.06
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 1833268098726028, guid: 402e410ceffd92a43be5605892f25dfb, type: 3}
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 18
-    hitboxOffset: {x: 0, y: 0}
-    hitboxSize: {x: 0, y: 0}
+    specialUpDistance: 12
+    specialKind: 3
+    chargeMaxMultiplier: 2.5
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 1.15, y: 1.05}
+    hitboxSize: {x: 1.76, y: 0.94}
     inputCommand: "\u2190/\u2192 + K"
     description: "\u6A2A\u5411\u5FC5\u6740\uFF1A\u6A2A\u626B\u6253\u51FA\u4E00\u9053\u9AD8\u901F\u51B2\u51FB\u6CE2\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: 217c4ced0d65a6d42302dbea1a02c272, type: 3}
   specialUp:
-    animIndex: 0
-    attackName: SpecialU
-    damage: 5
-    shieldDamage: 3
+    animIndex: 42
+    attackName: specialUp
+    damage: 6.9
+    shieldDamage: 4.1
     knockbackAngle: 45
-    knockbackBase: 8.4
-    knockbackGrowth: 5
+    knockbackBase: 10.92
+    knockbackGrowth: 6.5
     hitstunOverride: -1
     startupTime: 0.1
     activeTime: 0.1
     recoveryTime: 0.2
-    hitstopDuration: 0.05
+    hitstopDuration: 0.06
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 1817838760325542, guid: 6f359ef038bd7e74db943d6848b3b2f1, type: 3}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    hitboxOffset: {x: 0, y: 0}
+    specialUpDistance: 8
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 0.55, y: 1.6}
     hitboxSize: {x: 0, y: 0}
     inputCommand: "\u2191 + K"
     description: "\u4E0A\u5FC5\u6740\u3002\u5782\u76F4\u77AC\u79FB\u5230\u7A7A\u4E2D\uFF0C\u4F4D\u79FB\u5168\u7A0B\u77ED\u6682\u65E0\u654C\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: 67c19ce044bd9b693ca755b17edb7f4d, type: 3}
   specialDown:
-    animIndex: 0
-    attackName: SpecialD
-    damage: 5
-    shieldDamage: 3
+    animIndex: 43
+    attackName: specialDown
+    damage: 16.6
+    shieldDamage: 10
     knockbackAngle: 45
-    knockbackBase: 8.4
-    knockbackGrowth: 5
+    knockbackBase: 10.92
+    knockbackGrowth: 7.8
     hitstunOverride: -1
     startupTime: 0.1
     activeTime: 0.1
     recoveryTime: 0.2
-    hitstopDuration: 0.05
+    hitstopDuration: 0.06
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 1433918070209822, guid: d06a4b20394307e41beb37e3271eb4df, type: 3}
     projectileSpawnOffset: {x: 1, y: -0.2}
     projectileSpeed: 8
-    hitboxOffset: {x: 0, y: 0}
-    hitboxSize: {x: 0, y: 0}
+    specialUpDistance: 12
+    specialKind: 3
+    chargeMaxMultiplier: 2.2
+    canReflectProjectiles: 0
+    dashSpeed: 12
+    hitboxOffset: {x: 0.9, y: 0.95}
+    hitboxSize: {x: 1.35, y: 1.08}
     inputCommand: "\u2193 + K"
     description: "\u4E0B\u5FC5\u6740\uFF1A\u4ECE\u5730\u9762\u6293\u8D77\u77F3\u5934\u63B7\u51FA\uFF0C\u8F7B\u6309\u548C\u957F\u6309
       K \u5BF9\u5E94\u4E0D\u540C\u8DDD\u79BB\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: e7eec7e3f575c8ac33c3d33392e9878b, type: 3}
   grab:
-    animIndex: 0
-    attackName: Grab
-    damage: 5
+    animIndex: 60
+    attackName: grab
+    damage: 0
     shieldDamage: 3
     knockbackAngle: 45
     knockbackBase: 8.4
@@ -523,19 +625,24 @@ MonoBehaviour:
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
     inputCommand: U
     description: "\u6293\u53D6\u3002\u6293\u4F4F\u5BF9\u624B\u540E\u6309\u653B\u51FB\u952E\u6295\u51FA\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: b4b6f9a790891d5420f85c226f9a2602, type: 3}
   throwForward:
-    animIndex: 0
-    attackName: ThrowF
-    damage: 5
+    animIndex: 50
+    attackName: throwForward
+    damage: 11
     shieldDamage: 3
-    knockbackAngle: 45
-    knockbackBase: 8.4
-    knockbackGrowth: 5
+    knockbackAngle: 0
+    knockbackBase: 26
+    knockbackGrowth: 10.4
     hitstunOverride: -1
     startupTime: 0.1
     activeTime: 0.1
@@ -544,24 +651,29 @@ MonoBehaviour:
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
     inputCommand: "\u6293\u4F4F\u5BF9\u624B\u540E \u2190/\u2192 + J"
     description: "\u524D\u6295\uFF0C\u628A\u5BF9\u624B\u5411\u9762\u671D\u65B9\u5411\u629B\u51FA\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: 2e45c1f67bae820088d82fc306b0be45, type: 3}
   throwBack:
-    animIndex: 0
-    attackName: ThrowB
-    damage: 5
+    animIndex: 51
+    attackName: throwBack
+    damage: 11
     shieldDamage: 3
-    knockbackAngle: 45
-    knockbackBase: 8.4
-    knockbackGrowth: 5
+    knockbackAngle: 180
+    knockbackBase: 26
+    knockbackGrowth: 10.4
     hitstunOverride: -1
     startupTime: 0.1
     activeTime: 0.1
@@ -570,24 +682,29 @@ MonoBehaviour:
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
     inputCommand: "\u6293\u4F4F\u5BF9\u624B\u540E \u2190/\u2192 + J"
     description: "\u540E\u6295\uFF0C\u4E0E\u524D\u6295\u540C\u4E00\u6309\u952E\uFF0C\u9760\u65B9\u5411\u533A\u5206\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: 03d1237e421e388c4cb7b414375ac9f1, type: 3}
   throwUp:
-    animIndex: 0
-    attackName: ThrowU
-    damage: 5
+    animIndex: 52
+    attackName: throwUp
+    damage: 9.7
     shieldDamage: 3
-    knockbackAngle: 45
-    knockbackBase: 8.4
-    knockbackGrowth: 5
+    knockbackAngle: 90
+    knockbackBase: 26
+    knockbackGrowth: 10.4
     hitstunOverride: -1
     startupTime: 0.1
     activeTime: 0.1
@@ -596,24 +713,29 @@ MonoBehaviour:
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
     inputCommand: "\u6293\u4F4F\u5BF9\u624B\u540E \u2191 + J"
     description: "\u4E0A\u6295\uFF0C\u628A\u5BF9\u624B\u5411\u659C\u4E0A\u65B9\u629B\u51FA\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: d1b840c2be8bb9c9547fd610c0a8cf1a, type: 3}
   throwDown:
-    animIndex: 0
-    attackName: ThrowD
-    damage: 5
+    animIndex: 53
+    attackName: throwDown
+    damage: 8.3
     shieldDamage: 3
-    knockbackAngle: 45
-    knockbackBase: 8.4
-    knockbackGrowth: 5
+    knockbackAngle: -90
+    knockbackBase: 26
+    knockbackGrowth: 10.4
     hitstunOverride: -1
     startupTime: 0.1
     activeTime: 0.1
@@ -622,13 +744,18 @@ MonoBehaviour:
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
-    hitEffectPrefab: {fileID: 0}
+    hitEffectPrefab: {fileID: 5553008611497672710, guid: 4a47e37574e5542459fde79c876a1160, type: 3}
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
     inputCommand: "\u6293\u4F4F\u5BF9\u624B\u540E \u2193 + J"
     description: "\u4E0B\u6295\uFF0C\u628A\u5BF9\u624B\u7838\u5411\u5730\u9762\u3002"
-    moveIcon: {fileID: 0}
+    moveIcon: {fileID: 21300000, guid: 55059ac145dc1e85af1fdcd30cfa7cd1, type: 3}

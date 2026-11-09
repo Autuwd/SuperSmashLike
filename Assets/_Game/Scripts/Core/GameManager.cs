@@ -73,6 +73,12 @@ namespace SuperSmashLike.Core
         // 当前游戏阶段，其他模块通过这个属性来判断能做什么
         public GameState CurrentGameState { get; private set; }
 
+        // 最近一次状态切换所在的帧号。
+        // 供各菜单面板在 Update 开头做"同帧输入隔离"：一次按键触发状态切换后，
+        // 新启用的面板不会在同一帧再次消费同一个按键，避免 K 一次退两级。
+        public int LastStateChangeFrame { get; private set; } = -1;
+        public bool StateChangedThisFrame => LastStateChangeFrame == Time.frameCount;
+
         // 玩家人数（由 activePlayers 列表长度推导）
         public int PlayerCount => activePlayers.Count;
 
@@ -80,6 +86,20 @@ namespace SuperSmashLike.Core
         // CameraManager 用它来跟踪所有玩家位置
         // MatchManager 用它来判断存活人数
         public List<FighterController> ActivePlayers => activePlayers;
+
+        // 【M11】赛事强制阵容：非空时 FighterSpawnService 优先按它生成，忽略 playerCount/aiCount 与选人结果
+        // 【为什么】锦标赛 / 联赛 / 闯关 / 无尽 / 挑战都是"指定对手"的对局，
+        //   不能走选人界面；空列表 = 普通对战流程（完全保持既有行为）
+        [System.Serializable]
+        public class ForcedSlot
+        {
+            public FighterData fighterData;
+            public bool isCpu;
+            public int cpuDifficulty = 1;
+            public string displayName = "";
+        }
+
+        [System.NonSerialized] public List<ForcedSlot> forcedSlots = new();
 
         // 内部持有的活跃斗士列表（在 Inspector 中只读显示）
         [SerializeField] private List<FighterController> activePlayers = new();
@@ -139,6 +159,7 @@ namespace SuperSmashLike.Core
         public void SwitchState(GameState newState)
         {
             CurrentGameState = newState;
+            LastStateChangeFrame = Time.frameCount;
             OnGameStateChanged?.Invoke(newState);
 
             if (SmashDebug.IsOn(DebugChannel.Match))
@@ -178,6 +199,22 @@ namespace SuperSmashLike.Core
 
         public void CancelTrainingRequest() => trainingRequested = false;
 
+        // 【做什么】是否在"赛事/闯关/无尽"单个场次中。
+        // 【为什么】赛事每场都要先复用普通选人界面选本场角色；选完确认后，
+        //   不走 StageSelect/RuleSelect，改由 CompetitionManager 直接开本场。
+        //   复用 trainingRequested 的成熟模式（置标志 → 去选人 → 按标志分流）。
+        public bool competitionMatchRequested { get; private set; }
+
+        // 【做什么】从主菜单 / 赛事推进发起一场赛事对局：置标志 → 去选人界面
+        public void RequestCompetitionMatch()
+        {
+            competitionMatchRequested = true;
+            CancelTrainingRequest();   // 互斥：训练与赛事单场不并存
+            SwitchState(GameState.CharacterSelect);
+        }
+
+        public void CancelCompetitionMatchRequest() => competitionMatchRequested = false;
+
         public void StartTraining()
         {
             trainingRequested = false;
@@ -201,13 +238,29 @@ namespace SuperSmashLike.Core
             SwitchState(GameState.Result);
         }
 
+        // 【做什么】M9-D1 再来一局：解冻 → 回到 Battle（MatchManager 会按当前配置重载舞台/重建斗士）
+        public void Rematch()
+        {
+            externalFreeze = false;
+            SwitchState(GameState.Battle);
+            ApplyTimeScale();
+        }
+
+        // 【做什么】M9-D1 返回主菜单：解冻 → 回标题（MatchManager 会 ResetMatchData）
+        public void ReturnToTitle()
+        {
+            externalFreeze = false;
+            SwitchState(GameState.Title);
+            ApplyTimeScale();
+        }
+
         // 暂停：只有战斗状态才能暂停，通过将 Time.timeScale 设为 0 冻结物理和Update
         public void PauseGame()
         {
             if (CurrentGameState == GameState.Battle)
             {
                 SwitchState(GameState.Paused);
-                Time.timeScale = 0f;
+                ApplyTimeScale();
             }
         }
 
@@ -217,7 +270,7 @@ namespace SuperSmashLike.Core
             if (CurrentGameState == GameState.Paused)
             {
                 SwitchState(GameState.Battle);
-                Time.timeScale = 1f;
+                ApplyTimeScale();
             }
         }
 

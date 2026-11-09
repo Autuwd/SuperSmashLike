@@ -303,6 +303,12 @@ MonoBehaviour:
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    rangedAttack: 0
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
     inputCommand: 
@@ -384,7 +390,7 @@ Animator:
   m_GameObject: {fileID: 7906229466686265069}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 888ece7e775459049ab1c8c8d6233c5a, type: 2}
-  m_Controller: {fileID: 9100000, guid: 86c4c9e016a4af74da191ea5dc812884, type: 2}
+  m_Controller: {fileID: 9100000, guid: 75567805792a4a64fa5f4a51bde592d6, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -557,6 +563,12 @@ MonoBehaviour:
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    rangedAttack: 0
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
     inputCommand: 
@@ -593,6 +605,12 @@ MonoBehaviour:
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    rangedAttack: 0
+    specialUpDistance: 12
+    specialKind: 0
+    chargeMaxMultiplier: 2
+    canReflectProjectiles: 0
+    dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
     inputCommand: 
@@ -607,6 +625,8 @@ MonoBehaviour:
   isInKnockback: 0
   hitReactKnockSpeedThreshold: 3
   lastAttackerPlayerId: -1
+  hitFlashDuration: 0.07
+  knockbackTrailMinSpeed: 6
   gravityScale: 2.2
   fastFallMultiplier: 1.6
   jumpBufferTime: 0.1
@@ -637,6 +657,13 @@ MonoBehaviour:
   respawnTimer: 0
   respawnLockTime: 1.6
   remainingStocks: 3
+  matchKills: 0
+  matchDeaths: 0
+  matchDamageDealt: 0
+  matchDamageTaken: 0
+  matchMaxCombo: 0
+  matchParryCount: 0
+  matchTechCount: 0
   velocity: {x: 0, y: 0}
   grabTarget: {fileID: 0}
   grabber: {fileID: 0}

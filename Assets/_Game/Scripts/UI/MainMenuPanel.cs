@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using SuperSmashLike.Core;
+using CompetitionMode = SuperSmashLike.Competition.CompetitionMode;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -42,85 +43,206 @@ namespace SuperSmashLike.UI
         private int _rootIndex;
         private int _page = -1;
         private readonly List<Selectable> _rows = new();
+
+        // 【M11-3】行级左右调值表：把"整行"映射到改数值的动作
+        //   这样上下键不会在一行内部的 -/+ 之间横跳，左右键才改数值。
+        private readonly Dictionary<Selectable, System.Func<int, bool>> _rowAdjustMap = new();
+
+        // 【M11-3】行 → 该行包含的全部控件（高亮时整行一起亮）
+        private readonly Dictionary<Selectable, List<Selectable>> _rowGroupMap = new();
         private int _row;
         private float _nextNav;
         private float _nextAdj;   // 手柄水平调整冷却时间戳（问题③）
 
+        // 【做什么】主页「设置」页（Page6）复用的 SettingsPanel
+        // 【为什么】面板内部要判断"重绑定中/下拉展开中"，主菜单必须暂时让出输入
+        private SettingsPanel _settingsPanel;
+
+        // 个人中心页的统计文字（Page5 运行时布局）
+        private TMP_Text _personalStats;
+
+        // 子页当前选中行的文字高亮（Button 的 ColorTint 只染 targetGraphic，很多行是背景图，
+        // 文字不会变色；这里单独记录并恢复，避免切行后留下多个黄色文字）。
+        private TMP_Text _highlightedRowText;
+        private Color _highlightedRowTextColor;
+
         private void OnEnable()
         {
             WireButtons();
+            ResolveSettingsPanel();
+            ApplyPageLayout();
+            EnsurePersonalCenterPage();
+            MatchHistoryStore.OnHistoryChanged -= UpdatePersonalStats;
+            MatchHistoryStore.OnHistoryChanged += UpdatePersonalStats;
             StyleRootButtons();
             ShowRoot();
             RefreshCounts();
+            UpdatePersonalStats();
+        }
+
+        private void OnDisable()
+        {
+            if (_settingsPanel != null)
+                _settingsPanel.LayoutChanged -= OnSettingsLayoutChanged;
+            MatchHistoryStore.OnHistoryChanged -= UpdatePersonalStats;
         }
 
         private void Update()
         {
-            var gp = Gamepad.current;
+            // 对战记录面板打开时，主页菜单不消费任何输入（面板自己处理 Esc/K/B）
+            if (MatchHistoryPanel.BlocksInput) return;
 
-            // 取消：子页 → 返回主页
-            if (Input.GetKeyDown(KeyCode.K) || Input.GetKeyDown(KeyCode.Keypad2) || Input.GetKeyDown(KeyCode.Escape)
-                || (gp != null && gp.buttonEast.wasPressedThisFrame))
+            // 【M11】任一赛事/模式面板打开时，主页菜单不消费输入，避免 K 一次退两级
+            if (CompetitionPanelBase.BlocksInput) return;
+
+            // 设置页的关闭按钮会直接隐藏 Page6；下一帧把主页状态同步回来，
+            // 避免 _page 仍为 6、方向键却去操作一个已隐藏页面的行。
+            if (_page >= 0 && (pages == null || _page >= pages.Length ||
+                pages[_page] == null || !pages[_page].activeSelf))
             {
-                if (_page >= 0) ShowRoot();
+                ShowRoot();
                 return;
             }
 
-            // 确认
-            if (Input.GetKeyDown(KeyCode.J) || Input.GetKeyDown(KeyCode.Keypad1)
-                || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space)
-                || (gp != null && gp.buttonSouth.wasPressedThisFrame))
+            // 设置页交互式重绑定 / 下拉展开时，输入归设置面板，主菜单不得抢键
+            if (_settingsPanel != null && (_settingsPanel.IsRebinding || _settingsPanel.IsDropdownExpanded))
+                return;
+
+            // 【M11-3】统一走全局导航：方向按视觉位置（真上下/真左右），
+            //   不再自己解析按键 —— 这是"人数行上下变成横着走"的根因修复点。
+            var action = UINavigator.Poll();
+
+            // 设置页：鼠标点选后同步 _row，避免键盘从旧行开始移动。
+            if (_page == 6 && _settingsPanel != null && action != NavAction.None)
+                SyncRowFromSelection();
+
+            switch (action)
             {
-                if (_page < 0) OpenPage(_rootIndex);
-                else ConfirmRow();
+                case NavAction.Cancel:
+                    HandleCancel();
+                    return;
+
+                case NavAction.Submit:
+                    if (_page < 0) ConfirmRootButton(_rootIndex);
+                    else ConfirmRow();
+                    return;
+
+                case NavAction.TabPrev:
+                case NavAction.TabNext:
+                    // 主页/子页无页签概念，忽略（保住"Q/E 不误触"）
+                    return;
+
+                case NavAction.Up:
+                case NavAction.Down:
+                case NavAction.Left:
+                case NavAction.Right:
+                    MoveFocus(action);
+                    return;
+            }
+        }
+
+        // 【做什么】取消/返回：设置页内容 → 先回顶部 Tab；否则返回主页
+        private void HandleCancel()
+        {
+            if (_page == 6 && _settingsPanel != null && _rows.Count > 0 &&
+                _row >= 0 && _row < _rows.Count && !IsSettingsTopBar(_rows[_row]))
+            {
+                var tab = _settingsPanel.ActiveTabButton;
+                if (tab != null)
+                {
+                    SelectSettingsRow(tab);
+                    return;
+                }
+            }
+
+            if (_page >= 0) ShowRoot();
+        }
+
+        // 【做什么】按视觉位置移动焦点（全局 2D 导航）
+        // 【重点】主页面板是竖排按钮、子页是"标题 + 数值 + 加减号"的多列布局，
+        //   这里统一用 RectTransform 坐标比较，保证上下键真的上下走。
+        private void MoveFocus(NavAction action)
+        {
+            // 设置页优先交给它自己的按位置移动逻辑（它有 Tab 行 + 子页两层）
+            if (_page == 6 && _settingsPanel != null && !IsSettingsAdjustableCurrent())
+            {
+                MoveSettings(UINavigator.HorizontalDir(action), UINavigator.VerticalDir(action));
                 return;
             }
 
-            // 上下移动
-            int dir = 0;
-            if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) dir = -1;
-            else if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S)) dir = 1;
-            if (dir == 0 && gp != null && Time.unscaledTime >= _nextNav)
+            // 子页里当前行是"可调项"时，左右先用于调值
+            if (_page >= 0 && UINavigator.HorizontalDir(action) != 0)
             {
-                Vector2 nav = gp.leftStick.ReadValue();
-                Vector2 dpad = gp.dpad.ReadValue();
-                if (dpad.sqrMagnitude > nav.sqrMagnitude) nav = dpad;
-                if (nav.y > 0.5f) { dir = -1; _nextNav = Time.unscaledTime + 0.18f; }
-                else if (nav.y < -0.5f) { dir = 1; _nextNav = Time.unscaledTime + 0.18f; }
-            }
-            if (dir != 0)
-            {
-                if (_page < 0 && rootButtons != null && rootButtons.Length > 0)
+                Selectable cur = (_row >= 0 && _row < _rows.Count) ? _rows[_row] : null;
+                if (cur != null && _rowAdjustMap.TryGetValue(cur, out var adjust))
                 {
-                    _rootIndex = (_rootIndex + dir + rootButtons.Length) % rootButtons.Length;
-                    HighlightRoot(_rootIndex);
+                    adjust(UINavigator.HorizontalDir(action));
+                    return;
                 }
-                else if (_rows.Count > 0)
+                if (cur != null && IsAdjustableRow(cur))
                 {
-                    _row = (_row + dir + _rows.Count) % _rows.Count;
-                    SelectRow(_row);
+                    AdjustCurrent(UINavigator.HorizontalDir(action));
+                    return;
                 }
             }
 
-            // 子页内：左右调整
-            if (_page >= 0)
+            var candidates = _page < 0
+                ? new List<Selectable>(rootButtons ?? System.Array.Empty<Button>())
+                : _rows;
+
+            if (candidates.Count == 0) return;
+
+            Selectable current = _page < 0
+                ? (_rootIndex >= 0 && _rootIndex < rootButtons.Length ? rootButtons[_rootIndex] : null)
+                : (_row >= 0 && _row < _rows.Count ? _rows[_row] : null);
+
+            int vDir = UINavigator.VerticalDir(action);
+            int hDir = UINavigator.HorizontalDir(action);
+
+            int curIdx = current != null ? candidates.IndexOf(current) : -1;
+
+            int nextIdx;
+            if (vDir != 0)
             {
-                int adj = 0;
-                if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A)) adj = -1;
-                else if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D)) adj = 1;
-
-                // 手柄水平调整（问题③修复：此前只支持键盘左右 → 摇杆/十字键水平无反应）
-                if (adj == 0 && gp != null && Time.unscaledTime >= _nextAdj)
-                {
-                    Vector2 nav = gp.leftStick.ReadValue();
-                    Vector2 dpad = gp.dpad.ReadValue();
-                    if (dpad.sqrMagnitude > nav.sqrMagnitude) nav = dpad;
-                    if (nav.x > 0.5f) { adj = 1; _nextAdj = Time.unscaledTime + 0.18f; }
-                    else if (nav.x < -0.5f) { adj = -1; _nextAdj = Time.unscaledTime + 0.18f; }
-                }
-
-                if (adj != 0) AdjustCurrent(adj);
+                // 【重点·上下用顺序移动】_rows 已按视觉 y 从大到小排好，
+                //   上下移动 = 索引 ±1，绕回环绕。这比几何查找更可靠：
+                //   几何查找在"跨越大间距"（如跳过设备行到开始游戏）时容易找不到候选而卡住。
+                int n = candidates.Count;
+                nextIdx = curIdx < 0 ? 0 : ((curIdx + vDir) % n + n) % n;
             }
+            else if (hDir != 0)
+            {
+                // 【重点·左右按几何找】只有"同一视觉行内的横向移动"才需要几何判断；
+                //   找不到就停在原地（不再回绕到首尾，避免一按右就跳走）。
+                var next = MenuLayoutNavigation.FindNext(candidates, current, hDir, 0);
+                if (next == null) return;
+                nextIdx = candidates.IndexOf(next);
+            }
+            else
+            {
+                return;
+            }
+
+            if (nextIdx < 0 || nextIdx >= candidates.Count) return;
+
+            if (_page < 0)
+            {
+                _rootIndex = nextIdx;
+                HighlightRoot(nextIdx);
+            }
+            else
+            {
+                SelectRow(nextIdx);
+            }
+        }
+
+        // 【做什么】判断某行是否是"可调整数值"的行（人数 / AI / 设备）
+        // 【为什么】这些行的左右键语义是改数值，不是移动焦点
+        private static bool IsAdjustableRow(Selectable row)
+        {
+            if (row == null) return false;
+            string n = row.gameObject.name;
+            return DevIndexFromName(n) >= 0 || n.Contains("Player") || n.Contains("Ai");
         }
 
         #region 主页 / 子页
@@ -128,6 +250,7 @@ namespace SuperSmashLike.UI
         private void ShowRoot()
         {
             _page = -1;
+            ClearRowTextHighlight();
             if (pages != null)
                 for (int i = 0; i < pages.Length; i++)
                     if (pages[i] != null) pages[i].SetActive(false);
@@ -142,6 +265,16 @@ namespace SuperSmashLike.UI
         private void OpenPage(int i)
         {
             if (pages == null || i < 0 || i >= pages.Length || pages[i] == null) return;
+
+            // 【M11 兜底】这三个索引原本是"比赛模式（占位）/ 冒险模式（占位）/ 无尽模式（占位）"页。
+            //   它们的功能已由赛事中心承接；任何残留调用（旧场景连线、外部脚本、EventSystem
+            //   直接点击等）都不应再把玩家带到占位页 —— 一律重定向到赛事中心。
+            if (IsCompetitionEntry(i))
+            {
+                OpenCompetition(i);
+                return;
+            }
+
             _page = i;
             for (int k = 0; k < pages.Length; k++)
                 if (pages[k] != null) pages[k].SetActive(k == i);
@@ -153,12 +286,171 @@ namespace SuperSmashLike.UI
         private void BuildRows()
         {
             _rows.Clear();
+            _rowAdjustMap.Clear();
+            ClearRowTextHighlight();
             if (pages == null || _page < 0 || pages[_page] == null) return;
+
+            // 【重点·行合并】Page0 的「人数 / AI 数量」一行由 5 个控件组成
+            //   （标题、减号、数值、加号…），若逐个当成焦点项，
+            //   上下键就会在同一行内部横着跳（用户反馈的"不是真上下"）。
+            //   这里按"视觉 y 坐标"把同一行的控件合并成一个焦点项：
+            //   焦点落在该行的主控件上，左右键用于调值。
+            var all = new List<Selectable>();
             foreach (var s in pages[_page].GetComponentsInChildren<Selectable>(true))
             {
                 if (s == null || !s.gameObject.activeInHierarchy) continue;
-                _rows.Add(s);
+
+                var nav = s.navigation;
+                nav.mode = Navigation.Mode.None;
+                s.navigation = nav;
+                all.Add(s);
             }
+
+            // 按 y 分组（容差 12px），每组取一个代表作为焦点
+            var groups = GroupByVisualRow(all);
+
+            foreach (var grp in groups)
+            {
+                var row = PickRowFocus(grp);
+
+                // 可调行（人数 / AI / 设备）：左右箭头语义 = 改数值
+                int devIdx = DevIndexFromName(row.gameObject.name);
+                if (devIdx >= 0)
+                {
+                    EmitRow(devIdx, grp, row);
+                }
+                else if (IsCountRow(row))
+                {
+                    EmitCountRow(grp, row);
+                }
+                else
+                {
+                    foreach (var s in grp) _rows.Add(s);
+                }
+            }
+        }
+
+        private void EmitRow(int devIdx, List<Selectable> grp, Selectable row)
+        {
+            _rows.Add(row);
+            _rowGroupMap[row] = grp;
+            _rowAdjustMap[row] = d => { CycleDevice(devIdx, d); return true; };
+        }
+
+        private void EmitCountRow(List<Selectable> grp, Selectable row)
+        {
+            // 【重点·必须按整行成员名判定】只取焦点控件名会判错：
+            //   若焦点落在「−」上，名字是 PlayerDec / AiDec，靠它推不出是哪一行；
+            //   而如果这里写死 "Player" 判断，两行都会命中 → 改的永远是玩家人数。
+            bool isPlayer = GroupIsPlayerRow(grp);
+
+            _rows.Add(row);
+            _rowGroupMap[row] = grp;
+
+            // 【重点】用局部变量捕获，避免闭包共享同一个判断结果
+            bool capturedIsPlayer = isPlayer;
+            _rowAdjustMap[row] = d =>
+            {
+                if (capturedIsPlayer) ChangePlayer(d);
+                else ChangeAi(d);
+                return true;
+            };
+        }
+
+        // 【做什么】判定这一行是"玩家人数"还是"AI 数量"
+        // 【判据】看整行所有成员名，出现 Ai 即为 AI 行（PlayerDec/PlayerInc 只含 Player）
+        private static bool GroupIsPlayerRow(List<Selectable> grp)
+        {
+            foreach (var s in grp)
+            {
+                if (s == null) continue;
+                string n = s.gameObject.name;
+                if (n.Contains("Ai")) return false;      // 先判 AI：AiDec/AiInc 不含 Player
+                if (n.Contains("Player")) return true;
+            }
+            return true;
+        }
+
+        // 【做什么】按 RectTransform 的世界 y 坐标把控件分行
+        private List<List<Selectable>> GroupByVisualRow(List<Selectable> items)
+        {
+            var groups = new List<List<Selectable>>();
+
+            var sorted = new List<Selectable>(items);
+            sorted.Sort((a, b) => RowY(b).CompareTo(RowY(a)));   // y 从大到小（上→下）
+
+            foreach (var s in sorted)
+            {
+                float y = RowY(s);
+                List<Selectable> target = null;
+
+                foreach (var g in groups)
+                {
+                    if (Mathf.Abs(RowY(g[0]) - y) <= 12f) { target = g; break; }
+                }
+
+                if (target == null) { target = new List<Selectable>(); groups.Add(target); }
+                target.Add(s);
+            }
+
+            return groups;
+        }
+
+        private static float RowY(Selectable s)
+        {
+            var rt = s.transform as RectTransform;
+            if (rt == null) return 0f;
+            return rt.TransformPoint(rt.rect.center).y;
+        }
+
+        // 【做什么】一行里挑"主控件"作为焦点载体
+        // 【优先级】名字带 Count/Value/Label 的（数值显示）> x 最靠行中心者
+        // 【为什么】焦点落在「−」按钮上时，玩家会误以为只能点减号；
+        //   落在数值控件附近更符合"这一行可以左右调"的直觉。
+        private static Selectable PickRowFocus(List<Selectable> grp)
+        {
+            foreach (var s in grp)
+            {
+                string n = s.gameObject.name;
+                if (n.Contains("Count") || n.Contains("Value") || n.Contains("Label"))
+                    return s;
+            }
+
+            // 没有命名线索时，取"一行里 x 最靠中间"的那个（数值通常居中）
+            float sumX = 0f;
+            int cnt = 0;
+            foreach (var s in grp)
+            {
+                var rt = s.transform as RectTransform;
+                if (rt == null) continue;
+                sumX += rt.TransformPoint(rt.rect.center).x;
+                cnt++;
+            }
+            if (cnt == 0) return grp[0];
+
+            float avgX = sumX / cnt;
+            Selectable best = grp[0];
+            float bestDist = float.MaxValue;
+
+            foreach (var s in grp)
+            {
+                var rt = s.transform as RectTransform;
+                if (rt == null) continue;
+                float d = Mathf.Abs(rt.TransformPoint(rt.rect.center).x - avgX);
+                if (d < bestDist) { bestDist = d; best = s; }
+            }
+
+            return best;
+        }
+
+        // 【做什么】该行是否是"人数 / AI 数量"这类可加减的行
+        private static bool IsCountRow(Selectable row)
+        {
+            string n = row.gameObject.name;
+            return n.Contains("PlayerCount") || n.Contains("AiCount")
+                || n.Contains("PlayerInc") || n.Contains("PlayerDec")
+                || n.Contains("AiInc") || n.Contains("AiDec")
+                || n.Contains("Player") || n.Contains("Ai");
         }
 
         // 【做什么】人数变化后重建行列表并保持当前选中（问题③修复）
@@ -192,12 +484,30 @@ namespace SuperSmashLike.UI
                 nav.mode = Navigation.Mode.None;
                 b.navigation = nav;
                 b.transition = Selectable.Transition.ColorTint;
-                var cb = b.colors;
-                cb.normalColor = Color.white;
-                cb.selectedColor = selectionColor;   // 高亮=按钮底色
-                cb.highlightedColor = selectionColor;
-                cb.pressedColor = selectionColor * 0.8f;
-                b.colors = cb;
+
+                // 【M13·暖色】原来这里写死 selectionColor 并直接用 Color.white 作 normal，
+                //   会把九宫格金框染成纯白 → 深底上几乎看不见框。
+                //   改为走主题统一的三态色（normal 白、选中/高亮 = 古金）。
+                UISkin.ApplyButtonColors(b);
+                UISkin.ForceButtonTextBright(b);
+
+                // 【M13·鼠标悬停同步】主人反馈"有时鼠标悬停不高亮"：
+                //   主菜单按钮只靠 UINavigator 键盘导航，鼠标移入没有任何反馈。
+                //   这里给每个主按钮挂 PointerEnter → 同步焦点（与键盘共用同一套高亮）。
+                int idx = i;
+                var trig = b.gameObject.GetComponent<UnityEngine.EventSystems.EventTrigger>();
+                if (trig == null) trig = b.gameObject.AddComponent<UnityEngine.EventSystems.EventTrigger>();
+                trig.triggers.Clear();
+                var entry = new UnityEngine.EventSystems.EventTrigger.Entry
+                {
+                    eventID = UnityEngine.EventSystems.EventTriggerType.PointerEnter
+                };
+                entry.callback.AddListener(_ =>
+                {
+                    _rootIndex = idx;
+                    HighlightRoot(idx);
+                });
+                trig.triggers.Add(entry);
             }
         }
 
@@ -206,19 +516,198 @@ namespace SuperSmashLike.UI
             if (rootButtons == null || i < 0 || i >= rootButtons.Length) return;
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(rootButtons[i].gameObject);
             else if (rootButtons[i] != null) rootButtons[i].Select();
+
+            // 【M13·高亮必须可见】只靠 EventSystem 选中 + ColorTint 不够可靠：
+            //   若 targetGraphic 被别的图层遮住、或 transition 不是 ColorTint，
+            //   画面上根本看不出焦点（主人反馈"按键没有高亮"）。
+            //   这里显式做"金框描边 + 放大 + 文字变金"，不依赖 EventSystem 语义。
+            ApplyRootFocusVisual(i);
+        }
+
+        private Image _prevRootImg;
+        private Vector3 _prevRootScale = Vector3.one;
+
+        private void ApplyRootFocusVisual(int index)
+        {
+            // ---- 还原上一个 ----
+            if (_prevRootImg != null)
+            {
+                var po = _prevRootImg.GetComponent<Outline>();
+                if (po != null) po.enabled = false;
+                _prevRootImg.rectTransform.localScale = _prevRootScale;
+                var pt = _prevRootImg.GetComponentInChildren<TMP_Text>(true);
+                if (pt != null)
+                    pt.color = UISkin.Theme != null ? UISkin.Theme.textMain : Color.white;
+            }
+
+            if (rootButtons == null || index < 0 || index >= rootButtons.Length) return;
+            var b = rootButtons[index];
+            if (b == null) return;
+
+            var img = b.targetGraphic as Image;
+            if (img == null) img = b.GetComponent<Image>();
+            if (img == null) return;
+
+            var acc = UISkin.Theme != null ? UISkin.Theme.accent : selectionColor;
+
+            var o = img.GetComponent<Outline>();
+            if (o == null) o = img.gameObject.AddComponent<Outline>();
+            o.effectColor = new Color(acc.r, acc.g, acc.b, 0.95f);
+            o.effectDistance = new Vector2(3f, -3f);
+            o.useGraphicAlpha = false;
+            o.enabled = true;
+
+            if (_prevRootImg != img) _prevRootScale = img.rectTransform.localScale;
+            img.rectTransform.localScale = new Vector3(1.06f, 1.06f, 1f);
+
+            var t = img.GetComponentInChildren<TMP_Text>(true);
+            if (t != null) t.color = acc;
+
+            _prevRootImg = img;
         }
 
         private void SelectRow(int i)
         {
             if (_rows.Count == 0 || i < 0 || i >= _rows.Count) return;
+
+            // 【重点·必须同步 _row】早期 SelectRow 只刷高亮不改 _row，
+            //   导致"方向键算出的索引"与"记录的当前行"脱节：
+            //   移动逻辑读 _row 永远是旧值 → 上下键看起来毫无反应。
+            _row = i;
+
             var s = _rows[i];
-            var cb = s.colors;
-            cb.normalColor = Color.white;
-            cb.selectedColor = selectionColor;
-            cb.highlightedColor = selectionColor;
-            s.colors = cb;
+
+            // 【M11-3】行合并后，一行可能有多个控件（−/+）。
+            //   选中时整行一起高亮，玩家才能看出"这一整行是一个焦点"。
+            if (_rowGroupMap.TryGetValue(s, out var grp) && grp != null && grp.Count > 1)
+            {
+                foreach (var member in grp) ApplyRowHighlight(member, true);
+            }
+            else
+            {
+                ApplyRowHighlight(s, true);
+            }
+
+            HighlightRowText(s);
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(s.gameObject);
             else s.Select();
+        }
+
+        private void ApplyRowHighlight(Selectable s, bool on)
+        {
+            if (s == null) return;
+
+            // 【M13·框不能被染色】Button 的 ColorTint 会乘到 targetGraphic 上，
+            //   把切片金框染成纯金色会冲掉木纹（实测"选中按钮变白/纯黄"）。
+            //   所以三态一律归白，高亮改用「金色描边 + 放大」表达（见 ApplyFocusVisual）。
+            var cb = s.colors;
+            cb.normalColor = Color.white;
+            cb.selectedColor = Color.white;
+            cb.highlightedColor = Color.white;
+            s.colors = cb;
+        }
+
+        // 【做什么】把选中行的 TMP 文字染成黄色，并恢复上一行的原色
+        // 【为什么】Button 的 ColorTint 只作用于 targetGraphic；设置页大部分行的 targetGraphic
+        //   是背景 Image，只改 Button.colors 时文字不会高亮，玩家会误以为没有选中。
+        private void HighlightRowText(Selectable selected)
+        {
+            ClearRowTextHighlight();
+
+            if (selected == null) return;
+
+            // 设置页顶栏 Tab / 关闭按钮的字体颜色由 SettingsPanel 的 Tab 高亮统一管理；
+            // 这里再染一次会在切 Tab 时把旧 Tab 恢复成黄色，导致两个 Tab 同时高亮。
+            if (_page == 6 && _settingsPanel != null && IsSettingsTopBar(selected)) return;
+
+            var text = ResolveRowText(selected);
+            if (text == null) return;
+
+            _highlightedRowText = text;
+            _highlightedRowTextColor = text.color;
+            text.color = UISkin.Theme != null ? UISkin.Theme.accent : selectionColor;
+
+            // 【M13·高亮强化】除了文字变金，再给焦点控件加金色描边 + 轻微放大，
+            //   让它"一眼能被认出来"（主人反馈高亮不明显）。
+            ApplyFocusVisual(selected);
+        }
+
+        // 【M13】焦点描边/放大（记录上一个焦点用于还原）
+        private Selectable _prevFocusForVisual;
+        private Vector3 _prevFocusScale = Vector3.one;
+
+        private void ApplyFocusVisual(Selectable cur)
+        {
+            if (_prevFocusForVisual != null && _prevFocusForVisual != cur)
+            {
+                var pimg = _prevFocusForVisual.targetGraphic as UnityEngine.UI.Image;
+                if (pimg != null)
+                {
+                    var po = pimg.GetComponent<Outline>();
+                    if (po != null) po.enabled = false;
+                    pimg.rectTransform.localScale = _prevFocusScale;
+                }
+            }
+
+            if (cur == null) return;
+
+            var img = cur.targetGraphic as UnityEngine.UI.Image;
+            if (img == null) img = cur.GetComponent<UnityEngine.UI.Image>();
+            if (img == null) return;
+
+            var o = img.GetComponent<Outline>();
+            if (o == null) o = img.gameObject.AddComponent<Outline>();
+            var acc = UISkin.Theme != null ? UISkin.Theme.accent : selectionColor;
+            o.effectColor = new Color(acc.r, acc.g, acc.b, 0.95f);
+            o.effectDistance = new Vector2(3f, -3f);
+            o.useGraphicAlpha = false;
+            o.enabled = true;
+
+            // 放大 6%：键盘/手柄切换时肉眼可见
+            if (_prevFocusForVisual != cur) _prevFocusScale = img.rectTransform.localScale;
+            img.rectTransform.localScale = new Vector3(1.06f, 1.06f, 1f);
+
+            _prevFocusForVisual = cur;
+        }
+
+        private static TMP_Text ResolveRowText(Selectable selected)
+        {
+            if (selected == null) return null;
+
+            // 滑条：高亮右侧的百分比值，而不是“主音量 / 音效”功能名。
+            if (selected is Slider)
+            {
+                var parent = selected.transform.parent;
+                if (parent != null)
+                {
+                    var value = parent.Find("Value");
+                    if (value != null)
+                    {
+                        var valueText = value.GetComponent<TMP_Text>();
+                        if (valueText != null) return valueText;
+                    }
+                }
+                return null;
+            }
+
+            // 下拉：高亮当前值（caption），功能名保持白色。
+            if (selected is TMP_Dropdown dropdown)
+            {
+                if (dropdown.captionText != null) return dropdown.captionText;
+            }
+
+            // 复选/开关的具体状态由控件本身高亮，不把功能名染黄。
+            if (selected is Toggle) return null;
+
+            // 按钮：高亮按钮自身文字（方案名 / 当前按键 / 恢复默认）。
+            return selected.GetComponentInChildren<TMP_Text>(false);
+        }
+
+        private void ClearRowTextHighlight()
+        {
+            if (_highlightedRowText != null)
+                _highlightedRowText.color = _highlightedRowTextColor;
+            _highlightedRowText = null;
         }
 
         #endregion
@@ -228,16 +717,45 @@ namespace SuperSmashLike.UI
         private void ConfirmRow()
         {
             if (_rows.Count == 0) return;
+            if (_row < 0 || _row >= _rows.Count) return;
             var s = _rows[_row];
+            if (s == null) return;
             var tg = s.GetComponent<Toggle>();
             if (tg != null) { tg.isOn = !tg.isOn; return; }
+
+            // 设置页下拉：按 J/小键盘1 直接展开候选列表，而不是只能左右循环。
+            var dropdown = s.GetComponent<TMP_Dropdown>();
+            if (dropdown != null)
+            {
+                if (dropdown.IsExpanded) dropdown.Hide();
+                else dropdown.Show();
+                return;
+            }
 
             string nm = s.gameObject.name;
             int dp = DevIndexFromName(nm);
             if (dp >= 0) { CycleDevice(dp, 1); return; }
 
+            // 【重点·可调行按 J 不触发 onClick】PlayerDec/AiDec 这类"减号"按钮
+            //   本身挂了 onClick = ChangeXxx(-1)。若这里直接 Invoke onClick，
+            //   玩家按 J 想"确认进入"却变成了"减 1"。可调行只用左右调值。
+            if (_rowAdjustMap.ContainsKey(s))
+            {
+                // 可调行没有"确认"语义：什么都不做（左右才是它的操作方式）
+                return;
+            }
+
             var btn = s.GetComponent<Button>();
-            if (btn != null) btn.onClick.Invoke();
+            if (btn != null)
+            {
+                btn.onClick.Invoke();
+
+                // 设置页点击 Tab 会切换整页控件显隐：重建行列表，键盘/手柄才能
+                // 继续在当前可见页内移动，而不是停留在已隐藏的音频控件上。
+                if (_page == 6 && _settingsPanel != null && pages != null &&
+                    _page < pages.Length && pages[_page] != null && pages[_page].activeSelf)
+                    RebuildRowsKeepSelection();
+            }
         }
 
         private void AdjustCurrent(int dir)
@@ -247,6 +765,23 @@ namespace SuperSmashLike.UI
             var tg = s.GetComponent<Toggle>();
             if (tg != null) { tg.isOn = dir > 0; return; }
 
+            // 设置页：滑块 → 步进 5%；下拉 → 循环切换选项（onValueChanged 会写 Store）
+            var slider = s.GetComponent<Slider>();
+            if (slider != null)
+            {
+                float step = (slider.maxValue - slider.minValue) * 0.05f;
+                slider.value = Mathf.Clamp(slider.value + dir * step, slider.minValue, slider.maxValue);
+                return;
+            }
+
+            var dropdown = s.GetComponent<TMP_Dropdown>();
+            if (dropdown != null && dropdown.options.Count > 0)
+            {
+                dropdown.value = (dropdown.value + dir + dropdown.options.Count) % dropdown.options.Count;
+                dropdown.RefreshShownValue();
+                return;
+            }
+
             string nm = s.gameObject.name;
             int dp = DevIndexFromName(nm);
             if (dp >= 0) CycleDevice(dp, dir);
@@ -254,9 +789,96 @@ namespace SuperSmashLike.UI
             else if (nm.Contains("Ai")) ChangeAi(dir);
         }
 
+        // 【做什么】鼠标点选设置页控件后，把 _row 同步到 EventSystem 当前选中项
+        private void SyncRowFromSelection()
+        {
+            var es = EventSystem.current;
+            if (es == null || es.currentSelectedGameObject == null) return;
+
+            var selected = es.currentSelectedGameObject.GetComponent<Selectable>();
+            if (selected == null) return;
+
+            int index = _rows.IndexOf(selected);
+            if (index >= 0) _row = index;
+        }
+
+        private void SelectSettingsRow(Selectable item)
+        {
+            if (item == null) return;
+            int index = _rows.IndexOf(item);
+            if (index < 0) return;
+
+            _row = index;
+            SelectRow(index);
+        }
+
+        private bool IsSettingsTopBar(Selectable item)
+        {
+            if (_settingsPanel == null || item == null) return false;
+            return item == _settingsPanel.tabAudio ||
+                   item == _settingsPanel.tabGraphics ||
+                   item == _settingsPanel.tabControls ||
+                   item == _settingsPanel.tabGameplay ||
+                   item == _settingsPanel.closeButton;
+        }
+
+        private bool IsSettingsAdjustableCurrent()
+        {
+            if (_rows.Count == 0 || _row < 0 || _row >= _rows.Count) return false;
+            var s = _rows[_row];
+            return s is Slider || s is TMP_Dropdown || s is Toggle;
+        }
+
+        // 【做什么】设置页按画面位置移动：顶部 Tab 行 ↔ 子页内容，子页内按真实上下/左右走
+        private void MoveSettings(int dx, int dy)
+        {
+            if (_rows.Count == 0) return;
+
+            SyncRowFromSelection();
+            _row = Mathf.Clamp(_row, 0, _rows.Count - 1);
+            var current = _rows[_row];
+            if (current == null) return;
+
+            if (IsSettingsTopBar(current))
+            {
+                if (dy > 0)
+                {
+                    var down = MenuLayoutNavigation.FindNext(
+                        _rows, current, 0, 1, item => !IsSettingsTopBar(item));
+                    if (down != null) SelectSettingsRow(down);
+                }
+                else if (dx != 0)
+                {
+                    var side = MenuLayoutNavigation.FindNext(
+                        _rows, current, dx, 0, IsSettingsTopBar);
+                    if (side != null) SelectSettingsRow(side);
+                }
+                return;
+            }
+
+            if (dy < 0)
+            {
+                // 子页内容内部上移；首行保持不动，不跨到父级 Tab 行。
+                // 返回父级统一由 K/Esc/B 触发，避免方向键误跳出子页。
+                var up = MenuLayoutNavigation.FindNext(
+                    _rows, current, 0, -1, item => !IsSettingsTopBar(item));
+                if (up != null) SelectSettingsRow(up);
+                return;
+            }
+
+            int moveX = dy != 0 ? 0 : dx;
+            int moveY = dy;
+            if (moveX == 0 && moveY == 0) return;
+
+            var next = MenuLayoutNavigation.FindNext(
+                _rows, current, moveX, moveY, item => !IsSettingsTopBar(item));
+            if (next != null) SelectSettingsRow(next);
+        }
+
         private void WireButtons()
         {
-            // 主页按钮 → 打开对应模块子页（鼠标点击也能用）
+            // 主页按钮 → 统一确认入口（鼠标点击走这里；键盘/手柄确认走 ConfirmRootButton，
+            // 两者最终都收敛到同一套分支，避免"鼠标能用、键盘不能"的分叉）
             if (rootButtons != null)
             {
                 for (int i = 0; i < rootButtons.Length; i++)
@@ -264,7 +886,7 @@ namespace SuperSmashLike.UI
                     if (rootButtons[i] == null) continue;
                     int idx = i;
                     rootButtons[i].onClick.RemoveAllListeners();
-                    rootButtons[i].onClick.AddListener(() => OpenPage(idx));
+                    rootButtons[i].onClick.AddListener(() => ConfirmRootButton(idx));
                 }
             }
 
@@ -282,6 +904,62 @@ namespace SuperSmashLike.UI
             Wire("DevP4", () => CycleDevice(3, +1));
         }
 
+        // 【做什么】各模式入口：每个模式打开**独立的**面板（不再挤在一个 Tab 面板里）
+        // 【映射】1=比赛模式  3=冒险模式(闯关)  4=无尽模式
+        private void OpenCompetition(int rootIndex)
+        {
+            _rootIndex = rootIndex;
+
+            switch (rootIndex)
+            {
+                case 1:
+                    MatchModePanel.Show(MatchModePanel.Mode.Tournament);
+                    break;
+                case 3:
+                    ArcadePanel.Show();
+                    break;
+                case 4:
+                    // 【M11-5】无尽流程：先选人 → 再难度 → 再路线
+                    SuperSmashLike.Core.CompetitionManager.EnsureInstance()
+                        .OpenCharacterSelectForEndless();
+                    break;
+                default:
+                    MatchModePanel.Show(MatchModePanel.Mode.Tournament);
+                    break;
+            }
+        }
+
+        // 【做什么】主页按钮的统一"确认"入口（鼠标 onClick 与键盘/手柄确认共用）
+        // 【重点】此前键盘确认走的是 OpenPage(_rootIndex)，完全绕过 onClick ——
+        //   导致鼠标点能开赛事中心、键盘按 J/回车却仍进旧的占位页。
+        //   凡是"按钮语义"分支都必须收敛到这一个方法，避免两条路径行为分叉。
+        // 【做什么】主页按钮的统一"确认"入口（鼠标 onClick 与键盘/手柄确认共用）
+        // 【重点·同帧去重】键盘 J 会走两条路：
+        //   ① 本面板 Update 里的 UINavigator.Poll() → Submit
+        //   ② EventSystem 的 Submit 派发给当前选中按钮 → onClick
+        //   不去重就会"开一次页面又立刻关掉"，表现为按 J 后跳回开头页。
+        private int _lastConfirmFrame = -1;
+
+        private void ConfirmRootButton(int rootIndex)
+        {
+            if (_lastConfirmFrame == Time.frameCount) return;
+            _lastConfirmFrame = Time.frameCount;
+
+            if (IsCompetitionEntry(rootIndex))
+            {
+                OpenCompetition(rootIndex);
+                return;
+            }
+
+            _rootIndex = rootIndex;
+            OpenPage(rootIndex);
+        }
+
+        // 【做什么】该主页按钮是否已接入赛事中心
+        // 【注意】新增赛事入口时只需改这里 + OpenCompetition 的映射
+        private static bool IsCompetitionEntry(int rootIndex)
+            => rootIndex == 1 || rootIndex == 3 || rootIndex == 4;
+
         private void Wire(string btnName, UnityEngine.Events.UnityAction action)
         {
             foreach (var b in GetComponentsInChildren<Button>(true))
@@ -294,21 +972,283 @@ namespace SuperSmashLike.UI
             }
         }
 
+        // 【做什么】解析 Page6 下的 SettingsPanel（编辑器向导生成；允许为空，方便旧场景）
+        private void ResolveSettingsPanel()
+        {
+            var next = (pages != null && pages.Length > 6 && pages[6] != null)
+                ? pages[6].GetComponentInChildren<SettingsPanel>(true)
+                : null;
+
+            if (next != _settingsPanel)
+            {
+                if (_settingsPanel != null)
+                    _settingsPanel.LayoutChanged -= OnSettingsLayoutChanged;
+                _settingsPanel = next;
+            }
+
+            // 重复订阅前先退订，保证 OnEnable 多次调用也只挂一次
+            if (_settingsPanel != null)
+            {
+                _settingsPanel.LayoutChanged -= OnSettingsLayoutChanged;
+                _settingsPanel.LayoutChanged += OnSettingsLayoutChanged;
+            }
+        }
+
+        // 【做什么】设置页内切 Tab / 切方案 / 重建重绑定行后，刷新主菜单导航列表
+        private void OnSettingsLayoutChanged()
+        {
+            if (_page != 6 || pages == null || pages.Length <= 6 ||
+                pages[6] == null || !pages[6].activeSelf)
+                return;
+
+            RebuildRowsKeepSelection();
+
+            // 【重点】确认 Tab 后直接把焦点送到新页第一行，不再要求玩家先按一次↓。
+            if (_settingsPanel != null && _settingsPanel.ConsumeFocusContentRequest())
+            {
+                var tab = _settingsPanel.ActiveTabButton;
+                var first = tab != null
+                    ? MenuLayoutNavigation.FindNext(
+                        _rows, tab, 0, 1, item => !IsSettingsTopBar(item))
+                    : null;
+                if (first != null) SelectSettingsRow(first);
+            }
+        }
+
+        // 【做什么】把个人中心（Page5）与设置（Page6）拉成全屏，并放大设置内容
+        // 【为什么】两页此前是中心 1000x640，在 1920x1080 下只占一半，主人反馈"显示太小"
+        private void ApplyPageLayout()
+        {
+            if (pages == null) return;
+            if (pages.Length > 5) SetFullScreenPage(pages[5]);
+            if (pages.Length > 6) SetFullScreenPage(pages[6]);
+            FitSettingsContent();
+        }
+
+        private static void SetFullScreenPage(GameObject page)
+        {
+            if (page == null) return;
+            var rt = page.GetComponent<RectTransform>();
+            if (rt == null) return;
+
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+            rt.anchoredPosition = Vector2.zero;
+            rt.localScale = Vector3.one;
+        }
+
+        // 【做什么】按满屏页尺寸缩放 SettingsPanel 的内容根节点
+        // 【注意】Page6 在 OnEnable 时尚未激活，rect 可能仍是旧的 1000x640；
+        //         因此用父级 MainMenuRoot 的尺寸算，而不是用 Page6.rect。
+        private void FitSettingsContent()
+        {
+            if (_settingsPanel == null || _settingsPanel.contentRoot == null) return;
+            if (pages == null || pages.Length <= 6 || pages[6] == null) return;
+
+            var pageRt = pages[6].GetComponent<RectTransform>();
+            var contentRt = _settingsPanel.contentRoot.GetComponent<RectTransform>();
+            if (pageRt == null || contentRt == null) return;
+
+            var parentRt = pageRt.parent as RectTransform;
+            float w = parentRt != null && parentRt.rect.width > 1f ? parentRt.rect.width : Screen.width;
+            float h = parentRt != null && parentRt.rect.height > 1f ? parentRt.rect.height : Screen.height;
+
+            float sx = (w - 80f) / Mathf.Max(1f, contentRt.rect.width);
+            float sy = (h - 80f) / Mathf.Max(1f, contentRt.rect.height);
+            float scale = Mathf.Clamp(Mathf.Min(sx, sy), 0.75f, 1.6f);
+
+            contentRt.localScale = new Vector3(scale, scale, 1f);
+            contentRt.anchoredPosition = Vector2.zero;
+        }
+
+        // 【做什么】运行时构建个人中心（Page5）的大尺寸布局
+        // 【为什么】原页面只有一行"个人中心（占位）"，需要标题、统计、对战记录、返回与按键提示
+        private void EnsurePersonalCenterPage()
+        {
+            if (pages == null || pages.Length <= 5 || pages[5] == null) return;
+
+            var page = pages[5];
+            var existing = page.transform.Find("PersonalCenterContent");
+            if (existing != null)
+            {
+                _personalStats = existing.Find("StatsCard/StatsText")?.GetComponent<TMP_Text>();
+                return;
+            }
+
+            var placeholder = page.transform.Find("P5Info");
+            TMP_FontAsset font = null;
+            if (placeholder != null)
+            {
+                var placeholderText = placeholder.GetComponent<TMP_Text>();
+                if (placeholderText != null) font = placeholderText.font;
+                placeholder.gameObject.SetActive(false);
+            }
+            if (font == null) font = TMP_Settings.defaultFontAsset;
+
+            // 兼容旧运行时入口（若热重载前已生成）：隐藏后由新布局接管
+            var legacyBtn = page.transform.Find("OpenRecordsBtn");
+            if (legacyBtn != null) legacyBtn.gameObject.SetActive(false);
+
+            var contentGo = new GameObject("PersonalCenterContent", typeof(RectTransform));
+            contentGo.transform.SetParent(page.transform, false);
+            var contentRt = contentGo.GetComponent<RectTransform>();
+            contentRt.anchorMin = contentRt.anchorMax = new Vector2(0.5f, 0.5f);
+            contentRt.pivot = new Vector2(0.5f, 0.5f);
+            contentRt.sizeDelta = new Vector2(1600f, 900f);
+            contentRt.anchoredPosition = Vector2.zero;
+
+            var pageRt = page.GetComponent<RectTransform>();
+            var parentRt = pageRt != null ? pageRt.parent as RectTransform : null;
+            float pw = parentRt != null && parentRt.rect.width > 1f ? parentRt.rect.width : Screen.width;
+            float ph = parentRt != null && parentRt.rect.height > 1f ? parentRt.rect.height : Screen.height;
+            float scale = Mathf.Clamp(Mathf.Min(pw / 1600f, ph / 900f) * 0.96f, 0.55f, 1.15f);
+            contentRt.localScale = new Vector3(scale, scale, 1f);
+
+            CreateMenuText(contentGo.transform, "Title", "个人中心", font, 64f, Color.black,
+                new Vector2(0f, 330f), new Vector2(1200f, 90f), TextAlignmentOptions.Center, FontStyles.Bold);
+            CreateMenuText(contentGo.transform, "Subtitle", "查看生涯数据与最近对战", font, 30f,
+                new Color(0.18f, 0.18f, 0.18f), new Vector2(0f, 250f), new Vector2(1200f, 48f),
+                TextAlignmentOptions.Center);
+
+            var cardGo = new GameObject("StatsCard", typeof(RectTransform), typeof(Image));
+            cardGo.transform.SetParent(contentGo.transform, false);
+            var cardRt = cardGo.GetComponent<RectTransform>();
+            cardRt.anchorMin = cardRt.anchorMax = new Vector2(0.5f, 0.5f);
+            cardRt.pivot = new Vector2(0.5f, 0.5f);
+            cardRt.anchoredPosition = new Vector2(0f, 100f);
+            cardRt.sizeDelta = new Vector2(1200f, 160f);
+            var cardImg = cardGo.GetComponent<Image>();
+            cardImg.color = new Color(1f, 1f, 1f, 0.58f);
+            cardImg.raycastTarget = false;
+
+            _personalStats = CreateMenuText(cardGo.transform, "StatsText", "", font, 32f, Color.black,
+                Vector2.zero, new Vector2(1120f, 120f), TextAlignmentOptions.Center);
+
+            CreateMenuButton(contentGo.transform, "PersonalRecordsBtn", "对战记录", font,
+                new Vector2(0f, -70f), new Vector2(520f, 88f), MatchHistoryPanel.Show);
+            CreateMenuButton(contentGo.transform, "PersonalBackBtn", "返回主菜单", font,
+                new Vector2(0f, -190f), new Vector2(340f, 68f), ShowRoot);
+
+            CreateMenuText(contentGo.transform, "Hint", "J / 回车 确定    K / Esc 返回", font, 24f,
+                new Color(0.25f, 0.25f, 0.25f), new Vector2(0f, -292f), new Vector2(1000f, 40f),
+                TextAlignmentOptions.Center);
+
+            UpdatePersonalStats();
+        }
+
+        private void UpdatePersonalStats()
+        {
+            if (_personalStats == null) return;
+
+            var summary = MatchHistoryStore.BuildSummary();
+            string topCharacter = summary.characterUsage.Count > 0
+                ? $"最常用：{summary.characterUsage[0].fighterName}（{summary.characterUsage[0].uses} 场）"
+                : "最常用：暂无记录";
+            _personalStats.text =
+                $"总场次 {summary.totalMatches}     人类胜率 {summary.humanWinRate * 100f:0.0}%\n{topCharacter}";
+        }
+
+        private static TMP_Text CreateMenuText(Transform parent, string name, string text,
+            TMP_FontAsset font, float fontSize, Color color, Vector2 pos, Vector2 size,
+            TextAlignmentOptions align, FontStyles style = FontStyles.Normal)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
+            go.transform.SetParent(parent, false);
+
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = size;
+
+            var tmp = go.GetComponent<TextMeshProUGUI>();
+            tmp.font = font;
+            tmp.text = text;
+            tmp.fontSize = fontSize;
+            tmp.color = color;
+            tmp.alignment = align;
+            tmp.fontStyle = style;
+            tmp.raycastTarget = false;
+            return tmp;
+        }
+
+        private static Button CreateMenuButton(Transform parent, string name, string label,
+            TMP_FontAsset font, Vector2 pos, Vector2 size, UnityEngine.Events.UnityAction action)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+            go.transform.SetParent(parent, false);
+
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = size;
+
+            var img = go.GetComponent<Image>();
+            // 【注意】Button 的 ColorTint 会与 targetGraphic.color 相乘：
+            // 这里必须留白色底，normal/selected 才能得到深蓝/亮黄，而不是被压暗。
+            img.color = Color.white;
+
+            var btn = go.GetComponent<Button>();
+            btn.targetGraphic = img;
+            var colors = btn.colors;
+            colors.normalColor = new Color(0.18f, 0.22f, 0.30f, 1f);
+            colors.selectedColor = new Color(1f, 0.85f, 0.2f, 1f);
+            colors.highlightedColor = new Color(1f, 0.85f, 0.2f, 1f);
+            colors.pressedColor = new Color(0.8f, 0.68f, 0.16f, 1f);
+            btn.colors = colors;
+            btn.onClick.AddListener(action);
+
+            var labelText = CreateMenuText(go.transform, "Text", label, font, 32f, Color.white,
+                Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+            var labelRt = labelText.rectTransform;
+            labelRt.anchorMin = Vector2.zero;
+            labelRt.anchorMax = Vector2.one;
+            labelRt.offsetMin = Vector2.zero;
+            labelRt.offsetMax = Vector2.zero;
+
+            return btn;
+        }
+
         // 【问题③修复】人数变化后同步重建子页行列表（设备行显隐随之变化）
-        // 【问题②约定】参与者总数（人类+AI）≤ 4：调人类超限时自动降 AI；AI 上限 = 4 - 人类
+        // 【规则·M11-4】参与者总数（人类+AI）≤ 4；且：
+        //   - 玩家只有 1 人时，AI 至少 1（否则单人无法开战）
+        //   - 玩家 ≥ 2 人时，AI 可以从 0 开始（纯本地双人对战）
+        // 这比原来"AI 一律 0..(4-人类)"更符合单机习惯：
+        //   单人模式不该允许"1 人 + 0 AI"这种开不了局的组合。
         public void ChangePlayer(int d)
         {
+            int prevPlayers = playerCount;
             playerCount = Mathf.Clamp(playerCount + d, 1, 4);
-            aiCount = Mathf.Min(aiCount, 4 - playerCount);
+
+            // 人类变多 → AI 上限收窄
+            int aiMax = 4 - playerCount;
+            aiCount = Mathf.Min(aiCount, aiMax);
+
+            // 人类降到 1 人 → 补足最少 1 个 AI
+            if (playerCount <= 1 && aiCount < 1 && aiMax >= 1)
+                aiCount = 1;
+
             RefreshCounts();
             RebuildRowsKeepSelection();
         }
 
         public void ChangeAi(int d)
         {
-            aiCount = Mathf.Clamp(aiCount + d, 0, 4 - playerCount);
+            // AI 下限随玩家数变化：单人时最少 1，多人时可为 0
+            int aiMin = playerCount <= 1 ? 1 : 0;
+            int aiMax = Mathf.Max(aiMin, 4 - playerCount);
+
+            aiCount = Mathf.Clamp(aiCount + d, aiMin, aiMax);
             RefreshCounts();
         }
+
+        // 【做什么】当前 AI 的合法下限（供 UI 提示与调试）
+        public int AiMin => playerCount <= 1 ? 1 : 0;
+        public int AiMax => Mathf.Max(AiMin, 4 - playerCount);
 
         private static string DeviceName(int d) => d == 2 ? "手柄" : (d == 1 ? "键盘P2区" : "键盘P1区");
 

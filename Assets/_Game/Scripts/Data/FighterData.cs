@@ -185,7 +185,10 @@ namespace SuperSmashLike.Core
                 startupF = Mathf.RoundToInt(ad.startupTime * 60f),   // 秒→帧（1/60s）
                 activeF = Mathf.RoundToInt(ad.activeTime * 60f),
                 recoveryF = Mathf.RoundToInt(ad.recoveryTime * 60f),
-                description = ad.description,
+                // 【注意】必须 Trim：资产里 description 偶尔带着制表符/空格（模板抄写残留），
+                // 直接显示会让这一行比别的行多一点缩进，看起来像"凭空多了个空格"
+                description = (ad.description ?? string.Empty).Trim(),
+                icon = ad.moveIcon,                     // 招式图标（对应 AttackData.moveIcon）
                 category = cat                          // 新增
             });
         }
@@ -302,6 +305,43 @@ namespace SuperSmashLike.Core
         public Vector2 projectileSpawnOffset;    // 出生点偏移（x 按朝向翻转；y 相对角色脚底）
         public float projectileSpeed = 12f;      // 弹速（覆盖预制体默认值）
 
+        // 【做什么】把这一招的【普通攻击】也改成远程：动画事件 Activate 到的瞬间发射一发弹，
+        //   而不是打开近战判定框（射手放箭、法师放法术）。
+        // 【为什么】射手/法师的轻击原本共用剑系的近战挥砍，与职业完全不符；
+        //   引擎侧只有必杀分支会生成投射物，普通技没有远程通路。
+        // 【注意】必须同时配好 projectilePrefab，否则本字段无意义（回退为近战）。
+        public bool rangedAttack;
+
+        [Header("Special Up (瞬移位移)")]
+        // 【做什么】上B瞬移的垂直位移，单位/秒无关，直接是位移量
+        // 【为什么·M11-6】此前 FighterController.specialUpDistance 是【全局常量 12f】，
+        //   六个角色的上B位移完全一致，角色差异化无从表达。
+        //   移进 AttackData 后每角色可配自己的瞬移高度：
+        //   法师机动型可 16f（高跳逃生）、圣骑士 10f（厚重）、盗贼 9f（低但快）。
+        // 【注意】<= 0 时回退到 FighterController 的旧默认值 12f，保证老数据行为不变。
+        public float specialUpDistance = 12f;
+
+        [Header("Special Kind (必杀技语义分流)")]
+        // 【做什么】决定这条必杀技走哪条执行分支
+        // 【为什么·M11-7】此前 TrySpecial 只有两条路：投射物 OR 上B瞬移。
+        //   结果 Knight/Paladin/Rogue 三个剑系近战角色也在扔投射物，
+        //   与"近战"定位自相矛盾，六个角色的必杀体验几乎一样。
+        // 【兼容】默认 LegacyAuto = 沿用旧判定（有 projectilePrefab 就投弹、specialUp 就瞬移），
+        //   因此所有现有资产在不改写本字段前行为完全不变。
+        public SpecialKind specialKind = SpecialKind.LegacyAuto;
+
+        // 【做什么】蓄力型必杀的伤害/击飞上限倍率（按住越久越强，1.0 = 不增强）
+        // 【仅当】specialKind == Charge 时读取
+        public float chargeMaxMultiplier = 2f;
+
+        // 【做什么】反射型必杀：能否把飞来的投射物弹回去
+        // 【仅当】specialKind == Reflect 时读取（判定发生在 Projectile 命中自身时）
+        public bool canReflectProjectiles;
+
+        // 【做什么】突进型必杀的水平冲刺速度（0 = 不冲刺）
+        // 【仅当】specialKind == Dash 时读取
+        public float dashSpeed = 12f;
+
         #endregion
 
         #region 判定框
@@ -319,5 +359,19 @@ namespace SuperSmashLike.Core
 
         // 总持续时间（前摇 + 判定 + 后摇）
         public float TotalDuration => startupTime + activeTime + recoveryTime;
+    }
+
+    // ============================================================
+    // SpecialKind — 必杀技的语义类型（决定 FighterController.TrySpecial 走哪条分支）
+    // 【设计】用"语义类型"而不是"角色名"分流：新增角色只需配字段，不用改引擎。
+    // ============================================================
+    public enum SpecialKind
+    {
+        LegacyAuto = 0,   // 旧行为：有 projectilePrefab 就投弹、specialUp 就瞬移（默认，保证兼容）
+        Projectile = 1,   // 强制投射物（即使 projectilePrefab 判断意外失败也走投弹）
+        MeleeHitbox = 2,  // 近战判定：不投弹，直接激活自身 Hitbox（剑士/骑士系）
+        Charge = 3,       // 蓄力释放：按住越久伤害/击飞越高（野蛮人/法师）
+        Reflect = 4,      // 反射型：可把投射物弹回（圣骑士盾反）
+        Dash = 5,         // 突进型：向前冲刺 + 近战判定（游侠/刺客）
     }
 }

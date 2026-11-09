@@ -71,12 +71,16 @@ namespace SuperSmashLike.UI
 
         private void Update()
         {
+            // 对战记录面板打开时，标题菜单不消费输入
+            if (MatchHistoryPanel.BlocksInput) return;
+
+            // 【M11】任一赛事/模式面板打开时同理
+            if (CompetitionPanelBase.BlocksInput) return;
+
             // 标题界面：按任意确认键/手柄开始，支持方向键选中按钮
             if (GameManager.Instance != null &&
                 GameManager.Instance.CurrentGameState != GameState.Title)
                 return;
-
-            var gp = Gamepad.current;
 
             // T：进入训练流程（选人 → 选图 → 训练）
             if (Input.GetKeyDown(KeyCode.T))
@@ -89,36 +93,33 @@ namespace SuperSmashLike.UI
             if (_navButtons == null) BuildNav();
             if (_navButtons.Length == 0) return;
 
-            // 上下切换：方向键/WASD/手柄十字键·摇杆（统一导航）
-            int dir = 0;
-            if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W) ||
-                Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A)) dir = -1;
-            else if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S) ||
-                     Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D)) dir = 1;
+            // 【M11-3】统一走全局导航：上下左右按视觉位置移动
+            var action = UINavigator.Poll();
 
-            if (dir == 0 && gp != null && Time.unscaledTime >= _navNextTime)
+            switch (action)
             {
-                Vector2 nav = gp.leftStick.ReadValue();
-                Vector2 dpad = gp.dpad.ReadValue();
-                if (dpad.sqrMagnitude > nav.sqrMagnitude) nav = dpad;
-                if (nav.y > 0.5f) dir = -1;
-                else if (nav.y < -0.5f) dir = 1;
-            }
+                case NavAction.Submit:
+                    var b = _navButtons[_navIndex];
+                    if (b != null && b.interactable) b.onClick.Invoke();
+                    return;
 
-            if (dir != 0)
-            {
-                _navIndex = (_navIndex + dir + _navButtons.Length) % _navButtons.Length;
-                SelectNav(_navIndex);
-                _navNextTime = Time.unscaledTime + 0.18f;
-            }
+                case NavAction.Up:
+                case NavAction.Down:
+                case NavAction.Left:
+                case NavAction.Right:
+                {
+                    var list = new System.Collections.Generic.List<Selectable>(_navButtons);
+                    var next = MenuLayoutNavigation.FindNext(list, _navButtons[_navIndex],
+                        UINavigator.HorizontalDir(action), UINavigator.VerticalDir(action));
+                    if (next == null) return;
 
-            // 确认：回车/空格/J/小键盘1/手柄A
-            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space) ||
-                Input.GetKeyDown(KeyCode.J) || Input.GetKeyDown(KeyCode.Keypad1) ||
-                (gp != null && gp.buttonSouth.wasPressedThisFrame))
-            {
-                var b = _navButtons[_navIndex];
-                if (b != null && b.interactable) b.onClick.Invoke();
+                    int idx = list.IndexOf(next);
+                    if (idx >= 0) { _navIndex = idx; SelectNav(idx); }
+                    return;
+                }
+
+                default:
+                    return;
             }
         }
 

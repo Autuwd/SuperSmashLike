@@ -97,6 +97,18 @@ namespace SuperSmashLike.Core
         public float hitReactKnockSpeedThreshold = 3f;  // 低于 = 轻击 → Hit（初值待实测）
         public int lastAttackerPlayerId = -1;           // 最后攻击者 playerID（-1 = 环境/无攻击者）
 
+        // ===== M10-D1 受击表现 =====
+        [Header("M10-D1 受击表现")]
+        [Tooltip("命中闪白持续时间（秒，走 unscaledTime，Hitstop 期间也能正常计时）")]
+        public float hitFlashDuration = 0.07f;
+        [Tooltip("击飞速度达到该值才开拖尾，避免轻推也拖一条线")]
+        public float knockbackTrailMinSpeed = 6f;
+        private TrailRenderer _knockbackTrail;             // 击飞拖尾（运行时挂在角色根节点）
+        private Material[][] _flashSavedMaterials;         // 闪白前的原始材质
+        private Coroutine _flashRoutine;
+        private bool _flashActive;
+        private float _flashEndTime;
+
         [Header("Feel")]
         public float gravityScale = 2.2f;         // 角色专属重力倍率（默认×1=标准重力）
         private float _probeTimer;
@@ -185,6 +197,19 @@ namespace SuperSmashLike.Core
 
         [Header("Stock")]
         public int remainingStocks = 3;   // 剩余命数
+
+        // ---- M9-D1 本场统计（ResetForMatch 清零，MatchManager 结算时读取）----
+        [Header("Match Statistics")]
+        public int matchKills;
+        public int matchDeaths;
+        public float matchDamageDealt;
+        public float matchDamageTaken;
+        public int matchMaxCombo;
+        public int matchParryCount;
+        public int matchTechCount;
+        private int matchCurrentCombo;
+        private float matchCurrentComboDamage;   // 【M11-D8】本连段累计伤害（挑战「百伤连段」判定用）
+        private float matchLastHitTime = -999f;
 
         #endregion
 
@@ -280,6 +305,8 @@ namespace SuperSmashLike.Core
 
             // 转发状态机事件到外部
             StateMachine.OnStateChanged += (prev, next) => OnStateChanged?.Invoke(prev, next);
+
+            SetupKnockbackTrail();   // M10-D1：击飞拖尾
         }
 
         private void Start()
@@ -849,6 +876,8 @@ namespace SuperSmashLike.Core
 
             if (!isInKnockback) yield break;
 
+            StopKnockbackTrail();   // 【M10-D1】硬直结束 = 拖尾收尾
+
             if (!IsGrounded)
             {
                 // 空中：惯性交接给 velocity，恢复操控
@@ -1054,10 +1083,91 @@ namespace SuperSmashLike.Core
                 hb.attackData = attackData;
 
             // ===== 分支 1：SU 位移闪现（无投射物） =====
+            // 【M11-7】上B优先于 specialKind —— 上B语义就是"位移"，六个角色都走这条，
+            //   差异靠 AttackData.specialUpDistance 表达，不需要额外分支。
             if (data == fighterData.specialUp)
             {
                 if (specialUpUsed) return;  //空中不能二段瞬移
                 DoSpecialUp(data);
+                return;
+            }
+
+            // ===== 分支 1.5：按 specialKind 语义分流（M11-7 新增）=====
+            // 【设计】LegacyAuto = 沿用旧行为，保证未配置的老资产零回归
+            SpecialKind kind = data.specialKind;
+            if (kind == SpecialKind.LegacyAuto)
+                kind = (data.projectilePrefab != null) ? SpecialKind.Projectile : SpecialKind.MeleeHitbox;
+
+            // ---- 近战判定型：不投弹，直接激活自身 Hitbox（剑士/骑士系）----
+            if (kind == SpecialKind.MeleeHitbox)
+            {
+                if (data.hitboxSize == Vector2.zero)
+                {
+                    if (SmashDebug.IsOn(DebugChannel.Combat))
+                        SmashDebug.Log(DebugChannel.Combat, $"近战必杀 {data.attackName} 的 hitboxSize 为 0，将无判定");
+                    return;
+                }
+                isAttacking = true;
+                hitboxActivatedThisAttack = false;
+                SetAttackAnim(data);
+                StateMachine.TransitionTo(FighterState.Attack);
+                attackFallbackTimer = 0.5f;
+                // 判定框由动画事件激活；无动画事件时由下面兜底补激活
+                ActivateMeleeHitboxes(data);
+                return;
+            }
+
+            // ---- 蓄力释放型：按按住时长提升伤害/击飞（野蛮人/法师）----
+            if (kind == SpecialKind.Charge)
+            {
+                isAttacking = true;
+                hitboxActivatedThisAttack = false;
+                // 深拷贝后按蓄力倍率放大，避免污染共享的 AttackData 资产实例
+                var boosted = CloneAttackData(data);
+                float mul = held ? Mathf.Max(1f, data.chargeMaxMultiplier) : 1f;
+                boosted.damage = data.damage * mul;
+                boosted.knockbackBase = data.knockbackBase * mul;
+                boosted.knockbackGrowth = data.knockbackGrowth * mul;
+                attackData = boosted;
+                foreach (var hb in GetComponentsInChildren<Hitbox>(true))
+                    hb.attackData = boosted;
+
+                SetAttackAnim(data);
+                StateMachine.TransitionTo(FighterState.Attack);
+                attackFallbackTimer = 0.5f;
+
+                // 有弹就投弹，没弹就走近战判定
+                if (data.projectilePrefab != null)
+                    SpawnSpecialProjectile(data, held);
+                else
+                    ActivateMeleeHitboxes(boosted);
+                return;
+            }
+
+            // ---- 突进型：向前冲刺 + 近战判定（游侠/刺客）----
+            if (kind == SpecialKind.Dash)
+            {
+                isAttacking = true;
+                hitboxActivatedThisAttack = false;
+                float dashV = data.dashSpeed > 0f ? data.dashSpeed : 12f;
+                velocity.x = (isFacingRight ? 1f : -1f) * dashV;
+                SetAttackAnim(data);
+                StateMachine.TransitionTo(FighterState.Attack);
+                attackFallbackTimer = 0.5f;
+                ActivateMeleeHitboxes(data);
+                return;
+            }
+
+            // ---- 反射型：本质是近战判定 + 自带 canReflectProjectiles 标记 ----
+            //   反射判定本身在 Projectile.OnTriggerEnter2D 侧读取，这里只负责摆出防御姿态
+            if (kind == SpecialKind.Reflect)
+            {
+                isAttacking = true;
+                hitboxActivatedThisAttack = false;
+                SetAttackAnim(data);
+                StateMachine.TransitionTo(FighterState.Attack);
+                attackFallbackTimer = 0.5f;
+                ActivateMeleeHitboxes(data);
                 return;
             }
 
@@ -1072,7 +1182,32 @@ namespace SuperSmashLike.Core
             //先校验资源再占用攻击态，避免 return 后占用着攻击态却没兜底计时
             isAttacking = true;
             hitboxActivatedThisAttack = false;
+            SpawnSpecialProjectile(data, held);
+        }
 
+        // 【做什么】激活自身所有近战判定框（近战必杀用）
+        // 【为什么】正常攻击靠动画事件的 HitboxEventRelay 激活；但必杀技动画相对短，
+        //   有些角色还没有对应动画事件，所以这里直接补一次激活，保证一定有判定。
+        private void ActivateMeleeHitboxes(AttackData data)
+        {
+            var relays = GetComponentsInChildren<HitboxEventRelay>(true);
+            if (relays.Length > 0)
+            {
+                foreach (var r in relays) r.Activate();
+                return;
+            }
+            // 兜底：没有 relay 就直接操作 Hitbox
+            foreach (var hb in GetComponentsInChildren<Hitbox>(true))
+            {
+                hb.owner = this;
+                hb.attackData = data;
+                hb.Activate();
+            }
+        }
+
+        // 【做什么】生成特殊技投射物（把原分支 2 的投弹逻辑抽出来复用）
+        private void SpawnSpecialProjectile(AttackData data, bool held)
+        {
             // 出生点：偏移 x 按朝向翻转；只有石头用远近分档
             float reach = (data == fighterData.specialDown && held) ? farSpecialRange : 1f;
             Vector3 spawnPos = transform.position
@@ -1090,6 +1225,28 @@ namespace SuperSmashLike.Core
             attackFallbackTimer = 0.5f;
         }
 
+        // 【做什么】普通攻击的远程化：由 HitboxEventRelay 在动画事件 Activate 时调用，
+        //   把这一击变成"发射一发弹"（射手放箭 / 法师施法），不打开近战判定框。
+        // 【为什么】引擎原本只有 TrySpecial 会生成投射物，普通技没有远程通路，
+        //   射手/法师只能拿剑砍，与职业不符。
+        // 【注意】不改攻击状态机：攻击动画、isAttacking、帧数表全部沿用原有流程，
+        //   所以"只换表现、不改手感"。
+        public void SpawnNormalProjectile(AttackData data)
+        {
+            if (data == null || data.projectilePrefab == null) return;
+
+            Vector3 spawnPos = transform.position
+                    + new Vector3((isFacingRight ? 1f : -1f) * data.projectileSpawnOffset.x,
+                                  data.projectileSpawnOffset.y, 0f);
+
+            var proj = Projectile.Spawn(data.projectilePrefab, spawnPos, isFacingRight ? 1 : -1, data, this);
+            if (proj != null && data.projectileSpeed > 0f)
+                proj.speed = data.projectileSpeed;
+
+            if (VfxManager.Instance != null)
+                VfxManager.Instance.SpawnMoveFx(data.hitEffectPrefab, spawnPos);
+        }
+
         // 【做什么】上B：起始闪光 → 垂直瞬移 → 终点闪光，全程短暂无敌
         private void DoSpecialUp(AttackData data)
         {
@@ -1100,9 +1257,8 @@ namespace SuperSmashLike.Core
             specialUpUsed = true;
             specialUpInStartup = true;  //起手缓冲
 
-            // 1. 起始位置闪光（场景级对象，不跟随角色）
-            var startFx = ObjectPooler.Instance.Spawn(data.hitEffectPrefab, transform.position, Quaternion.identity);
-            if (startFx != null) ObjectPooler.Instance.Despawn(startFx, 1f);
+            // 1. 起始位置闪光（场景级对象，不跟随角色）—— M10-D1 起统一走 VfxManager 池化
+            VfxManager.Instance.SpawnMoveFx(data.hitEffectPrefab, transform.position);
 
             StartCoroutine(TeleportUp(data));
 
@@ -1117,7 +1273,11 @@ namespace SuperSmashLike.Core
             yield return new WaitForSeconds(0.15f);   // 闪光先亮，角色原地
 
             // 2. 位移：直接改位置（teleport）+ 清残留速度
-            Vector3 targetPos = transform.position + new Vector3(0f, specialUpDistance, 0f);
+            // 【M11-6】高度改为读招式自己的 specialUpDistance（<=0 回退旧的全局 12f），
+            //   这样六个角色的上B不再完全一致
+            float upDist = (data != null && data.specialUpDistance > 0f)
+                ? data.specialUpDistance : specialUpDistance;
+            Vector3 targetPos = transform.position + new Vector3(0f, upDist, 0f);
             transform.position = targetPos;
             velocity.x = 0f;
             velocity.y = fighterData.jumpForce * 0.4f;      // // 上升缓冲，约 5.6 的向上速度
@@ -1125,8 +1285,7 @@ namespace SuperSmashLike.Core
             specialUpInStartup = false;   // 已离地，起手期结束
 
             // 3. 终点闪光
-            var endFx = ObjectPooler.Instance.Spawn(data.hitEffectPrefab, targetPos, Quaternion.identity);
-            if (endFx != null) ObjectPooler.Instance.Despawn(endFx, 1f);
+            VfxManager.Instance.SpawnMoveFx(data.hitEffectPrefab, targetPos);
 
             // 4. 短暂无敌（复用重生无敌计时：respawnTimer 递减，归零自动关 isInvincible）
             isInvincible = true;
@@ -1294,6 +1453,7 @@ namespace SuperSmashLike.Core
                     if (SmashDebug.IsOn(DebugChannel.Combat))
                         SmashDebug.Log(DebugChannel.Combat, "盾反触发！");
                     AudioManager.Sfx(SfxId.Parry);   // 【M8-D2】盾反音效
+                    VfxManager.Instance.SpawnParry(transform.position);   // 【M10-D1】盾反特效
                     PerformParry(attacker);
                     return;    // 不掉血、不掉盾
                 }
@@ -1303,10 +1463,12 @@ namespace SuperSmashLike.Core
                 {
                     BreakShield();                              // 破盾 → 进 Stun 大眩晕
                     AudioManager.Sfx(SfxId.ShieldBreak);        // 【M8-D2】破盾音效（不叠普通盾音）
+                    VfxManager.Instance.SpawnShieldBreak(transform.position);   // 【M10-D1】破盾特效
                 }
                 else
                 {
                     AudioManager.Sfx(SfxId.ShieldHit);          // 【M8-D2】普通盾格挡音效
+                    VfxManager.Instance.SpawnShieldHit(transform.position);     // 【M10-D1】格挡特效
                 }
                 return;              // 关键：盾防走完直接返回，不再掉血/击飞
             }
@@ -1320,7 +1482,18 @@ namespace SuperSmashLike.Core
             float finalDamage = DamageSystem.CalculateFinalDamage(
                 attack, GameManager.Instance.gameSettings.damageRatio);
             CurrentDamage += finalDamage;
+            matchDamageTaken += finalDamage;
+            attacker?.RegisterHitLanded(finalDamage);
             OnDamaged?.Invoke(finalDamage, attacker);
+
+            // 【M11-D8】挑战「无伤通关」：人类槽受到的伤害上报
+            if (playerID == 0) CompetitionManager.Instance?.NoteChallengeDamage(finalDamage);
+
+            // 【M11-D8】被击中即打断"连续盾反"计数
+            if (playerID == 0) CompetitionManager.Instance?.NoteChallengeParry(false);
+
+            // 【M10-D1】命中闪白（走 unscaledTime，Hitstop 冻结期间也能正常结束）
+            FlashHit();
 
             // ===== 计算击飞 =====
             float knockSpeed = DamageSystem.CalculateKnockbackVelocity(
@@ -1360,6 +1533,9 @@ namespace SuperSmashLike.Core
             knockbackElapsedTime = 0f;
             knockbackStartupGrace = knockbackStartupGraceSeconds;
 
+            // 【M10-D1】击飞拖尾：只有够快的击飞才拖，轻推不拖
+            if (speed >= knockbackTrailMinSpeed) StartKnockbackTrail();
+
             float hitstunDuration = hitstunOverride >= 0f
                 ? hitstunOverride
                 : DamageSystem.CalculateHitstun(speed);
@@ -1371,6 +1547,11 @@ namespace SuperSmashLike.Core
         // 【做什么】执行盾反：攻击方进眩晕，自己无伤且不掉盾（无伤由 ApplyDamage 的 return 保证）
         public void PerformParry(FighterController attacker)
         {
+            matchParryCount++;
+
+            // 【M11-D8】挑战「盾反之王」：连续完美盾反计数
+            if (playerID == 0) CompetitionManager.Instance?.NoteChallengeParry(true);
+
             attacker?.EnterStun(parryStunDuration);
 
             // 闪白反馈
@@ -1386,6 +1567,7 @@ namespace SuperSmashLike.Core
         // 【注意】无敌是复用重生无敌计时器（respawnTimer），UpdateTimers 会自动解除
         public void PerformTech()
         {
+            matchTechCount++;
             if (SmashDebug.IsOn(DebugChannel.Movement))
                 SmashDebug.Log(DebugChannel.Movement,
                     $"{name} 受身成功！反弹 y={techBounceSpeed}，无敌 {techInvincibleTime}s");
@@ -1398,7 +1580,56 @@ namespace SuperSmashLike.Core
             velocity.y = techBounceSpeed;       // 小反弹
             isInvincible = true;
             respawnTimer = techInvincibleTime;
+            StopKnockbackTrail();               // 【M10-D1】受身成功 = 不再拖尾
             StateMachine.TransitionTo(IsGrounded ? FighterState.Idle : FighterState.Fall);
+        }
+
+        // ============================================================
+        // M9-D1 本场统计：采集入口
+        // 【重点】连击判定 = 同一攻击者 1 秒内连续命中；
+        //   只在"真实结算伤害"处调用，重生/重置的 UI 刷新不计数。
+        // ============================================================
+
+        // 【做什么】攻击命中后由攻击方调用：累计伤害 + 更新最大连击
+        public void RegisterHitLanded(float damage)
+        {
+            matchDamageDealt += damage;
+
+            if (Time.time - matchLastHitTime <= 1f)
+            {
+                matchCurrentCombo++;
+                matchCurrentComboDamage += damage;
+            }
+            else
+            {
+                matchCurrentCombo = 1;
+                matchCurrentComboDamage = damage;
+            }
+
+            matchLastHitTime = Time.time;
+            if (matchCurrentCombo > matchMaxCombo)
+                matchMaxCombo = matchCurrentCombo;
+
+            // 【M11-D8】挑战「百伤连段」：上报本连段的累计伤害（伤害值，非段数）
+            if (playerID == 0) CompetitionManager.Instance?.NoteChallengeComboDamage(matchCurrentComboDamage);
+        }
+
+        // 【做什么】被击杀时由 Kill() 调用，累计死亡数
+        public void RegisterKill() => matchKills++;
+
+        // 【做什么】新对局开始前清空本场统计
+        public void ResetMatchStats()
+        {
+            matchKills = 0;
+            matchDeaths = 0;
+            matchDamageDealt = 0f;
+            matchDamageTaken = 0f;
+            matchMaxCombo = 0;
+            matchParryCount = 0;
+            matchTechCount = 0;
+            matchCurrentCombo = 0;
+            matchCurrentComboDamage = 0f;
+            matchLastHitTime = -999f;
         }
 
         // 【做什么】四向投掷
@@ -1443,6 +1674,8 @@ namespace SuperSmashLike.Core
             // 3) 伤害照常累加
             float finalDamage = data.damage * GameManager.Instance.gameSettings.damageRatio;
             victim.CurrentDamage += finalDamage;
+            victim.matchDamageTaken += finalDamage;
+            RegisterHitLanded(finalDamage);
             victim.OnDamaged?.Invoke(finalDamage, this);
 
             // 后投先转身，让"投掷方向"与朝向一致
@@ -1541,6 +1774,7 @@ namespace SuperSmashLike.Core
         public void EnterStun(float duration)
         {
             stunTimer = duration;
+            StopKnockbackTrail();   // 【M10-D1】眩晕不是击飞，收掉拖尾
             StateMachine.TransitionTo(FighterState.Stun);
         }
 
@@ -1549,6 +1783,7 @@ namespace SuperSmashLike.Core
         public void EnterHitstun(float duration)
         {
             hitstunTimer = duration;
+            StopKnockbackTrail();   // 【M10-D1】轻击硬直不拖尾
             StateMachine.TransitionTo(FighterState.Hit);
         }
 
@@ -1575,6 +1810,7 @@ namespace SuperSmashLike.Core
             isInKnockback = false;
             CurrentDamage = 0f;
             lastAttackerPlayerId = -1;
+            ResetMatchStats();
             if (GameManager.Instance != null && GameManager.Instance.gameSettings != null)
                 remainingStocks = GameManager.Instance.gameSettings.stockCount;   // 命数复位 ← 关键
             currentShieldHP = ResolveMaxShieldHP();
@@ -1587,6 +1823,8 @@ namespace SuperSmashLike.Core
             remainingJumps = fighterData != null ? fighterData.jumpCount : 2;
             inputBuffer.Clear();
             ReleaseGrab();
+            StopKnockbackTrail();   // 【M10-D1】重开对局：收拖尾
+            StopHitFlash();         // 【M10-D1】重开对局：防闪白残留
             StateMachine.Initialize(FighterState.Idle);
 
             // 【修复】同步 Animator —— 否则它会一直播上一局的 Run/Fall
@@ -1658,6 +1896,8 @@ namespace SuperSmashLike.Core
 
             remainingJumps = fighterData != null ? fighterData.jumpCount : 2;
             inputBuffer.Clear();
+            StopKnockbackTrail();   // 【M10-D1】重置回出生点：收拖尾
+            StopHitFlash();         // 【M10-D1】并清掉可能的闪白残留
 
             if (StateMachine != null)
             {
@@ -1720,6 +1960,8 @@ namespace SuperSmashLike.Core
             currentShieldHP = ResolveMaxShieldHP();
             isShielding = false;
             remainingJumps = fighterData.jumpCount;
+            StopKnockbackTrail();   // 【M10-D1】重生：收拖尾
+            StopHitFlash();         // 【M10-D1】重生：清闪白残留（否则会白模复活）
 
             // 强制重置状态机到 Idle（Dead 无法 TransitionTo Idle）
             StateMachine.Initialize(FighterState.Idle);
@@ -1753,6 +1995,7 @@ namespace SuperSmashLike.Core
             _isKilling = true;
 
             remainingStocks = Mathf.Max(0, remainingStocks - 1);
+            matchDeaths++;
 
             if (SmashDebug.IsOn(DebugChannel.Match))
                 SmashDebug.Log(DebugChannel.Match, $"扣命后剩余: {remainingStocks}");
@@ -1761,11 +2004,127 @@ namespace SuperSmashLike.Core
             //   EndMatch 等路径的重复调用不会二次播，每次真实击杀只播一次
             AudioManager.Sfx(SfxId.KO);
 
+            // 【M10-D1】KO 特效 + 相机白闪（与音效同位置：只播一次）
+            StopKnockbackTrail();
+            VfxManager.Instance.SpawnKO(transform.position);
+            if (Camera.main != null && Camera.main.TryGetComponent<CameraManager>(out var koCam))
+                koCam.FlashWhite(0.1f);
+
             StateMachine.TransitionTo(FighterState.Dead);
             OnKilled?.Invoke(this, lastAttackerPlayerId);
 
             _isKilling = false;
         }
+
+        // ===== M10-D1 受击表现（闪白 / 击飞拖尾）=====
+
+        // 【做什么】命中闪白：把角色所有渲染器的材质整体换成纯白 Unlit 材质，短时间内恢复
+        // 【参数】duration = 持续时间（<0 用 Inspector 的 hitFlashDuration）
+        // 【副作用】直接改 sharedMaterials —— 共享材质的其它对象不受影响（改的是引用，不是材质本体）
+        // 【注意】走 unscaledTime：Hitstop（Time.timeScale=0）期间仍然能正常计时恢复
+        public void FlashHit(float duration = -1f)
+        {
+            var vfx = VfxManager.Instance;
+            if (vfx == null || vfx.hitFlashMaterial == null) return;
+            if (_visualRenderers == null || _visualRenderers.Length == 0) return;
+
+            if (duration < 0f) duration = hitFlashDuration;
+            _flashEndTime = Time.unscaledTime + Mathf.Max(0.01f, duration);
+
+            // 连击时只延长结束时间，不再启动第二条协程（否则会重复保存材质）
+            if (!_flashActive) _flashRoutine = StartCoroutine(HitFlashRoutine(vfx.hitFlashMaterial));
+        }
+
+        // 【做什么】建击飞拖尾：挂在角色根节点、位置略高于脚底，默认不发射
+        private void SetupKnockbackTrail()
+        {
+            if (_knockbackTrail != null) return;
+
+            var vfx = VfxManager.Instance;
+            if (vfx == null || vfx.trailMaterial == null) return;
+
+            var go = new GameObject("KnockbackTrail");
+            go.transform.SetParent(transform, false);
+            go.transform.localPosition = new Vector3(0f, 1.0f, 0f);
+
+            var trail = go.AddComponent<TrailRenderer>();
+            trail.time = 0.3f;
+            trail.startWidth = 0.22f;
+            trail.endWidth = 0f;
+            trail.minVertexDistance = 0.06f;
+            trail.numCapVertices = 2;
+            trail.material = vfx.trailMaterial;
+            trail.emitting = false;
+            trail.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            trail.receiveShadows = false;
+
+            _knockbackTrail = trail;
+        }
+
+        private void StartKnockbackTrail()
+        {
+            if (_knockbackTrail == null) return;
+            _knockbackTrail.Clear();          // 清掉上一次残留的顶点
+            _knockbackTrail.emitting = true;
+        }
+
+        private void StopKnockbackTrail()
+        {
+            if (_knockbackTrail != null) _knockbackTrail.emitting = false;
+        }
+
+        private System.Collections.IEnumerator HitFlashRoutine(Material flashMat)
+        {
+            _flashActive = true;
+            _flashSavedMaterials = new Material[_visualRenderers.Length][];
+
+            for (int i = 0; i < _visualRenderers.Length; i++)
+            {
+                var r = _visualRenderers[i];
+                if (r == null) continue;
+
+                Material[] originals = r.sharedMaterials;
+                _flashSavedMaterials[i] = originals;
+                if (originals.Length == 0) continue;
+
+                var swap = new Material[originals.Length];
+                for (int m = 0; m < swap.Length; m++) swap[m] = flashMat;
+                r.sharedMaterials = swap;
+            }
+
+            while (Time.unscaledTime < _flashEndTime) yield return null;
+
+            RestoreFlashMaterials();
+            _flashActive = false;
+            _flashRoutine = null;
+        }
+
+        // 【做什么】强制结束闪白并恢复原材质（重生 / 重开对局时用，避免残留白模）
+        private void StopHitFlash()
+        {
+            if (_flashRoutine != null)
+            {
+                StopCoroutine(_flashRoutine);
+                _flashRoutine = null;
+            }
+            if (_flashActive) RestoreFlashMaterials();
+            _flashActive = false;
+        }
+
+        private void RestoreFlashMaterials()
+        {
+            if (_flashSavedMaterials == null || _visualRenderers == null) return;
+
+            int count = Mathf.Min(_visualRenderers.Length, _flashSavedMaterials.Length);
+            for (int i = 0; i < count; i++)
+            {
+                var r = _visualRenderers[i];
+                if (r == null || _flashSavedMaterials[i] == null) continue;
+                r.sharedMaterials = _flashSavedMaterials[i];
+            }
+            _flashSavedMaterials = null;
+        }
+
 
         // 【做什么】挣扎逃脱（被抓时连按攻击键，由 InputManager 调用）
         // 【注意】先保存抓取者引用再 ReleaseGrab —— ReleaseGrab 会清空 grabber
@@ -1996,6 +2355,11 @@ namespace SuperSmashLike.Core
                 hitSound = src.hitSound,
                 hitboxOffset = src.hitboxOffset,
                 hitboxSize = src.hitboxSize,
+                specialUpDistance = src.specialUpDistance,
+                specialKind = src.specialKind,
+                chargeMaxMultiplier = src.chargeMaxMultiplier,
+                canReflectProjectiles = src.canReflectProjectiles,
+                dashSpeed = src.dashSpeed,
                 animIndex = src.animIndex,
             };
         }

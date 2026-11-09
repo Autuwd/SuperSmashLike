@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using SuperSmashLike.Core;
@@ -79,12 +80,38 @@ namespace SuperSmashLike.UI
         [Header("Close")]
         public Button closeButton;
 
+        [Header("Host")]
+        [Tooltip("关闭时停用的根；为空则停用自身。主菜单页把此字段指向 Page6。")]
+        public GameObject closeTarget;
+        [Tooltip("是否由本面板处理 K/Esc/B 关闭。主菜单页由 MainMenuPanel 统一处理，设为 false。")]
+        public bool handleCloseInput = true;
+        [Tooltip("是否在打开期间钉住暂停冷却。主菜单页没有暂停状态，设为 false。")]
+        public bool pinPauseCooldown = true;
+
         #endregion
 
         #region 2. 内部状态
 
+        // 【做什么】面板内布局变化（切 Tab / 切方案 / 重绑定行重建）时通知宿主
+        // 【为什么】主菜单同时支持鼠标与键盘：鼠标点 Tab 后，MainMenuPanel 的 _rows
+        //   仍是旧页控件，键盘方向键会停在已隐藏的行上。
+        public event System.Action LayoutChanged;
+
         // 【做什么】面板是否打开（PausePanel.Update 用它决定是否停摆导航）
-        public bool IsOpen => gameObject.activeSelf;
+        public bool IsOpen => closeTarget != null ? closeTarget.activeSelf : gameObject.activeSelf;
+
+        // 【做什么】主菜单页在交互式重绑定期间必须暂停自己的方向键/确认键处理
+        public bool IsRebinding => _rebinding;
+
+        // 【做什么】下拉框展开时，输入归 TMP_Dropdown，主菜单不得再移动选中行
+        public bool IsDropdownExpanded =>
+            (resolutionDropdown != null && resolutionDropdown.IsExpanded) ||
+            (fullScreenDropdown != null && fullScreenDropdown.IsExpanded) ||
+            (fpsDropdown != null && fpsDropdown.IsExpanded) ||
+            (qualityDropdown != null && qualityDropdown.IsExpanded) ||
+            (defaultModeDropdown != null && defaultModeDropdown.IsExpanded) ||
+            (defaultStockDropdown != null && defaultStockDropdown.IsExpanded) ||
+            (defaultDifficultyDropdown != null && defaultDifficultyDropdown.IsExpanded);
 
         // 当前 Tab 高亮色（契约 §8.1：黄色）
         private static readonly Color TabActiveColor = new Color(1f, 0.85f, 0.2f, 1f);
@@ -96,6 +123,21 @@ namespace SuperSmashLike.UI
         private TMP_Text[] _tabLabels;     // 四个 Tab 的文字（用于高亮切换）
         private string[] _schemes;         // 与 _schemeButtons 一一对应的方案名
         private TMP_Text[] _schemeLabels;  // 三个方案按钮的文字
+
+        // 【局外导航】暂停菜单里的设置页需要自己接管方向键/手柄；主菜单页由 MainMenuPanel 接管。
+        private readonly List<Selectable> _navItems = new List<Selectable>();
+        private int _currentTab;
+        private int _navIndex;
+        private bool _focusContentAfterTabChange;
+        private float _nextNavTime;
+        private const float NavRepeatDelay = 0.18f;
+        private const float SliderStep = 0.05f;
+        private static readonly Color NavSelectedColor = new Color(1f, 0.85f, 0.2f, 1f);
+
+        // 局外导航的文字高亮：Selectable.colors 只染 targetGraphic（多为背景图），
+        // 不处理的话键盘/手柄选中设置项时文字不会变色。
+        private TMP_Text _highlightedNavText;
+        private Color _highlightedNavTextColor;
 
         // GameManager.s_lastPauseToggleTime 反射缓存（见 PinPauseCooldown）
         private static FieldInfo s_pauseCooldownField;
@@ -115,6 +157,7 @@ namespace SuperSmashLike.UI
 
             CacheLabels();
             WireButtons();
+            StyleOptionRows();
         }
 
         // 【做什么】每次打开面板：订阅事件 + 从 SettingsStore 回填全部控件 + 落到默认页
@@ -129,12 +172,24 @@ namespace SuperSmashLike.UI
             PullGameplayFromStore();
             _suppressCallbacks = false;
 
+            // 向导生成的下拉框默认是“深色透明底 + 空 Sprite 箭头”，
+            // 画面上看起来像普通文本；每次打开时补齐可见底框与箭头。
+            StyleOptionRows();
+
+            _navIndex = 0;
             SelectTab(0);                       // 默认落在音频页
             SelectScheme(_currentScheme);       // 刷新方案高亮 + 重绑定行
+
+            if (handleCloseInput)
+            {
+                RebuildNav();
+                SelectNav(0);
+            }
         }
 
         private void OnDisable()
         {
+            ClearNavTextHighlight();
             InputRebindService.OnOverridesChanged -= OnOverridesChanged;
         }
 
@@ -148,15 +203,24 @@ namespace SuperSmashLike.UI
             //   面板打开期间每帧把该时间戳刷新为当前时刻 → 两条 Pause 通道全程落在
             //   冷却窗内被静默吞掉；面板关闭后停止刷新，0.2s 后 Esc 恢复正常。
             // 【降级】反射失败（字段改名）时静默退化为 "Esc 同帧恢复比赛"，不影响编译。
-            PinPauseCooldown();
+            if (pinPauseCooldown) PinPauseCooldown();
+
+            // 主菜单页：关闭键由 MainMenuPanel 统一处理，避免两个组件同帧争抢输入
+            if (!handleCloseInput) return;
 
             // 重绑定等待按键中：K/Esc/B 全交给 RebindingOperation（Esc 是它的取消键）
             if (_rebinding) return;
 
-            var gp = Gamepad.current;
-            if (Input.GetKeyDown(KeyCode.K) || Input.GetKeyDown(KeyCode.Escape) ||
-                (gp != null && gp.buttonEast.wasPressedThisFrame))
+            // 下拉框展开时输入归 TMP_Dropdown（Esc/B 先收起列表，不关整个面板）
+            if (IsDropdownExpanded) return;
+
+            if (MenuInput.CancelPressed())
+            {
                 Close();
+                return;
+            }
+
+            HandleNavigation();
         }
 
         #endregion
@@ -166,13 +230,17 @@ namespace SuperSmashLike.UI
         // 【做什么】打开面板（默认 inactive，SetActive 触发 OnEnable 回填）
         public void Open()
         {
-            gameObject.SetActive(true);
+            var target = closeTarget != null ? closeTarget : gameObject;
+            target.SetActive(true);
         }
 
         // 【做什么】只关面板 —— 绝不调 ResumeGame，游戏保持暂停（PausePanel 重新露出）
+        // 【主菜单】closeTarget 指向 Page6 时，关的是整页；MainMenuPanel 下一帧检测到当前页
+        //   已隐藏会自动 ShowRoot，不会卡在"设置页已关闭但导航仍认为在子页"的状态。
         public void Close()
         {
-            gameObject.SetActive(false);
+            var target = closeTarget != null ? closeTarget : gameObject;
+            target.SetActive(false);
         }
 
         #endregion
@@ -180,19 +248,434 @@ namespace SuperSmashLike.UI
         #region 5. Tab 切页
 
         // 【做什么】点击四个 Tab 按钮之一 → 切页 + 高亮
-        private void SelectTab(int index)
+        // 【参数】focusContent=true 时把焦点送入新页第一行，避免确认后还要多按一次↓
+        private void SelectTab(int index, bool focusContent = false)
         {
+            _currentTab = Mathf.Clamp(index, 0, 3);
+
             if (pageAudio != null)    pageAudio.SetActive(index == 0);
             if (pageGraphics != null) pageGraphics.SetActive(index == 1);
             if (pageControls != null) pageControls.SetActive(index == 2);
             if (pageGameplay != null) pageGameplay.SetActive(index == 3);
 
-            if (_tabLabels == null) return;
-            for (int i = 0; i < _tabLabels.Length; i++)
+            if (_tabLabels != null)
             {
-                if (_tabLabels[i] != null)
-                    _tabLabels[i].color = i == index ? TabActiveColor : Color.white;
+                for (int i = 0; i < _tabLabels.Length; i++)
+                {
+                    if (_tabLabels[i] != null)
+                        _tabLabels[i].color = i == index ? TabActiveColor : Color.white;
+                }
             }
+
+            // 主菜单页没有自己的导航列表，由 MainMenuPanel 消费该请求后选中第一行。
+            _focusContentAfterTabChange = !handleCloseInput && focusContent;
+            LayoutChanged?.Invoke();
+
+            if (!handleCloseInput) return;
+
+            // 先固定当前 Tab 的索引再重建，避免旧页控件索引短暂抢焦点。
+            _navIndex = Mathf.Clamp(_currentTab, 0, 3);
+            RebuildNav();
+
+            if (focusContent)
+            {
+                var first = FindFirstContent();
+                if (first != null)
+                {
+                    SelectNav(first);
+                    return;
+                }
+            }
+
+            // Tab 始终排在最前，但仍按对象查找一次，防止字段缺失时索引错位。
+            int tabIndex = _navItems.IndexOf(ActiveTab);
+            if (tabIndex >= 0) SelectNav(tabIndex);
+        }
+
+        // 【做什么】暂停菜单里的设置页导航（主菜单页由 MainMenuPanel 统一导航）
+        //   Q/E 或 LB/RB 切 Tab；上下移动；左右调滑块/下拉；J/A 确认；K/Esc/B 关闭。
+        private void HandleNavigation()
+        {
+            if (_navItems.Count == 0) RebuildNav();
+            if (_navItems.Count == 0) return;
+
+            int tabDir = 0;
+            if (MenuInput.Down(KeyCode.Q, Key.Q)) tabDir = -1;
+            else if (MenuInput.Down(KeyCode.E, Key.E)) tabDir = 1;
+
+            var gp = Gamepad.current;
+            if (tabDir == 0 && gp != null)
+            {
+                if (gp.leftShoulder.wasPressedThisFrame) tabDir = -1;
+                else if (gp.rightShoulder.wasPressedThisFrame) tabDir = 1;
+            }
+
+            if (tabDir != 0)
+            {
+                SelectTab((_currentTab + tabDir + 4) % 4, true);
+                return;
+            }
+
+            // 鼠标点选/EventSystem 选中后，_navIndex 可能还是上一次的键盘位置。
+            // 每帧先同步，避免“鼠标点了 A，方向键却从 B 开始走”。
+            SyncNavIndexFromEventSystem();
+
+            _navIndex = Mathf.Clamp(_navIndex, 0, _navItems.Count - 1);
+            Selectable current = _navItems[_navIndex];
+            if (current == null) return;
+
+            int vertical = 0;
+            if (MenuInput.Down(KeyCode.UpArrow, Key.UpArrow) ||
+                MenuInput.Down(KeyCode.W, Key.W)) vertical = -1;
+            else if (MenuInput.Down(KeyCode.DownArrow, Key.DownArrow) ||
+                     MenuInput.Down(KeyCode.S, Key.S)) vertical = 1;
+
+            int horizontal = 0;
+            if (MenuInput.Down(KeyCode.LeftArrow, Key.LeftArrow) ||
+                MenuInput.Down(KeyCode.A, Key.A)) horizontal = -1;
+            else if (MenuInput.Down(KeyCode.RightArrow, Key.RightArrow) ||
+                     MenuInput.Down(KeyCode.D, Key.D)) horizontal = 1;
+
+            if (Time.unscaledTime >= _nextNavTime)
+            {
+                Vector2 nav = MenuInput.GamepadNav();
+                if (vertical == 0)
+                {
+                    if (nav.y > 0.5f) vertical = -1;
+                    else if (nav.y < -0.5f) vertical = 1;
+                }
+                if (horizontal == 0)
+                {
+                    if (nav.x < -0.5f) horizontal = -1;
+                    else if (nav.x > 0.5f) horizontal = 1;
+                }
+
+                if (vertical != 0 || horizontal != 0)
+                    _nextNavTime = Time.unscaledTime + NavRepeatDelay;
+            }
+
+            if (current is Slider slider && horizontal != 0)
+            {
+                slider.value = Mathf.Clamp01(slider.value + horizontal * SliderStep);
+                return;
+            }
+
+            if (current is TMP_Dropdown dropdown && horizontal != 0)
+            {
+                CycleDropdown(dropdown, horizontal);
+                return;
+            }
+
+            if (current is Toggle toggle && horizontal != 0)
+            {
+                toggle.isOn = !toggle.isOn;
+                return;
+            }
+
+            if (MenuInput.KeyboardSubmitPressed())
+            {
+                ActivateCurrent(current);
+                return;
+            }
+
+            MoveSelection(horizontal, vertical);
+        }
+
+        // 【做什么】鼠标/EventSystem 选中项变化后，把 _navIndex 拉回同一个控件
+        private void SyncNavIndexFromEventSystem()
+        {
+            var es = EventSystem.current;
+            if (es == null || es.currentSelectedGameObject == null) return;
+
+            var selected = es.currentSelectedGameObject.GetComponent<Selectable>();
+            if (selected == null) return;
+
+            int index = _navItems.IndexOf(selected);
+            if (index >= 0) _navIndex = index;
+        }
+
+        private Selectable ActiveTab
+        {
+            get
+            {
+                switch (_currentTab)
+                {
+                    case 0: return tabAudio;
+                    case 1: return tabGraphics;
+                    case 2: return tabControls;
+                    case 3: return tabGameplay;
+                    default: return tabAudio;
+                }
+            }
+        }
+
+        // 主菜单 Page6 由 MainMenuPanel 统一导航，但需要知道当前 Tab 作为“从内容上移”的落点。
+        public Selectable ActiveTabButton => ActiveTab;
+
+        // 【做什么】MainMenuPanel 在 Tab 切换后取一次“是否要把焦点送入子页第一行”
+        public bool ConsumeFocusContentRequest()
+        {
+            bool requested = _focusContentAfterTabChange;
+            _focusContentAfterTabChange = false;
+            return requested;
+        }
+
+        private bool IsTopBar(Selectable item)
+        {
+            return item == tabAudio || item == tabGraphics || item == tabControls ||
+                   item == tabGameplay || item == closeButton;
+        }
+
+        // 【做什么】找当前页第一条内容控件（不含顶部 Tab/关闭键）
+        private Selectable FindFirstContent()
+        {
+            var tab = ActiveTab;
+            if (tab != null)
+            {
+                var first = MenuLayoutNavigation.FindNext(
+                    _navItems, tab, 0, 1, item => !IsTopBar(item));
+                if (first != null) return first;
+            }
+
+            for (int i = 0; i < _navItems.Count; i++)
+            {
+                var item = _navItems[i];
+                if (item != null && !IsTopBar(item)) return item;
+            }
+            return null;
+        }
+
+        // 【做什么】按画面位置移动焦点（不是按 List 下标移动）
+        private void MoveSelection(int dx, int dy)
+        {
+            if (_navItems.Count == 0) return;
+
+            _navIndex = Mathf.Clamp(_navIndex, 0, _navItems.Count - 1);
+            var current = _navItems[_navIndex];
+            if (current == null) return;
+
+            if (IsTopBar(current))
+            {
+                // 顶部 Tab 行：左右在 Tab/关闭键之间走，按下进入当前页第一行控件。
+                if (dy > 0)
+                {
+                    var down = MenuLayoutNavigation.FindNext(
+                        _navItems, current, 0, 1, item => !IsTopBar(item));
+                    if (down != null) SelectNav(down);
+                }
+                else if (dx != 0)
+                {
+                    var side = MenuLayoutNavigation.FindNext(
+                        _navItems, current, dx, 0, IsTopBar);
+                    if (side != null) SelectNav(side);
+                }
+                return;
+            }
+
+            if (dy < 0)
+            {
+                // 子页内容内部上移；首行保持不动，不跨到父级 Tab 行。
+                // 返回父级统一由 K/Esc/B 触发，避免方向键误跳出子页。
+                var up = MenuLayoutNavigation.FindNext(
+                    _navItems, current, 0, -1, item => !IsTopBar(item));
+                if (up != null) SelectNav(up);
+                return;
+            }
+
+            int moveX = dy != 0 ? 0 : dx;
+            int moveY = dy;
+            if (moveX == 0 && moveY == 0) return;
+
+            // 子页控件之间只按视觉位置走，避免“按↓却走到同排按钮”。
+            var next = MenuLayoutNavigation.FindNext(
+                _navItems, current, moveX, moveY, item => !IsTopBar(item));
+            if (next != null) SelectNav(next);
+        }
+
+        private void SelectNav(Selectable item)
+        {
+            if (item == null) return;
+            int index = _navItems.IndexOf(item);
+            if (index >= 0) SelectNav(index);
+        }
+
+        private void ActivateCurrent(Selectable current)
+        {
+            if (current is Button button)
+            {
+                if (button.interactable) button.onClick.Invoke();
+            }
+            else if (current is Toggle toggle)
+            {
+                toggle.isOn = !toggle.isOn;
+            }
+            else if (current is TMP_Dropdown dropdown)
+            {
+                if (dropdown.IsExpanded) dropdown.Hide();
+                else dropdown.Show();
+            }
+        }
+
+        private static void CycleDropdown(TMP_Dropdown dropdown, int dir)
+        {
+            if (dropdown.options.Count == 0) return;
+
+            int next = Mathf.Clamp(dropdown.value + dir, 0, dropdown.options.Count - 1);
+            if (next == dropdown.value) return;
+
+            dropdown.value = next;
+            dropdown.RefreshShownValue();
+        }
+
+        // 【做什么】按当前 Tab 重建导航列表：四个 Tab + 当前页控件 + 关闭按钮。
+        private void RebuildNav()
+        {
+            _navItems.Clear();
+            ClearNavTextHighlight();
+
+            AddNav(tabAudio);
+            AddNav(tabGraphics);
+            AddNav(tabControls);
+            AddNav(tabGameplay);
+
+            switch (_currentTab)
+            {
+                case 0:
+                    AddNav(masterSlider);
+                    AddNav(sfxSlider);
+                    AddNav(bgmSlider);
+                    AddNav(uiSlider);
+                    AddNav(muteToggle);
+                    break;
+                case 1:
+                    AddNav(resolutionDropdown);
+                    AddNav(fullScreenDropdown);
+                    AddNav(fpsDropdown);
+                    AddNav(qualityDropdown);
+                    break;
+                case 2:
+                    AddNav(schemeKeyboardP1);
+                    AddNav(schemeKeyboardP2);
+                    AddNav(schemeGamepad);
+                    if (controlRowRoot != null)
+                    {
+                        var rows = controlRowRoot.GetComponentsInChildren<Selectable>(false);
+                        for (int i = 0; i < rows.Length; i++) AddNav(rows[i]);
+                    }
+                    AddNav(resetControlsButton);
+                    break;
+                case 3:
+                    AddNav(defaultModeDropdown);
+                    AddNav(defaultStockDropdown);
+                    AddNav(defaultDifficultyDropdown);
+                    break;
+            }
+
+            AddNav(closeButton);
+
+            for (int i = 0; i < _navItems.Count; i++)
+            {
+                var item = _navItems[i];
+                if (item == null) continue;
+
+                var nav = item.navigation;
+                nav.mode = Navigation.Mode.None;
+                item.navigation = nav;
+
+                var colors = item.colors;
+                colors.selectedColor = NavSelectedColor;
+                colors.highlightedColor = NavSelectedColor;
+                colors.pressedColor = NavSelectedColor * 0.8f;
+                colors.colorMultiplier = 1f;
+                colors.fadeDuration = 0.05f;
+                item.colors = colors;
+            }
+
+            if (handleCloseInput)
+            {
+                _navIndex = Mathf.Clamp(_navIndex, 0, Mathf.Max(0, _navItems.Count - 1));
+                SelectNav(_navIndex);
+            }
+        }
+
+        private void AddNav(Selectable selectable)
+        {
+            if (selectable == null) return;
+            if (_navItems.Contains(selectable)) return;
+            _navItems.Add(selectable);
+        }
+
+        private void SelectNav(int index)
+        {
+            if (!handleCloseInput || _navItems.Count == 0) return;
+            if (EventSystem.current == null) return;
+
+            _navIndex = Mathf.Clamp(index, 0, _navItems.Count - 1);
+            var item = _navItems[_navIndex];
+            if (item != null)
+                EventSystem.current.SetSelectedGameObject(item.gameObject);
+            HighlightNavText(item);
+        }
+
+        // 【做什么】把当前导航项的文字染成黄色，并恢复上一项的原色
+        // 【为什么】设置项的 Button / Slider / Dropdown 字色不会跟随 Selectable.colors，
+        //   只染背景会让玩家看不出焦点落在哪一行。
+        private void HighlightNavText(Selectable selected)
+        {
+            ClearNavTextHighlight();
+
+            if (selected == null) return;
+
+            // 顶栏 Tab 与关闭按钮的字色由 SelectTab / 独立样式管理；
+            // 这里跳过，避免把已切走的旧 Tab 恢复成黄色。
+            if (IsTopBar(selected)) return;
+
+            var text = ResolveNavText(selected);
+            if (text == null) return;
+
+            _highlightedNavText = text;
+            _highlightedNavTextColor = text.color;
+            text.color = NavSelectedColor;
+        }
+
+        private static TMP_Text ResolveNavText(Selectable selected)
+        {
+            if (selected == null) return null;
+
+            // 滑条：高亮右侧的百分比值，而不是“主音量 / 音效”功能名。
+            if (selected is Slider)
+            {
+                var parent = selected.transform.parent;
+                if (parent != null)
+                {
+                    var value = parent.Find("Value");
+                    if (value != null)
+                    {
+                        var valueText = value.GetComponent<TMP_Text>();
+                        if (valueText != null) return valueText;
+                    }
+                }
+                return null;
+            }
+
+            // 下拉：高亮当前值（caption），功能名保持白色。
+            if (selected is TMP_Dropdown dropdown)
+            {
+                if (dropdown.captionText != null) return dropdown.captionText;
+            }
+
+            // 复选/开关的具体状态由控件本身高亮，不把功能名染黄。
+            if (selected is Toggle) return null;
+
+            // 按钮：高亮按钮自身文字（方案名 / 当前按键 / 恢复默认）。
+            return selected.GetComponentInChildren<TMP_Text>(false);
+        }
+
+        private void ClearNavTextHighlight()
+        {
+            if (_highlightedNavText != null)
+                _highlightedNavText.color = _highlightedNavTextColor;
+            _highlightedNavText = null;
         }
 
         #endregion
@@ -358,7 +841,12 @@ namespace SuperSmashLike.UI
             if (controlRowRoot == null) return;
 
             for (int i = controlRowRoot.childCount - 1; i >= 0; i--)
-                Destroy(controlRowRoot.GetChild(i).gameObject);
+            {
+                // Destroy 延迟到帧末：先停用，避免宿主当帧重建导航列表时把旧行也算进去
+                var old = controlRowRoot.GetChild(i).gameObject;
+                old.SetActive(false);
+                Destroy(old);
+            }
 
             var entries = InputRebindService.GetEntries(_currentScheme);
             if (entries.Count == 0)
@@ -366,11 +854,16 @@ namespace SuperSmashLike.UI
                 SetHint(InputRebindService.Initialized
                     ? "该方案暂无可重绑按键"
                     : "按键服务未初始化");
+                LayoutChanged?.Invoke();
+                if (handleCloseInput) RebuildNav();
                 return;
             }
 
             foreach (var e in entries)
                 CreateControlRow(e);
+
+            LayoutChanged?.Invoke();
+            if (handleCloseInput) RebuildNav();
         }
 
         // 【做什么】生成一行：动作名 TMP_Text + 当前按键 Button
@@ -559,10 +1052,10 @@ namespace SuperSmashLike.UI
         // 【做什么】把全部按钮/滑块/下拉/开关的监听挂上（Awake 调用一次，全部判空）
         private void WireButtons()
         {
-            if (tabAudio != null)    tabAudio.onClick.AddListener(() => SelectTab(0));
-            if (tabGraphics != null) tabGraphics.onClick.AddListener(() => SelectTab(1));
-            if (tabControls != null) tabControls.onClick.AddListener(() => SelectTab(2));
-            if (tabGameplay != null) tabGameplay.onClick.AddListener(() => SelectTab(3));
+            if (tabAudio != null)    tabAudio.onClick.AddListener(() => SelectTab(0, true));
+            if (tabGraphics != null) tabGraphics.onClick.AddListener(() => SelectTab(1, true));
+            if (tabControls != null) tabControls.onClick.AddListener(() => SelectTab(2, true));
+            if (tabGameplay != null) tabGameplay.onClick.AddListener(() => SelectTab(3, true));
 
             if (masterSlider != null) masterSlider.onValueChanged.AddListener(OnMasterChanged);
             if (sfxSlider != null)    sfxSlider.onValueChanged.AddListener(OnSfxChanged);
@@ -588,6 +1081,112 @@ namespace SuperSmashLike.UI
             if (defaultModeDropdown != null)      defaultModeDropdown.onValueChanged.AddListener(OnModeChanged);
             if (defaultStockDropdown != null)     defaultStockDropdown.onValueChanged.AddListener(OnStockChanged);
             if (defaultDifficultyDropdown != null) defaultDifficultyDropdown.onValueChanged.AddListener(OnDifficultyChanged);
+        }
+
+        // 【做什么】把设置页的下拉框统一补成“看得见的下拉控件”
+        // 【为什么】向导生成的 Dropdown 虽然有 Image/Arrow 节点，但背景极暗、
+        //   Arrow 的 Sprite 为空，实际运行看起来只是普通文本，玩家不知道能展开。
+        private void StyleOptionRows()
+        {
+            StyleDropdown(resolutionDropdown);
+            StyleDropdown(fullScreenDropdown);
+            StyleDropdown(fpsDropdown);
+            StyleDropdown(qualityDropdown);
+            StyleDropdown(defaultModeDropdown);
+            StyleDropdown(defaultStockDropdown);
+            StyleDropdown(defaultDifficultyDropdown);
+        }
+
+        private void StyleDropdown(TMP_Dropdown dropdown)
+        {
+            if (dropdown == null) return;
+
+            // 【注意】向导生成的 Dropdown 根 RectTransform 高度为 0（文字靠溢出显示），
+            // 背景 Image / Outline 因此没有可绘制区域。父级 HorizontalLayoutGroup 会按
+            // LayoutElement 重新计算高度，所以必须同时写 min/preferredHeight。
+            var dropdownRt = dropdown.GetComponent<RectTransform>();
+            if (dropdownRt != null && dropdownRt.sizeDelta.y < 30f)
+                dropdownRt.sizeDelta = new Vector2(dropdownRt.sizeDelta.x, 44f);
+
+            var layout = dropdown.GetComponent<LayoutElement>();
+            if (layout == null) layout = dropdown.gameObject.AddComponent<LayoutElement>();
+            layout.minHeight = 44f;
+            layout.preferredHeight = 44f;
+            layout.flexibleHeight = 0f;
+
+            // 背景：比面板底色亮一档，并加一圈细边框，形成明确的“可点击框”。
+            var background = dropdown.GetComponent<Image>();
+            if (background != null)
+            {
+                background.color = new Color(0.18f, 0.24f, 0.36f, 1f);
+                background.raycastTarget = true;
+
+                var outline = dropdown.GetComponent<Outline>();
+                if (outline == null)
+                    outline = dropdown.gameObject.AddComponent<Outline>();
+                outline.effectColor = new Color(0.42f, 0.55f, 0.78f, 0.9f);
+                outline.effectDistance = new Vector2(1f, -1f);
+                outline.useGraphicAlpha = true;
+            }
+
+            // 箭头：原 Arrow 只有空 Sprite 的 Image，补一个 TMP 三角符号。
+            var arrow = dropdown.transform.Find("Arrow");
+            if (arrow == null)
+            {
+                var arrowGo = new GameObject("Arrow", typeof(RectTransform));
+                arrowGo.transform.SetParent(dropdown.transform, false);
+                arrow = arrowGo.transform;
+            }
+
+            // Arrow 的空 Sprite Image 会画出一块白方块，需要关掉，只保留子物体的 TMP 三角。
+            var arrowImage = arrow.GetComponent<Image>();
+            if (arrowImage != null)
+            {
+                arrowImage.raycastTarget = false;
+                arrowImage.enabled = false;
+            }
+
+            // 【注意】Arrow 自身已有 Image，Unity 一个 GameObject 只能有一个 Graphic；
+            // 不能直接 AddComponent<TextMeshProUGUI>()，否则会被拒绝并在随后 glyph.text 处抛 NRE。
+            // 因此把三角符号放到 Arrow 的子物体 Glyph 上。
+            var glyph = arrow.Find("Glyph")?.GetComponent<TMP_Text>();
+            if (glyph == null)
+            {
+                var glyphGo = new GameObject("Glyph", typeof(RectTransform));
+                glyphGo.layer = arrow.gameObject.layer;
+                glyphGo.transform.SetParent(arrow, false);
+                glyph = glyphGo.AddComponent<TextMeshProUGUI>();
+            }
+
+            var glyphRt = glyph.rectTransform;
+            glyphRt.anchorMin = Vector2.zero;
+            glyphRt.anchorMax = Vector2.one;
+            glyphRt.offsetMin = Vector2.zero;
+            glyphRt.offsetMax = Vector2.zero;
+
+            glyph.text = "▼";
+            glyph.font = controlsHint != null ? controlsHint.font : TMP_Settings.defaultFontAsset;
+            glyph.fontSize = 18f;
+            glyph.color = new Color(0.86f, 0.9f, 1f, 1f);
+            glyph.alignment = TextAlignmentOptions.Center;
+            glyph.raycastTarget = false;
+
+            var arrowRt = arrow as RectTransform;
+            if (arrowRt != null)
+            {
+                arrowRt.anchorMin = new Vector2(1f, 0.5f);
+                arrowRt.anchorMax = new Vector2(1f, 0.5f);
+                arrowRt.pivot = new Vector2(0.5f, 0.5f);
+                arrowRt.sizeDelta = new Vector2(26f, 26f);
+                arrowRt.anchoredPosition = new Vector2(-14f, 0f);
+            }
+
+            // 给右侧箭头留出空间，避免长分辨率文本压到箭头上。
+            if (dropdown.captionText != null)
+            {
+                var captionRt = dropdown.captionText.rectTransform;
+                captionRt.offsetMax = new Vector2(-34f, captionRt.offsetMax.y);
+            }
         }
 
         // 【做什么】取按钮下第一个 TMP 文字（Tab / 方案按钮的标签）

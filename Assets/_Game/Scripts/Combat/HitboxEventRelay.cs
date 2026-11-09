@@ -49,6 +49,14 @@ namespace SuperSmashLike.Combat
 
             if (target.attackData == null || target.owner == null) return;
 
+            // 【远程普通技】射手/法师的普通攻击不打开近战框，改成发射一发弹。
+            // 判定时机与近战完全一致（都由动画事件 Activate 决定），所以帧数表不用改。
+            if (target.attackData.rangedAttack && target.attackData.projectilePrefab != null)
+            {
+                target.owner.SpawnNormalProjectile(target.attackData);
+                return;
+            }
+
             // 1. 方向：x 按角色朝向翻转
             float dir = target.owner.isFacingRight ? 1f : -1f;
 

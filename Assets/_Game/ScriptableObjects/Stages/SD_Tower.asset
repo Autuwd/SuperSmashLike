@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SD_Tower
   m_EditorClassIdentifier: 
   stageName: "\u9AD8\u5854\u5BF9\u51B3"
-  stageThumbnail: {fileID: 21300000, guid: 8f44eeb03ad912849ad2c4566510b189, type: 3}
+  stageThumbnail: {fileID: 21300000, guid: a0753533388ef4f48888c5a80d9acb1e, type: 3}
   stagePrefab: {fileID: 7552730741432285653, guid: 6d4337d1101d82145b4bad31bd8ecc8d, type: 3}
   cameraBoundsMin: {x: -20, y: -10}
   cameraBoundsMax: {x: 20, y: 15}

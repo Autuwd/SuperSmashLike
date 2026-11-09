@@ -1,0 +1,395 @@
+using System.Collections.Generic;
+using System.Linq;
+using SuperSmashLike.Competition;
+using SuperSmashLike.Core;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+// ============================================================
+// RouteMapPanel — 路线图独立面板（杀戮尖塔式，自底向上）
+// 职责：
+//   1. 独立的路线选择界面（不再与难度选择同屏）
+//   2. 自底向上树状布局：底层起点、顶层终点
+//   3. 高亮当前位置节点，只允许选"当前可走"的下一层节点
+//   4. 每场结束后自动回到本面板选下一步
+// 架构位置：UI 层（闯关 / 无尽共用）
+//
+// 【布局】row=0 在最底，row=max 在最上；
+//   同层节点横向均分，节点间用 ^ 表示"可向上走"。
+// ============================================================
+namespace SuperSmashLike.UI
+{
+    public class RouteMapPanel : CompetitionPanelBase
+    {
+        public enum Kind { Arcade, Endless }
+
+        private Kind _kind;
+        private BranchMap _map;
+        private int _baseDifficulty;
+
+        private RectTransform _graphRoot;
+        private TMP_Text _statusText;
+        private TMP_Text _detailText;
+        private Button _goBtn;
+        private Button _exitBtn;
+
+        // 下一层可选节点（玩家用左右在它们之间挑）
+        private List<BranchNode> _choices = new();
+        private int _choiceIdx;
+        private readonly List<Button> _choiceBtns = new();
+
+        // 图上可走节点 ÷ 对应 Image（左右切换时同步"当前选中"的高亮）
+        private readonly List<(BranchNode node, Image img)> _nodeVisuals = new();
+
+        protected override string PanelTitle
+            => _kind == Kind.Arcade ? "经典闯关 · 路线" : "无尽模式 · 路线";
+
+        // 【做什么】打开路线面板
+        public static RouteMapPanel Show(Kind kind, BranchMap map, int baseDifficulty)
+        {
+            foreach (var old in FindObjectsOfType<RouteMapPanel>(true))
+                if (old != null) DestroyImmediate(old.gameObject);
+
+            s_kind = kind;
+            s_map = map;
+            s_diff = baseDifficulty;
+
+            var go = new GameObject("RouteMapPanel");
+            return go.AddComponent<RouteMapPanel>();
+        }
+
+        private static Kind s_kind;
+        private static BranchMap s_map;
+        private static int s_diff;
+
+        protected override void Awake()
+        {
+            _kind = s_kind;
+            _map = s_map;
+            _baseDifficulty = s_diff;
+
+            if (_map == null)
+                _map = _kind == Kind.Arcade
+                    ? BranchMap.BuildArcade(_baseDifficulty)
+                    : BranchMap.BuildEndless(_baseDifficulty);
+
+            base.Awake();
+        }
+
+        protected override void BuildContent()
+        {
+            _statusText = CreateText(PanelRoot, "Status", "", 25f, TextMain,
+                new Vector2(0f, 410f), new Vector2(1700f, 42f), FontStyles.Bold);
+
+            _graphRoot = CreateBox("Graph", new Vector2(0f, 60f), new Vector2(1700f, 620f),
+                new Color(0f, 0f, 0f, 0f));
+
+            _detailText = CreateText(PanelRoot, "Detail", "", 22f, Accent,
+                new Vector2(0f, -300f), new Vector2(1600f, 36f), FontStyles.Normal);
+
+            // 下一层的候选按钮（左右切换，J 确认前进）
+            var row = CreateBox("ChoiceRow", new Vector2(0f, -355f), new Vector2(1700f, 70f),
+                new Color(0f, 0f, 0f, 0f));
+            _choiceRow = row;
+
+            // 底部按钮：左右并排并抬高，避开底部 Hint
+            // 【注意】前进/退出不在这里 AddItem 进导航 ——
+            //   导航顺序要求"候选按钮在前、前进/退出在后"（左右先在候选间选路线），
+            //   由 RefreshAll → RebuildNavigation 在候选之后统一追加。
+            _goBtn = CreateButton(PanelRoot, "前进", new Vector2(-170f, -432f),
+                new Vector2(280f, 60f), ConfirmGo, 24f);
+
+            _exitBtn = CreateButton(PanelRoot, "退出", new Vector2(170f, -432f),
+                new Vector2(220f, 56f), () => SuperSmashLike.Core.CompetitionManager.ExitToTitle());
+
+            RefreshAll();
+        }
+
+        private RectTransform _choiceRow;
+
+        // ------------------------------------------------------------------
+        // 刷新
+        // ------------------------------------------------------------------
+
+        private void RefreshAll()
+        {
+            _choices = _map.NextChoices();
+            _choiceIdx = Mathf.Clamp(_choiceIdx, 0, Mathf.Max(0, _choices.Count - 1));
+
+            _statusText.text = StatusLine();
+            BuildChoiceButtons();     // 重建候选按钮（缩写导航由 RebuildNavigation 统一处理）
+            RebuildNavigation();      // 整段重建导航：候选在前，前进 / 退出在后
+            DrawGraph();
+            RefreshHighlights();
+        }
+
+        // 【做什么】整段重建导航列表
+        // 【为什么·M11-5】导航不能像以前那样每刷新一次就 AddItem 一次候选——
+        //   那会在 Nav.Items 里积累指向已销毁按钮的悬空项（历史"移动选项与视觉
+        //   不一致 / 退出按钮 J 失效"的根因）。这里每次干净地 Clear 后按序重建，
+        //   候选在前（0..n-1）、前进（n）、退出（n+1），保证索引始终对齐当前候选。
+        private void RebuildNavigation()
+        {
+            Nav.Clear();
+            for (int i = 0; i < _choiceBtns.Count; i++) AddItem(_choiceBtns[i]);
+            if (_goBtn != null) AddItem(_goBtn);
+            if (_exitBtn != null) AddItem(_exitBtn);
+            RespinChoiceFocusSync();  // 候选的聚焦变化重新驱动 _choiceIdx
+        }
+
+        private string StatusLine()
+        {
+            var cur = _map.Current;
+            if (cur == null) return "";
+
+            var cm = CompetitionManager.Instance;
+            string pos = _kind == Kind.Arcade
+                ? $"第 {cur.row + 1} / {_map.RowCount} 层"
+                : $"第 {cur.row + 1} 波";
+
+            string extra = _kind == Kind.Arcade
+                ? $"总分 {cm?.ArcadeScore ?? 0}    命数 {cm?.ArcadeLives ?? 3}"
+                : $"连胜 {cm?.EndlessStreak ?? 0}";
+
+            return $"{pos}    ·    {cur.label}        {extra}";
+        }
+
+        private void BuildChoiceButtons()
+        {
+            ClearChildren(_choiceRow);
+            _choiceBtns.Clear();
+
+            if (_choices.Count == 0)
+            {
+                CreateText(_choiceRow, "End", "已到达路线终点 —— 按「前进」结算",
+                    24f, Accent, Vector2.zero, new Vector2(900f, 36f), FontStyles.Bold);
+                _detailText.text = "";
+                return;
+            }
+
+            float totalW = _choices.Count * 520f + (_choices.Count - 1) * 50f;
+            float startX = -totalW * 0.5f + 260f;
+
+            for (int i = 0; i < _choices.Count; i++)
+            {
+                var node = _choices[i];
+                int captured = i;
+
+                string label = $"{node.label}    {RewardText(node)}";
+                var b = CreateButton(_choiceRow, label,
+                    new Vector2(startX + i * 570f, 0f), new Vector2(500f, 62f),
+                    () => { _choiceIdx = captured; RefreshAll(); }, 21f);
+
+                _choiceBtns.Add(b);
+            }
+
+            _detailText.text = "当前选择：" + RewardText(_choices[_choiceIdx]);
+        }
+
+        // 【做什么】让候选按钮的聚焦变化驱动 _choiceIdx，与左右键浏览同步
+        private void RespinChoiceFocusSync()
+        {
+            // 【为什么】RebuildNavigation 后候选必然占 Nav 最前 0..n-1 位；
+            //   逐个给候选的 OnFocusChanged 挂上"选中 → 同步 _choiceIdx"。
+            for (int i = 0; i < _choiceBtns.Count && i < Nav.Items.Count; i++)
+            {
+                int captured = i;
+                Nav.Items[i].OnFocusChanged = grad =>
+                {
+                    if (grad == 1)
+                    {
+                        _choiceIdx = captured;
+                        _detailText.text = "当前选择：" +
+                            (_choices.Count > captured ? RewardText(_choices[captured]) : "");
+                    }
+                };
+            }
+        }
+
+        // 【做什么】画自底向上的树状路线
+        // 【坐标】row 0 在底部（y 最小），row max 在顶部
+        private void DrawGraph()
+        {
+            ClearChildren(_graphRoot);
+            _nodeVisuals.Clear();
+
+            int rows = _map.RowCount;
+            if (rows == 0) return;
+
+            // 图区高 620 → 留边距后按层均分
+            float usableH = 560f;
+            float rowH = rows > 1 ? usableH / (rows - 1) : 0f;
+            float bottomY = -usableH * 0.5f;
+
+            for (int r = 0; r < rows; r++)
+            {
+                var nodes = _map.Row(r).ToList();
+                if (nodes.Count == 0) continue;
+
+                float y = bottomY + r * rowH;
+
+                // 层标（左侧）
+                CreateText(_graphRoot, "Lbl" + r,
+                    _kind == Kind.Arcade ? $"第 {r + 1} 层" : $"第 {r + 1} 波",
+                    18f, TextDim, new Vector2(-740f, y), new Vector2(120f, 26f), FontStyles.Normal);
+
+                float spacing = 420f;
+                float startX = -(nodes.Count - 1) * spacing * 0.5f;
+
+                for (int i = 0; i < nodes.Count; i++)
+                {
+                    var node = nodes[i];
+                    bool isCur = node.id == _map.CurrentId;
+                    bool isNext = _choices.Any(n => n.id == node.id);
+                    bool chosen =
+                        isNext && _choices.Count > 0 && _choices[_choiceIdx].id == node.id;
+
+                    Color bg, txt;
+                    if (isCur) { bg = CardFocus; txt = Accent; }
+                    else if (chosen) { bg = Accent; txt = new Color(0.12f, 0.10f, 0.03f); }
+                    else if (isNext) { bg = CardSel; txt = TextMain; }
+                    else if (node.visited) { bg = new Color(0.16f, 0.20f, 0.26f, 0.9f); txt = TextDim; }
+                    else { bg = new Color(0.09f, 0.10f, 0.13f, 0.7f); txt = new Color(0.38f, 0.40f, 0.45f); }
+
+                    var box = CreateBox($"N{r}_{i}", new Vector2(startX + i * spacing, y),
+                        new Vector2(300f, 70f), bg);
+
+                    // 可走节点登记进 _nodeVisuals，供左右切换时同步"当前选择"高亮
+                    var boxImg = box.GetComponent<Image>();
+                    if (boxImg != null && isNext)
+                        _nodeVisuals.Add((node, boxImg));
+
+                    // 当前节点加一个明显的"你在这里"标记
+                    string head = isCur ? "【当前】" : (isNext ? "【可选】" : "");
+                    CreateText(box, "Name", head + node.label, 20f, txt,
+                        new Vector2(0f, 14f), new Vector2(290f, 26f), FontStyles.Bold);
+                    CreateText(box, "Rew", RewardText(node), 16f,
+                        isNext || isCur ? TextDim : new Color(0.34f, 0.36f, 0.40f),
+                        new Vector2(0f, -14f), new Vector2(290f, 22f), FontStyles.Normal);
+
+                    // 向上连线：当前节点 → 下一层候选
+                    if (isNext && rowH > 20f)
+                    {
+                        CreateText(_graphRoot, "Up" + r + "_" + i, "^", 20f, Accent,
+                            new Vector2(startX + i * spacing, y + rowH * 0.5f),
+                            new Vector2(24f, 24f), FontStyles.Bold);
+                    }
+                }
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // 前进
+        // ------------------------------------------------------------------
+
+        private void ConfirmGo()
+        {
+            if (_choices.Count == 0)
+            {
+                // 路线走完 → 收尾
+                CompetitionManager.Instance?.FinishCompetition();
+                ClosePanel();
+                return;
+            }
+
+            var node = _choices[Mathf.Clamp(_choiceIdx, 0, _choices.Count - 1)];
+
+            // 推进地图 + 应用奖励
+            _map.Choose(node.id);
+            ApplyReward(node);
+
+            ClosePanel();
+
+            var cm = CompetitionManager.Instance;
+            if (_kind == Kind.Arcade) cm?.StartArcadeNode(_map, node);
+            else cm?.StartEndlessNode(_map, node);
+        }
+
+        private void ApplyReward(BranchNode node)
+        {
+            var cm = CompetitionManager.Instance;
+            if (cm == null) return;
+
+            switch (node.reward)
+            {
+                case BranchReward.HealDamage: cm.ApplyArcadeHeal(node.rewardValue); break;
+                case BranchReward.ExtraLife: cm.ApplyArcadeExtraLife((int)node.rewardValue); break;
+                case BranchReward.ExtraContinue:
+                    cm.ApplyArcadeExtraContinue((int)node.rewardValue);
+                    cm.ApplyArcadeHeal(15f);
+                    break;
+                case BranchReward.BonusScore:
+                case BranchReward.LowGravity:
+                case BranchReward.Giant:
+                case BranchReward.SpeedUp:
+                    cm.ApplyArcadeBonusScore(Mathf.RoundToInt(node.rewardValue));
+                    break;
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // 高亮
+        // ------------------------------------------------------------------
+
+        protected override void RefreshHighlights()
+        {
+            int n = _choiceBtns.Count;   // 前进 = n, 退出 = n+1
+
+            // 候选按钮（索引 0..n-1，位于导航最前）：
+            //   当前焦点/选中项用黄色（Accent），与 Tab 的灰白区分开
+            for (int i = 0; i < n; i++)
+            {
+                var img = _choiceBtns[i].targetGraphic as Image;
+                if (img == null) continue;
+
+                bool focused = Nav.Index == i;
+                bool chosen = i == _choiceIdx;
+
+                img.color = focused ? Accent : (chosen ? CardFocus : CardColor);
+
+                var lb = _choiceBtns[i].GetComponentInChildren<TMP_Text>(true);
+                if (lb != null) lb.color = focused || chosen ? TextMain : TextDim;
+            }
+
+            // 前进 / 退出（导航最后两格）
+            if (_goBtn != null) StyleActionButton(_goBtn, Nav.Index == n);
+            if (_exitBtn != null) StyleActionButton(_exitBtn, Nav.Index == n + 1);
+
+            RefreshGraphSelection();
+        }
+
+        // 【做什么】同步图上的"当前选中"写法：选中的候选节点亮黄，其余可走节点保持蓝灰
+        // 【为什么】图上与底部候选按钮共用同一视觉语言：黄色 = 当前选择
+        private void RefreshGraphSelection()
+        {
+            int? chosenId = _choices.Count > 0 ? _choices[_choiceIdx].id : (int?)null;
+            foreach (var (node, img) in _nodeVisuals)
+            {
+                if (img == null) continue;
+                img.color =
+                    node.id == chosenId ? Accent : CardSel;
+            }
+        }
+
+        private static void StyleActionButton(Button b, bool focused)
+        {
+            var img = b.targetGraphic as Image;
+            if (img != null) img.color = focused ? Accent : CardColor;
+            var lb = b.GetComponentInChildren<TMP_Text>(true);
+            if (lb != null) lb.color = focused ? TextMain : TextDim;
+        }
+
+        // 【M11-5】左右选择候选节点由"浏览态左右移动焦点"天然完成（NavList），
+        //   子选项在左右键下是"切换选择"，无需在这里手动干预。
+        protected override void OnHorizontal(int dir) { }
+
+        protected override void OnCancel()
+        {
+            SuperSmashLike.Core.CompetitionManager.ExitToTitle();
+        }
+
+        private static string RewardText(BranchNode n)
+            => BranchMap.RewardLabel(n.reward, n.rewardValue);
+    }
+}

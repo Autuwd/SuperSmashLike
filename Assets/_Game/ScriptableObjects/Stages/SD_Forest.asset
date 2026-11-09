@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SD_Forest
   m_EditorClassIdentifier: 
   stageName: "\u8FF7\u96FE\u68EE\u6797"
-  stageThumbnail: {fileID: 21300000, guid: 044cade8d30035d44a6855e32318665e, type: 3}
+  stageThumbnail: {fileID: 21300000, guid: 6de3b21d51d6bed4f9d0ae1b4186282a, type: 3}
   stagePrefab: {fileID: 481425997020118120, guid: 043defd93d30239478702b5ab6348e23, type: 3}
   cameraBoundsMin: {x: -20, y: -12}
   cameraBoundsMax: {x: 20, y: 12}

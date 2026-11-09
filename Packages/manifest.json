@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.ivanmurzak.unity.mcp": "1.1.0",
+    "com.ivanmurzak.unity.mcp": "1.6.0",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.animation.rigging": "1.2.1",
     "com.unity.cinemachine": "2.10.7",
@@ -8,6 +8,7 @@
     "com.unity.feature.development": "1.0.1",
     "com.unity.formats.fbx": "5.1.6",
     "com.unity.inputsystem": "1.14.2",
+    "com.unity.postprocessing": "3.4.0",
     "com.unity.shadergraph": "14.0.12",
     "com.unity.textmeshpro": "3.0.9",
     "com.unity.timeline": "1.7.7",

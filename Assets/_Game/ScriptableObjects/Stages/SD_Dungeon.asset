@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SD_Dungeon
   m_EditorClassIdentifier: 
   stageName: "\u5E7D\u6697\u5730\u7262"
-  stageThumbnail: {fileID: 21300000, guid: aae955acf6b732648b69c1e8263f996a, type: 3}
+  stageThumbnail: {fileID: 21300000, guid: 34ab6fcfb66550749bb618a59ad0b897, type: 3}
   stagePrefab: {fileID: 2091913436146961842, guid: 57489a0fd8dbc9c41a74374dc3c08a0a, type: 3}
   cameraBoundsMin: {x: -18, y: -11}
   cameraBoundsMax: {x: 18, y: 11}

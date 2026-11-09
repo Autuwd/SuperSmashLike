@@ -52,6 +52,24 @@ namespace SuperSmashLike.Core
 
             // ---- 2) 人数：训练固定 1v1；普通战斗人类 ≥1，CPU 补足且总数 ≤4 ----
             GameSettings gs = gm.gameSettings;
+
+            // 【M11】赛事强制阵容优先：锦标赛 / 联赛 / 闯关 / 无尽 / 挑战
+            //   不读 playerCount/aiCount，也不读选人结果 —— 参赛者由赛事推进器逐场指定。
+            if (gm.forcedSlots != null && gm.forcedSlots.Count > 0)
+            {
+                int idx = 0;
+                foreach (var slot in gm.forcedSlots)
+                {
+                    if (slot == null) continue;
+                    SpawnSlotWith(gm, slot.fighterData, idx, slot.isCpu, slot.cpuDifficulty);
+                    idx++;
+                }
+
+                RebindTrainingControllers(gm);
+                Debug.Log($"[FighterSpawn] 赛事阵容重建完成：清理旧实例 {oldCount} 个 → {idx} 名（强制阵容）");
+                return;
+            }
+
             int human = Mathf.Clamp(gm.playerCount, 1, 4);
             int ai = Mathf.Clamp(gm.aiCount, 0, 4 - human);
 
@@ -77,6 +95,14 @@ namespace SuperSmashLike.Core
         private static void SpawnSlot(GameManager gm, GameSettings gs, int playerID, bool isCpu)
         {
             FighterData fd = ResolveFighterData(gs, playerID);
+            SpawnSlotWith(gm, fd, playerID, isCpu, -1);
+        }
+
+        // 【做什么】按显式角色数据生成槽位（赛事强制阵容用）
+        // 【参数】difficultyOverride >= 0 时强制该槽位的 CPU 难度
+        private static void SpawnSlotWith(GameManager gm, FighterData fd, int playerID, bool isCpu,
+                                          int difficultyOverride = -1)
+        {
             if (fd == null) return;
 
             if (fd.fighterPrefab == null)
@@ -123,6 +149,10 @@ namespace SuperSmashLike.Core
                 cpu.enabled = true;
                 cpu.SetAiFrozen(false);
                 cpu.SetAttackEnabled(true);
+
+                // 【M11】赛事关卡可以给单个 CPU 槽位指定难度，覆盖全局 cpuDifficulty
+                if (difficultyOverride >= 0)
+                    cpu.OverrideDifficulty(difficultyOverride);
             }
             else
             {

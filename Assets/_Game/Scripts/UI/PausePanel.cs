@@ -120,10 +120,9 @@ namespace SuperSmashLike.UI
                 _navSelectionActive = true;
             }
 
-            // 确认 / 返回：键盘 J/小键盘1=确认、K/小键盘2=返回；手柄 A=确认、B=返回。
-            // 这样暂停菜单可以纯键盘/手柄操作，不必依赖鼠标点击。
-            if (Input.GetKeyDown(KeyCode.J) || Input.GetKeyDown(KeyCode.Keypad1) ||
-                (gp != null && gp.buttonSouth.wasPressedThisFrame))
+            // 确认 / 返回：键盘 J/小键盘1=确认、K/小键盘2=返回。
+            // 手柄 A 与回车/空格交给 EventSystem；若这里再判 A，会和 EventSystem 同帧重复触发。
+            if (MenuInput.KeyboardSubmitPressed())
             {
                 ConfirmNav();
                 return;

@@ -1482,6 +1482,15 @@ namespace SuperSmashLike.Core
             attackEnabled = enabled;
         }
 
+        // 【做什么】M11 赛事：给单个 CPU 槽位强制指定难度（覆盖全局 GameSettings.cpuDifficulty）
+        // 【为什么】闯关 / 无尽 / 锦标赛的每个对手难度不同，不能只靠全局设置
+        public void OverrideDifficulty(int difficulty)
+        {
+            difficultyFromSettings = false;
+            this.difficulty = (Difficulty)Mathf.Clamp(difficulty, 0, 3);
+            decisionTimer = 0f;   // 立即按新档位重新决策
+        }
+
         public void ForceIdle()
         {
             var fc = GetComponent<FighterController>();
