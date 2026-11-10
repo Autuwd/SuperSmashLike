@@ -1,0 +1,2129 @@
+fileFormatVersion: 2
+guid: abd0b6bfa9d3b3d4fb18b85375625212
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: lightning_lightning-strike_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2112
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5376d4e2be258c94abf89fdaa0a4bcc9
+      internalID: 1219587202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_001
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 2112
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d130844f8c6d2214088eb3ec3299d474
+      internalID: -1234252550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_002
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 2112
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43ada05a3d3b2e94ebf42aba0c890ae2
+      internalID: 1773124849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_003
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 2112
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d33203e4acfe2bf41a7e2bd38a6bc99b
+      internalID: 1008580022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_004
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 2112
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f52d712ff512d424b9b9baa77763f411
+      internalID: -1669325396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_005
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 2112
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90ca2e01840d6f341af67cd3a2fd4d39
+      internalID: 576291186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_006
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 2112
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fbcce62b3f676c4fa8c8425b449047b
+      internalID: 959998497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_007
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 2112
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99a89b33eff57ac4bbc90b7e3f1ed3bc
+      internalID: -294849657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_008
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 2112
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77c08f23cc5235d4a90905907a7a65b8
+      internalID: -1101930326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_009
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 2112
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44986a52088dc564c8437c58728a7395
+      internalID: 1397005295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_010
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 2112
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9760f826bc76f7b43b2cb71dc9bfcc02
+      internalID: 2113087741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_011
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1848
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9addf791d10857438b93ee2e08c3c65
+      internalID: -1611949889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_012
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 1848
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6d3b89294ab82c4aaac1d6d51e9f263
+      internalID: -518820652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_013
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1848
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cd27e586176685429d5509f162c6dca
+      internalID: 538005187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_014
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 1848
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e945254e6fb56404388f41494c5be6b7
+      internalID: 1731921491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_015
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1848
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04d6da40c6de6a14e8a11a281d7eca30
+      internalID: 1964147931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_016
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1848
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb2539792b407404fb544724820d3778
+      internalID: 172444450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_017
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1848
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b330acd96b652eb4c881462d64350cfe
+      internalID: -463893469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_018
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 1848
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2953e6e49dee6ff41988f06c4d8bb03f
+      internalID: 1011879834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_019
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 1848
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b0df81f993d8724b904bae8c50822c2
+      internalID: 1366354050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_020
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 1848
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b036b21c179516d48896d3ea9c649f5a
+      internalID: -680505121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_021
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 1848
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 389cff634a7f65a4f94b0ee94a0bf2f7
+      internalID: 1552295932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_022
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1584
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 725360ab91e8d1d479bf0f4bca6613ce
+      internalID: 153300133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_023
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 1584
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49e9b1afdaf18ac4ca76c248e623cec4
+      internalID: 838761995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_024
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1584
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ffef4bcfaa7e7448bd3c5e21fd55a94
+      internalID: 101376269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_025
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 1584
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 618218ef4c68ec14e95230cf2aadc62e
+      internalID: 1297437374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_026
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1584
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7faa22e94446a6f4996bfe8a01436339
+      internalID: -1806228158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_027
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1584
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d917efc694fd9d4fa43b129a2a8c79b
+      internalID: -747577359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_028
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1584
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c290f0eb7de952b4ead79654b46be811
+      internalID: 1119406854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_029
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 1584
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4d5c57fa34b8014486ef5a49d6277c9
+      internalID: -921202764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_030
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 1584
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c0be004fd9cb4449bf620c7a45ccd55
+      internalID: 2053224512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_031
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 1584
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 312c441ca3c35474b9644cbbb01af8a8
+      internalID: 1144444481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_032
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 1584
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 085f6a9c75764ce4f94979e9224040a0
+      internalID: -416502970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_033
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1320
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 246b421f7014491428c802805d302a8b
+      internalID: 1135786282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_034
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 1320
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02a271243f2659a4997d25f7bfae4be4
+      internalID: -327547987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_035
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1320
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d486d8e71084c054991b90e3c1197549
+      internalID: 1714793473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_036
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 1320
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afce74f69c0df9c43b5f233bc3014244
+      internalID: -316946784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_037
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1320
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4e56b050d6543443ac059712bdab93e
+      internalID: 2020016347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_038
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1320
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b763f6ab5542c64eb143d5361f4f152
+      internalID: 1644596410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_039
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1320
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21c18b8ff12f8b1438f6b1dabb0dec30
+      internalID: 1391396721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_040
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 1320
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4aba56114a1e6d4a85e36d006583bbe
+      internalID: -749336393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_041
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 1320
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60e6684176d9fe944a734836bb6b72db
+      internalID: -1251256506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_042
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 1320
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31512d9440f1d9745a80a4c438f5cd79
+      internalID: 79539657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_043
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 1320
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 773405aa0b306c74fbddd87c7e3f2bdc
+      internalID: 1563559975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_044
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1056
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f2b5fa251071e844a2b29c4abad2878
+      internalID: -1109430820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_045
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 1056
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2bf039b5fc411c44a204961c334d43e
+      internalID: 658912063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_046
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1056
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d35b8ad314210c4392c1db4cd4c91bf
+      internalID: 1381259765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_047
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 1056
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eaa11c26884ec164dbcb1bde6e7843a5
+      internalID: -985563815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_048
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1056
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b1e292677fd52f45b79fb3acc8914bb
+      internalID: -50056116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_049
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1056
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 873dc50175914314fae8b01d4384b2fe
+      internalID: -108009464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_050
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1056
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da718e22d83d1d74c8df72b964fb7b60
+      internalID: 1034346334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_051
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 1056
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87273380ca5cc5b4bbaa802f81524815
+      internalID: 367184267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_052
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 1056
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02a9905c4d559954dbaf978c928e4073
+      internalID: -1352789716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_053
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 1056
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1209cd8ad126f1f42b04e69d7c945275
+      internalID: -1126564323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_054
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 1056
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a4a9474a0615774b9e9b2b4f53063f8
+      internalID: -1772989893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_055
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 792
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d8a1c7805378fe469fae5bef74891e4
+      internalID: -1423477511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_056
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 792
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 196444a6b4dd3534bbb6d27099a2e2d5
+      internalID: -1687808008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_057
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 792
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad0136e1ac5515b478c6727f0091434f
+      internalID: 935030003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_058
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 792
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cd2044832750144e83aa5d118c08e6f
+      internalID: -1552504525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_059
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 792
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72eb4d55f8015644e8f0dfa20e482bd2
+      internalID: -621232894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_060
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 792
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af69d51f9400858478cc9f02ae24926f
+      internalID: -1167081038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_061
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 792
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f2deb334bf3d834591c641621084c0e
+      internalID: 1518702010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_062
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 792
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a0307ed2e5fa864f890c8b12f447ba2
+      internalID: 674026245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_063
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 792
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 076d33902ed52f3488999a0c0b748c71
+      internalID: -528963446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_064
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 792
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 530536842535cb845a84fa1e49cf5032
+      internalID: -1309833682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_065
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 792
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cd3cfd8c258eb54bb5036752a23e19c
+      internalID: -1356678365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_066
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 528
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c59424155fd6354f95db1098ffe5df2
+      internalID: -142883720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_067
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 528
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4e8177710b788b4ea54f2cc5013b195
+      internalID: -1999101468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_068
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 528
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe8d61f5638325b4190e0ea2c35a9f4f
+      internalID: 537601724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_069
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 528
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13aa10b083521514ea447c04d97f9fb1
+      internalID: -992364930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_070
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 528
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0175c2360ab6e84ba71222c45313419
+      internalID: -1951040953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_071
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 528
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a70ba90bb50602a4d8eec93e81bed2d5
+      internalID: 2100281952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_072
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 528
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e27284273847e44f950b6c12865e471
+      internalID: -433855642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_073
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 528
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a028a0a6f4698ed46bfa66ccf0135a79
+      internalID: 1353963356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_074
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 528
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15a0cc73b0582c34c9f6cf4b84ae5cde
+      internalID: -765616558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_075
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 528
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c63dda945c89ed7469d0a11983a5e5ce
+      internalID: 130090351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_076
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 528
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: addd9f6cbf2c8534192ebb3c3e82dc9e
+      internalID: 1182389015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_077
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 264
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcc698bf81b819a4188786c0304184e6
+      internalID: 2066048225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_078
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 264
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c917c072ee82b154ea26e3bbfca3cc50
+      internalID: 1247679723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_079
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 264
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 601aa631340299c44a2f12639109a43b
+      internalID: -601781584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_080
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 264
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0afe8191fa8c0f409bb7998312195fb
+      internalID: -2050509688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_081
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 264
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e66086eda3be2054f9fc1a2eb2792b0c
+      internalID: -319833236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_082
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 264
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36ad5f91b39b4e045aeee69a7a764286
+      internalID: -1267064526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_083
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 264
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a778db8ef05cbf44c9e7a5a532101846
+      internalID: 1476058594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_084
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 264
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed26b841e5fa6a34c9e08b6df240bbf7
+      internalID: 138914427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_085
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 264
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f92acc4cd58de9f4693de28f3f34bc8a
+      internalID: 763649171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_086
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 264
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3470b170b1a6b0a4ba7f7743364825e6
+      internalID: 646562008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_087
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 264
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dfe6b2a68d3f4641a3666b11d937592
+      internalID: 73070495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_088
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dc8614550ac3bd46bc91778733345cc
+      internalID: -595342072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_089
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9182afa05968674db1f1f55960b5389
+      internalID: -1294593682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightning_lightning-strike_090
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 240
+        height: 264
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acb3545bfae3e1945ba1bf3a1a7d2916
+      internalID: 1538330541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5aa180ded24d91a4d85806ac5c32a720
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      lightning_lightning-strike_000: 1219587202
+      lightning_lightning-strike_001: -1234252550
+      lightning_lightning-strike_002: 1773124849
+      lightning_lightning-strike_003: 1008580022
+      lightning_lightning-strike_004: -1669325396
+      lightning_lightning-strike_005: 576291186
+      lightning_lightning-strike_006: 959998497
+      lightning_lightning-strike_007: -294849657
+      lightning_lightning-strike_008: -1101930326
+      lightning_lightning-strike_009: 1397005295
+      lightning_lightning-strike_010: 2113087741
+      lightning_lightning-strike_011: -1611949889
+      lightning_lightning-strike_012: -518820652
+      lightning_lightning-strike_013: 538005187
+      lightning_lightning-strike_014: 1731921491
+      lightning_lightning-strike_015: 1964147931
+      lightning_lightning-strike_016: 172444450
+      lightning_lightning-strike_017: -463893469
+      lightning_lightning-strike_018: 1011879834
+      lightning_lightning-strike_019: 1366354050
+      lightning_lightning-strike_020: -680505121
+      lightning_lightning-strike_021: 1552295932
+      lightning_lightning-strike_022: 153300133
+      lightning_lightning-strike_023: 838761995
+      lightning_lightning-strike_024: 101376269
+      lightning_lightning-strike_025: 1297437374
+      lightning_lightning-strike_026: -1806228158
+      lightning_lightning-strike_027: -747577359
+      lightning_lightning-strike_028: 1119406854
+      lightning_lightning-strike_029: -921202764
+      lightning_lightning-strike_030: 2053224512
+      lightning_lightning-strike_031: 1144444481
+      lightning_lightning-strike_032: -416502970
+      lightning_lightning-strike_033: 1135786282
+      lightning_lightning-strike_034: -327547987
+      lightning_lightning-strike_035: 1714793473
+      lightning_lightning-strike_036: -316946784
+      lightning_lightning-strike_037: 2020016347
+      lightning_lightning-strike_038: 1644596410
+      lightning_lightning-strike_039: 1391396721
+      lightning_lightning-strike_040: -749336393
+      lightning_lightning-strike_041: -1251256506
+      lightning_lightning-strike_042: 79539657
+      lightning_lightning-strike_043: 1563559975
+      lightning_lightning-strike_044: -1109430820
+      lightning_lightning-strike_045: 658912063
+      lightning_lightning-strike_046: 1381259765
+      lightning_lightning-strike_047: -985563815
+      lightning_lightning-strike_048: -50056116
+      lightning_lightning-strike_049: -108009464
+      lightning_lightning-strike_050: 1034346334
+      lightning_lightning-strike_051: 367184267
+      lightning_lightning-strike_052: -1352789716
+      lightning_lightning-strike_053: -1126564323
+      lightning_lightning-strike_054: -1772989893
+      lightning_lightning-strike_055: -1423477511
+      lightning_lightning-strike_056: -1687808008
+      lightning_lightning-strike_057: 935030003
+      lightning_lightning-strike_058: -1552504525
+      lightning_lightning-strike_059: -621232894
+      lightning_lightning-strike_060: -1167081038
+      lightning_lightning-strike_061: 1518702010
+      lightning_lightning-strike_062: 674026245
+      lightning_lightning-strike_063: -528963446
+      lightning_lightning-strike_064: -1309833682
+      lightning_lightning-strike_065: -1356678365
+      lightning_lightning-strike_066: -142883720
+      lightning_lightning-strike_067: -1999101468
+      lightning_lightning-strike_068: 537601724
+      lightning_lightning-strike_069: -992364930
+      lightning_lightning-strike_070: -1951040953
+      lightning_lightning-strike_071: 2100281952
+      lightning_lightning-strike_072: -433855642
+      lightning_lightning-strike_073: 1353963356
+      lightning_lightning-strike_074: -765616558
+      lightning_lightning-strike_075: 130090351
+      lightning_lightning-strike_076: 1182389015
+      lightning_lightning-strike_077: 2066048225
+      lightning_lightning-strike_078: 1247679723
+      lightning_lightning-strike_079: -601781584
+      lightning_lightning-strike_080: -2050509688
+      lightning_lightning-strike_081: -319833236
+      lightning_lightning-strike_082: -1267064526
+      lightning_lightning-strike_083: 1476058594
+      lightning_lightning-strike_084: 138914427
+      lightning_lightning-strike_085: 763649171
+      lightning_lightning-strike_086: 646562008
+      lightning_lightning-strike_087: 73070495
+      lightning_lightning-strike_088: -595342072
+      lightning_lightning-strike_089: -1294593682
+      lightning_lightning-strike_090: 1538330541
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

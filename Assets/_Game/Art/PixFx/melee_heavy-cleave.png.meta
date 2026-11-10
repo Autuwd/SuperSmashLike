@@ -1,0 +1,1403 @@
+fileFormatVersion: 2
+guid: f3a838690c6f8d54fbf825f71d75daef
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: melee_heavy-cleave_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1044
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 141e40970563ea54d91a40885c543ae6
+      internalID: 1419829585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_001
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 1044
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9c5e9815331d464a8338509d2c88e3d
+      internalID: 1838241360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_002
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 1044
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb5c09eca6f773c4ebc55a2f3f51b0ad
+      internalID: 398643212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_003
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 1044
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a15916bad0b8aa408ec842b76f479f8
+      internalID: 201244357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_004
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 1044
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62038182cd13adc408c4d7096d0c6eb3
+      internalID: 1946857300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_005
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 1044
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 864dbc4c6b1a49d4aa5bcb6209ec636f
+      internalID: 1908757324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_006
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 928
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 873bf21c5dc96af479109ca833011f5f
+      internalID: 1907174997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_007
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 928
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e70561ad67f9a804b9772f80b7af1c64
+      internalID: 1264017716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_008
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 928
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45fe79f2679fcf243b74b863873cf607
+      internalID: 658226461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_009
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 928
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1e94a3e06014c54eaeb57da5b5fa294
+      internalID: -872960193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_010
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 928
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f46e10aa8de791d4e91845ecbac1adfe
+      internalID: -736151898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_011
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 928
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 516d8ca4e20d3cc4681098ff32155599
+      internalID: 890657426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 812
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4995672a8a54ca47880bfa68747fdbd
+      internalID: 1755122998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_013
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 812
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea3071ad437bd9242981713f107e5331
+      internalID: -2062317623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_014
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 812
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5866f2be564f0c34dbd361aaf00bbf9c
+      internalID: -16421670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_015
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 812
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7793c99342789534cbca5255d8df7d7e
+      internalID: -2096545954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_016
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 812
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d7fff1b0ac0f5b48bf47828d1973e2b
+      internalID: -364393322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_017
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 812
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be1bc2eef9920be42a0b0c524deb33f6
+      internalID: 94382270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_018
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 696
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c4288641b7dadf41a790370abec4f1a
+      internalID: -796876621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_019
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 696
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f6a520bbb2a2b14d9b82529a37073f9
+      internalID: 1910403941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_020
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 696
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5787521f9b301d4eb415b10dd55f93d
+      internalID: 859365627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_021
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 696
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d5f452bda008574eb529d7f322e1df3
+      internalID: -2107261229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_022
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 696
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c0d06d158bdd1f4991356acc7230c72
+      internalID: -972260824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_023
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 696
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 020689374d87e464e853c7f3e55fa4c7
+      internalID: 94980156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 580
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abe31b3f67c52884b9c3eb1d826de846
+      internalID: -495913653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_025
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 580
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6225247cb8ed6ae48ae69c02c4151076
+      internalID: 1263320249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_026
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 580
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 227ee3d919695fb40845651346f47c48
+      internalID: 1514868871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_027
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 580
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56a694cca8f91864ab24a54f9dfed39d
+      internalID: -1500625336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_028
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 580
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 138c0383876ed7840834c2d5dd7b363b
+      internalID: 1039573136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_029
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 580
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69aeaada500cae846ad2fee6582e3186
+      internalID: -1258604640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_030
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 464
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2149eb068fafdb443ae45b7997e67b27
+      internalID: 1118688588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_031
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 464
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31652262715263742b4a3a4099113f38
+      internalID: -1532136269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_032
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 464
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8d965e9da742f147a3dd1d121edf79b
+      internalID: -458811669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_033
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 464
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e521ac38173a4cf4cb434acc897a7632
+      internalID: -1066626029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_034
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 464
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c174ea1486f1af84cb1502026cf8a766
+      internalID: 1495722798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_035
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 464
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 879929eb78d5f4e418f7f4ca29fdbb49
+      internalID: 1552040312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_036
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 348
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9d7dd426b45111499936c022c799abd
+      internalID: -2146612066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_037
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 348
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd87e647a6d8bcf459063dc3b9925d48
+      internalID: 572902468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_038
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 348
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b5e2b31f7ebc5e439cde708beac371d
+      internalID: 1697307793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_039
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 348
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9caa39362624efe499a60fb4f1a6906b
+      internalID: 1399058261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_040
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 348
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 658f4d23204fe2c42ac7103e973a2f0a
+      internalID: -1240921137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_041
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 348
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 623c7886957f5a7489f6e9226dda33c4
+      internalID: -1375915167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_042
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 232
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad366285e9a7c524b9538ccb397aafb4
+      internalID: -886684216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_043
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 232
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7340a85081765104bb38357128378f6b
+      internalID: 947769374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_044
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 232
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7a1edfb45eb0ba4eabf276c5a7f1c1b
+      internalID: -850539205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_045
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 232
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9596503a2fe0bc347a94008eaceeb819
+      internalID: 1416967542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_046
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 232
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02822d3c77edd934fb6c24575f256802
+      internalID: 197815345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_047
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 232
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f3d092cd6a9bf84eb6f01eec1f9b871
+      internalID: 1336741703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_048
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 116
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2da37c1778ee8c246872501148012082
+      internalID: -1597697273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_049
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 116
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: add72457069df8643993694c8b01b983
+      internalID: -1172119107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_050
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 116
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d62b7b9f8a3abe41a537c859b629fd6
+      internalID: 2137927289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_051
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 116
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a6582d2cc83aeb48bee1a8f37315750
+      internalID: -512797975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_052
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 116
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0d4b0b8e963904478fb8271ece58bb6
+      internalID: -712346441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_053
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 116
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1df95bb5873ea6948b0a339778d7bc08
+      internalID: 492370754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_054
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6522354b334d9c146bb20a7c72fa4188
+      internalID: 519213076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_055
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d85ea396eabd7d468103286203e8809
+      internalID: -1486184252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_056
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b41ed955f65dbb949a0d5825f2a9d772
+      internalID: -1546464038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: melee_heavy-cleave_057
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 208
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 417dc7aee23138f4f85cbaae9cc75852
+      internalID: -848720000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 860b6c549db35504c868f8212477191a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      melee_heavy-cleave_000: 1419829585
+      melee_heavy-cleave_001: 1838241360
+      melee_heavy-cleave_002: 398643212
+      melee_heavy-cleave_003: 201244357
+      melee_heavy-cleave_004: 1946857300
+      melee_heavy-cleave_005: 1908757324
+      melee_heavy-cleave_006: 1907174997
+      melee_heavy-cleave_007: 1264017716
+      melee_heavy-cleave_008: 658226461
+      melee_heavy-cleave_009: -872960193
+      melee_heavy-cleave_010: -736151898
+      melee_heavy-cleave_011: 890657426
+      melee_heavy-cleave_012: 1755122998
+      melee_heavy-cleave_013: -2062317623
+      melee_heavy-cleave_014: -16421670
+      melee_heavy-cleave_015: -2096545954
+      melee_heavy-cleave_016: -364393322
+      melee_heavy-cleave_017: 94382270
+      melee_heavy-cleave_018: -796876621
+      melee_heavy-cleave_019: 1910403941
+      melee_heavy-cleave_020: 859365627
+      melee_heavy-cleave_021: -2107261229
+      melee_heavy-cleave_022: -972260824
+      melee_heavy-cleave_023: 94980156
+      melee_heavy-cleave_024: -495913653
+      melee_heavy-cleave_025: 1263320249
+      melee_heavy-cleave_026: 1514868871
+      melee_heavy-cleave_027: -1500625336
+      melee_heavy-cleave_028: 1039573136
+      melee_heavy-cleave_029: -1258604640
+      melee_heavy-cleave_030: 1118688588
+      melee_heavy-cleave_031: -1532136269
+      melee_heavy-cleave_032: -458811669
+      melee_heavy-cleave_033: -1066626029
+      melee_heavy-cleave_034: 1495722798
+      melee_heavy-cleave_035: 1552040312
+      melee_heavy-cleave_036: -2146612066
+      melee_heavy-cleave_037: 572902468
+      melee_heavy-cleave_038: 1697307793
+      melee_heavy-cleave_039: 1399058261
+      melee_heavy-cleave_040: -1240921137
+      melee_heavy-cleave_041: -1375915167
+      melee_heavy-cleave_042: -886684216
+      melee_heavy-cleave_043: 947769374
+      melee_heavy-cleave_044: -850539205
+      melee_heavy-cleave_045: 1416967542
+      melee_heavy-cleave_046: 197815345
+      melee_heavy-cleave_047: 1336741703
+      melee_heavy-cleave_048: -1597697273
+      melee_heavy-cleave_049: -1172119107
+      melee_heavy-cleave_050: 2137927289
+      melee_heavy-cleave_051: -512797975
+      melee_heavy-cleave_052: -712346441
+      melee_heavy-cleave_053: 492370754
+      melee_heavy-cleave_054: 519213076
+      melee_heavy-cleave_055: -1486184252
+      melee_heavy-cleave_056: -1546464038
+      melee_heavy-cleave_057: -848720000
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

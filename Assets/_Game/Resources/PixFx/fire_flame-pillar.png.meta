@@ -1,0 +1,3449 @@
+fileFormatVersion: 2
+guid: 35024396b045f4a4896e848f599ee889
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fire_flame-pillar_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2560
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1861eff5be8009245b88484678398600
+      internalID: -1557798824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_001
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 2560
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da44d8d60e26ffb419c26bc81d857816
+      internalID: 1460916325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_002
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 2560
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed8ca144ec9d7964cacd3744d45ab607
+      internalID: -336339655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_003
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 2560
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f60b6cf526376ab4f91e177ac1da2e07
+      internalID: -1357348810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_004
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 2560
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1a48397a9831c0499477b89ac54fea1
+      internalID: -1794104778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_005
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 2560
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d006ef78bcd00ac4093d6a611598c00b
+      internalID: 93909939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_006
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 2560
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c936e38d1a2c9a04ea0b343ff9ddf5ba
+      internalID: -1986599932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_007
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 2560
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d38533f5fc9f9f544baa28f264b813d0
+      internalID: -164704348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_008
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 2560
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7120e84d116ef0a4582d5c8ed2a8e7b4
+      internalID: 1785397798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_009
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 2560
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39617bcf4dd13eb49a6ab57214745931
+      internalID: 836756055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_010
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 2560
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df269dae57a744344a5c84770648b7e7
+      internalID: 868365528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_011
+      rect:
+        serializedVersion: 2
+        x: 2024
+        y: 2560
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f7a5634ba8b63f49bc06367db8f133b
+      internalID: 1245662581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_012
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 2560
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 952d34e2d29e74a4f97174eb8c8c39eb
+      internalID: 710705891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_013
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 2560
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 919f2d10d93fae644860da75b74860f0
+      internalID: -1993166665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_014
+      rect:
+        serializedVersion: 2
+        x: 2576
+        y: 2560
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 093294e07d1095a4994854f49688b731
+      internalID: 1419631795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_015
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2304
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89525b344971aa14a86cd195ba3bc1d9
+      internalID: 67586197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_016
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 2304
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12792d7cbef50ee408aae65bdedee823
+      internalID: -1476144165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_017
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 2304
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f664d35d308137440b1fb55b0090f197
+      internalID: 1058104272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_018
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 2304
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a2a39fbbb202ae4cbf4feefd907516e
+      internalID: -1980190834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_019
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 2304
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c89fb5bb541a14a44bf06a2a0b9038a4
+      internalID: -2087406131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_020
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 2304
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c760dea4f662d1b4f9abf355d215032a
+      internalID: 908940245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_021
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 2304
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96bbc887cdf13754ba402607da152864
+      internalID: -1054405269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_022
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 2304
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dd6a872c3cbfec409a45ae5cc6d768b
+      internalID: 749151652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_023
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 2304
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5870b55493902804c8e4e8e6fdccde9f
+      internalID: 1584506203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_024
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 2304
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5226d22f7f5c08b4e98a9d072c02e31e
+      internalID: 1601656514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_025
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 2304
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ba7de382cc74724480a75f0450aeb70
+      internalID: -1308070404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_026
+      rect:
+        serializedVersion: 2
+        x: 2024
+        y: 2304
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f66ff9bc2ebe194692e9f9cc5715154
+      internalID: -274064427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_027
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 2304
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f75d41ec62901d44f9dd97a20a57a412
+      internalID: 79453142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_028
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 2304
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bafc99a2e5d772d4cb0ddb891a9185bd
+      internalID: 494914988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_029
+      rect:
+        serializedVersion: 2
+        x: 2576
+        y: 2304
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d11e20c9592ad5e449dbd5e4a62b2791
+      internalID: -1920797534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_030
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2048
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6dca061d52e596a469b9b1dd4aacf6f9
+      internalID: -739661391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_031
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 2048
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7322279b6e582e0458e41153e77e1047
+      internalID: 246455074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_032
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 2048
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a740dbbeaee25024c8c18db33a7065c3
+      internalID: -41530553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_033
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 2048
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d82f71e7e66a19e43ad534710789ef9b
+      internalID: 1022481832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_034
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 2048
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56a905a9dc7fc19459f07acd491436c4
+      internalID: -243584575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_035
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 2048
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e02b6682a2d6fff4c8116166994c028f
+      internalID: 487912057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_036
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 2048
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2e1eaad8b9ab0f4e9f30a4a649a73ce
+      internalID: 539225518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_037
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 2048
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d31dbc6f57a3ec84cb7e89651dcc67f4
+      internalID: -1832595311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_038
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 2048
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45a18f107fc8bc740b59958d063d2abf
+      internalID: -1043290341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_039
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 2048
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 609148b2c90dbcd4aa6a316356af933c
+      internalID: -838470811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_040
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 2048
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e7eebde9a9f9a240a4c42e8adb17240
+      internalID: 1713815410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_041
+      rect:
+        serializedVersion: 2
+        x: 2024
+        y: 2048
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 298bde5679ef8c64e8c14e7843b9391b
+      internalID: -1793739169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_042
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 2048
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 774ecb2570a665c439fc00a9b03e6b87
+      internalID: 1437771464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_043
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 2048
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8975796ad5b608d47bc7ee7d2d5527ca
+      internalID: 1437908300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_044
+      rect:
+        serializedVersion: 2
+        x: 2576
+        y: 2048
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 852492ec6b6914148aaecf7e2554e01b
+      internalID: -2734060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_045
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1792
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 910b7d98c6c76aa4985b36cb217b9a44
+      internalID: 1303518718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_046
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 1792
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34d461527e5b09d45a7df1425674bedb
+      internalID: 1157282436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_047
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 1792
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffa93a6681ce88846a9e0b2c2e159bf5
+      internalID: 947917271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_048
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 1792
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7159fba930b8d064b878c875ec934ab6
+      internalID: -2144547479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_049
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 1792
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5716e780f6d57454d8e97e9fd4f574bd
+      internalID: -486597822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_050
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 1792
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61a74271bb1afa54db56295191f0d7ea
+      internalID: -215314251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_051
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 1792
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38c20dfac7c2fcd4380f9bcc22f8b017
+      internalID: 544391886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_052
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 1792
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67cb33729fa419d49bad68259670b03f
+      internalID: 1762007187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_053
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 1792
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02474e96145e86343ac35dc7525cfebb
+      internalID: -1572950573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_054
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 1792
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 858aa5a92d5461b46a213b701413f667
+      internalID: -1919125131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_055
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 1792
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fcd3e47b56569f45b897d1c67b10de2
+      internalID: -346376895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_056
+      rect:
+        serializedVersion: 2
+        x: 2024
+        y: 1792
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9008a9769e90b5940a0870a3b388828b
+      internalID: 1427113831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_057
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 1792
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58761284122975b4aa46427c665ce96d
+      internalID: -1568483164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_058
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 1792
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76a5356e0366aca4fa7de37c20a9740f
+      internalID: -960669534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_059
+      rect:
+        serializedVersion: 2
+        x: 2576
+        y: 1792
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43dbab0e753cfea45b04b9c38e94309f
+      internalID: -1476567022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_060
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8e8b79f495d14047aa228e0edfc9c2c
+      internalID: -811615045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_061
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 1536
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbf1daf0dccdb1a4bbe1d096375dcb49
+      internalID: -630491318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_062
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 1536
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10c2c65f234b05445b8a54d8e7349d97
+      internalID: -605404240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_063
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 1536
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db1df44ee10478d438353cf62fee9b41
+      internalID: 2114190730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_064
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 1536
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de6427abc7d6a4643bad9aa0a7adab0f
+      internalID: 491788576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_065
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 1536
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7dbf4f2af4a19de4696d9ee783a70c95
+      internalID: 199456610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_066
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 1536
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c403014ecfbe97b499d979839861339a
+      internalID: -1375757076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_067
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 1536
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76c4bb68714bf8b4abf0984aabc38753
+      internalID: 161751028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_068
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 1536
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d51792a31131a34d94e3a6357061c61
+      internalID: 2022223111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_069
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 1536
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba5bfb1ab5b96f8488d9398c6cc084cc
+      internalID: -1496806214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_070
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 1536
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93597bd3501cafd4d9f45feba9708985
+      internalID: -1637777597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_071
+      rect:
+        serializedVersion: 2
+        x: 2024
+        y: 1536
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08e8c24e9bed3cd41908242b0728d562
+      internalID: -1394842092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_072
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 1536
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb9871a3ded9d984bb6fe83bdae94441
+      internalID: 184116851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_073
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 1536
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36a2c89cc4efc8445aad090f79a1109d
+      internalID: -14447627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_074
+      rect:
+        serializedVersion: 2
+        x: 2576
+        y: 1536
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d068d618ad5266f4dbc3b5bf5aff0f82
+      internalID: -1269532473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_075
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d0ebc31b51ec0549845a6f5ba8f0641
+      internalID: -415177735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_076
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 1280
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f84f1f55cff8b92468d1b92131363c46
+      internalID: 980547362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_077
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 1280
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13b0764bf7d73374ab10b6e3a77b343f
+      internalID: 306808282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_078
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 1280
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b96b116a6bf7a6468e7dc3d44488eef
+      internalID: -1766472469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_079
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 1280
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15c1939cc438b3b449655d61cbaac0a9
+      internalID: -1978749239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_080
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 1280
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 928837c7f2812b14792fabe2c4f2cbcc
+      internalID: 1223212909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_081
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 1280
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20539b766934ee442bd7c10f371118e6
+      internalID: 1096860581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_082
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 1280
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcf6d7ab078eafc4fbb59ff7e0194bc4
+      internalID: -1623250756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_083
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 1280
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ee9ad4c549846b439673e9e99622090
+      internalID: 1570186451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_084
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 1280
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2784af9055a67042b825e0d5b72c315
+      internalID: -361990995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_085
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 1280
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fcb41991ac12c54b8ca16305ecbb3e0
+      internalID: -883536281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_086
+      rect:
+        serializedVersion: 2
+        x: 2024
+        y: 1280
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f50cdc1ce738244f840823da9d8e9da
+      internalID: 1567188573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_087
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 1280
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b4c8dfd43815e24f9c25c8694c1bdc0
+      internalID: 1835328817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_088
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 1280
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95bc4fdf372c6ef4dbeb5038084f840d
+      internalID: 1296589415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_089
+      rect:
+        serializedVersion: 2
+        x: 2576
+        y: 1280
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3708e9715dfca474ba31cbc603639580
+      internalID: -40010035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_090
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34597f14f43dfd94bb120713266b0bfe
+      internalID: 1431539573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_091
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 1024
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8251660162b4f2e4bb758f67aa5a2e31
+      internalID: -356807133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_092
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 1024
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9c46aa01c1e9e04686408e956af5ce9
+      internalID: 164983587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_093
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 1024
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 749367fca743941439dab3a1470af08e
+      internalID: 554988946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_094
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 1024
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 481d705e302b08e48803b9f356623578
+      internalID: 1792200578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_095
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 1024
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7dd3f237232cc143b249b3713344543
+      internalID: -1160849478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_096
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 1024
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 663221c868dff4b409c2599f8f963076
+      internalID: 1615305920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_097
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 1024
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45bc9df5dbd3baa4185f41048b1520e8
+      internalID: 423320812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_098
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 1024
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe24101815d14b34db51157d230ba596
+      internalID: -220775367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_099
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 1024
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8685ff7d594c0934fadede0ce1e8a4e0
+      internalID: -1870065152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_100
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 1024
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c3ea6789b01a3044bc94b4e8d3161a0
+      internalID: 879014352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_101
+      rect:
+        serializedVersion: 2
+        x: 2024
+        y: 1024
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffbbb4de2ff8f164b9b8eab81c33beb4
+      internalID: 1641820511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_102
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 1024
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28b3f80e7c8eb704099ba2e9bffcd2ba
+      internalID: -1915669266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_103
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 1024
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58bb1e72cf28233418d4f7535ac1b0d3
+      internalID: -430436323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_104
+      rect:
+        serializedVersion: 2
+        x: 2576
+        y: 1024
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d0302141260fbd49b8e82f2fcf513a3
+      internalID: -659849615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_105
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 548fe0045cee3bf4e9949ed7d572bd8c
+      internalID: 914638399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_106
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 768
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7ed4f96dd396424db43749449114e4e
+      internalID: -168297073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_107
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 768
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 293521e77939e014f84bf1d597a45e2e
+      internalID: 831896487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_108
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 768
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69a5dd849a474e0429568d8dcf7c47a1
+      internalID: -1795284615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_109
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 768
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7aa340ad8585add43aa6e15b8720e6f9
+      internalID: -192067732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_110
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 768
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f8bc35139e284d42880a71fda6471fe
+      internalID: 569144068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_111
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 768
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 531753a3928ec8146bf508f90f7122eb
+      internalID: -777381690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_112
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 768
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19d23cbb53320c845a349fcccc231dc5
+      internalID: -1445463611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_113
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 768
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69d4b950e22080747a2210dd0cf0dc60
+      internalID: 1090103339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_114
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 768
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fe58841aa9297a488339aacd4d9690a
+      internalID: -1046665327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_115
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 768
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baeee711c34431c4684ae6fc86f909a5
+      internalID: -2014858539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_116
+      rect:
+        serializedVersion: 2
+        x: 2024
+        y: 768
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6c0f8973c4727d4ca2ee627de705495
+      internalID: -1073204485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_117
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 768
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b365cd6b2ed19c4eab0b9a0f847a7cd
+      internalID: -1105983886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_118
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 768
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b0fcf59a79f25840812ea6d1d8fef33
+      internalID: -1937416267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_119
+      rect:
+        serializedVersion: 2
+        x: 2576
+        y: 768
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18805fe375e33e645b51fdff5b91149f
+      internalID: -1756128818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_120
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53edbbc095a5d0443a6da95de35d0394
+      internalID: -1990303663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_121
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 512
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 575df9ecb07195142b6945a830d69791
+      internalID: -1981116541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_122
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 512
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5e2120431b018b46ab0aca17c9ba57c
+      internalID: -1781204119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_123
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 512
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cbdf0b6e982ee041a7d87d29b4cdd1d
+      internalID: -1501524438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_124
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 512
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a44bb02e62b3e9419ddc4aecac1aab8
+      internalID: 968528171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_125
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 512
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8320d3d575684b4a818a8b931d1654e
+      internalID: 1044231293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_126
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 512
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a3de15c3aabc51458b532ea89bbb481
+      internalID: 2144857506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_127
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 512
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b074a6c6ff0d3d49b96c34a7e32ffda
+      internalID: 554715993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_128
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 512
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc008af8c57438b4680c4c56fd7dfe0f
+      internalID: -225045231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_129
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 512
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3488dd3cb0a1a9a4ab46ce1a3786d075
+      internalID: -1593600259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_130
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 512
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 125eb737fd3ff1d418e748ec2e93a230
+      internalID: -621613267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_131
+      rect:
+        serializedVersion: 2
+        x: 2024
+        y: 512
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 590f0455e6cb5214a96d39e132c7603f
+      internalID: -1199931402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_132
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 512
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e288795160071b438892a59a52c8557
+      internalID: -143437049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_133
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 512
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da332c73f42ad0747b7e092373b274d7
+      internalID: 1609110546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_134
+      rect:
+        serializedVersion: 2
+        x: 2576
+        y: 512
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92173b433f75b25439529d00216cea30
+      internalID: 1344121611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_135
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 710cebc5a8a094047bd8996123226092
+      internalID: 2061012448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_136
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 256
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2865f4e1f81dba84bb56b6d06d84bb08
+      internalID: -502609676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_137
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 256
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecd27904e50a38b4d8d749b3307343f3
+      internalID: 1137179202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_138
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 256
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb2fad75313ca02469c9dd039958cbf5
+      internalID: -467478814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_139
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 256
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d57a9ea8be67481409c330e4d6b29f4a
+      internalID: 482392223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_140
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 256
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80a043dbf3cfa554181f3ef1d38c5834
+      internalID: 178166111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_141
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 256
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26dad3b2942fa2244a97408020311785
+      internalID: -1994519019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_142
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 256
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f42408a219d02c45a0fd7efddf28268
+      internalID: -2100191513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_143
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 256
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1daa8e3177948124c97369e6d0a4cd93
+      internalID: 1845343211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_144
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 256
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73056e08cb0507c49b1bf2723f5f9672
+      internalID: -1288874759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_145
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 256
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7855dabaa2453714d86c46595aac2918
+      internalID: -432032427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_146
+      rect:
+        serializedVersion: 2
+        x: 2024
+        y: 256
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5490516af777c184c827073663dea5ca
+      internalID: 1643199444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_147
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 256
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4432c91cba0ce7439b8ae3f1167a02b
+      internalID: 387918476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_148
+      rect:
+        serializedVersion: 2
+        x: 2392
+        y: 256
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35b0dd8fd5a386a4a8e6584724a235f6
+      internalID: 2004891658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_149
+      rect:
+        serializedVersion: 2
+        x: 2576
+        y: 256
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74a3785e3228df140b7679859ea0d1f2
+      internalID: -555456863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fire_flame-pillar_150
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 184
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac616cbee982ba042b47f6c3f48362e1
+      internalID: 1313814857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 234adaf34d9241347b08e364f5592ff8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      fire_flame-pillar_000: -1557798824
+      fire_flame-pillar_001: 1460916325
+      fire_flame-pillar_002: -336339655
+      fire_flame-pillar_003: -1357348810
+      fire_flame-pillar_004: -1794104778
+      fire_flame-pillar_005: 93909939
+      fire_flame-pillar_006: -1986599932
+      fire_flame-pillar_007: -164704348
+      fire_flame-pillar_008: 1785397798
+      fire_flame-pillar_009: 836756055
+      fire_flame-pillar_010: 868365528
+      fire_flame-pillar_011: 1245662581
+      fire_flame-pillar_012: 710705891
+      fire_flame-pillar_013: -1993166665
+      fire_flame-pillar_014: 1419631795
+      fire_flame-pillar_015: 67586197
+      fire_flame-pillar_016: -1476144165
+      fire_flame-pillar_017: 1058104272
+      fire_flame-pillar_018: -1980190834
+      fire_flame-pillar_019: -2087406131
+      fire_flame-pillar_020: 908940245
+      fire_flame-pillar_021: -1054405269
+      fire_flame-pillar_022: 749151652
+      fire_flame-pillar_023: 1584506203
+      fire_flame-pillar_024: 1601656514
+      fire_flame-pillar_025: -1308070404
+      fire_flame-pillar_026: -274064427
+      fire_flame-pillar_027: 79453142
+      fire_flame-pillar_028: 494914988
+      fire_flame-pillar_029: -1920797534
+      fire_flame-pillar_030: -739661391
+      fire_flame-pillar_031: 246455074
+      fire_flame-pillar_032: -41530553
+      fire_flame-pillar_033: 1022481832
+      fire_flame-pillar_034: -243584575
+      fire_flame-pillar_035: 487912057
+      fire_flame-pillar_036: 539225518
+      fire_flame-pillar_037: -1832595311
+      fire_flame-pillar_038: -1043290341
+      fire_flame-pillar_039: -838470811
+      fire_flame-pillar_040: 1713815410
+      fire_flame-pillar_041: -1793739169
+      fire_flame-pillar_042: 1437771464
+      fire_flame-pillar_043: 1437908300
+      fire_flame-pillar_044: -2734060
+      fire_flame-pillar_045: 1303518718
+      fire_flame-pillar_046: 1157282436
+      fire_flame-pillar_047: 947917271
+      fire_flame-pillar_048: -2144547479
+      fire_flame-pillar_049: -486597822
+      fire_flame-pillar_050: -215314251
+      fire_flame-pillar_051: 544391886
+      fire_flame-pillar_052: 1762007187
+      fire_flame-pillar_053: -1572950573
+      fire_flame-pillar_054: -1919125131
+      fire_flame-pillar_055: -346376895
+      fire_flame-pillar_056: 1427113831
+      fire_flame-pillar_057: -1568483164
+      fire_flame-pillar_058: -960669534
+      fire_flame-pillar_059: -1476567022
+      fire_flame-pillar_060: -811615045
+      fire_flame-pillar_061: -630491318
+      fire_flame-pillar_062: -605404240
+      fire_flame-pillar_063: 2114190730
+      fire_flame-pillar_064: 491788576
+      fire_flame-pillar_065: 199456610
+      fire_flame-pillar_066: -1375757076
+      fire_flame-pillar_067: 161751028
+      fire_flame-pillar_068: 2022223111
+      fire_flame-pillar_069: -1496806214
+      fire_flame-pillar_070: -1637777597
+      fire_flame-pillar_071: -1394842092
+      fire_flame-pillar_072: 184116851
+      fire_flame-pillar_073: -14447627
+      fire_flame-pillar_074: -1269532473
+      fire_flame-pillar_075: -415177735
+      fire_flame-pillar_076: 980547362
+      fire_flame-pillar_077: 306808282
+      fire_flame-pillar_078: -1766472469
+      fire_flame-pillar_079: -1978749239
+      fire_flame-pillar_080: 1223212909
+      fire_flame-pillar_081: 1096860581
+      fire_flame-pillar_082: -1623250756
+      fire_flame-pillar_083: 1570186451
+      fire_flame-pillar_084: -361990995
+      fire_flame-pillar_085: -883536281
+      fire_flame-pillar_086: 1567188573
+      fire_flame-pillar_087: 1835328817
+      fire_flame-pillar_088: 1296589415
+      fire_flame-pillar_089: -40010035
+      fire_flame-pillar_090: 1431539573
+      fire_flame-pillar_091: -356807133
+      fire_flame-pillar_092: 164983587
+      fire_flame-pillar_093: 554988946
+      fire_flame-pillar_094: 1792200578
+      fire_flame-pillar_095: -1160849478
+      fire_flame-pillar_096: 1615305920
+      fire_flame-pillar_097: 423320812
+      fire_flame-pillar_098: -220775367
+      fire_flame-pillar_099: -1870065152
+      fire_flame-pillar_100: 879014352
+      fire_flame-pillar_101: 1641820511
+      fire_flame-pillar_102: -1915669266
+      fire_flame-pillar_103: -430436323
+      fire_flame-pillar_104: -659849615
+      fire_flame-pillar_105: 914638399
+      fire_flame-pillar_106: -168297073
+      fire_flame-pillar_107: 831896487
+      fire_flame-pillar_108: -1795284615
+      fire_flame-pillar_109: -192067732
+      fire_flame-pillar_110: 569144068
+      fire_flame-pillar_111: -777381690
+      fire_flame-pillar_112: -1445463611
+      fire_flame-pillar_113: 1090103339
+      fire_flame-pillar_114: -1046665327
+      fire_flame-pillar_115: -2014858539
+      fire_flame-pillar_116: -1073204485
+      fire_flame-pillar_117: -1105983886
+      fire_flame-pillar_118: -1937416267
+      fire_flame-pillar_119: -1756128818
+      fire_flame-pillar_120: -1990303663
+      fire_flame-pillar_121: -1981116541
+      fire_flame-pillar_122: -1781204119
+      fire_flame-pillar_123: -1501524438
+      fire_flame-pillar_124: 968528171
+      fire_flame-pillar_125: 1044231293
+      fire_flame-pillar_126: 2144857506
+      fire_flame-pillar_127: 554715993
+      fire_flame-pillar_128: -225045231
+      fire_flame-pillar_129: -1593600259
+      fire_flame-pillar_130: -621613267
+      fire_flame-pillar_131: -1199931402
+      fire_flame-pillar_132: -143437049
+      fire_flame-pillar_133: 1609110546
+      fire_flame-pillar_134: 1344121611
+      fire_flame-pillar_135: 2061012448
+      fire_flame-pillar_136: -502609676
+      fire_flame-pillar_137: 1137179202
+      fire_flame-pillar_138: -467478814
+      fire_flame-pillar_139: 482392223
+      fire_flame-pillar_140: 178166111
+      fire_flame-pillar_141: -1994519019
+      fire_flame-pillar_142: -2100191513
+      fire_flame-pillar_143: 1845343211
+      fire_flame-pillar_144: -1288874759
+      fire_flame-pillar_145: -432032427
+      fire_flame-pillar_146: 1643199444
+      fire_flame-pillar_147: 387918476
+      fire_flame-pillar_148: 2004891658
+      fire_flame-pillar_149: -555456863
+      fire_flame-pillar_150: 1313814857
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

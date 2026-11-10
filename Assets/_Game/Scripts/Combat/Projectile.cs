@@ -57,11 +57,50 @@ namespace SuperSmashLike.Combat
         public static Projectile Spawn(GameObject prefab, Vector3 pos, int dir,
             AttackData data, FighterController attacker)
         {
+            return Spawn(prefab, pos, dir, data, attacker, 0f);
+        }
+
+        // 【M14 修正】speedOverride > 0 时在 Init 之前覆盖速度
+        // 【为什么必须传进来】velocity 是在 Init 里用 speed 算出来的，
+        //   旧的写法（Spawn 之后再 proj.speed = x）改的是"已经用过的字段"，
+        //   对飞行完全没有影响 —— 招式上的 projectileSpeed 一直是死字段。
+        public static Projectile Spawn(GameObject prefab, Vector3 pos, int dir,
+            AttackData data, FighterController attacker, float speedOverride)
+        {
             var obj = ObjectPooler.Instance.Spawn(prefab, pos, Quaternion.identity);
             var p = obj.GetComponent<Projectile>();
+            if (p == null) return null;
+            if (speedOverride > 0f) p.speed = speedOverride;
             p.Init(data, attacker, dir);
             return p;
         }
+
+        // 【做什么】按射程换算存活时长 —— 射程 7 单位、弹速 16 ⇒ 只活 0.44 秒
+        // 【为什么】只设 lifeTime 不动速度，弹道表现不变，只是"飞到射程尽头就消失"
+        // 【参数】range <= 0 表示不限射程（保留预制体原 lifeTime）
+        public void ApplyRange(float range)
+        {
+            if (range > 0f && speed > 0.01f) lifeTime = range / speed;
+        }
+
+        // 【M14】把弹体命中盒改成特效的实际世界尺寸（"看到多大就打多远"）
+        // 【注意】与 Init 里的对齐逻辑保持一致：offset 要朝飞行方向
+        public void SetHitSize(Vector2 size, float offsetForward = 0f)
+        {
+            if (size == Vector2.zero) return;
+            hitSize = size;
+            hitOffsetForward = offsetForward;
+
+            var col = GetComponent<BoxCollider2D>();
+            if (col != null)
+            {
+                col.offset = new Vector2(dir * offsetForward, col.offset.y);
+                col.size = size;
+            }
+        }
+
+        // 【做什么】当前飞行方向（1 右 / -1 左），供外部对齐命中盒用
+        public int Direction => dir;
 
         #endregion
 

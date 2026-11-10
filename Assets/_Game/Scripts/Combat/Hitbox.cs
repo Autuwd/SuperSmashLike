@@ -162,10 +162,29 @@ namespace SuperSmashLike.Combat
 
             // 3. 【M10-D1】命中特效：走 VfxManager 池化（禁止运行时 Instantiate）；
             //    AttackData.hitEffectPrefab 非空则逐招覆盖，否则按伤害分级选默认特效
+            // 【M14 变更】出手特效已经由 HitboxEventRelay 在判定帧播过了（挥出去就有），
+            //    这里只补"打中了"的那一下，改用通用打击特效，避免同一张挥砍图播两遍。
             if (hitConfirmed && attackData != null)
             {
                 Vector3 hitPos = other.ClosestPoint(transform.position);   // 受击框上离判定框最近的点
-                VfxManager.Instance.SpawnHit(hitPos, damage, attackData.hitEffectPrefab);
+
+                // 【M14·像素特效优先】配了 pixelFxId 就播像素特效；
+                //   播不出来（素材缺失）时自动退回原 3D 粒子，保证不会"什么都不发生"。
+                bool playedPixel = false;
+                var fx = PixelFxSpawner.Instance;
+                if (fx != null)
+                {
+                    // 招式本身配的就是打击特效（impacts_*）→ 沿用它；否则统一用通用重击特效
+                    string impactId = (!string.IsNullOrEmpty(attackData.pixelFxId)
+                                       && attackData.pixelFxId.StartsWith("impacts_"))
+                        ? attackData.pixelFxId
+                        : PixelFxLibrary.CritHit;
+
+                    playedPixel = fx.PlayHit(impactId, hitPos, damage) != null;
+                }
+
+                if (!playedPixel)
+                    VfxManager.Instance.SpawnHit(hitPos, damage, attackData.hitEffectPrefab);
             }
 
             OnHit?.Invoke(hurtbox.owner);

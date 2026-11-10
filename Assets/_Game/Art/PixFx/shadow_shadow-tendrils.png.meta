@@ -1,0 +1,2261 @@
+fileFormatVersion: 2
+guid: 803941794ccfec04a9c758d8fafbfb03
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1560
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9ed97d7e608c344e8136a04c3d3639f
+      internalID: 103169336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_001
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 1560
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8211b6f5533f918408a3492e1be3a4b0
+      internalID: 1129917556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_002
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 1560
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 806864b8003456b42a6c9fec552edd29
+      internalID: -874321737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_003
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 1560
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3073a54ae3faa434db7a90f739b6c429
+      internalID: 1214515467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_004
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 1560
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96a0594317d9e704cb468f38af526469
+      internalID: -1600985294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_005
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 1560
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a379a7d3ae1519b40b72cb31aeb1db2f
+      internalID: 1304196098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_006
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 1560
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 765d9194f15553c41bccc6b2c533000f
+      internalID: 287631741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_007
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 1560
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 916ba2edef97fb6468bbe5b82f87190c
+      internalID: -1838719529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1430
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5698ac2e2d0fb4641a167b99e420ff38
+      internalID: -1932631760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_009
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 1430
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15c6a0fec882af84ca77f081a3f3c499
+      internalID: -570127737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_010
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 1430
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 466f48b3cde047744816dd5fd12747e3
+      internalID: -1247872863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_011
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 1430
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8baec16d1a1d1e94e9f0b7c1d62e2f19
+      internalID: -1344967022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_012
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 1430
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65b60042b9f116245925c181a7a5e3b1
+      internalID: 2051584894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_013
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 1430
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 640e558346c031f4a8d53ac20c367f51
+      internalID: -1218097272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_014
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 1430
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad30222a0cc75e7418a5f40bfa256a6a
+      internalID: -2096284672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_015
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 1430
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6429d5266355cc84bb95cf1306c7d18e
+      internalID: 115352935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1300
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ecfa2041224bc749af41ddb9b6d2db8
+      internalID: -345480496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_017
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 1300
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e2d5a1536a61e84fbcf9c51f9c31fa6
+      internalID: -411953942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_018
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 1300
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ad9fb1629571614f9a84252d7e655d3
+      internalID: 655998293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_019
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 1300
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ad7701ab244ca84a81e7bedbaa0d9a3
+      internalID: -54928873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_020
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 1300
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e414d6f7bd09e1d45a325c41ba7bb028
+      internalID: -1211633705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_021
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 1300
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7c88b66486f7b945ae2f938eeae13f7
+      internalID: -1158095364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_022
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 1300
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd2d21cf0e7b1cd4cb4ec6e95d1172a6
+      internalID: -1184668330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_023
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 1300
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 974a68a1ba6a2a44f83a8e82518f324e
+      internalID: -419285648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1170
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7162402158cf9542acf988ecbd4ba60
+      internalID: -258439528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_025
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 1170
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 223e7fef3a07469478a57054131ceb14
+      internalID: 92768363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_026
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 1170
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 499a6d059a6626848a450e78c49e0c28
+      internalID: 1811799585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_027
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 1170
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ab32c419b3ab984980e016d8aae153f
+      internalID: -606323800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_028
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 1170
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ad97422c07703d4fb6f54d2155f0a82
+      internalID: -656076063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_029
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 1170
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e15cbe8d2ac7c294b94e7b6420f3d9e1
+      internalID: 1191658369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_030
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 1170
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e3d468ce0981fd4594dd4b3b385d349
+      internalID: 649156896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_031
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 1170
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0974073abb8ce21419effacb4a03d6d4
+      internalID: 151503170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_032
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1040
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6247a35b6edcab245b1e35b7c8c811ac
+      internalID: 1682775093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_033
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 1040
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0452c7b42b8a10e49ae6a69f892e85c5
+      internalID: -2014692449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_034
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 1040
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76a02f619f5d6194f985833a9a61071f
+      internalID: 1510575400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_035
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 1040
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7441ac3bfbb8d534aa0f7cdad8943d0b
+      internalID: -1205630613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_036
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 1040
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97c429195fdfa8644a83a6edefdd0dd3
+      internalID: -1859053350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_037
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 1040
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b6fedc0249e65e4a8e230f981534af3
+      internalID: 1011619947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_038
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 1040
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5702f9910b51d0d4a843938e029e9a0b
+      internalID: 1978429115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_039
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 1040
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca876e79cd367904eb49d9943f50ee8f
+      internalID: -55277771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_040
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 910
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb0849b6b9ce415448f71ccf1837da51
+      internalID: 859946594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_041
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 910
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd587558ae226c042822813ad9880b6e
+      internalID: -728737626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_042
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 910
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8344396670d0254f9f0511163398af7
+      internalID: -439003068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_043
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 910
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33dc543a945ca6947a29536ef32a1437
+      internalID: 913771602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_044
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 910
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2be7870e1508f00459c986e25e27a744
+      internalID: -397479961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_045
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 910
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 331622517d2009d4186fa396725d1943
+      internalID: -746578710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_046
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 910
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29f111866ee7eff4598fc2fc3f549c20
+      internalID: -1639030394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_047
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 910
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4430eb01679d2cc4298e051d4bb76343
+      internalID: 505321820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_048
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 780
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c58d6783b6b54844a06db19f7c1e8cb
+      internalID: 1264100454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_049
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 780
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90d46ee987065184685dacc902de70d9
+      internalID: 750386371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_050
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 780
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 803609190cf50184cb9044c5294998ef
+      internalID: -1005014730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_051
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 780
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 669de6f9d0f0af94d83f5c1f6519cfdc
+      internalID: 2073941780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_052
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 780
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93a3435447870074eb7aede7103cfda0
+      internalID: 1196475398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_053
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 780
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7112abb0bdaad244688c2485e3eed983
+      internalID: -1612869504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_054
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 780
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47749518b19c2de459b82ca84e6777fd
+      internalID: -78079158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_055
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 780
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25b1bcdd8773cee4b8016f4a1736007b
+      internalID: -2075914532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_056
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 650
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99f9a1571d5e7214f883bac814624606
+      internalID: -1699049138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_057
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 650
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3571c2c0678782a46b76bb483d644308
+      internalID: 17662188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_058
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 650
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b512325556fb6ac4b9717be13a7e5131
+      internalID: 786382006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_059
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 650
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c51babcd5eb0696459f997f995f9c699
+      internalID: 927240569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_060
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 650
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35cf6fe27148b0c4ea68b35d435c3e80
+      internalID: -1979478270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_061
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 650
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7960fd506da005438ee4819f6b311be
+      internalID: -34911908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_062
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 650
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54a0abba37d8fac48a14b89e612d24b6
+      internalID: 442918636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_063
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 650
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 167865fc20a81754e9fbe1259d54c721
+      internalID: 1876208832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_064
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 520
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03f5e06865e74d5458de1b9a60d16214
+      internalID: 1265990889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_065
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 520
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1dcc919c4cf38348b7516af60be8acc
+      internalID: -1364324290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_066
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 520
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 601cc2fa5a0bec745888be339e4f3797
+      internalID: 1547706379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_067
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 520
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d472528d313913043abe412698185ae7
+      internalID: -270357420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_068
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 520
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac8438012717cf44cbcf331cb5978a47
+      internalID: -1806691577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_069
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 520
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75a40c6956cf5bb409e4278590a8afac
+      internalID: -2113438361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_070
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 520
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0902dcfb9ff75a84daf463ce249388b7
+      internalID: -406361318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_071
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 520
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94a3c99b788321a4cba07ce2481c6359
+      internalID: -455295302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_072
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 390
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ec9cc19f58998841a3d8670dfeaf659
+      internalID: -991327125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_073
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 390
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80b4ddce92b665c4fa91bc11193d7e1f
+      internalID: 1694454635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_074
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 390
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d1fb2cebf743514cbef3aabeed85e58
+      internalID: -786916978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_075
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 390
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6fcea006bf4e2b42a6f28302ca7df17
+      internalID: -1700368990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_076
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 390
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1635a269f3742724680af5516ef6a561
+      internalID: 798939226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_077
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 390
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ae4336f5ff70e345925cb3689891a70
+      internalID: -1308315835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_078
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 390
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73ce43e76a5698b41bfac9b13f5bc4bc
+      internalID: -1180674261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_079
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 390
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7f45fe07e564d94787e7bb597ff5df8
+      internalID: 1016422779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_080
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d2e23d084df4dc40979cb7c3d510ebc
+      internalID: 79456051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_081
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 260
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1eb6f3de684d4b4d84a306d113d62b1
+      internalID: 619305557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_082
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 260
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e43b9ea5828806d4ab2980bcd4edd3bf
+      internalID: -1850446463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_083
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 260
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 988f75c35e02ff94883b9053b0c265ac
+      internalID: -378037517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_084
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 260
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f076c0e54c9294f45b183036313f94ff
+      internalID: 1741733125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_085
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 260
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d0d0220f934a784794f0dbef9dc52c6
+      internalID: 1308725576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_086
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 260
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ae1be5aabfcc7842abd423097210e5e
+      internalID: 1287328346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_087
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 260
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 337bd5d5eaa1a4f44864fc3fb9f919e6
+      internalID: -2135322122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_088
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 130
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07d05945d2d78a841becf4f43021dbaf
+      internalID: -1417273301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_089
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 130
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a27322fe193d0ea49b9601695c2ea915
+      internalID: -622446957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_090
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 130
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d812b1a0a123444caf8c23efb5e8111
+      internalID: 1990350050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_091
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 130
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebb3491ed6a247047befd3bfd59fd6dd
+      internalID: 523606085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_092
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 130
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57e9fbc26b97bb84d808404c42ad5882
+      internalID: -1098087878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_093
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 130
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b3e231496a158d4bbd48eed3c2644eb
+      internalID: -1199159597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_094
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 130
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39b78a151432b3645a34e53f1a57be04
+      internalID: -1577029122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_095
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 130
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98f53eb8b496e6b4486be2a3a4fbd467
+      internalID: 983426160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_shadow-tendrils_096
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 208
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c35203b52e1434c4b921c9f8cf845b2f
+      internalID: 545067093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: dff627675b06ef5489e77ede47c5d27d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      shadow_shadow-tendrils_000: 103169336
+      shadow_shadow-tendrils_001: 1129917556
+      shadow_shadow-tendrils_002: -874321737
+      shadow_shadow-tendrils_003: 1214515467
+      shadow_shadow-tendrils_004: -1600985294
+      shadow_shadow-tendrils_005: 1304196098
+      shadow_shadow-tendrils_006: 287631741
+      shadow_shadow-tendrils_007: -1838719529
+      shadow_shadow-tendrils_008: -1932631760
+      shadow_shadow-tendrils_009: -570127737
+      shadow_shadow-tendrils_010: -1247872863
+      shadow_shadow-tendrils_011: -1344967022
+      shadow_shadow-tendrils_012: 2051584894
+      shadow_shadow-tendrils_013: -1218097272
+      shadow_shadow-tendrils_014: -2096284672
+      shadow_shadow-tendrils_015: 115352935
+      shadow_shadow-tendrils_016: -345480496
+      shadow_shadow-tendrils_017: -411953942
+      shadow_shadow-tendrils_018: 655998293
+      shadow_shadow-tendrils_019: -54928873
+      shadow_shadow-tendrils_020: -1211633705
+      shadow_shadow-tendrils_021: -1158095364
+      shadow_shadow-tendrils_022: -1184668330
+      shadow_shadow-tendrils_023: -419285648
+      shadow_shadow-tendrils_024: -258439528
+      shadow_shadow-tendrils_025: 92768363
+      shadow_shadow-tendrils_026: 1811799585
+      shadow_shadow-tendrils_027: -606323800
+      shadow_shadow-tendrils_028: -656076063
+      shadow_shadow-tendrils_029: 1191658369
+      shadow_shadow-tendrils_030: 649156896
+      shadow_shadow-tendrils_031: 151503170
+      shadow_shadow-tendrils_032: 1682775093
+      shadow_shadow-tendrils_033: -2014692449
+      shadow_shadow-tendrils_034: 1510575400
+      shadow_shadow-tendrils_035: -1205630613
+      shadow_shadow-tendrils_036: -1859053350
+      shadow_shadow-tendrils_037: 1011619947
+      shadow_shadow-tendrils_038: 1978429115
+      shadow_shadow-tendrils_039: -55277771
+      shadow_shadow-tendrils_040: 859946594
+      shadow_shadow-tendrils_041: -728737626
+      shadow_shadow-tendrils_042: -439003068
+      shadow_shadow-tendrils_043: 913771602
+      shadow_shadow-tendrils_044: -397479961
+      shadow_shadow-tendrils_045: -746578710
+      shadow_shadow-tendrils_046: -1639030394
+      shadow_shadow-tendrils_047: 505321820
+      shadow_shadow-tendrils_048: 1264100454
+      shadow_shadow-tendrils_049: 750386371
+      shadow_shadow-tendrils_050: -1005014730
+      shadow_shadow-tendrils_051: 2073941780
+      shadow_shadow-tendrils_052: 1196475398
+      shadow_shadow-tendrils_053: -1612869504
+      shadow_shadow-tendrils_054: -78079158
+      shadow_shadow-tendrils_055: -2075914532
+      shadow_shadow-tendrils_056: -1699049138
+      shadow_shadow-tendrils_057: 17662188
+      shadow_shadow-tendrils_058: 786382006
+      shadow_shadow-tendrils_059: 927240569
+      shadow_shadow-tendrils_060: -1979478270
+      shadow_shadow-tendrils_061: -34911908
+      shadow_shadow-tendrils_062: 442918636
+      shadow_shadow-tendrils_063: 1876208832
+      shadow_shadow-tendrils_064: 1265990889
+      shadow_shadow-tendrils_065: -1364324290
+      shadow_shadow-tendrils_066: 1547706379
+      shadow_shadow-tendrils_067: -270357420
+      shadow_shadow-tendrils_068: -1806691577
+      shadow_shadow-tendrils_069: -2113438361
+      shadow_shadow-tendrils_070: -406361318
+      shadow_shadow-tendrils_071: -455295302
+      shadow_shadow-tendrils_072: -991327125
+      shadow_shadow-tendrils_073: 1694454635
+      shadow_shadow-tendrils_074: -786916978
+      shadow_shadow-tendrils_075: -1700368990
+      shadow_shadow-tendrils_076: 798939226
+      shadow_shadow-tendrils_077: -1308315835
+      shadow_shadow-tendrils_078: -1180674261
+      shadow_shadow-tendrils_079: 1016422779
+      shadow_shadow-tendrils_080: 79456051
+      shadow_shadow-tendrils_081: 619305557
+      shadow_shadow-tendrils_082: -1850446463
+      shadow_shadow-tendrils_083: -378037517
+      shadow_shadow-tendrils_084: 1741733125
+      shadow_shadow-tendrils_085: 1308725576
+      shadow_shadow-tendrils_086: 1287328346
+      shadow_shadow-tendrils_087: -2135322122
+      shadow_shadow-tendrils_088: -1417273301
+      shadow_shadow-tendrils_089: -622446957
+      shadow_shadow-tendrils_090: 1990350050
+      shadow_shadow-tendrils_091: 523606085
+      shadow_shadow-tendrils_092: -1098087878
+      shadow_shadow-tendrils_093: -1199159597
+      shadow_shadow-tendrils_094: -1577029122
+      shadow_shadow-tendrils_095: 983426160
+      shadow_shadow-tendrils_096: 545067093
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

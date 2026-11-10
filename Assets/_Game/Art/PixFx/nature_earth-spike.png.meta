@@ -1,0 +1,2393 @@
+fileFormatVersion: 2
+guid: 55d8a4b7caca6934780ee9ac76f13899
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nature_earth-spike_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1800
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 724a74985491e7c4eadd0a59d9090290
+      internalID: 1758505589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_001
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 1800
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08480e845bbf8ca4fb270f3c5aaa4648
+      internalID: 2104430483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_002
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 1800
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cedd4bf95422d3248b7e3b1be3feff41
+      internalID: 472624647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_003
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 1800
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bdd313da54008c4ab25bd6e48a7a5c0
+      internalID: -188471876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_004
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 1800
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bb34214f9e226d41bd85c04d2018fc1
+      internalID: 191512586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_005
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 1800
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8dccc76beb029c40b7830455c807047
+      internalID: -380129222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_006
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 1800
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6000cf0ee5b97d640915e64d28babd9d
+      internalID: -814665278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_007
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 1800
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c831c33a6952df42996110e1661f430
+      internalID: 647000628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1650
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0829a7a0fe7bcbc4b8f7c2210e4e0efc
+      internalID: -462751640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_009
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 1650
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52f333e6d5fd6df4888c43e8ff27b13c
+      internalID: -2103825845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_010
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 1650
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f728d9395653a5e4fa64a573010db9d1
+      internalID: -498730771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_011
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 1650
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11c1e5e9ea13a3e468a15dfe089d7d87
+      internalID: 1127766813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_012
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 1650
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99c1acdfe553f0844b5a75ba062155f9
+      internalID: 515028879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_013
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 1650
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d1c63767cbc9e645ad957ce2910ad6d
+      internalID: -1825615379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_014
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 1650
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa7867152bc456444b7a27f92de5fdc8
+      internalID: -286978362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_015
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 1650
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b76843c628716843ab2f6b74f21af0b
+      internalID: 165045293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1500
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cef3b0e31f9bdf4f815e117296f173f
+      internalID: -375778452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_017
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 1500
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5adbd9b49748ec64fb890010ec39ec03
+      internalID: 888348181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_018
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 1500
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4322d6ed26b67a45afccc958e6d7fa2
+      internalID: 916925392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_019
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 1500
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a6bd445ba0ab924e845c333fb9ecb63
+      internalID: 1880800695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_020
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 1500
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 445299e55de342f4986369d17332f16e
+      internalID: -2095446557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_021
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 1500
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60f4f9de022e30341b6c86835f718776
+      internalID: 1757224334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_022
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 1500
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94af0de7f7b4a1f4fac2301d15766278
+      internalID: -1240784808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_023
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 1500
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a358bd8b3be99cc439aa81e3df449db2
+      internalID: 1836146491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1350
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fb89272068ca4b4d9622010238f46de
+      internalID: -1284796633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_025
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 1350
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6ca953717aa3ac40971ee7c9282ec4c
+      internalID: 877805147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_026
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 1350
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3c09fab7d7617a47bc5152299d88ef0
+      internalID: 1314944094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_027
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 1350
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5850faa08317c064db709f083a8c5039
+      internalID: -746038373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_028
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 1350
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b1f7d6b9858b804fb34b42c89896083
+      internalID: -669410948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_029
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 1350
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa2beeb457527a840bb670f6f9ce3fc4
+      internalID: -1138630071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_030
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 1350
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8120fa28260ce8948a1564820e8d210e
+      internalID: -290298862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_031
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 1350
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0537e6a352bc144bb67c1337bd8396a
+      internalID: -1559443940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_032
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1200
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61ff39a69f216df41b65a54fcfc6bab2
+      internalID: -1569952258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_033
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 1200
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a541564b6e28eb44942931fcae89910
+      internalID: -2067413672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_034
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 1200
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60b28e4b58b16894aab2a777508d85b9
+      internalID: 1249470116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_035
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 1200
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d45f12c7db575a54681f9f95b2093abc
+      internalID: 1502332529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_036
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 1200
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 327e97c6a5ed6c447af916bea98d2403
+      internalID: -1994606244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_037
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 1200
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dc247e7518b73c4f921bf33ab611213
+      internalID: 1228867769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_038
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 1200
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d33262450a7cf0d4cacbc5043c3efc81
+      internalID: -862015882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_039
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 1200
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3b4f2cd8b656684097bc30a931b0b54
+      internalID: -340759242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_040
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1050
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77cd933bae4c76242ae8e460c502a650
+      internalID: 731232607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_041
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 1050
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c108518e1b84a745adbd0a1f240f508
+      internalID: -717044898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_042
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 1050
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e1eeb1a49aa1aa42ae38c7a3192ed87
+      internalID: 1560920835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_043
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 1050
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bc2fb7b5c98eb04a8b60c1187f9268a
+      internalID: 1980621778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_044
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 1050
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37bf81670e992e24d87e7c22afc2b8a8
+      internalID: -539227020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_045
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 1050
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 430370a69e6047d4e84c3d828cc9b05c
+      internalID: 101101555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_046
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 1050
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e99044983fd5e074fae211326470f1fa
+      internalID: -441000320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_047
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 1050
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61dc449622addd1459a314a87e36a219
+      internalID: 293097122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_048
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 900
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56d8e1214641bfc4ba2fc0ab771599d8
+      internalID: 1284512853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_049
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 900
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ff4ca9365fd80945b0830c06322b879
+      internalID: 1394352175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_050
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 900
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35ffcbac405739449acde272da31e865
+      internalID: 1233780875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_051
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 900
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a642b0078959bf42a63488648dd9129
+      internalID: 622223509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_052
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 900
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 250b1873eda1913458b1de19bac6050c
+      internalID: -1131290554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_053
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 900
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18e21cef75739284c97b34da01c16601
+      internalID: 264985766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_054
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 900
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21c82435821e2f946b05a45a8e344550
+      internalID: 1212709524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_055
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 900
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7faaff42deede3c4facdf138a6911286
+      internalID: 1243023847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_056
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 750
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d6f4de17878afa4aabbe0b9ca01170c
+      internalID: -628665823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_057
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 750
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3205fde0f4091d74c87d6914c86802e9
+      internalID: -891651048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_058
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 750
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddf7f3145d7c94e4a83f143cb3c6771d
+      internalID: 33996613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_059
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 750
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7504cb7c5cb0024989b4019aeb6d049
+      internalID: 1701812719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_060
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 750
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c3fa529ae74e284ab14a0dffe627569
+      internalID: -743390633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_061
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 750
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 203c15dea59613047a924a28822f4c50
+      internalID: -1939185901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_062
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 750
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38230102625f3004a94930a40e5cc6e8
+      internalID: 1041109323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_063
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 750
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d6aec2f3bf168f4aa0d0df877905a84
+      internalID: 1277287254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_064
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ae14ab7ea5595140941b3d45ae37f13
+      internalID: 1400548043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_065
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 600
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cc52d857223af74c9b611bdbf1a6996
+      internalID: 1916548311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_066
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 600
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60ad189183918344b8495474bd9ddb28
+      internalID: 1897197738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_067
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 600
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 703fd3c7785cb0743b7e0f69a3c1eda4
+      internalID: 31354153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_068
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 600
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fd17199d59993e4b8979fb219fe1f91
+      internalID: -1550458652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_069
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 600
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b997d9493e1a48049a2fb3c627b1ce9a
+      internalID: -475041517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_070
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 600
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef40d0e40dde81f48a968d0c004af3c7
+      internalID: 2105802782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_071
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 600
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd3268ffff82a3b4e81eeac6808024db
+      internalID: 268760322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_072
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 450
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87a99262f2aca104aa949daa57e348e4
+      internalID: 2041823384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_073
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 450
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55250d5f85f0a78438a90132d3dfe263
+      internalID: -638649277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_074
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 450
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae2ef5d4c0f9aec4f87bb998dd9ea8f6
+      internalID: -1357667944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_075
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 450
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecea5a9f080122644b415017b233537a
+      internalID: -1800050583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_076
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 450
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2ab8491795b7824ca2c6de67b69ed7a
+      internalID: -1024228065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_077
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 450
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f146c9da25e214846808cf848238e7fc
+      internalID: -1675787929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_078
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 450
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bf41804395747146be14d4db7114b08
+      internalID: -2141416749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_079
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 450
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00938190010adc0469358349a07dc131
+      internalID: 1484749188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_080
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0a675ca544293446978ff52487cabb3
+      internalID: -921883831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_081
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 300
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8f1634772792ec48b225cd2c8c42b70
+      internalID: 1699357961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_082
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 300
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e023f12b8084564491459dc2495a39b
+      internalID: -2113058601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_083
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 300
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 375c60c58ca80c54288c6dc7a7f0397b
+      internalID: 1476501031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_084
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 300
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30adef2a8d2ee0f4594b45e6c70cd5d6
+      internalID: 1671842386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_085
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 300
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3149713e48454ce408a878c7932c257b
+      internalID: 1388072914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_086
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 300
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 150dc77fe8842dd4c91b88acbb963474
+      internalID: 1997514452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_087
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 300
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db436eb4220eb2d44a82633cf0f77b23
+      internalID: 2100704400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_088
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 150
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68440e22f0328d741b75e47de3620533
+      internalID: 777393394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_089
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 150
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6b7b0abcf7715e43903010c0aabc213
+      internalID: 317976288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_090
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 150
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00b363fcb8dab134b9a389317d7e72dd
+      internalID: -1113720365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_091
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 150
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: beb1f104c4d5adf4180be6f151cf0c9c
+      internalID: -1768277221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_092
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 150
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d691409d0a11cd4da4d277457657146
+      internalID: 1286456909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_093
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 150
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a76f6ab880e51a4592d5aa6db515358
+      internalID: 1758011586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_094
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 150
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 482b2d04eae103a4ba92469665c12ee3
+      internalID: 600259443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_095
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 150
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cf82d55909d53044b6b291647db3284
+      internalID: -2145518855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_096
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 015f32eb450bc9f42a03e5fa5c94c394
+      internalID: -1422367013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_097
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 0
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfd713806dd98e246acef0c66294687c
+      internalID: -1075652286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_098
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 0
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4c99df425316c4478032d39748289ed
+      internalID: 615402796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_099
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 0
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab240edee6819584487fcc52bed86688
+      internalID: -1944609757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_100
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 0
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86b915ca298fc8645ad2c96a3d971e63
+      internalID: -1125003496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_101
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 0
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c25576bab6e86449a6c064d01ffd067
+      internalID: 1809802051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_earth-spike_102
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 0
+        width: 272
+        height: 150
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c7c9200f35872540a391fd82fee0ee4
+      internalID: 1607244797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 6f3b02f72abfec44cb9070353a1847fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      nature_earth-spike_000: 1758505589
+      nature_earth-spike_001: 2104430483
+      nature_earth-spike_002: 472624647
+      nature_earth-spike_003: -188471876
+      nature_earth-spike_004: 191512586
+      nature_earth-spike_005: -380129222
+      nature_earth-spike_006: -814665278
+      nature_earth-spike_007: 647000628
+      nature_earth-spike_008: -462751640
+      nature_earth-spike_009: -2103825845
+      nature_earth-spike_010: -498730771
+      nature_earth-spike_011: 1127766813
+      nature_earth-spike_012: 515028879
+      nature_earth-spike_013: -1825615379
+      nature_earth-spike_014: -286978362
+      nature_earth-spike_015: 165045293
+      nature_earth-spike_016: -375778452
+      nature_earth-spike_017: 888348181
+      nature_earth-spike_018: 916925392
+      nature_earth-spike_019: 1880800695
+      nature_earth-spike_020: -2095446557
+      nature_earth-spike_021: 1757224334
+      nature_earth-spike_022: -1240784808
+      nature_earth-spike_023: 1836146491
+      nature_earth-spike_024: -1284796633
+      nature_earth-spike_025: 877805147
+      nature_earth-spike_026: 1314944094
+      nature_earth-spike_027: -746038373
+      nature_earth-spike_028: -669410948
+      nature_earth-spike_029: -1138630071
+      nature_earth-spike_030: -290298862
+      nature_earth-spike_031: -1559443940
+      nature_earth-spike_032: -1569952258
+      nature_earth-spike_033: -2067413672
+      nature_earth-spike_034: 1249470116
+      nature_earth-spike_035: 1502332529
+      nature_earth-spike_036: -1994606244
+      nature_earth-spike_037: 1228867769
+      nature_earth-spike_038: -862015882
+      nature_earth-spike_039: -340759242
+      nature_earth-spike_040: 731232607
+      nature_earth-spike_041: -717044898
+      nature_earth-spike_042: 1560920835
+      nature_earth-spike_043: 1980621778
+      nature_earth-spike_044: -539227020
+      nature_earth-spike_045: 101101555
+      nature_earth-spike_046: -441000320
+      nature_earth-spike_047: 293097122
+      nature_earth-spike_048: 1284512853
+      nature_earth-spike_049: 1394352175
+      nature_earth-spike_050: 1233780875
+      nature_earth-spike_051: 622223509
+      nature_earth-spike_052: -1131290554
+      nature_earth-spike_053: 264985766
+      nature_earth-spike_054: 1212709524
+      nature_earth-spike_055: 1243023847
+      nature_earth-spike_056: -628665823
+      nature_earth-spike_057: -891651048
+      nature_earth-spike_058: 33996613
+      nature_earth-spike_059: 1701812719
+      nature_earth-spike_060: -743390633
+      nature_earth-spike_061: -1939185901
+      nature_earth-spike_062: 1041109323
+      nature_earth-spike_063: 1277287254
+      nature_earth-spike_064: 1400548043
+      nature_earth-spike_065: 1916548311
+      nature_earth-spike_066: 1897197738
+      nature_earth-spike_067: 31354153
+      nature_earth-spike_068: -1550458652
+      nature_earth-spike_069: -475041517
+      nature_earth-spike_070: 2105802782
+      nature_earth-spike_071: 268760322
+      nature_earth-spike_072: 2041823384
+      nature_earth-spike_073: -638649277
+      nature_earth-spike_074: -1357667944
+      nature_earth-spike_075: -1800050583
+      nature_earth-spike_076: -1024228065
+      nature_earth-spike_077: -1675787929
+      nature_earth-spike_078: -2141416749
+      nature_earth-spike_079: 1484749188
+      nature_earth-spike_080: -921883831
+      nature_earth-spike_081: 1699357961
+      nature_earth-spike_082: -2113058601
+      nature_earth-spike_083: 1476501031
+      nature_earth-spike_084: 1671842386
+      nature_earth-spike_085: 1388072914
+      nature_earth-spike_086: 1997514452
+      nature_earth-spike_087: 2100704400
+      nature_earth-spike_088: 777393394
+      nature_earth-spike_089: 317976288
+      nature_earth-spike_090: -1113720365
+      nature_earth-spike_091: -1768277221
+      nature_earth-spike_092: 1286456909
+      nature_earth-spike_093: 1758011586
+      nature_earth-spike_094: 600259443
+      nature_earth-spike_095: -2145518855
+      nature_earth-spike_096: -1422367013
+      nature_earth-spike_097: -1075652286
+      nature_earth-spike_098: 615402796
+      nature_earth-spike_099: -1944609757
+      nature_earth-spike_100: -1125003496
+      nature_earth-spike_101: 1809802051
+      nature_earth-spike_102: 1607244797
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

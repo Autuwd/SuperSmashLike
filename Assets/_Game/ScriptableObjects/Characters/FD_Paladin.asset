@@ -57,10 +57,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 1
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: melee_thrust
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -88,10 +92,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 1
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: melee_thrust
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -120,10 +128,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 1
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: melee_thrust
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -152,10 +164,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: melee_double-slash
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -183,10 +199,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: melee_uppercut
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -214,10 +234,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: impacts_blunt-hit
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -246,10 +270,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: holy_blessing
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -278,10 +306,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: melee_uppercut
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -309,10 +341,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: melee_heavy-cleave
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -340,10 +376,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: melee_spin-slash
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -371,10 +411,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: melee_sword-slash
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -402,10 +446,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: melee_sword-slash
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -434,10 +482,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: melee_uppercut
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -465,10 +517,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: impacts_bullet-impact
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -482,24 +538,28 @@ MonoBehaviour:
   specialNeutral:
     animIndex: 40
     attackName: specialNeutral
-    damage: 7.4
+    damage: 16
     shieldDamage: 4.4
     knockbackAngle: 0
-    knockbackBase: 7.35
-    knockbackGrowth: 4.2
+    knockbackBase: 9
+    knockbackGrowth: 4.5
     hitstunOverride: -1
-    startupTime: 0.089999996
-    activeTime: 0.1
-    recoveryTime: 0.17999999
+    startupTime: 0.34
+    activeTime: 0.24
+    recoveryTime: 0.52
     hitstopDuration: 0.06
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: holy_divine-shield
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 100000, guid: 5caf77e45fc8d64479afd39a7308a2b7, type: 3}
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 4
     chargeMaxMultiplier: 2
@@ -513,24 +573,28 @@ MonoBehaviour:
   specialSide:
     animIndex: 41
     attackName: specialSide
-    damage: 9.2
+    damage: 17
     shieldDamage: 5.5
     knockbackAngle: 0
-    knockbackBase: 10.29
-    knockbackGrowth: 5.77
+    knockbackBase: 9
+    knockbackGrowth: 4.5
     hitstunOverride: -1
-    startupTime: 0.089999996
-    activeTime: 0.1
-    recoveryTime: 0.17999999
+    startupTime: 0.3
+    activeTime: 0.2
+    recoveryTime: 0.5
     hitstopDuration: 0.06
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: impacts_crit-hit
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 1833268098726028, guid: 402e410ceffd92a43be5605892f25dfb, type: 3}
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 18
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 2
     chargeMaxMultiplier: 2
@@ -544,25 +608,29 @@ MonoBehaviour:
   specialUp:
     animIndex: 42
     attackName: specialUp
-    damage: 4.6
+    damage: 7
     shieldDamage: 2.8
     knockbackAngle: 45
-    knockbackBase: 8.82
-    knockbackGrowth: 5.25
+    knockbackBase: 6.5
+    knockbackGrowth: 3.2
     hitstunOverride: -1
-    startupTime: 0.089999996
-    activeTime: 0.1
-    recoveryTime: 0.17999999
+    startupTime: 0.34
+    activeTime: 0.24
+    recoveryTime: 0.72
     hitstopDuration: 0.06
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: lightning_lightning-strike
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
-    specialUpDistance: 10
+    projectileRange: 0
+    rangedAttack: 0
+    specialUpDistance: 7
     specialKind: 0
     chargeMaxMultiplier: 2
     canReflectProjectiles: 0
@@ -575,24 +643,28 @@ MonoBehaviour:
   specialDown:
     animIndex: 43
     attackName: specialDown
-    damage: 11
+    damage: 8
     shieldDamage: 6.6
     knockbackAngle: 45
-    knockbackBase: 8.82
-    knockbackGrowth: 6.3
+    knockbackBase: 6.5
+    knockbackGrowth: 3.2
     hitstunOverride: -1
-    startupTime: 0.089999996
-    activeTime: 0.1
-    recoveryTime: 0.17999999
+    startupTime: 0.46
+    activeTime: 0.36
+    recoveryTime: 0.68
     hitstopDuration: 0.06
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: holy_blessing
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 1433918070209822, guid: d06a4b20394307e41beb37e3271eb4df, type: 3}
     projectileSpawnOffset: {x: 1, y: -0.2}
     projectileSpeed: 8
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 2
     chargeMaxMultiplier: 2
@@ -620,10 +692,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 0}
+    pixelFxId: impacts_blunt-hit
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -651,10 +727,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: impacts_crit-hit
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -682,10 +762,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: impacts_crit-hit
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -713,10 +797,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: impacts_crit-hit
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
@@ -744,10 +832,14 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5193971946214266129, guid: e31f57fc3fb50a441bae6141122f38e0, type: 3}
+    pixelFxId: impacts_crit-hit
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2

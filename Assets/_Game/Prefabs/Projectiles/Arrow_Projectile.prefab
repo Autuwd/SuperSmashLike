@@ -151,7 +151,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.25797892, y: -0.1335069}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -162,7 +162,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 11.241441, y: 1.2828684}
+  m_Size: {x: 3.36, y: 0.96}
   m_EdgeRadius: 0
 --- !u!50 &5799022483586191844
 Rigidbody2D:
@@ -205,3 +205,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 15
   lifeTime: 2
+  launchAngle: 0
+  gravity: 0
+  spinSpeed: 0
+  acceleration: 0
+  spinAcceleration: 0
+  hitOffsetForward: 0
+  hitSize: {x: 0, y: 0}

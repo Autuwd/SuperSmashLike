@@ -294,6 +294,10 @@ namespace SuperSmashLike.Core
 
         [Header("Visual")]
         public GameObject hitEffectPrefab;     // 命中特效预制体
+        [Tooltip("M14·像素特效 id（如 fire_fireball）。非空则优先播放像素特效，空则回退 3D 粒子")]
+        public string pixelFxId = "";
+        [Tooltip("M14·施法/起手时在角色位置播放的像素特效 id（可选）")]
+        public string pixelFxCastId = "";
         public AudioClip hitSound;             // 命中音效（尚未接入）
 
         #endregion
@@ -304,6 +308,8 @@ namespace SuperSmashLike.Core
         public GameObject projectilePrefab;      // 弹种预制体（null = 不是投射物招）
         public Vector2 projectileSpawnOffset;    // 出生点偏移（x 按朝向翻转；y 相对角色脚底）
         public float projectileSpeed = 12f;      // 弹速（覆盖预制体默认值）
+        [Tooltip("M14·射程（世界单位）。> 0 时弹体飞到这个距离就消失；0 = 用预制体原 lifeTime（不限射程）")]
+        public float projectileRange = 0f;       // 射程（0 = 不限）
 
         // 【做什么】把这一招的【普通攻击】也改成远程：动画事件 Activate 到的瞬间发射一发弹，
         //   而不是打开近战判定框（射手放箭、法师放法术）。

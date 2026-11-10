@@ -1,0 +1,1073 @@
+fileFormatVersion: 2
+guid: d6b49636876443f40946b4b73a0d1691
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: impacts_bullet-impact_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 700
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 617ccfb9770ff124f8fb8b30434443f6
+      internalID: 1427827622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_001
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 700
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c13ca3f444f89ad45a98899275dfe30f
+      internalID: 623333150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_002
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 700
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4e4f4a35217b3e4cab00be31ab0dd99
+      internalID: -615218806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_003
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 700
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e387e315fee036a499962883ce9350d1
+      internalID: 2076363216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_004
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 700
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62d93bd8414dbda409034741573e01f3
+      internalID: 247925199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_005
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 700
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 421c35e663b2da343ae0e554f7e881ac
+      internalID: 993254906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_006
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fefb982c35bd814c9e2fb3cd478da29
+      internalID: 1170315152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_007
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 600
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50d352c1b2af0bf409f925491f206bad
+      internalID: 665138491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_008
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 600
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1467152d42f71a49a06dbf0d5235716
+      internalID: -1395385297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_009
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 600
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2d3f6a6ad18f6148b602b88a813b828
+      internalID: -374509164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_010
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 600
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5649483a90476bf4595adf448d18f7de
+      internalID: -1883884511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_011
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 600
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5898c11490bdee4d940c8dbbd7f888a
+      internalID: -133165862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 500
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6166ffd33f90314ba3d404e70f0891c
+      internalID: -1267507441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_013
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 500
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90d0ea94520d2f141b66e71ec58638de
+      internalID: 1902950769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_014
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 500
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cb34b78de3d5154ba4567d80e8134f3
+      internalID: -1284024484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_015
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 500
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebd2b9f3f3f481c4d83e384766e1c107
+      internalID: -1957473714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_016
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 500
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3025a1590cf86584ba0abafe1f2f29ae
+      internalID: 29812257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_017
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 500
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f275deca5304b847bb299e80e831c12
+      internalID: 159076529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_018
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 400
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef15e83bbd2f99143b0234394a0eb63e
+      internalID: 1014676358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_019
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 400
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 458c5769b256b1c42b194b9576122a22
+      internalID: 1604593594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_020
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 400
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0aa28acf31572a4a975f76c0c1adffc
+      internalID: 2020458270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_021
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 400
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d820678aaed17ae4f9d64ef050a3d277
+      internalID: -1216942819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_022
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 400
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e5ee1b3a550a14429c29b7e890adda1
+      internalID: 533977856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_023
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 400
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c13666f39bea4a498d76bbff42b0f96
+      internalID: -78687838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46daa88f603d99e43aa3011f16b3817a
+      internalID: 717694548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_025
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 300
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2199af2acba858e4cb38938d5ebc2d7f
+      internalID: 751057311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_026
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 300
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8402518bb9d15c144a2d3d3493da1151
+      internalID: -62707282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_027
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 300
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 656bbf88a16275547bb8b81967da2d15
+      internalID: -1665264111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_028
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 300
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a9b6dbe0d50de14d9b92c1a46f11d4a
+      internalID: 575048599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_029
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 300
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a645b93d5cb0834a906e162b5823c8f
+      internalID: 77201650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_030
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 200
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4b0e5d616021b04db740d780d695cf7
+      internalID: 964670084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_031
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 200
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be3fbd6d2d3ab2c49a14a23456ca3fdb
+      internalID: -360798059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_032
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 200
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 183128a453685c1428f7be66addee877
+      internalID: 1617826376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_033
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 200
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9438c8e176742d459ea03bc4ea48826
+      internalID: -1730128542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_034
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 200
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b206b1ed17647dc42a9d6b883143c849
+      internalID: -857266553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_035
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 200
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44cfe7f104b3a8f4c85576866bd30154
+      internalID: -2001811266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_036
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 100
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2436109709e013c41a6eff30506fa7d5
+      internalID: -106743806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_037
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 100
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 220c6e982f5fb6f4f849ebaec3702515
+      internalID: -991263929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_038
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 100
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbedc94f42a1d914d84b5f5f32516872
+      internalID: 1687995597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_039
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 100
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 845a280a1f2d7ac4c8e5b60cfd8efee3
+      internalID: 147451562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_040
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 100
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eab05ffbc8046dd4a86e8e081b9cf874
+      internalID: -970749047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_041
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 100
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9ab767d176ba494ca9565d46af537e3
+      internalID: -158404076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacts_bullet-impact_042
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 152
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 746c59a58b1519f43a4111443933c1f1
+      internalID: -1693545593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 7dcecc833dbea084bacf4622e8b4a63c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      impacts_bullet-impact_000: 1427827622
+      impacts_bullet-impact_001: 623333150
+      impacts_bullet-impact_002: -615218806
+      impacts_bullet-impact_003: 2076363216
+      impacts_bullet-impact_004: 247925199
+      impacts_bullet-impact_005: 993254906
+      impacts_bullet-impact_006: 1170315152
+      impacts_bullet-impact_007: 665138491
+      impacts_bullet-impact_008: -1395385297
+      impacts_bullet-impact_009: -374509164
+      impacts_bullet-impact_010: -1883884511
+      impacts_bullet-impact_011: -133165862
+      impacts_bullet-impact_012: -1267507441
+      impacts_bullet-impact_013: 1902950769
+      impacts_bullet-impact_014: -1284024484
+      impacts_bullet-impact_015: -1957473714
+      impacts_bullet-impact_016: 29812257
+      impacts_bullet-impact_017: 159076529
+      impacts_bullet-impact_018: 1014676358
+      impacts_bullet-impact_019: 1604593594
+      impacts_bullet-impact_020: 2020458270
+      impacts_bullet-impact_021: -1216942819
+      impacts_bullet-impact_022: 533977856
+      impacts_bullet-impact_023: -78687838
+      impacts_bullet-impact_024: 717694548
+      impacts_bullet-impact_025: 751057311
+      impacts_bullet-impact_026: -62707282
+      impacts_bullet-impact_027: -1665264111
+      impacts_bullet-impact_028: 575048599
+      impacts_bullet-impact_029: 77201650
+      impacts_bullet-impact_030: 964670084
+      impacts_bullet-impact_031: -360798059
+      impacts_bullet-impact_032: 1617826376
+      impacts_bullet-impact_033: -1730128542
+      impacts_bullet-impact_034: -857266553
+      impacts_bullet-impact_035: -2001811266
+      impacts_bullet-impact_036: -106743806
+      impacts_bullet-impact_037: -991263929
+      impacts_bullet-impact_038: 1687995597
+      impacts_bullet-impact_039: 147451562
+      impacts_bullet-impact_040: -970749047
+      impacts_bullet-impact_041: -158404076
+      impacts_bullet-impact_042: -1693545593
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

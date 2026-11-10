@@ -1,0 +1,3449 @@
+fileFormatVersion: 2
+guid: 320b530fe6a2ffc47b996fb8196ef28b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: projectiles_flare_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80dfc5ef471aab0458c4fd329f9724d6
+      internalID: 438655404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_001
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ac2541af91b6cc4283714fe78ca6313
+      internalID: -1965865490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_002
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5586b8b0045bcae4096ace90e29f3803
+      internalID: 1988374087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_003
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3afee7086333e8545b2bc0dedb93f6c7
+      internalID: -681243947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_004
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1eac4a4b359ae8a4eaed8cb1d6bf2a6e
+      internalID: -1967680507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_005
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67808433d2fc52a4bb8a2eac7bd60308
+      internalID: -1208461141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_006
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b42df39c1a8aa864ca7e4345fde0f8fc
+      internalID: 1869727405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_007
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b83664f63bfdb57479cbb2588a9aaf11
+      internalID: -1593153545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_008
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fd451959c70d094ea3f2817585a66a3
+      internalID: 2099732720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_009
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b90ddbec112d3f943b4d117a5e7626ff
+      internalID: -336851228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_010
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1771abcaa0a6245419668595f8fabb14
+      internalID: -1326991715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_011
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 893b4d0d2830f9c4391b32a60853823c
+      internalID: 1226323181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_012
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18dbdf5df849e364da71b838588dee5d
+      internalID: -873347378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_013
+      rect:
+        serializedVersion: 2
+        x: 1976
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 946ea02f2c78acb43ba013400e252640
+      internalID: -925309768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_014
+      rect:
+        serializedVersion: 2
+        x: 2128
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b11c4c7a37afe7b49af0571214c26165
+      internalID: -220227120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_015
+      rect:
+        serializedVersion: 2
+        x: 2280
+        y: 2088
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ddef450ff0e5e146a58280727053f32
+      internalID: -561032707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e523d8bd0c2db442bd10511248afbd4
+      internalID: 383446869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_017
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd10c3841f64e754c85e7ef55d6389dd
+      internalID: -540952697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_018
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eac58778e8a23e46a26b0c4cdee4f60
+      internalID: -833122092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_019
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01e36a55b858b8b469e3c47959c4e50c
+      internalID: 1533645536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_020
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e597d0053c52a26498be88ad19852df9
+      internalID: 1841158201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_021
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb623604ced96fd4d9fc88517b2f2a1a
+      internalID: 100484718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_022
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6df521295a28af845aea6b6e4aaf5ce4
+      internalID: -1796266250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_023
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9c33e44fe72700459fb98a1b793e77c
+      internalID: -1284411394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_024
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfb84ea176a9d6b419fbf31ba5386840
+      internalID: 1049589007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_025
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2447a926c58802542806330cb837564b
+      internalID: -662433577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_026
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea7c6ffccc872b3448216a8e553579bc
+      internalID: -1941258613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_027
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8d4189ae99e730468a46769a4f87b1b
+      internalID: 1676318972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_028
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a7a95bf69392c04bbe4de6b40cddefc
+      internalID: 2038132084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_029
+      rect:
+        serializedVersion: 2
+        x: 1976
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b54cb9ab5f5efe47830b30a4c55296e
+      internalID: 550954026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_030
+      rect:
+        serializedVersion: 2
+        x: 2128
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46976485ba623f540b8cbc67c260e4ab
+      internalID: 171366155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_031
+      rect:
+        serializedVersion: 2
+        x: 2280
+        y: 1856
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6d4600ece274304691afed2f1c30218
+      internalID: -2051590942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_032
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 648406aa9e5f5bd47a96521b15e4db0a
+      internalID: -1455488451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_033
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f5c59786ebeb564b880a63b51383067
+      internalID: -1625057135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_034
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbe305e08d03bc34e9febc2919012464
+      internalID: -2045089149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_035
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dbffe03fff39c34997bbdb311b2bbe9
+      internalID: -472992833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_036
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf8a17056c15404468cc7a62af65201d
+      internalID: -1762058179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_037
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6da46e7693bfa894ea3446353b1a9489
+      internalID: 414466978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_038
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 364d725cbebb91c438879ed1511dade3
+      internalID: -1937210010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_039
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cf9159fa3fbb7f49adf2749c51f589e
+      internalID: -384991770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_040
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f409071b4071fb45adabf1eb36e1073
+      internalID: -946777948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_041
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 636007d913406654fb969ea72a62ae46
+      internalID: -559280658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_042
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfb84fcec5c319c439d183f95cf4ab0a
+      internalID: -347609919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_043
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88b92909fb3d9e54a8ad3c159757c61f
+      internalID: -1818698476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_044
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1860bd431b270fa44a42be3671f5b66a
+      internalID: -1800082913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_045
+      rect:
+        serializedVersion: 2
+        x: 1976
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51174dada862a89459533e3aae89057e
+      internalID: -486034648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_046
+      rect:
+        serializedVersion: 2
+        x: 2128
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e2aa88a624dd114e8d1d5019ea0e9d2
+      internalID: -76164316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_047
+      rect:
+        serializedVersion: 2
+        x: 2280
+        y: 1624
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a359586aee8492044b4468cb49c1f95c
+      internalID: 1485498220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_048
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2407b12ac8148fc488f4f2706398d62a
+      internalID: 485991272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_049
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e1bd6549d27e8d40984cbee975b03fb
+      internalID: -1956106531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_050
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcd30a81c7075494e847b108b6b3bd3c
+      internalID: -1380739666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_051
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8442013e537bd340b08608e72197027
+      internalID: -241547048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_052
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7421b1e5cb03e6347a5aa0cccab70790
+      internalID: 1244154368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_053
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bc2dd1d4cad6c948845ecb0fb6a5b2a
+      internalID: 1550700971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_054
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acaad615c449698439ba0a7273e36751
+      internalID: -642355626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_055
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5de6c174eb3ce2147b5b7a038219c55b
+      internalID: 1288514092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_056
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32d3d6bd2cab5b04f9bcc17b1d19e11d
+      internalID: 1473850775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_057
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f09ca899f1c6b347ab82a562c976968
+      internalID: 880708429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_058
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbfa6a6f5c66a71409f1d9276eef30b3
+      internalID: 2114177264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_059
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87b7dd978fb6c6c4da76ce673b07e80e
+      internalID: 59803482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_060
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ccc92534db424147a2e7daf02a1f2b1
+      internalID: 1140187343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_061
+      rect:
+        serializedVersion: 2
+        x: 1976
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c930cb150d498dd4e8562c07fda5c917
+      internalID: 1085271877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_062
+      rect:
+        serializedVersion: 2
+        x: 2128
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2d9625b541642b47818dabfd4aae3fd
+      internalID: 1249514258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_063
+      rect:
+        serializedVersion: 2
+        x: 2280
+        y: 1392
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df7557e1b19bece4b9b0d64f7ae5837f
+      internalID: 1986702570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_064
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1902ad62402c676479106d266a2888da
+      internalID: -821245876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_065
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc095e7e2db80924c879499328274fa1
+      internalID: -91573520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_066
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b68e6d34d2fcde4e82af635ef325836
+      internalID: 2045262241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_067
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95a8dea3fde7dae41b15ee9ec0f992ff
+      internalID: -2125235509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_068
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e8655c6c68332a459011b8a9388f847
+      internalID: 1251799756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_069
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b5a29b16e60386489dd33515e1def2f
+      internalID: -2143013181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_070
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1326b9badb98dfb459fccfb4f507bcdb
+      internalID: -943486450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_071
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4897df0017f46464e80da13e989068d9
+      internalID: 594377674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_072
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f02d14e2b476206469706b78f24e3fe1
+      internalID: 1653442249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_073
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 048e083932f40c847b4b165d6b141241
+      internalID: 371216070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_074
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78873cb5a97b76c489bbeb6ba60e74dc
+      internalID: 1061022779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_075
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82f2939b08e3c084fa4946a083f6f728
+      internalID: -971324381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_076
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec021ca49e17b794799b5bafd6007ef6
+      internalID: 1126659929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_077
+      rect:
+        serializedVersion: 2
+        x: 1976
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca0c0f13d57217e4e9dbcb7946349562
+      internalID: -1106679501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_078
+      rect:
+        serializedVersion: 2
+        x: 2128
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cb063f8567fdaa4cad47e03c8426ef0
+      internalID: -648435443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_079
+      rect:
+        serializedVersion: 2
+        x: 2280
+        y: 1160
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba3966a71c5acce45b6396ca514f08b7
+      internalID: -1992956718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_080
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c27e7891758527944866c48f8fcf33e3
+      internalID: -1927885033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_081
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e99344ebb2c48fa4ca7248bb2a86ce9e
+      internalID: -63342589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_082
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b309269fbcab9664eb70e2146e9bdcfb
+      internalID: 685374516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_083
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 295f9e1dfc599e24a905c4e699cb93da
+      internalID: -529151194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_084
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7930b77d6bac2844c9a0864acd9fc39b
+      internalID: -415866115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_085
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad6004dca5a9d4541b5500d38fa6337a
+      internalID: 1286774845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_086
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b602ef7b2452d3a428e735c5fac7fa7f
+      internalID: 661379168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_087
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17bf982908796d64085353b3021a5108
+      internalID: 1767948645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_088
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4325d372407964748a54a303de2b8552
+      internalID: 982807557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_089
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c18878f06d16d1145b35b73dee921151
+      internalID: 1134964853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_090
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1159b1d2863d77f44be49a4796697a85
+      internalID: -1427852248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_091
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82eadea3de9363f47a2a320897e74af7
+      internalID: -672367689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_092
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13873f91b00d5224b8f8db2db2698206
+      internalID: 1855409370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_093
+      rect:
+        serializedVersion: 2
+        x: 1976
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ddac75e45317c141841a6e861d466cf
+      internalID: 1467613195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_094
+      rect:
+        serializedVersion: 2
+        x: 2128
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1db4ce9a8caa5df4786ed90263749ba8
+      internalID: -161757208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_095
+      rect:
+        serializedVersion: 2
+        x: 2280
+        y: 928
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b272caeb197af3a4793d334e5fedc798
+      internalID: 129737096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_096
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd49da037f3afc64090285925d3da43f
+      internalID: -89239135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_097
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e75101ee2068e342be0c1a606859ac6
+      internalID: 1142932507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_098
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cf780c9517a9fd4eb9779cd35de5b85
+      internalID: -1938099138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_099
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69a4bcf5335b62046b8fa26ef196d59f
+      internalID: 1104654188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_100
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1aad10d717e9404bbe88c99ff6c762f
+      internalID: 746633681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_101
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb52a736338ab5d499ebe1839fda57a6
+      internalID: -893183215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_102
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abaf46df3235e914fa96fd777f408517
+      internalID: 1330466941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_103
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2a53a487982b374780031b3e10903c3
+      internalID: 153071264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_104
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a74fb4806a5c6b14e8bed411ebd8697d
+      internalID: 998241340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_105
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fab70ca322f9f344f90a113d2f540fdc
+      internalID: -1246926376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_106
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 468e401601fa1d64fb0d44720530dae0
+      internalID: -1314069793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_107
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5564aa440371f2444baa48431873a85c
+      internalID: 635223428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_108
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1980bab7a6c82494196d3b561ea33128
+      internalID: -550098317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_109
+      rect:
+        serializedVersion: 2
+        x: 1976
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92852ba6016a58149a8fcebecbbe3e9d
+      internalID: 1518957940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_110
+      rect:
+        serializedVersion: 2
+        x: 2128
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bda5fe33f865fbe4581799e66a630272
+      internalID: -586875017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_111
+      rect:
+        serializedVersion: 2
+        x: 2280
+        y: 696
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9e6899b8b438b2409a0e6b7cbcefb11
+      internalID: -771599496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_112
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d30434cfd77d8de409d3ab7d9a733ccc
+      internalID: -889978211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_113
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71ec03994bf81174aa75a94d1ce7a92a
+      internalID: 583769380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_114
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba496d7926b061341ad02adc09e6acdf
+      internalID: 933408952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_115
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33f5decd8cc57344585fac98fe91dd63
+      internalID: 280288945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_116
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0c1321a64421ca4ba4f92cde9b770b9
+      internalID: -1781077299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_117
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf42022b57340fa4cb35adb8ae5074f1
+      internalID: -1260196980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_118
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a54c2f006f8de31408731709ce80eb15
+      internalID: 217487976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_119
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4036d83be15d97846986d3f769dd736d
+      internalID: -1912542798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_120
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4db6bd6a68241645af6422764e18c5d
+      internalID: -154775178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_121
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2649fdb822559e409d712dea5c41381
+      internalID: -1543814992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_122
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fe1ac436c324fe4da64676c073c0252
+      internalID: 1740856030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_123
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb5ae5529dcb00f4ab733f5496ee4c9b
+      internalID: -1749796004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_124
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbc17f7a91bbdc841a4401b68cd41872
+      internalID: -490207093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_125
+      rect:
+        serializedVersion: 2
+        x: 1976
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71c2de96324c7244d9a219c0a1a29fa7
+      internalID: 1534967403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_126
+      rect:
+        serializedVersion: 2
+        x: 2128
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb15d0e533e124d448550e102822265e
+      internalID: -103011274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_127
+      rect:
+        serializedVersion: 2
+        x: 2280
+        y: 464
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b6063ed54b98f744ab49c01d051f9ef
+      internalID: -1705007429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_128
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9c04a6d03cead54eb194654c64d6402
+      internalID: 1009334293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_129
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef772f57f4d7bdd45a8dff089d21d765
+      internalID: 2080875817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_130
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e42eccacacfd2a34e8c32f407cb09f20
+      internalID: 146542685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_131
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b59f387004ddefc4bb5422ff06a18e5f
+      internalID: -87874392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_132
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c6fa53aedba01e4cb5935ef82affdc8
+      internalID: -656599054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_133
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c47f2f842e427e846bb28f64f978f96b
+      internalID: 1596782031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_134
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 561b11460f37bae4c8a5ae0899b7b83b
+      internalID: 1617436868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_135
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 247544f330fc565438c53a22e6472ae2
+      internalID: -1357422688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_136
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a50ba8dac44b3146941fba9d6a4c443
+      internalID: 1575433533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_137
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb2231bcc6882da42874bf412379b2d5
+      internalID: 891330802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_138
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd5338da5bc0b4249bf6a64212da6848
+      internalID: -1115276278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_139
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2bcad0a4c65fb6498ed37505fb4a516
+      internalID: 441329320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_140
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16dc57a5f27b04542b305aea2d3c2fb4
+      internalID: 14340890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_141
+      rect:
+        serializedVersion: 2
+        x: 1976
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b54a5e0e03aeb54c9486a3cfd668fbe
+      internalID: 1975471632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_142
+      rect:
+        serializedVersion: 2
+        x: 2128
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b614e38c38856ce4399b98233eb0da89
+      internalID: -1722078912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_143
+      rect:
+        serializedVersion: 2
+        x: 2280
+        y: 232
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c07e558a925b5d1429fe6bfbae894c9b
+      internalID: -1841819219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_144
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c72b08f9c0386d04783dd612e41c38f3
+      internalID: 2036351701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_145
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 0
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49d08a20b92745a41b225d11cbb29964
+      internalID: 1194060422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_146
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbaf45371fb570e408e76539cdb7ad98
+      internalID: -1164737319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_147
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 0
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33f1fc686338c194a97f4a4e51bb1b51
+      internalID: 2069052894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_148
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 0
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f765096986afcf4995765e3428fbf85
+      internalID: -2074321595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_149
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 0
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62cc526465acb134fa2a926d234d1218
+      internalID: -1465206215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: projectiles_flare_150
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 0
+        width: 152
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 765bbcf6463f19e48a14d7f1248dabe6
+      internalID: 560460797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 8d2cc566ab87f9641952021df1a924cc
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      projectiles_flare_000: 438655404
+      projectiles_flare_001: -1965865490
+      projectiles_flare_002: 1988374087
+      projectiles_flare_003: -681243947
+      projectiles_flare_004: -1967680507
+      projectiles_flare_005: -1208461141
+      projectiles_flare_006: 1869727405
+      projectiles_flare_007: -1593153545
+      projectiles_flare_008: 2099732720
+      projectiles_flare_009: -336851228
+      projectiles_flare_010: -1326991715
+      projectiles_flare_011: 1226323181
+      projectiles_flare_012: -873347378
+      projectiles_flare_013: -925309768
+      projectiles_flare_014: -220227120
+      projectiles_flare_015: -561032707
+      projectiles_flare_016: 383446869
+      projectiles_flare_017: -540952697
+      projectiles_flare_018: -833122092
+      projectiles_flare_019: 1533645536
+      projectiles_flare_020: 1841158201
+      projectiles_flare_021: 100484718
+      projectiles_flare_022: -1796266250
+      projectiles_flare_023: -1284411394
+      projectiles_flare_024: 1049589007
+      projectiles_flare_025: -662433577
+      projectiles_flare_026: -1941258613
+      projectiles_flare_027: 1676318972
+      projectiles_flare_028: 2038132084
+      projectiles_flare_029: 550954026
+      projectiles_flare_030: 171366155
+      projectiles_flare_031: -2051590942
+      projectiles_flare_032: -1455488451
+      projectiles_flare_033: -1625057135
+      projectiles_flare_034: -2045089149
+      projectiles_flare_035: -472992833
+      projectiles_flare_036: -1762058179
+      projectiles_flare_037: 414466978
+      projectiles_flare_038: -1937210010
+      projectiles_flare_039: -384991770
+      projectiles_flare_040: -946777948
+      projectiles_flare_041: -559280658
+      projectiles_flare_042: -347609919
+      projectiles_flare_043: -1818698476
+      projectiles_flare_044: -1800082913
+      projectiles_flare_045: -486034648
+      projectiles_flare_046: -76164316
+      projectiles_flare_047: 1485498220
+      projectiles_flare_048: 485991272
+      projectiles_flare_049: -1956106531
+      projectiles_flare_050: -1380739666
+      projectiles_flare_051: -241547048
+      projectiles_flare_052: 1244154368
+      projectiles_flare_053: 1550700971
+      projectiles_flare_054: -642355626
+      projectiles_flare_055: 1288514092
+      projectiles_flare_056: 1473850775
+      projectiles_flare_057: 880708429
+      projectiles_flare_058: 2114177264
+      projectiles_flare_059: 59803482
+      projectiles_flare_060: 1140187343
+      projectiles_flare_061: 1085271877
+      projectiles_flare_062: 1249514258
+      projectiles_flare_063: 1986702570
+      projectiles_flare_064: -821245876
+      projectiles_flare_065: -91573520
+      projectiles_flare_066: 2045262241
+      projectiles_flare_067: -2125235509
+      projectiles_flare_068: 1251799756
+      projectiles_flare_069: -2143013181
+      projectiles_flare_070: -943486450
+      projectiles_flare_071: 594377674
+      projectiles_flare_072: 1653442249
+      projectiles_flare_073: 371216070
+      projectiles_flare_074: 1061022779
+      projectiles_flare_075: -971324381
+      projectiles_flare_076: 1126659929
+      projectiles_flare_077: -1106679501
+      projectiles_flare_078: -648435443
+      projectiles_flare_079: -1992956718
+      projectiles_flare_080: -1927885033
+      projectiles_flare_081: -63342589
+      projectiles_flare_082: 685374516
+      projectiles_flare_083: -529151194
+      projectiles_flare_084: -415866115
+      projectiles_flare_085: 1286774845
+      projectiles_flare_086: 661379168
+      projectiles_flare_087: 1767948645
+      projectiles_flare_088: 982807557
+      projectiles_flare_089: 1134964853
+      projectiles_flare_090: -1427852248
+      projectiles_flare_091: -672367689
+      projectiles_flare_092: 1855409370
+      projectiles_flare_093: 1467613195
+      projectiles_flare_094: -161757208
+      projectiles_flare_095: 129737096
+      projectiles_flare_096: -89239135
+      projectiles_flare_097: 1142932507
+      projectiles_flare_098: -1938099138
+      projectiles_flare_099: 1104654188
+      projectiles_flare_100: 746633681
+      projectiles_flare_101: -893183215
+      projectiles_flare_102: 1330466941
+      projectiles_flare_103: 153071264
+      projectiles_flare_104: 998241340
+      projectiles_flare_105: -1246926376
+      projectiles_flare_106: -1314069793
+      projectiles_flare_107: 635223428
+      projectiles_flare_108: -550098317
+      projectiles_flare_109: 1518957940
+      projectiles_flare_110: -586875017
+      projectiles_flare_111: -771599496
+      projectiles_flare_112: -889978211
+      projectiles_flare_113: 583769380
+      projectiles_flare_114: 933408952
+      projectiles_flare_115: 280288945
+      projectiles_flare_116: -1781077299
+      projectiles_flare_117: -1260196980
+      projectiles_flare_118: 217487976
+      projectiles_flare_119: -1912542798
+      projectiles_flare_120: -154775178
+      projectiles_flare_121: -1543814992
+      projectiles_flare_122: 1740856030
+      projectiles_flare_123: -1749796004
+      projectiles_flare_124: -490207093
+      projectiles_flare_125: 1534967403
+      projectiles_flare_126: -103011274
+      projectiles_flare_127: -1705007429
+      projectiles_flare_128: 1009334293
+      projectiles_flare_129: 2080875817
+      projectiles_flare_130: 146542685
+      projectiles_flare_131: -87874392
+      projectiles_flare_132: -656599054
+      projectiles_flare_133: 1596782031
+      projectiles_flare_134: 1617436868
+      projectiles_flare_135: -1357422688
+      projectiles_flare_136: 1575433533
+      projectiles_flare_137: 891330802
+      projectiles_flare_138: -1115276278
+      projectiles_flare_139: 441329320
+      projectiles_flare_140: 14340890
+      projectiles_flare_141: 1975471632
+      projectiles_flare_142: -1722078912
+      projectiles_flare_143: -1841819219
+      projectiles_flare_144: 2036351701
+      projectiles_flare_145: 1194060422
+      projectiles_flare_146: -1164737319
+      projectiles_flare_147: 2069052894
+      projectiles_flare_148: -2074321595
+      projectiles_flare_149: -1465206215
+      projectiles_flare_150: 560460797
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

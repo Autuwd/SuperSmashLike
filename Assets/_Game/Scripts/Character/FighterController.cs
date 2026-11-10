@@ -238,6 +238,14 @@ namespace SuperSmashLike.Core
         public bool hitboxActivatedThisAttack;
         public float heavyStunDuration = 1.1f;   // 重击硬直，对齐 Stun.anim
 
+        // ===== M14·特效即判定 =====
+        // 【设计】招式配了 pixelFxId 时，出手会在判定位置播一个像素特效；
+        //   特效实际占据的世界范围直接当成判定框大小 —— 看到多大就打多远。
+        private GameObject attackFxInstance;              // 本次攻击的特效实例（下一招前销毁）
+        private Vector2 attackFxWorldSize = Vector2.zero; // 该特效实际世界尺寸 = 判定框尺寸
+        public Vector2 AttackFxWorldSize => attackFxWorldSize;
+        public bool HasAttackFx => attackFxInstance != null;
+
         // 投掷方向枚举
         public enum ThrowDir { Forward, Back, Up, Down }
 
@@ -1111,7 +1119,9 @@ namespace SuperSmashLike.Core
                 hitboxActivatedThisAttack = false;
                 SetAttackAnim(data);
                 StateMachine.TransitionTo(FighterState.Attack);
-                attackFallbackTimer = 0.5f;
+                // 【M14】兜底时长必须 ≥ 招式设计时长，否则 0.5s 的旧值会把
+                //   0.9~1.5s 的新必杀动画提前掐断（AttackFinished 还没到就被强制收招）
+                attackFallbackTimer = SpecialFallbackSeconds(data);
                 // 判定框由动画事件激活；无动画事件时由下面兜底补激活
                 ActivateMeleeHitboxes(data);
                 return;
@@ -1134,7 +1144,7 @@ namespace SuperSmashLike.Core
 
                 SetAttackAnim(data);
                 StateMachine.TransitionTo(FighterState.Attack);
-                attackFallbackTimer = 0.5f;
+                attackFallbackTimer = SpecialFallbackSeconds(data);
 
                 // 有弹就投弹，没弹就走近战判定
                 if (data.projectilePrefab != null)
@@ -1153,7 +1163,7 @@ namespace SuperSmashLike.Core
                 velocity.x = (isFacingRight ? 1f : -1f) * dashV;
                 SetAttackAnim(data);
                 StateMachine.TransitionTo(FighterState.Attack);
-                attackFallbackTimer = 0.5f;
+                attackFallbackTimer = SpecialFallbackSeconds(data);
                 ActivateMeleeHitboxes(data);
                 return;
             }
@@ -1166,7 +1176,7 @@ namespace SuperSmashLike.Core
                 hitboxActivatedThisAttack = false;
                 SetAttackAnim(data);
                 StateMachine.TransitionTo(FighterState.Attack);
-                attackFallbackTimer = 0.5f;
+                attackFallbackTimer = SpecialFallbackSeconds(data);
                 ActivateMeleeHitboxes(data);
                 return;
             }
@@ -1197,15 +1207,92 @@ namespace SuperSmashLike.Core
                 return;
             }
             // 兜底：没有 relay 就直接操作 Hitbox
+            Vector2 fxSize = PlayAttackFx(data, data != null ? data.hitboxOffset : Vector2.zero);
             foreach (var hb in GetComponentsInChildren<Hitbox>(true))
             {
                 hb.owner = this;
                 hb.attackData = data;
+                if (data != null && fxSize.x > 0.01f)
+                {
+                    // 特效即判定：判定框直接取特效的实际世界范围
+                    float dir = isFacingRight ? 1f : -1f;
+                    hb.transform.localPosition = new Vector3(data.hitboxOffset.x * dir, data.hitboxOffset.y, 0f);
+                    if (hb.GetComponent<Collider2D>() is BoxCollider2D box) box.size = fxSize;
+                }
                 hb.Activate();
             }
         }
 
+        // ============================================================
+        // 【M14·特效即判定】在判定位置播放本招的像素特效
+        // 【参数】localOffset = 未按朝向翻转的判定偏移（内部按 isFacingRight 翻 x）
+        // 【返回】特效实际占据的世界尺寸（= 建议的判定框大小）；
+        //         返回 Vector2.zero 表示这招没配特效，调用方应回退用 attackData.hitboxSize
+        // 【为什么放在这里】出手特效必须独立于"是否命中"—— 只要挥出去就该看到特效，
+        //   原来的实现只在 Hitbox 命中回调里播，所以打空气什么都没有。
+        // ============================================================
+        public Vector2 PlayAttackFx(AttackData data, Vector2 localOffset,
+                                    float fallbackW = 1.4f, float fallbackH = 1.0f)
+        {
+            attackFxWorldSize = Vector2.zero;
+            if (data == null) return Vector2.zero;
+
+            string id = !string.IsNullOrEmpty(data.pixelFxId) ? data.pixelFxId : data.pixelFxCastId;
+            if (string.IsNullOrEmpty(id)) return Vector2.zero;
+
+            var sp = PixelFxSpawner.Instance;
+            if (sp == null) return Vector2.zero;
+
+            // 目标尺寸优先用招式原有判定框尺寸（那是平衡过的攻击距离）；
+            // 投射物 / 瞬移类没有判定框，才用调用方给的兜底尺寸
+            float targetW = data.hitboxSize.x > 0.01f ? data.hitboxSize.x : fallbackW;
+            float targetH = data.hitboxSize.y > 0.01f ? data.hitboxSize.y : fallbackH;
+
+            float dir = isFacingRight ? 1f : -1f;
+            Vector3 worldPos = transform.position + new Vector3(localOffset.x * dir, localOffset.y, 0f);
+
+            // 把整段特效压缩进本次攻击的总时长，避免 58 帧的重斩比招式本身还长
+            float life = data.startupTime + data.activeTime + data.recoveryTime;
+            if (life < 0.12f) life = 0.12f;
+
+            if (attackFxInstance != null) Destroy(attackFxInstance);
+
+            attackFxInstance = sp.PlaySized(id, worldPos, targetW, targetH,
+                                            !isFacingRight, life, transform, out attackFxWorldSize);
+            return attackFxWorldSize;
+        }
+
+        // 【做什么】在任意世界点播本招特效（投射物出膛 / 瞬移落点）
+        public void PlayAttackFxAt(AttackData data, Vector3 worldPos, float fallbackW = 1.6f, float fallbackH = 1.2f)
+        {
+            if (data == null) return;
+            string id = !string.IsNullOrEmpty(data.pixelFxId) ? data.pixelFxId : data.pixelFxCastId;
+            if (string.IsNullOrEmpty(id)) return;
+
+            var sp = PixelFxSpawner.Instance;
+            if (sp == null) return;
+
+            float targetW = data.hitboxSize.x > 0.01f ? data.hitboxSize.x : fallbackW;
+            float targetH = data.hitboxSize.y > 0.01f ? data.hitboxSize.y : fallbackH;
+            float life = data.startupTime + data.activeTime + data.recoveryTime;
+            if (life < 0.12f) life = 0.12f;
+
+            sp.PlaySized(id, worldPos, targetW, targetH, !isFacingRight, life, null, out _);
+        }
+
         // 【做什么】生成特殊技投射物（把原分支 2 的投弹逻辑抽出来复用）
+        // 【做什么】给必杀技算一个"够用的"收招兜底时长
+        // 【为什么】原来所有必杀都写死 0.5s。新必杀设计时长 0.9~1.5s，
+        //   一旦动画事件链（AttackFinished）没接上，0.5s 就会把招式提前掐断，
+        //   表现为"必杀放到一半突然能动"。改成设计时长 + 0.3s 余量，
+        //   既保证不会被提前打断，又仍然能在事件链真断掉时兜底收招。
+        private float SpecialFallbackSeconds(AttackData data)
+        {
+            if (data == null) return 1.2f;
+            float total = data.startupTime + data.activeTime + data.recoveryTime;
+            return Mathf.Max(0.5f, total + 0.3f);
+        }
+
         private void SpawnSpecialProjectile(AttackData data, bool held)
         {
             // 出生点：偏移 x 按朝向翻转；只有石头用远近分档
@@ -1215,14 +1302,50 @@ namespace SuperSmashLike.Core
                     * reach,
                     data.projectileSpawnOffset.y, 0f);
 
-            var proj = Projectile.Spawn(data.projectilePrefab, spawnPos, isFacingRight ? 1 : -1, data, this);
-            if (proj != null && data.projectileSpeed > 0f)
-                proj.speed = data.projectileSpeed;   // 招式定义的速度优先
+            var proj = Projectile.Spawn(data.projectilePrefab, spawnPos, isFacingRight ? 1 : -1, data, this,
+                                        data.projectileSpeed);
+            if (proj != null)
+            {
+                proj.ApplyRange(data.projectileRange);   // 【M14】射程限制：飞到射程尽头自动回收
 
-            // 播出场动作（火球投掷手 / 踢腿 / 扔石）→ 由 AttackFinished 或 0.5s 兜底收尾
+                // 【M14】弹体挂像素特效：跟随弹一起飞，命中时随弹一起销毁
+                AttachProjectileFx(data, proj);
+
+                // 【M14·特效即判定】弹的命中盒 = 特效的实际世界尺寸
+                //   为什么放在 AttachProjectileFx 之后：那里才知道特效 id 与实际缩放
+                Vector2 fxSize = MeasureFxWorldSize(data);
+                if (fxSize != Vector2.zero) proj.SetHitSize(fxSize);
+            }
+            else
+            {
+                AttachProjectileFx(data, null);
+            }
+
+            // 播出场动作（火球投掷手 / 踢腿 / 扔石）→ 由 AttackFinished 或兜底收尾
             SetAttackAnim(data);
             StateMachine.TransitionTo(FighterState.Attack);
-            attackFallbackTimer = 0.5f;
+            attackFallbackTimer = SpecialFallbackSeconds(data);
+        }
+
+        // 【做什么】把招式的像素特效挂到弹体上（弹飞多远，特效就飞多远）
+        // 【为什么不用 PlaySized】弹道类特效（箭/火球/冰枪）在素材里本来就是循环动画，
+        //   用循环播放挂在弹上最自然；PlaySized 是给"一次性挥砍"用的。
+        private void AttachProjectileFx(AttackData data, Projectile proj)
+        {
+            if (data == null) return;
+            string id = !string.IsNullOrEmpty(data.pixelFxId) ? data.pixelFxId : data.pixelFxCastId;
+            if (string.IsNullOrEmpty(id)) return;
+
+            var sp = PixelFxSpawner.Instance;
+            if (sp == null) return;
+
+            Transform follow = proj != null ? proj.transform : null;
+            Vector3 pos = follow != null ? follow.position
+                       : transform.position + new Vector3((isFacingRight ? 1f : -1f) * data.projectileSpawnOffset.x,
+                                                          data.projectileSpawnOffset.y, 0f);
+
+            // duration 给足：弹没消失前特效一直在（随弹销毁时一并消失）
+            sp.Play(id, pos, 1f, 6f, !isFacingRight, follow);
         }
 
         // 【做什么】普通攻击的远程化：由 HitboxEventRelay 在动画事件 Activate 时调用，
@@ -1239,12 +1362,40 @@ namespace SuperSmashLike.Core
                     + new Vector3((isFacingRight ? 1f : -1f) * data.projectileSpawnOffset.x,
                                   data.projectileSpawnOffset.y, 0f);
 
-            var proj = Projectile.Spawn(data.projectilePrefab, spawnPos, isFacingRight ? 1 : -1, data, this);
-            if (proj != null && data.projectileSpeed > 0f)
-                proj.speed = data.projectileSpeed;
+            var proj = Projectile.Spawn(data.projectilePrefab, spawnPos, isFacingRight ? 1 : -1, data, this,
+                                        data.projectileSpeed);
+            if (proj != null)
+            {
+                proj.ApplyRange(data.projectileRange);   // 【M14】普通技也按射程限制（射手 7 / 法师 6）
+                AttachProjectileFx(data, proj);
+
+                Vector2 fxSize = MeasureFxWorldSize(data);
+                if (fxSize != Vector2.zero) proj.SetHitSize(fxSize);
+            }
+            else
+            {
+                AttachProjectileFx(data, null);
+            }
 
             if (VfxManager.Instance != null)
                 VfxManager.Instance.SpawnMoveFx(data.hitEffectPrefab, spawnPos);
+        }
+
+        // 【做什么】按特效的宽高比 + 目标高度，算出该特效在场景里的实际世界尺寸
+        // 【为什么单独抽出来】弹体要先知道"特效多大"才能把命中盒设成一样大；
+        //   这条规则与近战技共用（近战直接取 PlaySized 的返回值，弹体只能在飞行前先算）
+        private Vector2 MeasureFxWorldSize(AttackData data)
+        {
+            if (data == null) return Vector2.zero;
+            string id = !string.IsNullOrEmpty(data.pixelFxId) ? data.pixelFxId : data.pixelFxCastId;
+            if (string.IsNullOrEmpty(id)) return Vector2.zero;
+
+            var sp = PixelFxSpawner.Instance;
+            if (sp == null) return Vector2.zero;
+
+            // 【为什么传 0】弹体特效按素材原始尺寸播放（不缩放），
+            //   所以命中盒也取原始尺寸 —— 视觉与判定严格一致
+            return sp.MeasureWorldSize(id, 0f);
         }
 
         // 【做什么】上B：起始闪光 → 垂直瞬移 → 终点闪光，全程短暂无敌
@@ -1259,13 +1410,15 @@ namespace SuperSmashLike.Core
 
             // 1. 起始位置闪光（场景级对象，不跟随角色）—— M10-D1 起统一走 VfxManager 池化
             VfxManager.Instance.SpawnMoveFx(data.hitEffectPrefab, transform.position);
+            // 【M14】上B的像素特效：起手在脚下，落点在头顶（特效即表现，本招无判定框）
+            PlayAttackFxAt(data, transform.position, 1.8f, 2.6f);
 
             StartCoroutine(TeleportUp(data));
 
             // 5. 占攻击态（无动画，特效即表现）
             SetAttackAnim(data);
             StateMachine.TransitionTo(FighterState.Attack);
-            attackFallbackTimer = 0.5f;
+            attackFallbackTimer = SpecialFallbackSeconds(data);
         }
 
         private System.Collections.IEnumerator TeleportUp(AttackData data)
@@ -1286,6 +1439,8 @@ namespace SuperSmashLike.Core
 
             // 3. 终点闪光
             VfxManager.Instance.SpawnMoveFx(data.hitEffectPrefab, targetPos);
+            // 【M14】落点像素特效
+            PlayAttackFxAt(data, targetPos, 1.8f, 2.6f);
 
             // 4. 短暂无敌（复用重生无敌计时：respawnTimer 递减，归零自动关 isInvincible）
             isInvincible = true;
@@ -1303,6 +1458,9 @@ namespace SuperSmashLike.Core
             if (StateMachine.CurrentState == FighterState.Attack) return;    // 攻击中不能抓
             if (grabTarget != null) return;                                  // 已在抓，别重复
             if (StateMachine.CurrentState == FighterState.Grab) return;      // 已在抓取状态
+
+            // 【M14】抓取特效：出手即播（抓空也播 —— 动作确实挥出去了）
+            PlayAttackFx(fighterData.grab, new Vector2(grabBoxOffset.x, grabBoxOffset.y), 1.4f, 1.2f);
 
             // ===== 前方检测：角色面前一个方框 =====
             // 方框中心 = 角色位置 + (朝向×grabBoxOffset.x, grabBoxOffset.y)
@@ -1664,6 +1822,8 @@ namespace SuperSmashLike.Core
 
             // 2) 播放投掷动画
             SetAttackAnim(data);
+            // 【M14】投技特效：砸在受害者身上，出手即播
+            PlayAttackFxAt(data, victim.transform.position, 1.6f, 1.4f);
             attackData = data;
             isAttacking = true;
             hitboxActivatedThisAttack = false;
@@ -2189,8 +2349,11 @@ namespace SuperSmashLike.Core
         }
 
         // 【做什么】告诉 Animator 播哪个攻击动画（用 AttackData.animIndex 作为 AttackType）
+        // 【副作用】同时清掉上一招的特效记录 —— 每招开始时重置「特效即判定」窗口
         private void SetAttackAnim(AttackData data)
         {
+            if (attackFxInstance != null) { Destroy(attackFxInstance); attackFxInstance = null; }
+            attackFxWorldSize = Vector2.zero;
             animator.SetInteger("AttackType", data != null ? data.animIndex : 0);
         }
 

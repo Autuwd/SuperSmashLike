@@ -1,0 +1,2239 @@
+fileFormatVersion: 2
+guid: 0ae14299ec47e214b9f94da193a1420f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: shadow_void-orb_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1440
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dd91b28f6b62d7469a01d9e83d09e18
+      internalID: 1113320481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_001
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 1440
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f7f2667b4f584145bf675fbb7a2f786
+      internalID: -1731975431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_002
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 1440
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8118425926248748b9d027a22e386a4
+      internalID: -572379817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_003
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1440
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbb204356fdf6ea46b645a5627d04bf2
+      internalID: 846379669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_004
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 1440
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7fe140ad83dd54408e06f7c696116b5
+      internalID: -803481473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_005
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 1440
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35055ae3eccb4804c9ed43d12894f209
+      internalID: -1615354649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_006
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 1440
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97f4a1015eda8064eab162c79dc12061
+      internalID: -1437654321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_007
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 1440
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac19c0ce21d000941bccd573dad843ee
+      internalID: -2099205888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_008
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1440
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a0fb5370618ca848b8234a06ed68c34
+      internalID: -150966186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_009
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 1440
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d4e954c974423c4e9142fb64952fee6
+      internalID: 187754864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b72b7b6ce6257824d86391fa4c5a6153
+      internalID: 544856724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_011
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 1280
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 393da74ac6ca50944bea4c3a89d0c3e3
+      internalID: -164240905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_012
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 1280
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cbb65677d4bed347a94218c67ec3e46
+      internalID: -341388852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_013
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1280
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2245460465c90874fa7ee75a038fe3a5
+      internalID: 1961285255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_014
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 1280
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a31ccda4b203a1459d978629901e494
+      internalID: -13932921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_015
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 1280
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56e6bfb762bc2584b8f4736164fa6eb3
+      internalID: 391088342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_016
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 1280
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce477922b575c7944bbd64854cbded8b
+      internalID: 1930875463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_017
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 1280
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23f047255728b37489a274ff183be1c5
+      internalID: 2138574062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_018
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1280
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3162ce9069babe47804c23495e627f6
+      internalID: -2076437335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_019
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 1280
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8460bff63cb11c94d9d41018f43ce8be
+      internalID: 1964946821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_020
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1120
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 420c88f13ed3c4147a937e309e55a16e
+      internalID: 1379538453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_021
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 1120
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70933373b1a8f8b4d8abdf0377e9bcd2
+      internalID: -1559086818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_022
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 1120
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba915a8bf6375c04cb896755e010bbf9
+      internalID: -356508734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_023
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1120
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf782af05e2391545ad06d916319568f
+      internalID: 1030113789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_024
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 1120
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee7ec781a51c32e46ac6b063d489a42a
+      internalID: -1054064769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_025
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 1120
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34dcfba1b4db07644935b18e86fbe068
+      internalID: 987316576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_026
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 1120
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ade677dfd7028444ac08c4a7cffe5ad
+      internalID: 527258461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_027
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 1120
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee6fc2e04e1b1ad49ab32d97c436591f
+      internalID: -1530933941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_028
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1120
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10e807c742bbf7d41b897d0a3780c77a
+      internalID: -1808566233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_029
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 1120
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f478cd82bb3d054d8a0f25168c1f69a
+      internalID: -35679794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_030
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e610dede680a5a0468ba99c0b0b14f06
+      internalID: 1830377045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_031
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 960
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03af83cf090e9e244999f9ff46a66d1a
+      internalID: -1099027968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_032
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 960
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51d112594b7010e42b8ee3db342f9df8
+      internalID: 856080500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_033
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 960
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c68963a0f2c03a4ba99a9dd1f4441f6
+      internalID: 2122246651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_034
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 960
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6d88e2c35bb7334ebf552ba2beff64e
+      internalID: -271385771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_035
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 960
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcc8ac978cc97f04a86b6f2f06f37ee6
+      internalID: -1649256607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_036
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 960
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab27f839697d48d46948d727a3b81a4c
+      internalID: -89333216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_037
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 960
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8513ccf8cd023943a5c1a71d44396af
+      internalID: -2108384778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_038
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 960
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83be9fdf39170224096ef8b5cce28e5a
+      internalID: 558600479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_039
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 960
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab78d2c3a29c88746bae244551ef2e6e
+      internalID: -1852659357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_040
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 800
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc1a4bb811589464da2370f2838ce1a0
+      internalID: -526154665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_041
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 800
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb40d7951a032454288a4cd97aab315e
+      internalID: -1267367469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_042
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 800
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ecec4bbf4c08f142b65d22fb6c5458d
+      internalID: -1799685245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_043
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 800
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f59085e4794ea7489a4d6772ff10846
+      internalID: -874487322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_044
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 800
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 744b7e454321f684da8c9984f0de2acb
+      internalID: 900503033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_045
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 800
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24a071705569c2a449c1d4bf402c5065
+      internalID: -1797883793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_046
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 800
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb2d1b6f31ca8fa4da69ff90275031a6
+      internalID: 431583262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_047
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 800
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 447580a5f49d0b249aa51c9b15c12616
+      internalID: 2035551631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_048
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 800
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7a778f888e104d4091a3fcbf293aa7b
+      internalID: 1896911701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_049
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 800
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcda843b833445041b965209d97830c5
+      internalID: -400754193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_050
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17d69f6e7c21f374a89eb68ad5e437c4
+      internalID: 1861680261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_051
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 640
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2cd5b73a3a56c24ca9fea1b67ca87f0
+      internalID: 58960073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_052
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 640
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bb1f3bc5ee1abc408ca51f76edce121
+      internalID: -1386141707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_053
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 640
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 361ebf8fa87e4fc4996e6b4f50669c88
+      internalID: -601772555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_054
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 640
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60198dca65658a04bb509cddca66baf1
+      internalID: -1289028213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_055
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 640
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fca1b142c60005342a83afd1c69e93bb
+      internalID: -1905865119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_056
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 640
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6dfbefa87e624145bae4080ee5ca692
+      internalID: -516910379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_057
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 640
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 323ec4c1f12d70d468edfbb7bc901435
+      internalID: -22580435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_058
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 640
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38fd7ffc87136834e828cb5448db2e20
+      internalID: 515213117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_059
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 640
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eeffe37dd5bfba2468b95e0720000072
+      internalID: 1945936823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_060
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 480
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c233eb7240a7ba64caceeed25157af87
+      internalID: 1772987377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_061
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 480
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d814e67f77c45241aa023652709bc4c
+      internalID: 1807057000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_062
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 480
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 007d3517bfade8845ab7793f4967b42f
+      internalID: -679287482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_063
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 480
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2df34c45e3f441498d14ede732076b4
+      internalID: -1116853626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_064
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 480
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 083ed3f76e758cf4087c16705f7c8c77
+      internalID: 1108156195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_065
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 480
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3645ab4aa0be204d9fa9240e8150ca5
+      internalID: -1155805742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_066
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 480
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 991c783e727a4de43b5a5b605bf8a5b3
+      internalID: -356143744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_067
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 480
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca715da59711794408b4d064561f8ac4
+      internalID: 512460520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_068
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 480
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 535d62ccbb26e2643a9920746832fee4
+      internalID: -2010757077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_069
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 480
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56fba4ae393c40f4797e342e8886465e
+      internalID: 912296561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_070
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd44f969b1f82aa47a76f1a97ea55010
+      internalID: 1028443792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_071
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 320
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a70cd259f69e2154a93a9d618f86e95f
+      internalID: 1476439871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_072
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 320
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b98a4e86247865042b5cdf2dc0cda19a
+      internalID: -1711678909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_073
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 320
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d1ed7cb5198e4749894ad2d0cad33a2
+      internalID: 874301509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_074
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 320
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c708f67d77b3354d8e92862287affa8
+      internalID: -1731665776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_075
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 320
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e97631ff1a149647bf68f1f920d7d99
+      internalID: -2007481615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_076
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 320
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70703f7033c9aba419eb3b5bfd664c27
+      internalID: -1695288614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_077
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 320
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f9f7c049be320a499b39b5844a08965
+      internalID: 191489970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_078
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 320
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17042f91dfdd29647baed22c50a60c8c
+      internalID: 1778833294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_079
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 320
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb350fd26ef8f97498a142b53cfc0d75
+      internalID: 1810254623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_080
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a48dd2cbd4aae54599af1d41902f7df
+      internalID: 175594291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_081
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 160
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8fe1ffb66ff3bf4e9a13daef247a568
+      internalID: 237592288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_082
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 160
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2e7cd9f14dc7224d858f26b420149fe
+      internalID: -726787894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_083
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 160
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47e3a9efe021c5f4b80ee9075f49563c
+      internalID: 1665708832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_084
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 160
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ea2c5162db15fb4fbc4d7ae8840b8fb
+      internalID: -1920136172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_085
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 160
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf6b5b21d59d9f249b57f48e7c1d6ed9
+      internalID: -1275690464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_086
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 160
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86df544aa1f4d4e45a87c6a9e6b24d82
+      internalID: -955666771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_087
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 160
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e72cdeea9276ea149a03464cc3eb9d3f
+      internalID: 603591454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_088
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 160
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee5bde92c08478046888bacdae7699fd
+      internalID: -1214118610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_089
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 160
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9392b52d51882c48b581f2e5dbb4b30
+      internalID: -1639262807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_090
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa99f3b1dc76d5b43bf0a3c9af7d3cda
+      internalID: -830999382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_091
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 0
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2d8551517e13f64a905be04cedc8e52
+      internalID: 2036937531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_092
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56f235f8899c463478219c83fd52a854
+      internalID: -1350355035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_093
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 0
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3183effdb81a6d248b44265f967f7c13
+      internalID: -1418715507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_094
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 788aded2c780529478183e9d27e8192f
+      internalID: -1449299778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shadow_void-orb_095
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 0
+        width: 168
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e0072565e7aea442964731c37c0bf97
+      internalID: 1536456812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: afaf9eaf78f285c44b6222e1de170d5d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      shadow_void-orb_000: 1113320481
+      shadow_void-orb_001: -1731975431
+      shadow_void-orb_002: -572379817
+      shadow_void-orb_003: 846379669
+      shadow_void-orb_004: -803481473
+      shadow_void-orb_005: -1615354649
+      shadow_void-orb_006: -1437654321
+      shadow_void-orb_007: -2099205888
+      shadow_void-orb_008: -150966186
+      shadow_void-orb_009: 187754864
+      shadow_void-orb_010: 544856724
+      shadow_void-orb_011: -164240905
+      shadow_void-orb_012: -341388852
+      shadow_void-orb_013: 1961285255
+      shadow_void-orb_014: -13932921
+      shadow_void-orb_015: 391088342
+      shadow_void-orb_016: 1930875463
+      shadow_void-orb_017: 2138574062
+      shadow_void-orb_018: -2076437335
+      shadow_void-orb_019: 1964946821
+      shadow_void-orb_020: 1379538453
+      shadow_void-orb_021: -1559086818
+      shadow_void-orb_022: -356508734
+      shadow_void-orb_023: 1030113789
+      shadow_void-orb_024: -1054064769
+      shadow_void-orb_025: 987316576
+      shadow_void-orb_026: 527258461
+      shadow_void-orb_027: -1530933941
+      shadow_void-orb_028: -1808566233
+      shadow_void-orb_029: -35679794
+      shadow_void-orb_030: 1830377045
+      shadow_void-orb_031: -1099027968
+      shadow_void-orb_032: 856080500
+      shadow_void-orb_033: 2122246651
+      shadow_void-orb_034: -271385771
+      shadow_void-orb_035: -1649256607
+      shadow_void-orb_036: -89333216
+      shadow_void-orb_037: -2108384778
+      shadow_void-orb_038: 558600479
+      shadow_void-orb_039: -1852659357
+      shadow_void-orb_040: -526154665
+      shadow_void-orb_041: -1267367469
+      shadow_void-orb_042: -1799685245
+      shadow_void-orb_043: -874487322
+      shadow_void-orb_044: 900503033
+      shadow_void-orb_045: -1797883793
+      shadow_void-orb_046: 431583262
+      shadow_void-orb_047: 2035551631
+      shadow_void-orb_048: 1896911701
+      shadow_void-orb_049: -400754193
+      shadow_void-orb_050: 1861680261
+      shadow_void-orb_051: 58960073
+      shadow_void-orb_052: -1386141707
+      shadow_void-orb_053: -601772555
+      shadow_void-orb_054: -1289028213
+      shadow_void-orb_055: -1905865119
+      shadow_void-orb_056: -516910379
+      shadow_void-orb_057: -22580435
+      shadow_void-orb_058: 515213117
+      shadow_void-orb_059: 1945936823
+      shadow_void-orb_060: 1772987377
+      shadow_void-orb_061: 1807057000
+      shadow_void-orb_062: -679287482
+      shadow_void-orb_063: -1116853626
+      shadow_void-orb_064: 1108156195
+      shadow_void-orb_065: -1155805742
+      shadow_void-orb_066: -356143744
+      shadow_void-orb_067: 512460520
+      shadow_void-orb_068: -2010757077
+      shadow_void-orb_069: 912296561
+      shadow_void-orb_070: 1028443792
+      shadow_void-orb_071: 1476439871
+      shadow_void-orb_072: -1711678909
+      shadow_void-orb_073: 874301509
+      shadow_void-orb_074: -1731665776
+      shadow_void-orb_075: -2007481615
+      shadow_void-orb_076: -1695288614
+      shadow_void-orb_077: 191489970
+      shadow_void-orb_078: 1778833294
+      shadow_void-orb_079: 1810254623
+      shadow_void-orb_080: 175594291
+      shadow_void-orb_081: 237592288
+      shadow_void-orb_082: -726787894
+      shadow_void-orb_083: 1665708832
+      shadow_void-orb_084: -1920136172
+      shadow_void-orb_085: -1275690464
+      shadow_void-orb_086: -955666771
+      shadow_void-orb_087: 603591454
+      shadow_void-orb_088: -1214118610
+      shadow_void-orb_089: -1639262807
+      shadow_void-orb_090: -830999382
+      shadow_void-orb_091: 2036937531
+      shadow_void-orb_092: -1350355035
+      shadow_void-orb_093: -1418715507
+      shadow_void-orb_094: -1449299778
+      shadow_void-orb_095: 1536456812
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -4888,7 +4888,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 4.08, y: 1.68}
   m_EdgeRadius: 0
 --- !u!50 &-8132057353879651221
 Rigidbody2D:
@@ -4934,3 +4934,7 @@ MonoBehaviour:
   launchAngle: 15
   gravity: 9.8
   spinSpeed: 0
+  acceleration: 0
+  spinAcceleration: 0
+  hitOffsetForward: 0
+  hitSize: {x: 0, y: 0}

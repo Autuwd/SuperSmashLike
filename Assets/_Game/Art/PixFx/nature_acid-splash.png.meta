@@ -1,0 +1,1997 @@
+fileFormatVersion: 2
+guid: 99c51633526c2294caf7e4302f1882df
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nature_acid-splash_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1160
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 674f2cbafcc21924382016d64e29d86a
+      internalID: 858472578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_001
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 1160
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5babf49b49c734f4184664f2575ba68a
+      internalID: -2075908331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_002
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 1160
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c89776fac1b86448b109cc2fe3444d5
+      internalID: -1627444569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_003
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 1160
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8ce0d9b304b43341bab0bc0c8ca772e
+      internalID: -1300184448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_004
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 1160
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e55189ecaa155ee4c851ac0d2f9a35bb
+      internalID: -1107146046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_005
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 1160
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87a77ac7b7529bd4c9f16e3b6febd31b
+      internalID: 687437865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_006
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 1160
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25cea1b330be1d34fb09f26dded6e34d
+      internalID: 496581071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_007
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 1160
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 222012853cf3bfe46b4db0514842b0cd
+      internalID: 918453747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1044
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 399d31cea29798d45906e2c64c4ad106
+      internalID: 457760760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_009
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 1044
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28e8a98e9c6daba44a41162e140ea6a0
+      internalID: 17320502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_010
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 1044
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cebd690905bf2041b2a7804a25e791b
+      internalID: -2053998906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_011
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 1044
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f071970b0312d054a8fdbcad3211cc38
+      internalID: 671978906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_012
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 1044
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e4db1578ddff7048be8981482062fe1
+      internalID: 707360093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_013
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 1044
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36e8d6c94f5522b4fac0c59b4698932a
+      internalID: -2071207428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_014
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 1044
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc3d51c5e30d49e43b7007adb0e9b5a9
+      internalID: -1117707533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_015
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 1044
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 630613cde24926f4385d491345c3ac59
+      internalID: 1440331363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 928
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc4afbb1db8ab2041b0b64dc18e88d03
+      internalID: -1240556994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_017
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 928
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fa3ad97215ed8b4da04aac7cde1be64
+      internalID: 1073246590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_018
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 928
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 732a310a697af2443a63f642e0932c30
+      internalID: -779204260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_019
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 928
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bee2be4a46b218e44b3245bcfafbca82
+      internalID: -630219440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_020
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 928
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d06001ce1f10ce740bbcc2ee81f400f3
+      internalID: -1637238096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_021
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 928
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cea39b263ff56e4b924d8339ad5c335
+      internalID: -2006820786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_022
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 928
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9b4e97e4b27f154cb83fbcc2f1def60
+      internalID: 200914537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_023
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 928
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b8176c42555d304a822ce60208baa67
+      internalID: -1565561494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 812
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43c6d129b85882f4aa853afba3ce7039
+      internalID: -185844209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_025
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 812
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7242a3d0d2f9314bb2c5454d9216df1
+      internalID: 879940901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_026
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 812
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 403097fb37cf88849a0f5e3f243fcd96
+      internalID: -845111224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_027
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 812
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe16adc3fa4fc4a4bac7b5b94acf2612
+      internalID: 44012271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_028
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 812
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59ae463d8b00d534499b832f58ca55b2
+      internalID: -284143992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_029
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 812
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ef043d0e129a5c4b9900d845d866922
+      internalID: -1257281433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_030
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 812
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4f6871a166e51543b8dbbe8d74bfb49
+      internalID: -39535780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_031
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 812
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b61900aad54a9a438cd583af2d76f1d
+      internalID: -123032444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_032
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 696
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09a40bddff0e3b74e88a6692b4d11880
+      internalID: -1238544702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_033
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 696
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f09add0f17775bc488b55ebf108d3fd6
+      internalID: 1388615195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_034
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 696
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24226b5e6d5535a41b0e551595e94528
+      internalID: -1443155952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_035
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 696
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03a759b687e0c004b80a76656f07252f
+      internalID: 454242033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_036
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 696
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c51fe52c0585f8e4cbb7347ee5190733
+      internalID: 1312746222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_037
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 696
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06b00af338a163b429680b7d24d19061
+      internalID: 374056403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_038
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 696
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7daf1251f5ef7a640ae22d1a75f0f10c
+      internalID: -947989917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_039
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 696
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1e596469534d7a4b92ffab33ef48315
+      internalID: -1836751054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_040
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 580
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c9aef6c33de2714da2c80139b9b8372
+      internalID: 2085107827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_041
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 580
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b478085db8121b440b442197a563367b
+      internalID: -777863122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_042
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 580
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e804ea64f90a8444eae2c82d054eef7b
+      internalID: -270513745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_043
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 580
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: beef36a018041c34baf66fc049126350
+      internalID: -1916934003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_044
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 580
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 371fe831048e46b4e97b5f0c923bb4f2
+      internalID: -1482705896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_045
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 580
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48147e124cec9e944bf936f0fd4f1b33
+      internalID: 1181488619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_046
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 580
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44808188176230b4c875b0f3a41292fa
+      internalID: 341924131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_047
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 580
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a4ac35a311fed743ad05dd1863fe90d
+      internalID: -38651001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_048
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 464
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dbc73f807765044aaa5e5843243b39d
+      internalID: -1261715333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_049
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 464
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60e3eede8d2cea24d9c215b6d3319d8a
+      internalID: 388771482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_050
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 464
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf1cbd3e09c317d4c8e4efa19c72aa64
+      internalID: -816626070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_051
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 464
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb4e629744a728041935f904751321f9
+      internalID: -1792482248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_052
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 464
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bd522581e030ad4eb09a772ba5c7d75
+      internalID: -1015515267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_053
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 464
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc06c5f8b59cfe94b9488d3f83881020
+      internalID: -2075130651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_054
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 464
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc564a13aca208e468298ec04c943c71
+      internalID: -1676026884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_055
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 464
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26893198d505da5468b862027963258d
+      internalID: -1169100466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_056
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 348
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63dd511c6eb9a4b4f923fc9f92297eb3
+      internalID: -85991150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_057
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 348
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66d913e6d931a4742a54931b66db2f17
+      internalID: 439833431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_058
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 348
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8393b6848ce1a324889a45d150cebfe5
+      internalID: -1637649283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_059
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 348
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a9e39ca365440043a0872f6b26f4d4b
+      internalID: -1379974537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_060
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 348
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2c23d0860f42fb4ab80b358d8ad84aa
+      internalID: 286084399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_061
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 348
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4279dc8fc7ca60146982ae161363a1ec
+      internalID: -1541116233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_062
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 348
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4020db356034f6478562c14ce35b2fb
+      internalID: 1266285581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_063
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 348
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbd406890faf1df4bacfb06634042eb0
+      internalID: -1174372232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_064
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 232
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb0157a47f3794b41b66ec6adc6dbd78
+      internalID: -2083862968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_065
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 232
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 062a9c175eea5154b9fb79aba749135c
+      internalID: 1681037288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_066
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 232
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7625e3af1d2411646804835890058948
+      internalID: -230692707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_067
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 232
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6dbf3872e3531e438c26b446d99522c
+      internalID: -1270875744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_068
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 232
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dab23978aae758b42a79cad4af92f46c
+      internalID: -1104948197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_069
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 232
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8644eba71c72ea4692bfacac6eab4cf
+      internalID: 1990175772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_070
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 232
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 483ae61cb18ac054287a2406a1719eb3
+      internalID: 341894903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_071
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 232
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a02b7a54f14def9418430bae9affc020
+      internalID: -810240207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_072
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 116
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba86cb85854668a4e877f67c48ea4e59
+      internalID: -280845499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_073
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 116
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a95940850bb85454a8823a416942de86
+      internalID: -907329498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_074
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 116
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9db5c175998056546a0b546a680dbb46
+      internalID: 1168787396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_075
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 116
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0ecd9fbea62575439b1e1bb5f5ab905
+      internalID: -1034915363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_076
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 116
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 978e71a3d54cf61439046e1963bee41c
+      internalID: -1782424775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_077
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 116
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a8367d0ecdfcd14cad9fba291b97a97
+      internalID: 970368540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_078
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 116
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a585d0a4bf0e036459a9b41f21950d5d
+      internalID: 1411130194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_079
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 116
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c31a9590492271f4fadf4fdce1daa7f6
+      internalID: 1730507957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_080
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcbd56dd444912b4e970ab7c1a4e1a42
+      internalID: 988610762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_081
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 0
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63e239bc5b412594ea4968932af52fcf
+      internalID: 944816143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_082
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 0
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f13634b0978b144b99cf962d1e7f4ed
+      internalID: -1693898014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_083
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 0
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1a7f8e4f3f47644083024e86dde39c5
+      internalID: 1514984611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nature_acid-splash_084
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 0
+        width: 184
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfb5bb282b8febb42bbb05adabca39d3
+      internalID: -1024864386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 634f9b197c5c4fc4ab803ec008941c03
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      nature_acid-splash_000: 858472578
+      nature_acid-splash_001: -2075908331
+      nature_acid-splash_002: -1627444569
+      nature_acid-splash_003: -1300184448
+      nature_acid-splash_004: -1107146046
+      nature_acid-splash_005: 687437865
+      nature_acid-splash_006: 496581071
+      nature_acid-splash_007: 918453747
+      nature_acid-splash_008: 457760760
+      nature_acid-splash_009: 17320502
+      nature_acid-splash_010: -2053998906
+      nature_acid-splash_011: 671978906
+      nature_acid-splash_012: 707360093
+      nature_acid-splash_013: -2071207428
+      nature_acid-splash_014: -1117707533
+      nature_acid-splash_015: 1440331363
+      nature_acid-splash_016: -1240556994
+      nature_acid-splash_017: 1073246590
+      nature_acid-splash_018: -779204260
+      nature_acid-splash_019: -630219440
+      nature_acid-splash_020: -1637238096
+      nature_acid-splash_021: -2006820786
+      nature_acid-splash_022: 200914537
+      nature_acid-splash_023: -1565561494
+      nature_acid-splash_024: -185844209
+      nature_acid-splash_025: 879940901
+      nature_acid-splash_026: -845111224
+      nature_acid-splash_027: 44012271
+      nature_acid-splash_028: -284143992
+      nature_acid-splash_029: -1257281433
+      nature_acid-splash_030: -39535780
+      nature_acid-splash_031: -123032444
+      nature_acid-splash_032: -1238544702
+      nature_acid-splash_033: 1388615195
+      nature_acid-splash_034: -1443155952
+      nature_acid-splash_035: 454242033
+      nature_acid-splash_036: 1312746222
+      nature_acid-splash_037: 374056403
+      nature_acid-splash_038: -947989917
+      nature_acid-splash_039: -1836751054
+      nature_acid-splash_040: 2085107827
+      nature_acid-splash_041: -777863122
+      nature_acid-splash_042: -270513745
+      nature_acid-splash_043: -1916934003
+      nature_acid-splash_044: -1482705896
+      nature_acid-splash_045: 1181488619
+      nature_acid-splash_046: 341924131
+      nature_acid-splash_047: -38651001
+      nature_acid-splash_048: -1261715333
+      nature_acid-splash_049: 388771482
+      nature_acid-splash_050: -816626070
+      nature_acid-splash_051: -1792482248
+      nature_acid-splash_052: -1015515267
+      nature_acid-splash_053: -2075130651
+      nature_acid-splash_054: -1676026884
+      nature_acid-splash_055: -1169100466
+      nature_acid-splash_056: -85991150
+      nature_acid-splash_057: 439833431
+      nature_acid-splash_058: -1637649283
+      nature_acid-splash_059: -1379974537
+      nature_acid-splash_060: 286084399
+      nature_acid-splash_061: -1541116233
+      nature_acid-splash_062: 1266285581
+      nature_acid-splash_063: -1174372232
+      nature_acid-splash_064: -2083862968
+      nature_acid-splash_065: 1681037288
+      nature_acid-splash_066: -230692707
+      nature_acid-splash_067: -1270875744
+      nature_acid-splash_068: -1104948197
+      nature_acid-splash_069: 1990175772
+      nature_acid-splash_070: 341894903
+      nature_acid-splash_071: -810240207
+      nature_acid-splash_072: -280845499
+      nature_acid-splash_073: -907329498
+      nature_acid-splash_074: 1168787396
+      nature_acid-splash_075: -1034915363
+      nature_acid-splash_076: -1782424775
+      nature_acid-splash_077: 970368540
+      nature_acid-splash_078: 1411130194
+      nature_acid-splash_079: 1730507957
+      nature_acid-splash_080: 988610762
+      nature_acid-splash_081: 944816143
+      nature_acid-splash_082: -1693898014
+      nature_acid-splash_083: 1514984611
+      nature_acid-splash_084: -1024864386
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

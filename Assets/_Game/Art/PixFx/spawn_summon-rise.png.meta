@@ -1,0 +1,3185 @@
+fileFormatVersion: 2
+guid: 93948f5dd91bbf846a8fd53525ef3e9d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spawn_summon-rise_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1508
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 722fcb8dd54fb5140b73b539ee4230bd
+      internalID: -1004893144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_001
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 1508
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15cb6547d74fefb42b1d343235c7b7e3
+      internalID: -331310343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_002
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 1508
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3955c3471c0da84d8d0167164ef3392
+      internalID: -1337481277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_003
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 1508
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78ff1077e129f6349b89521c0efee93f
+      internalID: 2130105784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_004
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 1508
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a329064fcee8aac4796d2c8724e11a16
+      internalID: -2053310177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_005
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 1508
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 845d324c8366ac44eb18480fbcc9a20f
+      internalID: 1043616221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_006
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 1508
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c136da3faccbf684c8709e6af544bfe2
+      internalID: -947189211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_007
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 1508
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 343860107b322c5418d7ce9ddfc1cb39
+      internalID: 2038768672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_008
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 1508
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3213aa740ee49c42939c29014d4f86e
+      internalID: -1951728850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_009
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 1508
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 628bb23f2bb9dd041969a15fc92bd627
+      internalID: -969908987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1392
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f0d6e89c4ae0da4084e74823b22c5d0
+      internalID: 2041849435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_011
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 1392
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d18199af59e99449b49f8a71f3d0559
+      internalID: 811800652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_012
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 1392
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fb4859fe8fb79c4696a1a17bcd1564e
+      internalID: -126857786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_013
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 1392
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d923eb54bcad6af4b998c46d845ac0d9
+      internalID: -2084172907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_014
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 1392
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62034c8a39764a3458b7ed115c16cb89
+      internalID: -33109399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_015
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 1392
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 363602a40a324954ba8b8e1b5c6055f4
+      internalID: -2108856491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_016
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 1392
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02da420a33159ea4d94540929b15cc2d
+      internalID: -1443634213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_017
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 1392
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb476ab196895e149bd20329ee954ada
+      internalID: -726026340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_018
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 1392
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4f5f541e0bc1dc4ba47e5420e2a2b05
+      internalID: -248574470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_019
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 1392
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1e0317a51d42db4ba1c232fede0d6b4
+      internalID: -1034683022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_020
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1276
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0edaecc2169c44940a64c77ff92622b8
+      internalID: -1083423914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_021
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 1276
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bed06d02f3d5c14993efc8040360518
+      internalID: 1811738824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_022
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 1276
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 179937a8112baf04e80ed27187f5cada
+      internalID: 145604978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_023
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 1276
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ca696631ac6ed6438e1cdfc0d2bb46c
+      internalID: 2071164281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_024
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 1276
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 647fb5df5b245974185b794fd0513fef
+      internalID: 2423787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_025
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 1276
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bec8b78b18ad80b4eb50ef08713a6894
+      internalID: 1866181023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_026
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 1276
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c18a88aee6208fe4f8179df46f336e86
+      internalID: 2057279463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_027
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 1276
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 603dd8783351b5b44827e3ec81e9d428
+      internalID: -1706463711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_028
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 1276
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7f3f9bcabe056c45b64f79383c66410
+      internalID: 798341816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_029
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 1276
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47bcb39eab7eb694da2772ffba29453e
+      internalID: -645367996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_030
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1160
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a9e9e5efa2df8f4e8c44a0b893df57f
+      internalID: 110842097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_031
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 1160
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 583c17b2871fe704bbb092415f7da3b9
+      internalID: -1195596621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_032
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 1160
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9172e9d979ada5d4591b2644bd8731c0
+      internalID: -469986328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_033
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 1160
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 201687fc53dbd4a4ebe9f8f284cd4632
+      internalID: 37039985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_034
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 1160
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d010423ffcdc94e45b3e1dad8d215944
+      internalID: 2005975559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_035
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 1160
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bdcb6d9e2f028c48af9129df25375ab
+      internalID: 1097175865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_036
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 1160
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb009498ddb122345bc81fd7d2b03c36
+      internalID: -545348177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_037
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 1160
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2fa6984f5052354192dcbec37b4a954
+      internalID: -1888987254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_038
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 1160
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16a50fba798ac2c428528fde12b581df
+      internalID: 209937233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_039
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 1160
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e198ea2ee571c44f9421f0845b1ee3c
+      internalID: -1041017672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_040
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1044
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 321544715e138dd47982d87b60ba8ee5
+      internalID: 1491005007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_041
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 1044
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0c8794024383b54d872ed5d83a9ab47
+      internalID: -1128905672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_042
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 1044
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03931111ad62c3048a54704974a3ee4c
+      internalID: 1596935877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_043
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 1044
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3999283088a73e4d956455466d5e43d
+      internalID: 683862884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_044
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 1044
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39cde19b0a42bb04280cbc8c68e1efa4
+      internalID: 1213435219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_045
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 1044
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30acee59123f4af45932dcc5ba58c988
+      internalID: -194850380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_046
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 1044
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d1db00aaa1468f4da344e64933f290f
+      internalID: 550225175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_047
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 1044
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97630a8185757c747b688618707ea282
+      internalID: 1635651089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_048
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 1044
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddb3406c1f2599b4e896b47c2ddf4ccd
+      internalID: -1788675012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_049
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 1044
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b88c8e4feff7b8429547e2d5564aacb
+      internalID: 1449844418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_050
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 928
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c844e37d305abd4192aff42c14c1c57
+      internalID: 1295747003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_051
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 928
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b26a6276a4ab02443abbfb7741b6910a
+      internalID: -1218976626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_052
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 928
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f047ab8ca9450ba49b994f4e21be5682
+      internalID: 301437982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_053
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 928
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 060aeb5fe34a25449ad264073d02c62a
+      internalID: -1609231504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_054
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 928
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6f8634865d5207438b231f77edb83c7
+      internalID: -238900068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_055
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 928
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81dc29a3aa056fe429f65553a30c43ba
+      internalID: -1569989726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_056
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 928
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b847ac3c18ca62a4f96d4905f0747bef
+      internalID: -567666022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_057
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 928
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d5be1cad1f18c549854ed9033644277
+      internalID: -1574494024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_058
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 928
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 747cd97b670c3ed4c9fbc3b53df9014a
+      internalID: -1647948862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_059
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 928
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed9eef4b2912aad41afe6f216d68a7b7
+      internalID: -1049580169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_060
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 812
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37841043b7ad6d941b9fdbd9d3125d98
+      internalID: -112045420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_061
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 812
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 542c5ac698cc2a743a73812f73e8f2c9
+      internalID: -2079544712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_062
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 812
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccefdf95725dbce439f68ad51d3ad227
+      internalID: 1466831341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_063
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 812
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff3e9b3d846ebdb44995b41206452417
+      internalID: 445632015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_064
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 812
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33dec98bd21ddd846b4712437efe6e56
+      internalID: -2024426349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_065
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 812
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a02909e6bb0ff3d43a6e5f30e4b2843f
+      internalID: -1344026304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_066
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 812
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 539cd2a1495ecb64ba674a1fc9c97445
+      internalID: -385603234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_067
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 812
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ca17f26384d279419cd37d7b132cbd5
+      internalID: -452358182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_068
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 812
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74042d3c0b0ba104f8d6d84ac1f361c8
+      internalID: 2086423868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_069
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 812
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 849a211c398d913499aa0ae76dd0fe27
+      internalID: 695115896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_070
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 696
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8105ca3ebfaf5ba4fad0d3bee4255439
+      internalID: 930680934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_071
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 696
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a86a46d6c321834e86447a1a6809d20
+      internalID: 25083597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_072
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 696
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43abb9d121443f74fafac7d4a82cfd00
+      internalID: 39926103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_073
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 696
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3b1f0b75d6e00a42af7a12b027c719e
+      internalID: -1412008634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_074
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 696
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6ee4be7c0981e744b43dc5919e0c1a9
+      internalID: 993295584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_075
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 696
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc067d1af1dd17d42ade932a7f2ee39a
+      internalID: -63270154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_076
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 696
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbb92d985a3387a40b069c23829f15f8
+      internalID: 686778916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_077
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 696
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bf111d7fed3cb343b9a4930031c78cf
+      internalID: -823352115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_078
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 696
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a329ea383b072d40a0fe73c8e6ae947
+      internalID: 1881094904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_079
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 696
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab5b5f3f39713de4383f2938801071f4
+      internalID: -1400115554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_080
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 580
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8ef58c3d1136ca40920035a1c7f214e
+      internalID: 532480741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_081
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 580
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31696fa1a2145a9478b2498df0f9f31b
+      internalID: 816407721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_082
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 580
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2276f9ca2c88cf458fd6be6ea3e0bb7
+      internalID: -267835426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_083
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 580
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f6499b9ddea2c048bc6dc3b6836b6c3
+      internalID: -852924504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_084
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 580
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95e4cedc23c74f64396db550da4442a9
+      internalID: 329719125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_085
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 580
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54c9d3f8f949931479fcef054df6e874
+      internalID: -688801783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_086
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 580
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7906023e4edf6a040b558dab2813c3f0
+      internalID: -262231275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_087
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 580
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd61dea20b135674a9554e305ecd087f
+      internalID: 859712028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_088
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 580
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 528e5a8694e6e5a428985e5f55c988a1
+      internalID: 570032727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_089
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 580
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79d9543c91adb114680f71dc5b0b12c1
+      internalID: -1782096855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_090
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 464
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5043c7ce8310af429a941bceda0062e
+      internalID: -1006188325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_091
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 464
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 043f18c6698f9a640b8eab5e8d871167
+      internalID: 2021452622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_092
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 464
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da030fd69bd4a434b9e027d993ac10f5
+      internalID: -1516489194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_093
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 464
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac08f3bcf70629f41991ed1b7c9e3ae0
+      internalID: -1808640081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_094
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 464
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6047d53291f7aa4a872589cc6f750d7
+      internalID: -75763139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_095
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 464
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d50f1a3cc111e7548925cc8cc0ce8876
+      internalID: 1336826409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_096
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 464
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fc8411261148714ab59e4ab5ab16150
+      internalID: 1838192820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_097
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 464
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3343b3891702861499179bfa59da413d
+      internalID: 1076544094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_098
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 464
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00ef48df93fa8ff44bbf41bc6e9dc1b1
+      internalID: 1954192379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_099
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 464
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13ac8175338f84146b4e0c825e803a0a
+      internalID: -2122226395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_100
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 348
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8f4a082715219c44a8a984e0f5bfdc4
+      internalID: 742323137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_101
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 348
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ec1cfdc549ede548ba40863787c2a47
+      internalID: 601943654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_102
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 348
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7844e3ce84b35874eb8063fcfc7411bd
+      internalID: 1086554490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_103
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 348
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2f2de28238b5ad46b0e52f2533ee979
+      internalID: 876925211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_104
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 348
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab5572e7c6e093244829ba286aa0cf0f
+      internalID: -1692069700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_105
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 348
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb90124bce6385247b4518b4a91ba7f9
+      internalID: -1821444466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_106
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 348
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da12ba742293b6149801a5a091b1a995
+      internalID: 272192567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_107
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 348
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af3bc343ddbd6a74191984dfb48217be
+      internalID: -368610239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_108
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 348
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 862230893fda5124385ad054a09b693d
+      internalID: 555092806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_109
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 348
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7a32bbe961b49745bb5de6db7334105
+      internalID: -361849639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_110
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 232
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a5e0521eabb02a49b4c7c879591143a
+      internalID: -2085075716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_111
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 232
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9ae08165ea0e3543ac9ea77ba948e71
+      internalID: -620489326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_112
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 232
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86774d5090cf50f469025d97dc8be979
+      internalID: -141366830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_113
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 232
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb42c90df10857449b10ddd676fb09b0
+      internalID: -1227057973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_114
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 232
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a640c15460fae54d9b6aeab71838e01
+      internalID: -673597385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_115
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 232
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d09c1be58cacae0459dc28d3906460ff
+      internalID: 372274705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_116
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 232
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dae72bb17d389f242814a3db573c44f5
+      internalID: 1140613313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_117
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 232
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2896866ca3d56594884f5b5f5d29f6c6
+      internalID: -636706467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_118
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 232
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc396cb6dbd4b3c48848de0e873fbd32
+      internalID: 1764290596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_119
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 232
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa326ab96570a264b864f6678daa5580
+      internalID: -156668549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_120
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 116
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4b270cf072833946b5392e3bcab3f01
+      internalID: 939704905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_121
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 116
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e57cf947182f750498b68eefe1eab82d
+      internalID: 1552554868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_122
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 116
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40d32e4b4d3144e439f71e4e36547151
+      internalID: -878729804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_123
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 116
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 460b2c11c2d70ac49924be6c4df5630a
+      internalID: -1638769383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_124
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 116
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab7f57a74d7c7584cb8f3227806122fd
+      internalID: 1147015330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_125
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 116
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb133201456c5fe4bac2e74fc9bef956
+      internalID: -1159435407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_126
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 116
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d86b4992f4d5d247948463ec3eddea6
+      internalID: 2121774486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_127
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 116
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 919167de7e6963245adc8647e52806e3
+      internalID: -1250069939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_128
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 116
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2163b54e8c69d094b8ac51a7d3bd938e
+      internalID: -1377566784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_129
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 116
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd4069f2feae0524d9e400d5f255c53c
+      internalID: 1863223526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_130
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 063c9feb156da91418a69a3f7bae7676
+      internalID: -77993605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_131
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 0
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5271ab96c991904c96b53dd7e6c3074
+      internalID: 2068668929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_132
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 0
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d10c48db5d4a4334f888c3fabca34a25
+      internalID: -258993316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_133
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99aa2726465bfca44912602942683b82
+      internalID: 1131140289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_134
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d50eb4619db33ba428a5bdd012148661
+      internalID: 1688817499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_135
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 0
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6fb2fc1ae78a8b478c341b729e8ac62
+      internalID: -744811492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_136
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 0
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 400fce4834fbc394da084167da0796ca
+      internalID: 2055533379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_137
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 0
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ace2964134b79494b93d900b7142c2d4
+      internalID: -53918711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spawn_summon-rise_138
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 0
+        width: 176
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7d3a5c3d91b5ec4cb6e36902bb38051
+      internalID: 1585196641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 0185c641912dc0a409301a84ee9cddcb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      spawn_summon-rise_000: -1004893144
+      spawn_summon-rise_001: -331310343
+      spawn_summon-rise_002: -1337481277
+      spawn_summon-rise_003: 2130105784
+      spawn_summon-rise_004: -2053310177
+      spawn_summon-rise_005: 1043616221
+      spawn_summon-rise_006: -947189211
+      spawn_summon-rise_007: 2038768672
+      spawn_summon-rise_008: -1951728850
+      spawn_summon-rise_009: -969908987
+      spawn_summon-rise_010: 2041849435
+      spawn_summon-rise_011: 811800652
+      spawn_summon-rise_012: -126857786
+      spawn_summon-rise_013: -2084172907
+      spawn_summon-rise_014: -33109399
+      spawn_summon-rise_015: -2108856491
+      spawn_summon-rise_016: -1443634213
+      spawn_summon-rise_017: -726026340
+      spawn_summon-rise_018: -248574470
+      spawn_summon-rise_019: -1034683022
+      spawn_summon-rise_020: -1083423914
+      spawn_summon-rise_021: 1811738824
+      spawn_summon-rise_022: 145604978
+      spawn_summon-rise_023: 2071164281
+      spawn_summon-rise_024: 2423787
+      spawn_summon-rise_025: 1866181023
+      spawn_summon-rise_026: 2057279463
+      spawn_summon-rise_027: -1706463711
+      spawn_summon-rise_028: 798341816
+      spawn_summon-rise_029: -645367996
+      spawn_summon-rise_030: 110842097
+      spawn_summon-rise_031: -1195596621
+      spawn_summon-rise_032: -469986328
+      spawn_summon-rise_033: 37039985
+      spawn_summon-rise_034: 2005975559
+      spawn_summon-rise_035: 1097175865
+      spawn_summon-rise_036: -545348177
+      spawn_summon-rise_037: -1888987254
+      spawn_summon-rise_038: 209937233
+      spawn_summon-rise_039: -1041017672
+      spawn_summon-rise_040: 1491005007
+      spawn_summon-rise_041: -1128905672
+      spawn_summon-rise_042: 1596935877
+      spawn_summon-rise_043: 683862884
+      spawn_summon-rise_044: 1213435219
+      spawn_summon-rise_045: -194850380
+      spawn_summon-rise_046: 550225175
+      spawn_summon-rise_047: 1635651089
+      spawn_summon-rise_048: -1788675012
+      spawn_summon-rise_049: 1449844418
+      spawn_summon-rise_050: 1295747003
+      spawn_summon-rise_051: -1218976626
+      spawn_summon-rise_052: 301437982
+      spawn_summon-rise_053: -1609231504
+      spawn_summon-rise_054: -238900068
+      spawn_summon-rise_055: -1569989726
+      spawn_summon-rise_056: -567666022
+      spawn_summon-rise_057: -1574494024
+      spawn_summon-rise_058: -1647948862
+      spawn_summon-rise_059: -1049580169
+      spawn_summon-rise_060: -112045420
+      spawn_summon-rise_061: -2079544712
+      spawn_summon-rise_062: 1466831341
+      spawn_summon-rise_063: 445632015
+      spawn_summon-rise_064: -2024426349
+      spawn_summon-rise_065: -1344026304
+      spawn_summon-rise_066: -385603234
+      spawn_summon-rise_067: -452358182
+      spawn_summon-rise_068: 2086423868
+      spawn_summon-rise_069: 695115896
+      spawn_summon-rise_070: 930680934
+      spawn_summon-rise_071: 25083597
+      spawn_summon-rise_072: 39926103
+      spawn_summon-rise_073: -1412008634
+      spawn_summon-rise_074: 993295584
+      spawn_summon-rise_075: -63270154
+      spawn_summon-rise_076: 686778916
+      spawn_summon-rise_077: -823352115
+      spawn_summon-rise_078: 1881094904
+      spawn_summon-rise_079: -1400115554
+      spawn_summon-rise_080: 532480741
+      spawn_summon-rise_081: 816407721
+      spawn_summon-rise_082: -267835426
+      spawn_summon-rise_083: -852924504
+      spawn_summon-rise_084: 329719125
+      spawn_summon-rise_085: -688801783
+      spawn_summon-rise_086: -262231275
+      spawn_summon-rise_087: 859712028
+      spawn_summon-rise_088: 570032727
+      spawn_summon-rise_089: -1782096855
+      spawn_summon-rise_090: -1006188325
+      spawn_summon-rise_091: 2021452622
+      spawn_summon-rise_092: -1516489194
+      spawn_summon-rise_093: -1808640081
+      spawn_summon-rise_094: -75763139
+      spawn_summon-rise_095: 1336826409
+      spawn_summon-rise_096: 1838192820
+      spawn_summon-rise_097: 1076544094
+      spawn_summon-rise_098: 1954192379
+      spawn_summon-rise_099: -2122226395
+      spawn_summon-rise_100: 742323137
+      spawn_summon-rise_101: 601943654
+      spawn_summon-rise_102: 1086554490
+      spawn_summon-rise_103: 876925211
+      spawn_summon-rise_104: -1692069700
+      spawn_summon-rise_105: -1821444466
+      spawn_summon-rise_106: 272192567
+      spawn_summon-rise_107: -368610239
+      spawn_summon-rise_108: 555092806
+      spawn_summon-rise_109: -361849639
+      spawn_summon-rise_110: -2085075716
+      spawn_summon-rise_111: -620489326
+      spawn_summon-rise_112: -141366830
+      spawn_summon-rise_113: -1227057973
+      spawn_summon-rise_114: -673597385
+      spawn_summon-rise_115: 372274705
+      spawn_summon-rise_116: 1140613313
+      spawn_summon-rise_117: -636706467
+      spawn_summon-rise_118: 1764290596
+      spawn_summon-rise_119: -156668549
+      spawn_summon-rise_120: 939704905
+      spawn_summon-rise_121: 1552554868
+      spawn_summon-rise_122: -878729804
+      spawn_summon-rise_123: -1638769383
+      spawn_summon-rise_124: 1147015330
+      spawn_summon-rise_125: -1159435407
+      spawn_summon-rise_126: 2121774486
+      spawn_summon-rise_127: -1250069939
+      spawn_summon-rise_128: -1377566784
+      spawn_summon-rise_129: 1863223526
+      spawn_summon-rise_130: -77993605
+      spawn_summon-rise_131: 2068668929
+      spawn_summon-rise_132: -258993316
+      spawn_summon-rise_133: 1131140289
+      spawn_summon-rise_134: 1688817499
+      spawn_summon-rise_135: -744811492
+      spawn_summon-rise_136: 2055533379
+      spawn_summon-rise_137: -53918711
+      spawn_summon-rise_138: 1585196641
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

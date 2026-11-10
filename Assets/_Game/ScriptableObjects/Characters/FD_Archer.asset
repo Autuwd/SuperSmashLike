@@ -57,10 +57,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_arrow
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0.55, y: 1}
     projectileSpeed: 16
+    projectileRange: 7
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -89,10 +92,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_arrow
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0.55, y: 1}
     projectileSpeed: 16
+    projectileRange: 7
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -122,10 +128,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_arrow
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0.55, y: 1}
     projectileSpeed: 16
+    projectileRange: 7
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -155,10 +164,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_arrow
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0.6, y: 1}
     projectileSpeed: 17
+    projectileRange: 7
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -187,10 +199,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_arrow
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0.6, y: 1}
     projectileSpeed: 17
+    projectileRange: 7
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -219,10 +234,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_arrow
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0.6, y: 1}
     projectileSpeed: 17
+    projectileRange: 7
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -252,10 +270,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_flare
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0.7, y: 1.05}
     projectileSpeed: 21
+    projectileRange: 7
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -285,10 +306,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_arrow
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0.7, y: 1.05}
     projectileSpeed: 21
+    projectileRange: 7
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -317,10 +341,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_arrow
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0.7, y: 1.05}
     projectileSpeed: 21
+    projectileRange: 7
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -349,10 +376,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_arrow
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0.55, y: 0.85}
     projectileSpeed: 15
+    projectileRange: 7
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -381,10 +411,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_arrow
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0.55, y: 0.85}
     projectileSpeed: 15
+    projectileRange: 7
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -413,10 +446,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_arrow
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0.55, y: 0.85}
     projectileSpeed: 15
+    projectileRange: 7
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -446,10 +482,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_arrow
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0.55, y: 0.85}
     projectileSpeed: 15
+    projectileRange: 7
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -478,10 +517,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_arrow
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0.55, y: 0.85}
     projectileSpeed: 15
+    projectileRange: 7
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -496,24 +538,27 @@ MonoBehaviour:
   specialNeutral:
     animIndex: 40
     attackName: specialNeutral
-    damage: 6.9
+    damage: 14
     shieldDamage: 4.1
     knockbackAngle: 20
-    knockbackBase: 5.95
-    knockbackGrowth: 3.4
+    knockbackBase: 8.5
+    knockbackGrowth: 4.2
     hitstunOverride: -1
-    startupTime: 0.1
-    activeTime: 0.1
-    recoveryTime: 0.2
+    startupTime: 0.28
+    activeTime: 0.18
+    recoveryTime: 0.44
     hitstopDuration: 0.06
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_arrow
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 14
+    projectileRange: 18
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 1
@@ -528,24 +573,27 @@ MonoBehaviour:
   specialSide:
     animIndex: 41
     attackName: specialSide
-    damage: 8.6
+    damage: 18
     shieldDamage: 5.2
     knockbackAngle: 45
-    knockbackBase: 8.33
-    knockbackGrowth: 4.68
+    knockbackBase: 9.8
+    knockbackGrowth: 4.8
     hitstunOverride: -1
-    startupTime: 0.1
-    activeTime: 0.1
-    recoveryTime: 0.2
+    startupTime: 0.32
+    activeTime: 0.24
+    recoveryTime: 0.54
     hitstopDuration: 0.06
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: projectiles_flare
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 20
+    projectileRange: 14
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 1
@@ -560,26 +608,29 @@ MonoBehaviour:
   specialUp:
     animIndex: 42
     attackName: specialUp
-    damage: 4.3
+    damage: 6
     shieldDamage: 2.6
     knockbackAngle: 45
-    knockbackBase: 7.14
-    knockbackGrowth: 4.25
+    knockbackBase: 6
+    knockbackGrowth: 3
     hitstunOverride: -1
-    startupTime: 0.1
-    activeTime: 0.1
-    recoveryTime: 0.2
+    startupTime: 0.3
+    activeTime: 0.2
+    recoveryTime: 0.7
     hitstopDuration: 0.06
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: spawn_summon-rise
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
     rangedAttack: 0
-    specialUpDistance: 13
+    specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
     canReflectProjectiles: 0
@@ -592,24 +643,27 @@ MonoBehaviour:
   specialDown:
     animIndex: 43
     attackName: specialDown
-    damage: 10.3
+    damage: 9
     shieldDamage: 6.2
     knockbackAngle: 45
-    knockbackBase: 7.14
-    knockbackGrowth: 5.1
+    knockbackBase: 7
+    knockbackGrowth: 3.5
     hitstunOverride: -1
-    startupTime: 0.1
-    activeTime: 0.1
-    recoveryTime: 0.2
+    startupTime: 0.4
+    activeTime: 0.3
+    recoveryTime: 0.7
     hitstopDuration: 0.06
     cancelIntoAttacks: []
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: nature_root-snare
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 10
+    projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 1
@@ -638,10 +692,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 0}
+    pixelFxId: impacts_blunt-hit
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
@@ -670,10 +727,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: impacts_crit-hit
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
@@ -702,10 +762,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: impacts_crit-hit
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
@@ -734,10 +797,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: impacts_crit-hit
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
@@ -766,10 +832,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 5501271687802473688, guid: 53ac23480c9f3824a8dd29a719dd12e3, type: 3}
+    pixelFxId: impacts_crit-hit
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
