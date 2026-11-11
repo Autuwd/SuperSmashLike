@@ -224,49 +224,48 @@ namespace SuperSmashLike.EditorTools
                 })},
 
                 // 射手：全部改用 Mixamo 的弓术专用动作（此前只有必杀是弓、普通技在用剑）。
-                //   jab/tilt = 持弓近距离格挡与踢击；smash = 蓄力弓/放箭；aerial = 空中弓术。
+                // 【M15】14 个槽位全部用不同源素材 —— 之前 jab1/jab3 同 Punch、jab2/tiltDown/aerialDown
+                //   同 Kick、tiltSide/smashDown/aerialNeutral 同 DrawArrow，实机看起来"上下左右一模一样"。
+                //   现在 14 槽 14 个不同源，并借用通用/其他角色动作补足。
                 new Profile { Name = "Archer", Slots = WithThrows(new Dictionary<string, string>
                 {
                     { "jab1", "MIX_Archer_BowMeleePunch" },      // 持弓拳击
-                    { "jab2", "MIX_Archer_BowMeleeKick" },       // 持弓踢击
-                    { "jab3", "MIX_Archer_BowMeleePunch" },
+                    { "jab2", "MIX_Bow_FireArrow" },             // 快速速射（0.70s 最贴快攻节奏）
+                    { "jab3", "MIX_Archer_BowMeleeKick" },       // 持弓踢击收尾
                     { "tiltSide", "MIX_Archer_DrawArrow" },      // 拉弓
-                    { "tiltUp", "MIX_Archer_AimingIdle" },       // 举起瞄准
-                    // 【M14】箭雨踏计划射程 4，动作要有"低身踩地"感 → 用踢击收势版
-                    { "tiltDown", "MIX_Archer_BowMeleeKick" },
+                    { "tiltUp", "MIX_Bow_AimIdle" },             // 举起瞄准
+                    // 【M14】箭雨踏计划射程 4，动作要有"低身踩地"感 → 改为真正的踩地动作
+                    { "tiltDown", "MIX_Barbarian_GroundStomp" },
                     { "smashSide", "MIX_Archer_Powershot" },     // 蓄力弓
-                    { "smashUp", "MIX_Archer_ShootArrow" },      // 放箭
-                    { "smashDown", "MIX_Archer_DrawArrow" },
-                    { "aerialNeutral", "MIX_Archer_DrawArrow" },
-                    { "aerialForward", "MIX_Archer_ShootArrow" },
-                    { "aerialBack", "MIX_Archer_AimingIdle" },
-                    { "aerialUp", "MIX_Archer_Powershot" },
-                    { "aerialDown", "MIX_Archer_BowMeleeKick" },
+                    { "smashUp", "MIX_Bow_Powershot" },          // 高位蓄力
+                    { "smashDown", "MIX_Archer_ShootArrow" },    // 全力放箭（5s 源，自动裁中段）
+                    { "aerialNeutral", "MIX_Archer_AimingIdle" },
+                    { "aerialForward", "MIX_Bow_ShootArrow" },
+                    { "aerialBack", "MIX_DiveRoll" },            // 后翻拉开距离
+                    { "aerialUp", "MIX_Paladin_HighAttack" },    // 高举蓄势仰射
+                    { "aerialDown", "MIX_Barbarian_HardLanding" },// 下砸落地
                     // 4 个必杀槽由 SpecialAnimWizard 管理，这里不写
                 })},
 
                 // 法师：普通技=持杖近战（杖击）与快速法术，必杀=Mixamo 双手施法全流程。
-                // 【M14 同源修复】原来 jab3/tiltUp/smashUp 三槽共用 CastUpwardPull、
-                //   tiltSide/smashDown 两槽共用 CastTwoHandFwd，动作完全一样看不出区别。
-                //   现在按"方向语义"拆开：上挑用上举、侧扫用横扫、下压用朝地施法。
+                // 【M15】14 槽全部不同源 —— 之前 VoidDevour 用了 3 次（tiltDown/smashDown/aerialDown）、
+                //   OneHand/CastSweep/CastSustained/CastUpward 各 2 次，实机观感"每一招都一样"。
                 new Profile { Name = "Mage", Slots = WithThrows(new Dictionary<string, string>
                 {
                     { "jab1", "MIX_Mage_CastTwoHandFwd" },       // 抵近双手前推
                     { "jab2", "MIX_Spell_CastOneHand" },         // 单手快施
                     { "jab3", "MIX_Spell_CastForward" },         // 前推收势
-                    { "tiltSide", "MIX_Spell_CastSweep" },       // 侧向横扫（原 CastTwoHandFwd）
+                    { "tiltSide", "MIX_Spell_CastSweep" },       // 侧向横扫
                     { "tiltUp", "MIX_Mage_CastUpwardPull" },     // 上挑施法
-                    { "tiltDown", "MIX_Mage_VoidDevour" },       // 朝地施法（新下载）
+                    { "tiltDown", "MIX_Mage_VoidDevour" },       // 朝地施法
                     { "smashSide", "MIX_Mage_CastSustained" },   // 持续引导
-                    // 【M14】smashUp 原来与 jab3/tiltUp 共用 CastUpwardPull → 换成魔法上举
-                    { "smashUp", "MIX_Spell_CastUpward" },
-                    // 【M14】smashDown 原来与 tiltSide 共用 CastTwoHandFwd → 换成朝地重击
-                    { "smashDown", "MIX_Mage_VoidDevour" },
-                    { "aerialNeutral", "MIX_Spell_CastOneHand" },
-                    { "aerialForward", "MIX_Mage_CastSustained" },
-                    { "aerialBack", "MIX_Spell_CastSweep" },
-                    { "aerialUp", "MIX_Spell_CastUpward" },
-                    { "aerialDown", "MIX_Mage_VoidDevour" },
+                    { "smashUp", "MIX_Spell_CastUpward" },       // 魔法上举
+                    { "smashDown", "MIX_HardFloorStomp" },       // 震地重击
+                    { "aerialNeutral", "MIX_BigFrontFlip" },     // 空中翻腾施法
+                    { "aerialForward", "MIX_DiveRoll" },         // 前扑
+                    { "aerialBack", "MIX_Rogue_Roll" },          // 后滚
+                    { "aerialUp", "MIX_Paladin_HolyJudgment" },  // 举双手向上
+                    { "aerialDown", "MIX_HellSlammer" },         // 重砸落地
                     // 4 个必杀槽由 SpecialAnimWizard 管理，这里不写
                 })},
             };

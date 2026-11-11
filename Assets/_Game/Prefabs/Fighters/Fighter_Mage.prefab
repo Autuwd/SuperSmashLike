@@ -214,6 +214,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
     projectileRange: 0
+    projectileAngle: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
@@ -222,6 +223,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
+    fxAnchor: {x: 0, y: 0}
+    useFxAnchor: 0
     inputCommand: 
     description: 
     moveIcon: {fileID: 0}
@@ -424,7 +427,7 @@ Animator:
   m_GameObject: {fileID: 6371754336935754830}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 6ef896934336a6a4abd7c4bb6ca51166, type: 2}
-  m_Controller: {fileID: 9100000, guid: 4d491b92d66252e4083f9e50d149f8bd, type: 2}
+  m_Controller: {fileID: 9100000, guid: 5a75d701258b11546b5cad54459923f1, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -569,6 +572,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
     projectileRange: 0
+    projectileAngle: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
@@ -577,6 +581,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
+    fxAnchor: {x: 0, y: 0}
+    useFxAnchor: 0
     inputCommand: 
     description: 
     moveIcon: {fileID: 0}
@@ -614,6 +620,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
     projectileRange: 0
+    projectileAngle: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
@@ -622,6 +629,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
+    fxAnchor: {x: 0, y: 0}
+    useFxAnchor: 0
     inputCommand: 
     description: 
     moveIcon: {fileID: 0}

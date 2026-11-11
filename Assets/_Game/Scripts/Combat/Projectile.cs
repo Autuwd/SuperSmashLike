@@ -67,10 +67,27 @@ namespace SuperSmashLike.Combat
         public static Projectile Spawn(GameObject prefab, Vector3 pos, int dir,
             AttackData data, FighterController attacker, float speedOverride)
         {
-            var obj = ObjectPooler.Instance.Spawn(prefab, pos, Quaternion.identity);
+            return Spawn(prefab, pos, dir, data, attacker, speedOverride, 0f);
+        }
+
+        // 【M15】angleOverride 让"上/下方向普攻"能打出斜向/垂直弹道
+        // 【为什么必须走参数】launchAngle 是预制体上的字段，同一支箭要服务 jab/tiltUp/tiltDown 三种弹道，
+        //   不能靠改预制体；只有每次 Spawn 时覆盖才可能区分方向。
+        // 【符号约定】angle 以"面朝右"为基准，+90=正上方；dir=-1（面朝左）时由 Init 里镜像
+        public static Projectile Spawn(GameObject prefab, Vector3 pos, int dir,
+            AttackData data, FighterController attacker, float speedOverride, float angleOverride)
+        {
+            // 【M15·测试场兜底】场景里可能没有 ObjectPooler（如 DevTestArena），
+            //   直接 Instance 会是 null → 远程攻击一放就 NRE。
+            //   有池走池，没池就裸 Instantiate，行为一致只是少了复用。
+            GameObject obj = (ObjectPooler.Instance != null)
+                ? ObjectPooler.Instance.Spawn(prefab, pos, Quaternion.identity)
+                : Instantiate(prefab, pos, Quaternion.identity);
+            if (obj == null) return null;
             var p = obj.GetComponent<Projectile>();
             if (p == null) return null;
             if (speedOverride > 0f) p.speed = speedOverride;
+            if (Mathf.Abs(angleOverride) > 0.001f) p.launchAngle = angleOverride;
             p.Init(data, attacker, dir);
             return p;
         }

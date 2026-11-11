@@ -48,6 +48,19 @@ namespace SuperSmashLike.Combat
 
             AttackData data = target.attackData;
 
+            // 【抓取与投技不开近战判定框】
+            //   【为什么】CharacterAnimSetWizard 给所有槽位统一打了 Activate/Deactivate 三件套，
+            //   于是 Grab / Attack_Throw* 也带上了 Activate 事件。但这些招的伤害由
+            //   TryGrab（OverlapBox 找 Hurtbox）与 PerformThrow（直接结算）负责，
+            //   走的是独立流程，根本不需要这个近战 Hitbox。
+            //   不拦的话就是「一按抓取，AttackHitbox 打开，对面被这个空白框击飞/无反应但框一直亮」。
+            //   【判据】用 owner 的当前状态 + 招式是否在 grab/throw 家族上判定，比看 clip 名字可靠。
+            if (target.owner.IsGrabOrThrowAttack(data))
+            {
+                target.Deactivate();
+                return;
+            }
+
             // 【远程普通技】射手/法师的普通攻击不打开近战框，改成发射一发弹。
             // 判定时机与近战完全一致（都由动画事件 Activate 决定），所以帧数表不用改。
             if (data.rangedAttack && data.projectilePrefab != null)

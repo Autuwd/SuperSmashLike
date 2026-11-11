@@ -311,6 +311,9 @@ namespace SuperSmashLike.Core
         [Tooltip("M14·射程（世界单位）。> 0 时弹体飞到这个距离就消失；0 = 用预制体原 lifeTime（不限射程）")]
         public float projectileRange = 0f;       // 射程（0 = 不限）
 
+        [Tooltip("M15·发射角度（度）。0=水平；+90=朝上；-90=朝下。上/下方向普攻靠它区分弹道")]
+        public float projectileAngle = 0f;       // 发射角度（度，随朝向镜像）
+
         // 【做什么】把这一招的【普通攻击】也改成远程：动画事件 Activate 到的瞬间发射一发弹，
         //   而不是打开近战判定框（射手放箭、法师放法术）。
         // 【为什么】射手/法师的轻击原本共用剑系的近战挥砍，与职业完全不符；
@@ -355,6 +358,17 @@ namespace SuperSmashLike.Core
         [Header("Hitbox")]
         public Vector2 hitboxOffset;   // 判定框偏移（x 会按朝向翻转）
         public Vector2 hitboxSize;     // 判定框大小（为 0 时攻击无判定，工具会告警）
+
+        // 【做什么】特效的播放锚点（相对角色根，x 会按朝向翻转）
+        // 【为什么单独一个字段】hitboxOffset 是"打击范围"的中心，特效锚点是"视觉爆发点"，
+        //   两者语义不同：判地技的判定框要压到地面（y 很小），但特效如果也按 y 落，
+        //   就会整块特效埋在土里看不见。分开之后各自独立可调，不用互相迁就。
+        // 【留空约定】默认 (0,0) 时回退用 hitboxOffset，保持旧行为，不需要批量改数据。
+        [Tooltip("特效锚点（相对角色根，x 随朝向翻转）。留 (0,0) 则回退用 hitboxOffset")]
+        public Vector2 fxAnchor;
+
+        [Tooltip("特效锚点是否启用（关掉则用 hitboxOffset）")]
+        public bool useFxAnchor = false;
 
         #endregion
 

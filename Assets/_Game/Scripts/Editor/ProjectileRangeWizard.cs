@@ -62,6 +62,31 @@ namespace SuperSmashLike.EditorTools
             "Mage.tiltDown",            // 霜绽：脚下霜花，无弹道
         };
 
+        // ============================================================
+        // 【M15·按方向区分弹道】此前射手/法师的 12 个普攻槽共用同一支弹、launchAngle 恒为 0，
+        //   于是「上 A / 下 A / 左 A / 右 A」打出来一模一样 —— 玩家看不出这是四个不同的招。
+        // 【做法】给每个槽位配发射角度，值以"面朝右"为基准（-1 朝向时由 Init 镜像）：
+        //   上方向系 → 大角度仰射，落地成弧；下方向系 → 俯射；左右 → 略微上/下压。
+        // 【为什么 aerialForward 给 +12】空中前 A 略向上挑，和地面 tiltSide 区分开。
+        // ============================================================
+        private static readonly Dictionary<string, float> SlotAngle = new Dictionary<string, float>
+        {
+            ["jab1"]          = 0f,
+            ["jab2"]          = 0f,
+            ["jab3"]          = 4f,
+            ["tiltSide"]      = 0f,
+            ["tiltUp"]        = 60f,
+            ["tiltDown"]      = -55f,
+            ["smashSide"]     = 0f,
+            ["smashUp"]       = 72f,
+            ["smashDown"]     = -65f,
+            ["aerialNeutral"] = 25f,
+            ["aerialForward"] = 12f,
+            ["aerialBack"]    = -12f,
+            ["aerialUp"]      = 80f,
+            ["aerialDown"]    = -85f,
+        };
+
         // 角色 → 必杀槽位 → 射程（只列真正发射弹体的必杀）
         private static readonly Dictionary<string, Dictionary<string, float>> SpecialRange =
             new Dictionary<string, Dictionary<string, float>>
@@ -133,9 +158,15 @@ namespace SuperSmashLike.EditorTools
                         // ② 按槽位覆盖射程（射手箭雨踏 7 → 4）
                         float range = SlotRangeOverride.TryGetValue(key, out float ov) ? ov : nr;
                         SetFloat(so, slot, "projectileRange", range);
+
+                        // 【M15】按方向写发射角 —— 上下左右不再打同一发平射弹
+                        float angle = SlotAngle.TryGetValue(slot, out float a) ? a : 0f;
+                        SetFloat(so, slot, "projectileAngle", angle);
+                        SetFloat(so, slot, "launchAngle", angle);   // 兼容弹体预制体上的旧字段
+
                         ok++;
                         sb.AppendLine($"  [普攻] {key,-22} prefab={ad.projectilePrefab.name,-18} " +
-                                      $"speed={ad.projectileSpeed,-5} 射程={range}" +
+                                      $"speed={ad.projectileSpeed,-5} 射程={range,-4} 角度={angle}" +
                                       (ov > 0f ? "  ← 槽位覆盖" : ""));
                     }
                 }

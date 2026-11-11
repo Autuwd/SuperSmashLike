@@ -220,6 +220,31 @@ namespace SuperSmashLike.Core
         private bool _wasGrounded = true;                          // 上一帧是否贴地（【M8-D2】落地音边沿检测；初值 true = 出生帧不误播）
         public FighterStateMachine StateMachine { get; private set; } = new();
         public float CurrentDamage { get; private set; }           // 当前伤害百分比（0~999%）
+
+        // 【做什么】安全取全局伤害倍率
+        // 【为什么需要】伤害路径（ApplyDamage / PerformThrow）直接点
+        //   GameManager.Instance.gameSettings.damageRatio，而测试场（DevTestArena）的
+        //   GameManager 是运行时反射挂上的、没拖 gameSettings 资产 → 一出手就 NRE，
+        //   表现为"测试场里打人没伤害、投技直接崩"。
+        // 【默认值】取 1.0f 而不是 0 —— 缺配置时按标准伤害走，别把玩法打空。
+        private static float DamageRatio =>
+            (GameManager.Instance != null && GameManager.Instance.gameSettings != null)
+                ? GameManager.Instance.gameSettings.damageRatio
+                : 1f;
+
+        // 【做什么】其余全局规则的安全取用（同一原因：测试场 GameManager 没有 gameSettings 资产）
+        private static int StockCount =>
+            (GameManager.Instance != null && GameManager.Instance.gameSettings != null)
+                ? GameManager.Instance.gameSettings.stockCount
+                : 3;
+        private static float ShieldRegenPerSecond =>
+            (GameManager.Instance != null && GameManager.Instance.gameSettings != null)
+                ? GameManager.Instance.gameSettings.shieldRegenPerSecond
+                : 0f;
+        private static float RespawnTime =>
+            (GameManager.Instance != null && GameManager.Instance.gameSettings != null)
+                ? GameManager.Instance.gameSettings.respawnTime
+                : 2f;
         public float CurrentKnockbackSpeed { get; set; }           // 当前击飞速度
         public Vector2 velocity;                                   // 速度向量（x=水平, y=垂直）
         public Vector2 MoveInput { get; set; }                     // 输入方向（由 InputManager 每帧写入）
@@ -323,7 +348,7 @@ namespace SuperSmashLike.Core
             currentShieldHP = ResolveMaxShieldHP();                            // 满盾（含角色盾耐倍率）
             remainingJumps = fighterData.jumpCount;                            // 满跳跃次数
             specialUpUsed = false;                                             // 恢复上B
-            remainingStocks = GameManager.Instance.gameSettings.stockCount;    // 同步剩余命数
+            remainingStocks = StockCount;                                      // 同步剩余命数（安全取用）
             lastAttackerPlayerId = -1;
             GameManager.Instance.RegisterFighter(this);                        // 向 GameManager 注册
         }
@@ -602,6 +627,10 @@ namespace SuperSmashLike.Core
                 attackFallbackTimer -= Time.deltaTime;
                 if (attackFallbackTimer <= 0f)
                 {
+                    // 【M15·安全网】兜底收招时也必须关判定框。
+                    //   正常路径靠 Deactivate 动画事件，必杀 clip 没有这个事件，
+                    //   一旦 AttackFinished 也没触发（被状态机提前切走），框就会永久亮着。
+                    ForceDeactivateHitboxes();
                     comboStep = 0;
                     animator.SetInteger("ComboStep", 0);
                     isAttacking = false;
@@ -635,13 +664,13 @@ namespace SuperSmashLike.Core
             // ===== 5. 护盾耐久：举盾消耗，松盾恢复 =====
             if (isShielding)
             {
-                currentShieldHP -= GameManager.Instance.gameSettings.shieldRegenPerSecond * Time.deltaTime;
+                currentShieldHP -= ShieldRegenPerSecond * Time.deltaTime;
                 if (currentShieldHP <= 0f)
                     BreakShield();
             }
             else if (currentShieldHP < ResolveMaxShieldHP())
             {
-                currentShieldHP += GameManager.Instance.gameSettings.shieldRegenPerSecond * Time.deltaTime;
+                currentShieldHP += ShieldRegenPerSecond * Time.deltaTime;
             }
 
             // ===== 5.5 受击小硬直倒计时 =====
@@ -1257,7 +1286,10 @@ namespace SuperSmashLike.Core
             if (targetH < 0.01f) targetH = data.hitboxSize.y > 0.01f ? data.hitboxSize.y : fallbackH;
 
             float dir = isFacingRight ? 1f : -1f;
-            Vector3 worldPos = transform.position + new Vector3(localOffset.x * dir, localOffset.y, 0f);
+            // 【M15·特效锚点】优先用独立的 fxAnchor，避免"判定框压到地面 → 特效也埋进土里"
+            Vector2 anchor = (data.useFxAnchor && (data.fxAnchor.x != 0f || data.fxAnchor.y != 0f))
+                             ? data.fxAnchor : localOffset;
+            Vector3 worldPos = transform.position + new Vector3(anchor.x * dir, anchor.y, 0f);
 
             // 把整段特效压缩进本次攻击的总时长，避免 58 帧的重斩比招式本身还长
             float life = data.startupTime + data.activeTime + data.recoveryTime;
@@ -1309,6 +1341,47 @@ namespace SuperSmashLike.Core
                 || data == fighterData.specialSide
                 || data == fighterData.specialUp
                 || data == fighterData.specialDown;
+        }
+
+        // ============================================================
+        // 【做什么】无条件关闭自身所有判定框（安全网）
+        // 【为什么需要】判定框的开关本来由动画事件驱动（Activate/Deactivate），
+        //   但存在三条会漏关的路径：
+        //     1) 必杀技 clip 只带 AttackFinished，没有 Deactivate 事件；
+        //     2) 攻击被状态机提前切走（受击/落地/被抓），Deactivate 事件不会再来；
+        //     3) relay 的 target 在运行时被换掉。
+        //   漏关的后果是「判定框永久亮着、站在旁边就一直掉血」。
+        //   因此攻击态结束的每条路径都要调用本方法兜底。
+        // 【幂等】重复调用只是把 IsActive 再置一次 false，无副作用。
+        // ============================================================
+        public void ForceDeactivateHitboxes()
+        {
+            foreach (var hb in GetComponentsInChildren<Hitbox>(true))
+                if (hb != null) hb.Deactivate();
+            foreach (var r in GetComponentsInChildren<HitboxEventRelay>(true))
+                if (r != null) r.Deactivate();
+        }
+
+        // ============================================================
+        // 【做什么】判断这条攻击属于「抓取 / 投技」家族
+        // 【为什么需要】CharacterAnimSetWizard 给全部 23 个槽位统一打了
+        //   Activate / Deactivate / AttackFinished 三件套事件，
+        //   于是 Grab 与 Attack_Throw* 也带上了 Activate。
+        //   但这些招不靠近战 Hitbox 打伤害：
+        //     grab 走 TryGrab 的 OverlapBox 找 Hurtbox，throw 走 PerformThrow 直接结算。
+        //   结果就是「一按抓取，AttackHitbox 打开 → 立刻把对面撞飞」，
+        //   而且这个框没有任何 Deactivate 时机（投技没有第二个 Activate 阶段）。
+        //   HitboxEventRelay.Activate() 会先问这里，命中就直接不开框。
+        // 【判据】按引用比对 grab 五槽，不用 attackName（名字会变，且可能重名）。
+        // ============================================================
+        public bool IsGrabOrThrowAttack(AttackData data)
+        {
+            if (data == null || fighterData == null) return false;
+            return data == fighterData.grab
+                || data == fighterData.throwForward
+                || data == fighterData.throwBack
+                || data == fighterData.throwUp
+                || data == fighterData.throwDown;
         }
 
         // 【做什么】生成特殊技投射物（把原分支 2 的投弹逻辑抽出来复用）
@@ -1393,8 +1466,18 @@ namespace SuperSmashLike.Core
                     + new Vector3((isFacingRight ? 1f : -1f) * data.projectileSpawnOffset.x,
                                   data.projectileSpawnOffset.y, 0f);
 
+            // 【M15】上/下方向普攻：出生点跟着挪到对应身位，否则弹从腰眼射出却奔头顶，视觉会错位
+            // 【为什么用 0.35 系数】只在 45° 以上明显位移，横向普攻（angle=0）不受影响
+            float angRad = data.projectileAngle * Mathf.Deg2Rad;
+            if (Mathf.Abs(angRad) > 0.01f)
+            {
+                float up = Mathf.Sin(angRad);
+                spawnPos.y += up * 0.9f;                       // 仰射抬高、俯射压低
+                spawnPos.x += up * 0.35f * (isFacingRight ? 1f : -1f);   // 往身前一点，别从身体里穿出
+            }
+
             var proj = Projectile.Spawn(data.projectilePrefab, spawnPos, isFacingRight ? 1 : -1, data, this,
-                                        data.projectileSpeed);
+                                        data.projectileSpeed, data.projectileAngle);
             if (proj != null)
             {
                 proj.ApplyRange(data.projectileRange);   // 【M14】普通技也按射程限制（射手 7 / 法师 6）
@@ -1668,8 +1751,9 @@ namespace SuperSmashLike.Core
             //   CurrentDamage 恒为 0 → CalculateKnockbackVelocity 拿到的 targetDamage
             //   永远是 0 → 击退也永远不随伤害成长，整局表现得像伤害是 0。
             //   投掷路径 PerformThrow:1286 是全工程唯一累加过的地方（所以只有投掷能打伤害）。
-            float finalDamage = DamageSystem.CalculateFinalDamage(
-                attack, GameManager.Instance.gameSettings.damageRatio);
+            // 【M15】damageRatio 走安全取用 —— 测试场（DevTestArena）的 GameManager 是运行时
+            //   反射挂的，没拖 gameSettings 资产，直接点会 NRE，导致测试场里所有伤害路径崩掉。
+            float finalDamage = DamageSystem.CalculateFinalDamage(attack, DamageRatio);
             CurrentDamage += finalDamage;
             matchDamageTaken += finalDamage;
             attacker?.RegisterHitLanded(finalDamage);
@@ -1863,7 +1947,7 @@ namespace SuperSmashLike.Core
             StateMachine.TransitionTo(FighterState.Attack);
 
             // 3) 伤害照常累加
-            float finalDamage = data.damage * GameManager.Instance.gameSettings.damageRatio;
+            float finalDamage = data.damage * DamageRatio;
             victim.CurrentDamage += finalDamage;
             victim.matchDamageTaken += finalDamage;
             RegisterHitLanded(finalDamage);
@@ -2143,7 +2227,7 @@ namespace SuperSmashLike.Core
             isInKnockback = false;
             lastAttackerPlayerId = -1;
             respawnLockTimer = respawnLockTime;        // 前段：可见但锁定
-            respawnTimer = respawnLockTime + GameManager.Instance.gameSettings.respawnTime;  // 无敌 = 锁定段 + 行动后延长段
+            respawnTimer = respawnLockTime + RespawnTime;  // 无敌 = 锁定段 + 行动后延长段
             isInvincible = true;
             // 顺便确保渲染器可见（防止上次闪烁残留 enabled=false）
             if (_visualRenderers != null)
@@ -2367,7 +2451,8 @@ namespace SuperSmashLike.Core
         // 【做什么】朝向翻转：镜像 Visual 的 X 缩放
         // 【为什么不用旋转】3D 模型旋转会背面朝镜头，必须用负缩放镜像
         // 【注意】只翻符号、保留原有缩放大小
-        private void SetFacing(bool faceRight)
+        // 【M15】改 public —— 测试场换角色后需要外部恢复朝向往，不能只靠内部调用
+        public void SetFacing(bool faceRight)
         {
             if (faceRight == isFacingRight) return;
 

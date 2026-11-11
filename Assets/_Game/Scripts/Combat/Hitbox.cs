@@ -92,8 +92,16 @@ namespace SuperSmashLike.Combat
         // 【做什么】攻击动画播完 → 解除攻击态，恢复操作能力
         // 【注意】条件放宽到"只要还在攻击中"就解除，因为动画可能被落地逻辑提前切走状态；
         //   只有状态机还停在 Attack 时才切回 Idle，避免重复切换
+        // 【M15·安全网】这里顺手强制关框。
+        //   必杀技 clip 只有 AttackFinished、没有 Deactivate 事件（普通技才有三件套），
+        //   而 FighterController.ActivateMeleeHitboxes 又直接开了框不关 →
+        //   不在这里兜底就是「放一次近战必杀，判定框永久亮着、一直吃伤害」。
+        //   普通技正常路径会先走 Deactivate 事件，这里重复调用是幂等的（只是再置 false）。
         public void AttackFinished()
         {
+            // 无论 owner 状态如何，先保证框是关的
+            Deactivate();
+
             if (owner == null || !owner.isAttacking) return;
 
             owner.comboStep = 0;

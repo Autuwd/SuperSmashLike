@@ -64,6 +64,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0.55, y: 1}
     projectileSpeed: 9.92
     projectileRange: 6
+    projectileAngle: 0
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -72,6 +73,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0.56, y: 1.16}
     hitboxSize: {x: 1.07, y: 0.48}
+    fxAnchor: {x: 0.476, y: 1.16}
+    useFxAnchor: 1
     inputCommand: J
     description: "\u5730\u9762\u65E0\u65B9\u5411\u65F6\u6309\u653B\u51FB\u952E\u3002\u8D77\u624B\u6700\u5FEB\u7684\u4E00\u62DB\uFF0C\u53EF\u8FDE\u7EED\u63A5\u51FA\u4E09\u8FDE\u6BB5\u3002"
     moveIcon: {fileID: 21300000, guid: 2f1391e9acd735c6faef51b63688d892, type: 3}
@@ -99,6 +102,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0.55, y: 1}
     projectileSpeed: 9.92
     projectileRange: 6
+    projectileAngle: 0
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -107,6 +111,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0.66, y: 1.1}
     hitboxSize: {x: 1.07, y: 0.41}
+    fxAnchor: {x: 0.56100005, y: 1.1}
+    useFxAnchor: 1
     inputCommand: "J\uFF08\u8FDE\u6309\u7B2C\u4E8C\u4E0B\uFF09"
     description: "\u4E09\u8FDE\u6BB5\u7B2C 2 \u6BB5\u3002\u5224\u5B9A\u6301\u7EED\u4E0E
       Jab1 \u76F8\u540C\uFF0C\u8D77\u624B\u66F4\u6162\u3002"
@@ -135,6 +141,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0.55, y: 1}
     projectileSpeed: 9.92
     projectileRange: 6
+    projectileAngle: 4
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -143,6 +150,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 1.11, y: 1.1}
     hitboxSize: {x: 0.98, y: 0.49}
+    fxAnchor: {x: 0.94350004, y: 1.1}
+    useFxAnchor: 1
     inputCommand: "J\uFF08\u8FDE\u6309\u7B2C\u4E09\u4E0B\uFF09"
     description: "\u4E09\u8FDE\u6BB5\u6700\u540E\u4E00\u6BB5\uFF0C\u6536\u62DB\u6700\u957F\uFF0C\u4E4B\u540E\u4E0D\u80FD\u518D\u63A5
       Jab\u3002"
@@ -171,6 +180,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0.6, y: 1}
     projectileSpeed: 10.54
     projectileRange: 6
+    projectileAngle: 0
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -179,6 +189,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0.75, y: 1}
     hitboxSize: {x: 0.98, y: 0.49}
+    fxAnchor: {x: 0.63750005, y: 1}
+    useFxAnchor: 1
     inputCommand: "\u2190/\u2192 + J"
     description: "\u6A2A\u5411\u5F3A\u653B\u51FB\u3002\u524D\u540E\u662F\u540C\u4E00\u62DB\uFF0C\u51FA\u62DB\u65B9\u5411\u968F\u671D\u5411\u53D8\u3002"
     moveIcon: {fileID: 21300000, guid: 38ee85beb61b958b830c352e7041c159, type: 3}
@@ -206,6 +218,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0.6, y: 1}
     projectileSpeed: 10.54
     projectileRange: 6
+    projectileAngle: 60
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -214,6 +227,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0.42, y: 1.54}
     hitboxSize: {x: 0.91, y: 0.61}
+    fxAnchor: {x: 0.357, y: 1.54}
+    useFxAnchor: 1
     inputCommand: "\u2191 + J"
     description: "\u4E0A\u6311\u5F3A\u653B\u51FB\uFF0C\u51FB\u98DE\u89D2\u5EA6\u5927\uFF0C\u53EF\u628A\u5BF9\u624B\u6253\u6D6E\u7A7A\u3002"
     moveIcon: {fileID: 21300000, guid: 7a91822e7b58ba3c9dfe7bc5191875bb, type: 3}
@@ -241,6 +256,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0.6, y: 1}
     projectileSpeed: 10.54
     projectileRange: 0
+    projectileAngle: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
@@ -249,6 +265,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0, y: 0.2}
     hitboxSize: {x: 1.6, y: 0.7}
+    fxAnchor: {x: 0, y: 0.9}
+    useFxAnchor: 1
     inputCommand: "\u2193 + J"
     description: "\u4E0B\u5F3A\u653B\u51FB\u3002\u5730\u9762\u51FA\u62DB\u65F6\u9644\u5E26\u5C0F\u8DF3\uFF08\u7A7A\u4E2D\u6309\u4E0B\u5219\u53D8\u6210
       AirD\uFF09\u3002"
@@ -277,14 +295,17 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0.7, y: 1.05}
     projectileSpeed: 13.02
     projectileRange: 6
+    projectileAngle: 0
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
     canReflectProjectiles: 0
     dashSpeed: 12
-    hitboxOffset: {x: 0.75, y: 1}
-    hitboxSize: {x: 0.98, y: 0.49}
+    hitboxOffset: {x: 0.97499996, y: 1}
+    hitboxSize: {x: 1.55, y: 0.85}
+    fxAnchor: {x: 0.82875, y: 1}
+    useFxAnchor: 1
     inputCommand: "\u2190/\u2192 + J\uFF08\u957F\u6309\uFF09"
     description: "\u6A2A\u5411\u84C4\u529B\u653B\u51FB\uFF0C\u4F24\u5BB3\u9AD8\u4E8E
       SideTilt\u3002\u524D\u540E\u540C\u62DB\u3002"
@@ -313,14 +334,17 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0.7, y: 1.05}
     projectileSpeed: 13.02
     projectileRange: 6
+    projectileAngle: 72
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
     canReflectProjectiles: 0
     dashSpeed: 12
-    hitboxOffset: {x: 0.42, y: 1.54}
-    hitboxSize: {x: 0.91, y: 0.61}
+    hitboxOffset: {x: 0.54599994, y: 1.54}
+    hitboxSize: {x: 1.15, y: 1.3}
+    fxAnchor: {x: 0.46409997, y: 1.54}
+    useFxAnchor: 1
     inputCommand: "\u2191 + J\uFF08\u957F\u6309\uFF09"
     description: "\u4E0A\u65B9\u5411\u84C4\u529B\u653B\u51FB\u3002"
     moveIcon: {fileID: 21300000, guid: da066e16ace15a726db9bddf2cb59106, type: 3}
@@ -348,14 +372,17 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0.7, y: 1.05}
     projectileSpeed: 13.02
     projectileRange: 6
+    projectileAngle: -65
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
     canReflectProjectiles: 0
     dashSpeed: 12
-    hitboxOffset: {x: 0.57, y: 0.88}
-    hitboxSize: {x: 0.98, y: 1.02}
+    hitboxOffset: {x: 0, y: 0.2}
+    hitboxSize: {x: 1.45, y: 0.95}
+    fxAnchor: {x: 0, y: 0.9}
+    useFxAnchor: 1
     inputCommand: "\u2193 + J\uFF08\u957F\u6309\uFF09"
     description: "\u4E0B\u65B9\u5411\u84C4\u529B\u653B\u51FB\u3002"
     moveIcon: {fileID: 21300000, guid: ec9ece740769b0a3d9ed4971848bc8cd, type: 3}
@@ -383,6 +410,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0.55, y: 0.85}
     projectileSpeed: 9.3
     projectileRange: 6
+    projectileAngle: 25
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -391,6 +419,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0.43, y: 1.56}
     hitboxSize: {x: 0.68, y: 0.48}
+    fxAnchor: {x: 0, y: 0}
+    useFxAnchor: 0
     inputCommand: "\u7A7A\u4E2D J"
     description: "\u7A7A\u4E2D\u65E0\u65B9\u5411\u653B\u51FB\uFF0C\u7A7A\u4E2D\u4E94\u62DB\u91CC\u8D77\u624B\u6700\u5FEB\u3002"
     moveIcon: {fileID: 21300000, guid: eb19d2ff986a548495059ffc87084002, type: 3}
@@ -418,6 +448,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0.55, y: 0.85}
     projectileSpeed: 9.3
     projectileRange: 6
+    projectileAngle: 12
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -426,6 +457,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0.58, y: 1.42}
     hitboxSize: {x: 0.98, y: 0.7}
+    fxAnchor: {x: 0, y: 0}
+    useFxAnchor: 0
     inputCommand: "\u7A7A\u4E2D \u2190/\u2192 + J"
     description: "\u7A7A\u4E2D\u671D\u5411\u524D\u65B9\u653B\u51FB\u3002"
     moveIcon: {fileID: 21300000, guid: 14e37df4f7bdeafdcf247fbdd51786f3, type: 3}
@@ -453,14 +486,17 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0.55, y: 0.85}
     projectileSpeed: 9.3
     projectileRange: 6
+    projectileAngle: -12
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
     canReflectProjectiles: 0
     dashSpeed: 12
-    hitboxOffset: {x: 0.58, y: 1.42}
+    hitboxOffset: {x: -0.55, y: 1.42}
     hitboxSize: {x: 0.98, y: 0.7}
+    fxAnchor: {x: -0.55, y: 1.42}
+    useFxAnchor: 1
     inputCommand: "\u7A7A\u4E2D \u2190/\u2192 + J"
     description: "\u7A7A\u4E2D\u671D\u5411\u540E\u65B9\u653B\u51FB\u3002\u4E0E AirF
       \u540C\u6309\u952E\uFF0C\u9760\u65B9\u5411\u533A\u5206\u3002"
@@ -489,6 +525,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0.55, y: 0.85}
     projectileSpeed: 9.3
     projectileRange: 6
+    projectileAngle: 80
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
@@ -497,6 +534,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0.11, y: 1.6}
     hitboxSize: {x: 1, y: 0.98}
+    fxAnchor: {x: 0, y: 0}
+    useFxAnchor: 0
     inputCommand: "\u7A7A\u4E2D \u2191 + J"
     description: "\u7A7A\u4E2D\u5411\u4E0A\u653B\u51FB\u3002"
     moveIcon: {fileID: 21300000, guid: 3c6aefcfa4ca52283d2cfd9dd8d07d08, type: 3}
@@ -524,14 +563,17 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0.55, y: 0.85}
     projectileSpeed: 9.3
     projectileRange: 6
+    projectileAngle: -85
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
     canReflectProjectiles: 0
     dashSpeed: 12
-    hitboxOffset: {x: 0.68, y: 1.08}
-    hitboxSize: {x: 0.94, y: 0.49}
+    hitboxOffset: {x: 0.3, y: 0.05}
+    hitboxSize: {x: 1.2, y: 1.1}
+    fxAnchor: {x: 0.3, y: 0.05}
+    useFxAnchor: 1
     inputCommand: "\u7A7A\u4E2D \u2193 + J"
     description: "\u7A7A\u4E2D\u5411\u4E0B\u653B\u51FB\uFF0C\u7528\u4E8E\u5FEB\u901F\u4E0B\u5760\u3002"
     moveIcon: {fileID: 21300000, guid: add659c6bd723d2bf5cf4e9a4d118633, type: 3}
@@ -559,6 +601,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 12
     projectileRange: 15
+    projectileAngle: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 1
@@ -567,6 +610,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 1.05, y: 1.1}
     hitboxSize: {x: 0.98, y: 0.66}
+    fxAnchor: {x: 0, y: 0}
+    useFxAnchor: 0
     inputCommand: K
     description: "\u4E2D\u6027\u5FC5\u6740\uFF1A\u53D1\u5C04\u4E00\u679A\u9B54\u6CD5\u706B\u7403\u3002"
     moveIcon: {fileID: 21300000, guid: 40e158e65192c073e9f361de0e01f417, type: 3}
@@ -594,6 +639,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 16
     projectileRange: 16
+    projectileAngle: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 1
@@ -602,6 +648,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 1.15, y: 1.05}
     hitboxSize: {x: 1.07, y: 0.57}
+    fxAnchor: {x: 0, y: 0}
+    useFxAnchor: 0
     inputCommand: "\u2190/\u2192 + K"
     description: "\u6A2A\u5411\u5FC5\u6740\uFF1A\u53D1\u51FA\u4E00\u9053\u9AD8\u901F\u9B54\u6CD5\u51B2\u51FB\u6CE2\u3002"
     moveIcon: {fileID: 21300000, guid: bf371f2b8e539df7670710927a17215c, type: 3}
@@ -629,6 +677,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
     projectileRange: 0
+    projectileAngle: 0
     rangedAttack: 0
     specialUpDistance: 18
     specialKind: 0
@@ -637,6 +686,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0.55, y: 1.6}
     hitboxSize: {x: 0, y: 0}
+    fxAnchor: {x: 0, y: 0}
+    useFxAnchor: 0
     inputCommand: "\u2191 + K"
     description: "\u4E0A\u5FC5\u6740\u3002\u5782\u76F4\u77AC\u79FB\u5230\u7A7A\u4E2D\uFF0C\u4F4D\u79FB\u5168\u7A0B\u77ED\u6682\u65E0\u654C\u3002"
     moveIcon: {fileID: 21300000, guid: f8a7f17e45a39eef17c05b1b80eeb176, type: 3}
@@ -664,6 +715,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 9
     projectileRange: 0
+    projectileAngle: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 2
@@ -672,6 +724,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0.8, y: 0.5}
     hitboxSize: {x: 0.82, y: 0.66}
+    fxAnchor: {x: 0, y: 0}
+    useFxAnchor: 0
     inputCommand: "\u2193 + K"
     description: "\u4E0B\u5FC5\u6740\uFF1A\u53D1\u5C04\u4E00\u679A\u6162\u901F\u91CD\u706B\u7403\u3002"
     moveIcon: {fileID: 21300000, guid: 409cf4c790d2b870f8990a562e5fca3a, type: 3}
@@ -699,6 +753,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
     projectileRange: 0
+    projectileAngle: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
@@ -707,6 +762,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
+    fxAnchor: {x: 0, y: 0}
+    useFxAnchor: 0
     inputCommand: U
     description: "\u6293\u53D6\u3002\u6293\u4F4F\u5BF9\u624B\u540E\u6309\u653B\u51FB\u952E\u6295\u51FA\u3002"
     moveIcon: {fileID: 21300000, guid: f2f0e9d0c48bfc1d3508d198a85f153d, type: 3}
@@ -734,6 +791,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
     projectileRange: 0
+    projectileAngle: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
@@ -742,6 +800,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
+    fxAnchor: {x: 0, y: 0}
+    useFxAnchor: 0
     inputCommand: "\u6293\u4F4F\u5BF9\u624B\u540E \u2190/\u2192 + J"
     description: "\u524D\u6295\uFF0C\u628A\u5BF9\u624B\u5411\u9762\u671D\u65B9\u5411\u629B\u51FA\u3002"
     moveIcon: {fileID: 21300000, guid: bee04719b82e0a7697522a51d69a9d5b, type: 3}
@@ -769,6 +829,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
     projectileRange: 0
+    projectileAngle: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
@@ -777,6 +838,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
+    fxAnchor: {x: 0, y: 0}
+    useFxAnchor: 0
     inputCommand: "\u6293\u4F4F\u5BF9\u624B\u540E \u2190/\u2192 + J"
     description: "\u540E\u6295\uFF0C\u4E0E\u524D\u6295\u540C\u4E00\u6309\u952E\uFF0C\u9760\u65B9\u5411\u533A\u5206\u3002"
     moveIcon: {fileID: 21300000, guid: c22ede29fa713b9cfadf0f8cd98101db, type: 3}
@@ -804,6 +867,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
     projectileRange: 0
+    projectileAngle: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
@@ -812,6 +876,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
+    fxAnchor: {x: 0, y: 0}
+    useFxAnchor: 0
     inputCommand: "\u6293\u4F4F\u5BF9\u624B\u540E \u2191 + J"
     description: "\u4E0A\u6295\uFF0C\u628A\u5BF9\u624B\u5411\u659C\u4E0A\u65B9\u629B\u51FA\u3002"
     moveIcon: {fileID: 21300000, guid: 8f59cc84b1469e5be75f678bf437ab93, type: 3}
@@ -839,6 +905,7 @@ MonoBehaviour:
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
     projectileRange: 0
+    projectileAngle: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
@@ -847,6 +914,8 @@ MonoBehaviour:
     dashSpeed: 12
     hitboxOffset: {x: 0, y: 0}
     hitboxSize: {x: 0, y: 0}
+    fxAnchor: {x: 0, y: 0}
+    useFxAnchor: 0
     inputCommand: "\u6293\u4F4F\u5BF9\u624B\u540E \u2193 + J"
     description: "\u4E0B\u6295\uFF0C\u628A\u5BF9\u624B\u7838\u5411\u5730\u9762\u3002"
     moveIcon: {fileID: 21300000, guid: 8754c3b58be63862dea486ec92b7f116, type: 3}
