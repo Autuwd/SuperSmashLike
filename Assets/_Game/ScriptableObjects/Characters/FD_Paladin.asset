@@ -555,17 +555,17 @@ MonoBehaviour:
     pixelFxId: holy_divine-shield
     pixelFxCastId: 
     hitSound: {fileID: 0}
-    projectilePrefab: {fileID: 100000, guid: 5caf77e45fc8d64479afd39a7308a2b7, type: 3}
+    projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 12
     projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
-    specialKind: 4
+    specialKind: 2
     chargeMaxMultiplier: 2
-    canReflectProjectiles: 1
+    canReflectProjectiles: 0
     dashSpeed: 12
-    hitboxOffset: {x: 1.05, y: 1.1}
+    hitboxOffset: {x: 0, y: 1.6}
     hitboxSize: {x: 1.42, y: 0.94}
     inputCommand: K
     description: "\u4E2D\u6027\u5FC5\u6740\uFF0C\u751F\u6210\u4E00\u4E2A\u706B\u7403\u3002"
@@ -590,16 +590,16 @@ MonoBehaviour:
     pixelFxId: impacts_crit-hit
     pixelFxCastId: 
     hitSound: {fileID: 0}
-    projectilePrefab: {fileID: 1833268098726028, guid: 402e410ceffd92a43be5605892f25dfb, type: 3}
+    projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 18
     projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
-    specialKind: 2
+    specialKind: 5
     chargeMaxMultiplier: 2
     canReflectProjectiles: 0
-    dashSpeed: 12
+    dashSpeed: 11
     hitboxOffset: {x: 1.15, y: 1.05}
     hitboxSize: {x: 1.53, y: 0.83}
     inputCommand: "\u2190/\u2192 + K"
@@ -660,7 +660,7 @@ MonoBehaviour:
     pixelFxId: holy_blessing
     pixelFxCastId: 
     hitSound: {fileID: 0}
-    projectilePrefab: {fileID: 1433918070209822, guid: d06a4b20394307e41beb37e3271eb4df, type: 3}
+    projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 1, y: -0.2}
     projectileSpeed: 8
     projectileRange: 0

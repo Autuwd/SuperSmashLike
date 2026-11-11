@@ -43,11 +43,28 @@ namespace SuperSmashLike.EditorTools
         private const string ControllerDir  = "Assets/_Game/Animations/Animator";
         private const string OutDir         = "Assets/_Game/Animations/Clips/Specials";
 
-        // 新下载的 5 个素材：导入时是 Generic + NoAvatar，必须改成 Human 才能重定向到角色骨架
+        // 新下载的素材：导入时是 Generic + NoAvatar，必须改成 Human 才能重定向到角色骨架
+        // 第一批 5 个（M14 必杀重排用）+ 第二批 11 个（M14 投技五槽 + 盘点清单 §三 缺失项）
         private static readonly string[] NewMixamoModels =
         {
+            // 第一批：必杀技重排
             "MIX_BigFrontFlip", "MIX_DiveRoll", "MIX_HardFloorStomp",
             "MIX_HellSlammer", "MIX_JumpingUpFromIdle",
+
+            // 第二批：投技五槽（grab + throwForward/Back/Up/Down）
+            "MIX_Throw_GrabSlam",      // 抓取砸地      → throwDown
+            "MIX_Throw_ChokeLift",     // 单手掐举      → grab
+            "MIX_Throw_Forward",       // 标准前抛      → throwForward
+            "MIX_Throw_OverShoulder",  // 过肩摔        → throwBack
+            "MIX_Throw_LiftUp",        // 双手上举      → throwUp
+
+            // 第二批：盘点清单 §三 缺失项
+            "MIX_Paladin_HolyJudgment",   // 圣骑士 specialNeutral 圣光裁决
+            "MIX_Mage_VoidDevour",        // 法师 specialDown 虚空吞噬
+            "MIX_Barbarian_GroundStomp",  // 野蛮人 tiltDown 地裂踏
+            "MIX_Rogue_LungingStab",      // 游侠 specialSide 瞬影突进
+            "MIX_Paladin_ShieldBash",     // 圣骑士 specialSide 盾反冲击
+            "MIX_Barbarian_HardLanding",  // 野蛮人 specialUp 崩天摔（撞车修复用）
         };
 
         // 角色 → 必杀槽位 → Mixamo 素材名
@@ -59,6 +76,8 @@ namespace SuperSmashLike.EditorTools
                 {
                     ["specialNeutral"] = "MIX_Archer_DrawArrow",     // 穿云箭：拉弓蓄力
                     ["specialSide"]    = "MIX_Bow_FireArrow",        // 裂空连矢：瞬发快射
+                    // 【M14 撞车修复】逆风翔空是"乘风后跃上升"，用起跳动作最贴切；
+                    //   其余角色已改用各自专属动作，这里保持 JumpingUpFromIdle 不再撞车
                     ["specialUp"]      = "MIX_JumpingUpFromIdle",    // 逆风翔空：起跳上升
                     ["specialDown"]    = "MIX_Archer_BowMeleeKick",  // 荆棘阱：蹬地布陷
                 },
@@ -67,12 +86,14 @@ namespace SuperSmashLike.EditorTools
                     ["specialNeutral"] = "MIX_Spell_CastForward",    // 炎爆术：前推施法
                     ["specialSide"]    = "MIX_Spell_CastSweep",      // 冰晶枪：横扫掷枪
                     ["specialUp"]      = "MIX_Spell_CastUpward",     // 雷云降临：朝天引雷
-                    ["specialDown"]    = "MIX_Mage_CastTwoHandFwd",  // 虚空吞噬：双手前压
+                    // 【M14】虚空吞噬改成新下载的"朝地面双手施法"，原来是双手前推
+                    ["specialDown"]    = "MIX_Mage_VoidDevour",      // 虚空吞噬：地面黑洞
                 },
                 ["Rogue"] = new Dictionary<string, string>
                 {
                     ["specialNeutral"] = "MIX_Paladin_HiltMelee",    // 影袭连刺：贴身快刺
-                    ["specialSide"]    = "MIX_DiveRoll",             // 瞬影突进：前扑翻滚
+                    // 【M14】瞬影突进改成新下载的"持矛突进刺"，语义比前扑翻滚更准（瞬移向前突）
+                    ["specialSide"]    = "MIX_Rogue_LungingStab",    // 瞬影突进：向前突刺
                     ["specialUp"]      = "MIX_BigFrontFlip",         // 影步连闪：空翻位移
                     ["specialDown"]    = "MIX_Rogue_Roll",           // 毒刃落：翻滚撒毒
                 },
@@ -80,22 +101,28 @@ namespace SuperSmashLike.EditorTools
                 {
                     ["specialNeutral"] = "MIX_Paladin_HighAttack",   // 圣剑连突：上段突刺
                     ["specialSide"]    = "MIX_Paladin_PowerSlash",   // 十字斩：大力横斩
-                    ["specialUp"]      = "MIX_JumpingUpFromIdle",    // 升龙剑：上挑升空
-                    ["specialDown"]    = "MIX_Paladin_LowAttack",    // 断空落：下段重斩
+                    // 【M14 撞车修复】升龙剑是"由下向上挑斩"，改用起手上挑的收势动作，
+                    //   不再与 Archer/Barbarian 共用 JumpingUpFromIdle
+                    ["specialUp"]      = "MIX_Paladin_LowAttack",    // 升龙剑：低起上挑
+                    ["specialDown"]    = "MIX_Paladin_HighAttack",   // 断空落：高位下劈
                 },
                 ["Paladin"] = new Dictionary<string, string>
                 {
-                    ["specialNeutral"] = "MIX_Paladin_HighAttack",      // 圣光裁决：上段裁决
-                    ["specialSide"]    = "MIX_Paladin_BlockImpact",     // 盾反冲击：盾牌格挡反击
-                    ["specialUp"]      = "MIX_Mage_CastUpwardPull",     // 天罚：举手引落天雷
+                    // 【M14】圣光裁决改成新下载的"双手上举引光"，原来是普通上段斩
+                    ["specialNeutral"] = "MIX_Paladin_HolyJudgment", // 圣光裁决：举光裁决
+                    // 【M14】盾反冲击改成新下载的"剑盾高位攻击"，带盾前冲
+                    ["specialSide"]    = "MIX_Paladin_ShieldBash",   // 盾反冲击：盾撞突进
+                    ["specialUp"]      = "MIX_Mage_CastUpwardPull",  // 天罚：举手引落天雷
                     ["specialDown"]    = "MIX_Paladin_ShieldBlockIdle", // 守护领域：举盾展开领域
                 },
                 ["Barbarian"] = new Dictionary<string, string>
                 {
+                    // 【M14】山崩踏与 tiltDown 用同一个 GroundStomp（普通技/必杀可以同源，投技才不允许）
                     ["specialNeutral"] = "MIX_HardFloorStomp",   // 山崩踏：重踩地面
                     ["specialSide"]    = "MIX_Paladin_PowerSlash", // 破岳横扫：巨力横扫
-                    ["specialUp"]      = "MIX_JumpingUpFromIdle",  // 崩天摔：起跳上冲
-                    ["specialDown"]    = "MIX_Paladin_LowAttack",  // 熔岩怒：砸地爆发
+                    // 【M14 撞车修复】崩天摔改成新下载的"下落着地"，原来是起跳（与射手重复）
+                    ["specialUp"]      = "MIX_Barbarian_HardLanding", // 崩天摔：凌空砸落
+                    ["specialDown"]    = "MIX_HellSlammer",       // 熔岩怒：重砸（7.57s 取起手段）
                 },
             };
 

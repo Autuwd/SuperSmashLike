@@ -555,7 +555,7 @@ MonoBehaviour:
     pixelFxId: melee_thrust
     pixelFxCastId: 
     hitSound: {fileID: 0}
-    projectilePrefab: {fileID: 100000, guid: 5caf77e45fc8d64479afd39a7308a2b7, type: 3}
+    projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 12
     projectileRange: 0
@@ -590,16 +590,16 @@ MonoBehaviour:
     pixelFxId: melee_double-slash
     pixelFxCastId: 
     hitSound: {fileID: 0}
-    projectilePrefab: {fileID: 1833268098726028, guid: 402e410ceffd92a43be5605892f25dfb, type: 3}
+    projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 18
     projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
-    specialKind: 5
+    specialKind: 2
     chargeMaxMultiplier: 2
     canReflectProjectiles: 0
-    dashSpeed: 13
+    dashSpeed: 0
     hitboxOffset: {x: 1.15, y: 1.05}
     hitboxSize: {x: 1.3, y: 0.7}
     inputCommand: "\u2190/\u2192 + K"
@@ -660,7 +660,7 @@ MonoBehaviour:
     pixelFxId: melee_heavy-cleave
     pixelFxCastId: 
     hitSound: {fileID: 0}
-    projectilePrefab: {fileID: 1433918070209822, guid: d06a4b20394307e41beb37e3271eb4df, type: 3}
+    projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 1, y: -0.2}
     projectileSpeed: 8
     projectileRange: 0

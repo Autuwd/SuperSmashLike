@@ -315,7 +315,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 87c3ae335196dd8419d7a17898667ed9, type: 2}
+  m_Motion: {fileID: 7400000, guid: 1df51eb55bc504a4cb37ea6e1043dd40, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -419,7 +419,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 87c3ae335196dd8419d7a17898667ed9, type: 2}
+  m_Motion: {fileID: 7400000, guid: eedb0b62a3237694f8a62f9dcdb33567, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -2003,7 +2003,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Attack_SpecialN
-  m_Speed: 1.1818182
+  m_Speed: 2.5
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: -5644938416935190650}
@@ -2107,7 +2107,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Attack_SpecialS
-  m_Speed: 0.8000001
+  m_Speed: 1.3000001
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: -5118429853074583197}
@@ -2197,7 +2197,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 87c3ae335196dd8419d7a17898667ed9, type: 2}
+  m_Motion: {fileID: 7400000, guid: 7c65c2642f5a26245bf8f8b0b858981a, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -2464,7 +2464,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 87c3ae335196dd8419d7a17898667ed9, type: 2}
+  m_Motion: {fileID: 7400000, guid: caf2a4833da7c5e4fb2becde2acb4dc6, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -2674,7 +2674,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 011c4a4da9fe36b4e9db31f8c8438f59, type: 2}
+  m_Motion: {fileID: 7400000, guid: b97a4baecb378a348906663712b95037, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 

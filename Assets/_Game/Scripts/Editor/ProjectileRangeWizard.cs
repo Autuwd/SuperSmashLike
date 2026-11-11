@@ -45,6 +45,23 @@ namespace SuperSmashLike.EditorTools
             ["Mage"]   = 6f,
         };
 
+        // ============================================================
+        // 【M14·tiltDown 专属技】方案 §3.3 六个 tiltDown 里，射手与法师还没对上：
+        //   射手「箭雨踏」= 低身向地面射扇形短箭，**射程只要 4**（不是普攻通用的 7）
+        //   法师「霜绽」  = 脚下霜花炸开，**根本不是弹道技**，要清掉弹体改近战判定
+        // 其它四角色（剑士下段斩/圣骑士盾压/游侠毒匕/野蛮人地裂踏）本来就是近战，无需处理。
+        // ============================================================
+        private static readonly Dictionary<string, float> SlotRangeOverride = new Dictionary<string, float>
+        {
+            ["Archer.tiltDown"] = 4f,   // 箭雨踏：贴地短射
+        };
+
+        // 需要从"远程弹道"改回"近战地面判定"的普通技槽
+        private static readonly HashSet<string> MakeMelee = new HashSet<string>
+        {
+            "Mage.tiltDown",            // 霜绽：脚下霜花，无弹道
+        };
+
         // 角色 → 必杀槽位 → 射程（只列真正发射弹体的必杀）
         private static readonly Dictionary<string, Dictionary<string, float>> SpecialRange =
             new Dictionary<string, Dictionary<string, float>>
@@ -92,6 +109,20 @@ namespace SuperSmashLike.EditorTools
                     {
                         var ad = GetAttackData(fd, slot);
                         if (ad == null) continue;
+
+                        string key = $"{charName}.{slot}";
+
+                        // ① 改回近战地面判定（法师霜绽）
+                        if (MakeMelee.Contains(key))
+                        {
+                            SetBool(so, slot, "rangedAttack", false);
+                            SetObject(so, slot, "projectilePrefab", null);
+                            SetFloat(so, slot, "projectileRange", 0f);
+                            ok++;
+                            sb.AppendLine($"  [改近战] {key,-22} 清弹体 → 脚下范围判定");
+                            continue;
+                        }
+
                         if (ad.projectilePrefab == null)
                         {
                             sb.AppendLine($"  [跳过] {charName}.{slot}: 没配 projectilePrefab");
@@ -99,10 +130,13 @@ namespace SuperSmashLike.EditorTools
                             continue;
                         }
 
-                        SetFloat(so, slot, "projectileRange", nr);
+                        // ② 按槽位覆盖射程（射手箭雨踏 7 → 4）
+                        float range = SlotRangeOverride.TryGetValue(key, out float ov) ? ov : nr;
+                        SetFloat(so, slot, "projectileRange", range);
                         ok++;
-                        sb.AppendLine($"  [普攻] {charName}.{slot,-14} prefab={ad.projectilePrefab.name,-18} " +
-                                      $"speed={ad.projectileSpeed,-5} 射程={nr}");
+                        sb.AppendLine($"  [普攻] {key,-22} prefab={ad.projectilePrefab.name,-18} " +
+                                      $"speed={ad.projectileSpeed,-5} 射程={range}" +
+                                      (ov > 0f ? "  ← 槽位覆盖" : ""));
                     }
                 }
 
@@ -153,6 +187,24 @@ namespace SuperSmashLike.EditorTools
             var sub = prop.FindPropertyRelative(field);
             if (sub == null) return;
             sub.floatValue = value;
+        }
+
+        private static void SetBool(SerializedObject so, string slot, string field, bool value)
+        {
+            var prop = so.FindProperty(slot);
+            if (prop == null) return;
+            var sub = prop.FindPropertyRelative(field);
+            if (sub == null) return;
+            sub.boolValue = value;
+        }
+
+        private static void SetObject(SerializedObject so, string slot, string field, UnityEngine.Object value)
+        {
+            var prop = so.FindProperty(slot);
+            if (prop == null) return;
+            var sub = prop.FindPropertyRelative(field);
+            if (sub == null) return;
+            sub.objectReferenceValue = value;
         }
 
         private static SuperSmashLike.Core.AttackData GetAttackData(object fd, string field)

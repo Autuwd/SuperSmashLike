@@ -299,10 +299,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 0}
+    pixelFxId: 
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
@@ -390,7 +393,7 @@ Animator:
   m_GameObject: {fileID: 7906229466686265069}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 888ece7e775459049ab1c8c8d6233c5a, type: 2}
-  m_Controller: {fileID: 9100000, guid: 75567805792a4a64fa5f4a51bde592d6, type: 2}
+  m_Controller: {fileID: 9100000, guid: 6b12238337846ce44913c63bb86b4513, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -559,10 +562,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 0}
+    pixelFxId: 
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
@@ -601,10 +607,13 @@ MonoBehaviour:
     canJumpCancel: 0
     canSpecialCancel: 0
     hitEffectPrefab: {fileID: 0}
+    pixelFxId: 
+    pixelFxCastId: 
     hitSound: {fileID: 0}
     projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 0}
     projectileSpeed: 12
+    projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0

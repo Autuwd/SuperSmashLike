@@ -82,6 +82,17 @@ namespace SuperSmashLike.EditorTools
             { "specialSide",  "Attack_SpecialS" },
             { "specialUp",    "Attack_SpecialU" },
             { "specialDown",  "Attack_SpecialD" },
+
+            // ---- M14 投技五槽 ----
+            // 【注意】grab 走的是 Base 层的 `Grab` 状态（由 State=10 驱动），
+            //   不在 Action 层，所以状态名不带 Attack_ 前缀，也不能靠 AttackType 触发。
+            //   AttackData.grab 的 animIndex=60 是死字段（Controller 里没有对应状态），
+            //   改 grab 动画只能改 Base 层的 Grab 状态 motion。
+            { "grab",         "Grab" },
+            { "throwForward", "Attack_ThrowF" },
+            { "throwBack",    "Attack_ThrowB" },
+            { "throwUp",      "Attack_ThrowU" },
+            { "throwDown",    "Attack_ThrowD" },
         };
 
         // ---- 6 个角色的动画选型（按职业定型，不只换必杀，普通技也分开）----
@@ -92,90 +103,110 @@ namespace SuperSmashLike.EditorTools
         //   Paladin   盾反铁手             —— Synty Parry 全家桶（推、撞、砸、破防）
         //   Archer    持弓近战             —— 拳击推开 + 反手一箭（Mixamo 拉弓）
         //   Mage      法杖与法术           —— 拳杖敲击 + 法术弹/吟唱（Mixamo + UAL Spell）
+        // ---- 投技五槽（M14 统一）----
+        // 【为什么要单独给】此前五个槽位分别是 Base 层 `Grab` + 四个方向全是 `Throw.anim`，
+        //   玩家完全看不出方向差异。M14 下载了 5 个专用 Mixamo 动作，这里统一挂上。
+        // 【grab 特殊】走 Base 层 `Grab` 状态，不参与 AttackType 触发，但同样用 BuildClip
+        //   压时间轴重打事件，保持一致。
+        private static Dictionary<string, string> ThrowSlots()
+        {
+            return new Dictionary<string, string>
+            {
+                { "grab",         "MIX_Throw_ChokeLift" },      // 单手掐举
+                { "throwForward", "MIX_Throw_Forward" },        // 标准前抛
+                { "throwBack",    "MIX_Throw_OverShoulder" },   // 过肩摔
+                { "throwUp",      "MIX_Throw_LiftUp" },         // 双手上举
+                { "throwDown",    "MIX_Throw_GrabSlam" },       // 抓取砸地
+            };
+        }
+
+        /// <summary>把投技五槽合并进角色档案（原地修改）</summary>
+        private static Dictionary<string, string> WithThrows(Dictionary<string, string> slots)
+        {
+            foreach (var kv in ThrowSlots()) slots[kv.Key] = kv.Value;
+            return slots;
+        }
+
         private static List<Profile> BuildProfiles()
         {
             return new List<Profile>
             {
-                new Profile { Name = "Knight", Slots = new Dictionary<string, string>
+                new Profile { Name = "Knight", Slots = WithThrows(new Dictionary<string, string>
                 {
                     { "jab1", "A_Attack_LightCombo01A_Sword" },
                     { "jab2", "A_Attack_LightCombo01B_Sword" },
                     { "jab3", "A_Attack_LightCombo01C_Sword" },
                     { "tiltSide", "A_Attack_LightFencing01_Sword" },
-                    { "tiltUp", "A_Attack_LightCombo01A_Sword" },
-                    { "tiltDown", "A_Attack_LightLeaping01_Sword" },
+                    { "tiltUp", "A_Attack_LightLeaping01_Sword" },
+                    { "tiltDown", "A_Attack_LightCombo01A_ReturnToIdle_Sword" },  // 下段斩：收势回身
                     { "smashSide", "A_Attack_HeavyCombo01A_Sword" },
-                    { "smashUp", "A_Attack_HeavyCombo01B_Sword" },
-                    { "smashDown", "A_Attack_HeavyCombo01C_Sword" },
+                    { "smashUp", "A_Attack_HeavyFlourish01_Sword" },               // 上挑
+                    { "smashDown", "A_Attack_HeavyCombo01C_Sword" },               // 下劈
                     { "aerialNeutral", "A_Attack_LightLeaping01_Sword" },
                     { "aerialForward", "A_Attack_LightCombo01B_Sword" },
-                    { "aerialBack", "A_Attack_LightCombo01A_Sword" },
-                    { "aerialUp", "A_Attack_LightLeaping01_Sword" },
-                    { "aerialDown", "A_Attack_LightCombo01C_Sword" },
-                    { "specialNeutral", "A_Attack_HeavyStab01_Sword" },
-                    { "specialSide", "A_Attack_LightFencing01_Sword" },
-                    { "specialUp", "A_Attack_LightLeaping01_Sword" },
-                    { "specialDown", "A_Attack_HeavyFlourish01_Sword" },
-                }},
+                    { "aerialBack", "A_Attack_LightCombo01C_Sword" },
+                    { "aerialUp", "A_Attack_HeavyCombo01B_Sword" },
+                    { "aerialDown", "A_Attack_LightFencing01_Sword" },
+                    // 【重要·槽位归属】4 个必杀槽由 SpecialAnimWizard.RemapSpecials() 独占管理，
+                    //   这里刻意不写 —— 否则本向导跑一次就会把 24 必杀动画全部覆盖回 Synty 动作，
+                    //   把 M14 的 Mixamo 必杀重排成果冲掉。
+                })},
 
-                new Profile { Name = "Barbarian", Slots = new Dictionary<string, string>
+                new Profile { Name = "Barbarian", Slots = WithThrows(new Dictionary<string, string>
                 {
                     { "jab1", "A_Attack_HeavyCombo01A_Sword" },
                     { "jab2", "A_Attack_HeavyCombo01B_Sword" },
                     { "jab3", "A_Attack_HeavyCombo01C_Sword" },
                     { "tiltSide", "A_Attack_HeavyFlourish01_Sword" },
                     { "tiltUp", "A_Attack_HeavyCombo01B_Sword" },
-                    { "tiltDown", "A_Attack_HeavyStab01_Sword" },
+                    // 【M14】地裂踏用新下载的单脚重踏，替换原先的 HeavyStab（突刺语义不符）
+                    { "tiltDown", "MIX_Barbarian_GroundStomp" },
                     { "smashSide", "Sword_Attack_RM" },
-                    { "smashUp", "Sword_Attack" },
-                    { "smashDown", "A_Attack_HeavyFlourish01_Sword" },
+                    { "smashUp", "A_Attack_HeavyFlourish01_Sword" },
+                    { "smashDown", "A_Attack_HeavyCombo01C_ReturnToIdle_Sword" },
                     { "aerialNeutral", "A_Attack_HeavyCombo01A_Sword" },
                     { "aerialForward", "Sword_Attack_RM" },
                     { "aerialBack", "A_Attack_HeavyCombo01B_Sword" },
-                    { "aerialUp", "Sword_Attack" },
+                    { "aerialUp", "A_Attack_HeavyFlourish01_Sword" },
                     { "aerialDown", "A_Attack_HeavyStab01_Sword" },
-                    { "specialNeutral", "A_Attack_HeavyStab01_Sword" },
-                    { "specialSide", "A_Attack_HeavyFlourish01_Sword" },
-                    { "specialUp", "A_Attack_HeavyCombo01C_Sword" },
-                    { "specialDown", "A_Attack_HeavyCombo01A_Sword" },
-                }},
+                    // 4 个必杀槽由 SpecialAnimWizard 管理，这里不写（见 Knight 段说明）
+                })},
 
-                // 游侠：匕首专用动作（Mixamo 双匕突刺 + 翻滚），不再借用剑术挥砍。
-                //   【为什么改】原来整套都借 Synty 的单手剑连段，匕首武器没参与动作；
-                //   现在普通技用真正的匕首突刺，闪避/空中用翻滚，符合刺客定位。
-                new Profile { Name = "Rogue", Slots = new Dictionary<string, string>
+                // 游侠：匕首专用动作（Mixamo 双匕突刺 + 翻滚 + 突进），不再借用剑术挥砍。
+                new Profile { Name = "Rogue", Slots = WithThrows(new Dictionary<string, string>
                 {
-                    { "jab1", "MIX_Rogue_DaggerStab" },          // 双匕突刺
-                    { "jab2", "A_Attack_LightFencing01_Sword" }, // 快刺追击
-                    { "jab3", "MIX_Rogue_DaggerStab" },
-                    { "tiltSide", "A_Attack_LightCombo01C_Sword" },
-                    { "tiltUp", "A_Attack_LightLeaping01_Sword" },
-                    { "tiltDown", "MIX_Rogue_DaggerStab" },
-                    { "smashSide", "MIX_Rogue_DaggerStab" },     // 蓄力突刺
-                    { "smashUp", "A_Attack_LightCombo01C_Sword" },
-                    { "smashDown", "A_Attack_LightFencing01_Sword" },
-                    { "aerialNeutral", "MIX_Rogue_Roll" },       // 空中翻滚
-                    { "aerialForward", "A_Attack_LightLeaping01_Sword" },
-                    { "aerialBack", "MIX_Rogue_Roll" },
-                    { "aerialUp", "A_Attack_LightLeaping01_Sword" },
+                    { "jab1", "MIX_Rogue_DaggerStab" },                          // 双匕突刺
+                    { "jab2", "A_Attack_LightFencing01_Sword" },                 // 快刺追击
+                    { "jab3", "A_Attack_LightCombo01B_Sword" },                  // 收手一抖（0.13s 极快）
+                    { "tiltSide", "A_Attack_LightCombo01C_Sword" },              // 侧向横抹
+                    { "tiltUp", "A_Attack_LightCombo01A_Sword" },                // 挑刺
+                    // 毒匕：低身下压刺，用低攻动作替换原先与 jab1 重复的 DaggerStab
+                    { "tiltDown", "MIX_Paladin_LowAttack" },
+                    { "smashSide", "MIX_Rogue_LungingStab" },                    // 蓄力突刺
+                    { "smashUp", "A_Attack_LightLeaping01_Sword" },
+                    { "smashDown", "A_Attack_LightCombo01C_ReturnToIdle_Sword" },
+                    { "aerialNeutral", "MIX_Rogue_Roll" },                       // 空中翻滚
+                    { "aerialForward", "MIX_Rogue_LungingStab" },
+                    { "aerialBack", "MIX_DiveRoll" },                            // 后跃翻
+                    { "aerialUp", "A_Attack_LightLeaping01_ReturnToIdle_Sword" },
                     { "aerialDown", "MIX_Rogue_DaggerStab" },
-                    { "specialNeutral", "MIX_Rogue_DaggerStab" },
-                    { "specialSide", "A_Attack_LightCombo01A_Sword" },
-                    { "specialUp", "MIX_Rogue_Roll" },
-                    { "specialDown", "A_Attack_LightCombo01C_Sword" },
-                }},
+                    { "specialNeutral", "MIX_Rogue_DaggerStab" },                // 影袭连刺
+                    { "specialSide", "MIX_Rogue_LungingStab" },                  // 瞬影突进（新下载）
+                    { "specialUp", "MIX_BigFrontFlip" },                         // 影步连闪（空翻位移）
+                    { "specialDown", "MIX_DiveRoll" },                           // 毒刃落（俯冲下扎）
+                })},
 
                 // 圣骑士：剑盾一体的专用动作（Mixamo 剑盾套），举盾/挡击/重斩/剑柄近战各归其位。
                 //   此前用的是 Synty 的 Parry 系列（偏"击剑竞技"），缺盾牌参与感；
                 //   现在轻击=剑柄近战、强击=高位/低位斩、蓄力=重斩与连斩、必杀=举盾挡击。
-                new Profile { Name = "Paladin", Slots = new Dictionary<string, string>
+                new Profile { Name = "Paladin", Slots = WithThrows(new Dictionary<string, string>
                 {
                     { "jab1", "MIX_Paladin_HiltMelee" },         // 剑柄近战
                     { "jab2", "MIX_Paladin_HighAttack" },        // 高位斩
                     { "jab3", "MIX_Paladin_SlashCombo" },        // 连斩
                     { "tiltSide", "MIX_Paladin_HighAttack" },
                     { "tiltUp", "A_Parry_R_Sword" },
-                    { "tiltDown", "MIX_Paladin_LowAttack" },
+                    { "tiltDown", "MIX_Paladin_LowAttack" },     // 盾压
                     { "smashSide", "MIX_Paladin_PowerSlash" },   // 重斩
                     { "smashUp", "MIX_Paladin_SlashCombo" },
                     { "smashDown", "MIX_Paladin_LowAttack" },
@@ -184,21 +215,24 @@ namespace SuperSmashLike.EditorTools
                     { "aerialBack", "A_Parry_L_Sword" },
                     { "aerialUp", "MIX_Paladin_SlashCombo" },
                     { "aerialDown", "MIX_Paladin_LowAttack" },
-                    { "specialNeutral", "MIX_Paladin_ShieldBlockIdle" },  // 举盾
-                    { "specialSide", "MIX_Paladin_BlockImpact" },         // 挡击反制
+                    // 【M14】圣光裁决改用新下载的"双手上举引光"，替换原先的举盾待机
+                    { "specialNeutral", "MIX_Paladin_HolyJudgment" },
+                    // 【M14】盾反冲击改用新下载的剑盾高位攻击（带盾前冲），替换 BlockImpact（纯挡）
+                    { "specialSide", "MIX_Paladin_ShieldBash" },
                     { "specialUp", "A_Parry_R_Sword" },
-                    { "specialDown", "A_Parry_Break_Sword" },
-                }},
+                    { "specialDown", "MIX_Paladin_ShieldBlockIdle" },  // 守护领域：举盾立领域
+                })},
 
                 // 射手：全部改用 Mixamo 的弓术专用动作（此前只有必杀是弓、普通技在用剑）。
                 //   jab/tilt = 持弓近距离格挡与踢击；smash = 蓄力弓/放箭；aerial = 空中弓术。
-                new Profile { Name = "Archer", Slots = new Dictionary<string, string>
+                new Profile { Name = "Archer", Slots = WithThrows(new Dictionary<string, string>
                 {
                     { "jab1", "MIX_Archer_BowMeleePunch" },      // 持弓拳击
                     { "jab2", "MIX_Archer_BowMeleeKick" },       // 持弓踢击
                     { "jab3", "MIX_Archer_BowMeleePunch" },
                     { "tiltSide", "MIX_Archer_DrawArrow" },      // 拉弓
                     { "tiltUp", "MIX_Archer_AimingIdle" },       // 举起瞄准
+                    // 【M14】箭雨踏计划射程 4，动作要有"低身踩地"感 → 用踢击收势版
                     { "tiltDown", "MIX_Archer_BowMeleeKick" },
                     { "smashSide", "MIX_Archer_Powershot" },     // 蓄力弓
                     { "smashUp", "MIX_Archer_ShootArrow" },      // 放箭
@@ -208,34 +242,33 @@ namespace SuperSmashLike.EditorTools
                     { "aerialBack", "MIX_Archer_AimingIdle" },
                     { "aerialUp", "MIX_Archer_Powershot" },
                     { "aerialDown", "MIX_Archer_BowMeleeKick" },
-                    { "specialNeutral", "MIX_Archer_DrawArrow" },   // 拉满即射
-                    { "specialSide", "MIX_Archer_ShootArrow" },
-                    { "specialUp", "MIX_Archer_Powershot" },
-                    { "specialDown", "MIX_Archer_AimingIdle" },
-                }},
+                    // 4 个必杀槽由 SpecialAnimWizard 管理，这里不写
+                })},
 
                 // 法师：普通技=持杖近战（杖击）与快速法术，必杀=Mixamo 双手施法全流程。
-                new Profile { Name = "Mage", Slots = new Dictionary<string, string>
+                // 【M14 同源修复】原来 jab3/tiltUp/smashUp 三槽共用 CastUpwardPull、
+                //   tiltSide/smashDown 两槽共用 CastTwoHandFwd，动作完全一样看不出区别。
+                //   现在按"方向语义"拆开：上挑用上举、侧扫用横扫、下压用朝地施法。
+                new Profile { Name = "Mage", Slots = WithThrows(new Dictionary<string, string>
                 {
-                    { "jab1", "MIX_Mage_CastTwoHandFwd" },       // 抵近施法
-                    { "jab2", "Sword_Attack" },                  // 杖击
-                    { "jab3", "MIX_Mage_CastUpwardPull" },
-                    { "tiltSide", "MIX_Mage_CastTwoHandFwd" },
-                    { "tiltUp", "MIX_Mage_CastUpwardPull" },
-                    { "tiltDown", "Sword_Attack" },
+                    { "jab1", "MIX_Mage_CastTwoHandFwd" },       // 抵近双手前推
+                    { "jab2", "MIX_Spell_CastOneHand" },         // 单手快施
+                    { "jab3", "MIX_Spell_CastForward" },         // 前推收势
+                    { "tiltSide", "MIX_Spell_CastSweep" },       // 侧向横扫（原 CastTwoHandFwd）
+                    { "tiltUp", "MIX_Mage_CastUpwardPull" },     // 上挑施法
+                    { "tiltDown", "MIX_Mage_VoidDevour" },       // 朝地施法（新下载）
                     { "smashSide", "MIX_Mage_CastSustained" },   // 持续引导
-                    { "smashUp", "MIX_Mage_CastUpwardPull" },
-                    { "smashDown", "MIX_Mage_CastTwoHandFwd" },
-                    { "aerialNeutral", "MIX_Mage_CastTwoHandFwd" },
+                    // 【M14】smashUp 原来与 jab3/tiltUp 共用 CastUpwardPull → 换成魔法上举
+                    { "smashUp", "MIX_Spell_CastUpward" },
+                    // 【M14】smashDown 原来与 tiltSide 共用 CastTwoHandFwd → 换成朝地重击
+                    { "smashDown", "MIX_Mage_VoidDevour" },
+                    { "aerialNeutral", "MIX_Spell_CastOneHand" },
                     { "aerialForward", "MIX_Mage_CastSustained" },
-                    { "aerialBack", "Sword_Attack" },
-                    { "aerialUp", "MIX_Mage_CastUpwardPull" },
-                    { "aerialDown", "MIX_Mage_CastTwoHandFwd" },
-                    { "specialNeutral", "MIX_Mage_CastTwoHandFwd" },
-                    { "specialSide", "MIX_Mage_CastSustained" },
-                    { "specialUp", "MIX_Mage_CastUpwardPull" },
-                    { "specialDown", "MIX_Mage_CastTwoHandFwd" },
-                }},
+                    { "aerialBack", "MIX_Spell_CastSweep" },
+                    { "aerialUp", "MIX_Spell_CastUpward" },
+                    { "aerialDown", "MIX_Mage_VoidDevour" },
+                    // 4 个必杀槽由 SpecialAnimWizard 管理，这里不写
+                })},
             };
         }
 

@@ -1243,10 +1243,18 @@ namespace SuperSmashLike.Core
             var sp = PixelFxSpawner.Instance;
             if (sp == null) return Vector2.zero;
 
-            // 目标尺寸优先用招式原有判定框尺寸（那是平衡过的攻击距离）；
-            // 投射物 / 瞬移类没有判定框，才用调用方给的兜底尺寸
-            float targetW = data.hitboxSize.x > 0.01f ? data.hitboxSize.x : fallbackW;
-            float targetH = data.hitboxSize.y > 0.01f ? data.hitboxSize.y : fallbackH;
+            // 【M14·尺寸反转】判定框跟着特效走，而不是把特效压到判定框里。
+            // 【为什么改】旧实现拿 hitboxSize 当目标尺寸，等于把 6.24 单位宽的重斩特效
+            //   压成 1.14 单位（18%），玩家看到的是"一小撮火花"，观感上像没换素材。
+            //   现在反过来：以素材自然尺寸为准，最多按招式强度微调，判定框 = 特效实际尺寸。
+            // 【系数】必杀给足全尺寸（0.90），普通技留一点收敛（0.55）避免满屏糊住角色。
+            float scale = IsSpecialAttack(data) ? FxScaleSpecial : FxScaleNormal;
+            Vector2 natural = sp.MeasureWorldSize(id, 0f);
+            float targetW = natural.x * scale;
+            float targetH = natural.y * scale;
+            // 素材缺失尺寸（理论上不会发生）时回退到判定框尺寸
+            if (targetW < 0.01f) targetW = data.hitboxSize.x > 0.01f ? data.hitboxSize.x : fallbackW;
+            if (targetH < 0.01f) targetH = data.hitboxSize.y > 0.01f ? data.hitboxSize.y : fallbackH;
 
             float dir = isFacingRight ? 1f : -1f;
             Vector3 worldPos = transform.position + new Vector3(localOffset.x * dir, localOffset.y, 0f);
@@ -1272,12 +1280,35 @@ namespace SuperSmashLike.Core
             var sp = PixelFxSpawner.Instance;
             if (sp == null) return;
 
-            float targetW = data.hitboxSize.x > 0.01f ? data.hitboxSize.x : fallbackW;
-            float targetH = data.hitboxSize.y > 0.01f ? data.hitboxSize.y : fallbackH;
+            // 【M14·尺寸反转】与 PlayAttackFx 同一套规则：以素材自然尺寸为准
+            float scale = IsSpecialAttack(data) ? FxScaleSpecial : FxScaleNormal;
+            Vector2 natural = sp.MeasureWorldSize(id, 0f);
+            float targetW = natural.x * scale;
+            float targetH = natural.y * scale;
+            if (targetW < 0.01f) targetW = data.hitboxSize.x > 0.01f ? data.hitboxSize.x : fallbackW;
+            if (targetH < 0.01f) targetH = data.hitboxSize.y > 0.01f ? data.hitboxSize.y : fallbackH;
             float life = data.startupTime + data.activeTime + data.recoveryTime;
             if (life < 0.12f) life = 0.12f;
 
             sp.PlaySized(id, worldPos, targetW, targetH, !isFacingRight, life, null, out _);
+        }
+
+        // ---- M14·特效尺寸系数 ----
+        // 普通技 0.55：pixelfx 的挥砍素材按原尺寸铺开会盖住整个角色（6 单位 vs 角色 1.8 单位），
+        //   收到 55% 后约 3.4 单位，视觉上"挥出去有分量"又不糊住人。
+        // 必杀 0.90：必杀本来就该铺满视野，接近原尺寸才能有冲击力。
+        private const float FxScaleNormal  = 0.55f;
+        private const float FxScaleSpecial = 0.90f;
+
+        // 【做什么】判断这条攻击是不是必杀槽（用于选择特效尺寸系数）
+        // 【为什么不用 attackName 判断】中英文名会变，按引用比对更稳
+        private bool IsSpecialAttack(AttackData data)
+        {
+            if (data == null || fighterData == null) return false;
+            return data == fighterData.specialNeutral
+                || data == fighterData.specialSide
+                || data == fighterData.specialUp
+                || data == fighterData.specialDown;
         }
 
         // 【做什么】生成特殊技投射物（把原分支 2 的投弹逻辑抽出来复用）

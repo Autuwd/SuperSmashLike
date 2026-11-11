@@ -237,18 +237,18 @@ MonoBehaviour:
     pixelFxId: ice_frost-nova
     pixelFxCastId: 
     hitSound: {fileID: 0}
-    projectilePrefab: {fileID: 100000, guid: 5caf77e45fc8d64479afd39a7308a2b7, type: 3}
+    projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0.6, y: 1}
     projectileSpeed: 10.54
-    projectileRange: 6
-    rangedAttack: 1
+    projectileRange: 0
+    rangedAttack: 0
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
     canReflectProjectiles: 0
     dashSpeed: 12
-    hitboxOffset: {x: 0.57, y: 0.88}
-    hitboxSize: {x: 0.98, y: 1.02}
+    hitboxOffset: {x: 0, y: 0.2}
+    hitboxSize: {x: 1.6, y: 0.7}
     inputCommand: "\u2193 + J"
     description: "\u4E0B\u5F3A\u653B\u51FB\u3002\u5730\u9762\u51FA\u62DB\u65F6\u9644\u5E26\u5C0F\u8DF3\uFF08\u7A7A\u4E2D\u6309\u4E0B\u5219\u53D8\u6210
       AirD\uFF09\u3002"
@@ -561,8 +561,8 @@ MonoBehaviour:
     projectileRange: 15
     rangedAttack: 0
     specialUpDistance: 12
-    specialKind: 3
-    chargeMaxMultiplier: 2.2
+    specialKind: 1
+    chargeMaxMultiplier: 1
     canReflectProjectiles: 0
     dashSpeed: 12
     hitboxOffset: {x: 1.05, y: 1.1}
@@ -596,8 +596,8 @@ MonoBehaviour:
     projectileRange: 16
     rangedAttack: 0
     specialUpDistance: 12
-    specialKind: 3
-    chargeMaxMultiplier: 2.2
+    specialKind: 1
+    chargeMaxMultiplier: 1
     canReflectProjectiles: 0
     dashSpeed: 12
     hitboxOffset: {x: 1.15, y: 1.05}
@@ -660,7 +660,7 @@ MonoBehaviour:
     pixelFxId: shadow_void-orb
     pixelFxCastId: 
     hitSound: {fileID: 0}
-    projectilePrefab: {fileID: 100000, guid: 5caf77e45fc8d64479afd39a7308a2b7, type: 3}
+    projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 9
     projectileRange: 0
@@ -670,7 +670,7 @@ MonoBehaviour:
     chargeMaxMultiplier: 2
     canReflectProjectiles: 0
     dashSpeed: 12
-    hitboxOffset: {x: 0.9, y: 0.95}
+    hitboxOffset: {x: 0.8, y: 0.5}
     hitboxSize: {x: 0.82, y: 0.66}
     inputCommand: "\u2193 + K"
     description: "\u4E0B\u5FC5\u6740\uFF1A\u53D1\u5C04\u4E00\u679A\u6162\u901F\u91CD\u706B\u7403\u3002"

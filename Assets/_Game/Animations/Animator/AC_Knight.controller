@@ -315,7 +315,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 87c3ae335196dd8419d7a17898667ed9, type: 2}
+  m_Motion: {fileID: 7400000, guid: f4958542bfa7b514caec36aabab7751c, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -419,7 +419,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 87c3ae335196dd8419d7a17898667ed9, type: 2}
+  m_Motion: {fileID: 7400000, guid: 713f23e103b8a734093ead4a63f0dcb1, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -2197,7 +2197,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 87c3ae335196dd8419d7a17898667ed9, type: 2}
+  m_Motion: {fileID: 7400000, guid: 23455b62d4e19bd488fcfa62cc6456f4, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -2319,7 +2319,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Attack_SpecialU
-  m_Speed: 0.6944445
+  m_Speed: 1.4444445
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 4225917347186001591}
@@ -2464,7 +2464,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 87c3ae335196dd8419d7a17898667ed9, type: 2}
+  m_Motion: {fileID: 7400000, guid: 9b892e54773f58846aa14eb28f5a853d, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -2674,7 +2674,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 011c4a4da9fe36b4e9db31f8c8438f59, type: 2}
+  m_Motion: {fileID: 7400000, guid: ac7b209e22a24a7429c73f1020e029cd, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -2819,7 +2819,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Attack_SpecialD
-  m_Speed: 1.2380954
+  m_Speed: 0.9285715
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: -3343978702857714249}

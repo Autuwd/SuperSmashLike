@@ -555,17 +555,17 @@ MonoBehaviour:
     pixelFxId: nature_quake
     pixelFxCastId: 
     hitSound: {fileID: 0}
-    projectilePrefab: {fileID: 1833268098726028, guid: 402e410ceffd92a43be5605892f25dfb, type: 3}
+    projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 14
     projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
-    specialKind: 3
+    specialKind: 2
     chargeMaxMultiplier: 2.5
     canReflectProjectiles: 0
     dashSpeed: 12
-    hitboxOffset: {x: 1.05, y: 1.1}
+    hitboxOffset: {x: 0.6, y: 0.6}
     hitboxSize: {x: 1.62, y: 1.08}
     inputCommand: K
     description: "\u4E2D\u6027\u5FC5\u6740\uFF1A\u7838\u51FA\u4E00\u9053\u51B2\u51FB\u6CE2\u653B\u51FB\u524D\u65B9\u654C\u4EBA\u3002"
@@ -590,17 +590,17 @@ MonoBehaviour:
     pixelFxId: melee_heavy-cleave
     pixelFxCastId: 
     hitSound: {fileID: 0}
-    projectilePrefab: {fileID: 1833268098726028, guid: 402e410ceffd92a43be5605892f25dfb, type: 3}
+    projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 18
     projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
-    specialKind: 3
+    specialKind: 2
     chargeMaxMultiplier: 2.5
     canReflectProjectiles: 0
     dashSpeed: 12
-    hitboxOffset: {x: 1.15, y: 1.05}
+    hitboxOffset: {x: 0.7, y: 0.7}
     hitboxSize: {x: 1.76, y: 0.94}
     inputCommand: "\u2190/\u2192 + K"
     description: "\u6A2A\u5411\u5FC5\u6740\uFF1A\u6A2A\u626B\u6253\u51FA\u4E00\u9053\u9AD8\u901F\u51B2\u51FB\u6CE2\u3002"
@@ -660,17 +660,17 @@ MonoBehaviour:
     pixelFxId: fire_flame-pillar
     pixelFxCastId: 
     hitSound: {fileID: 0}
-    projectilePrefab: {fileID: 1433918070209822, guid: d06a4b20394307e41beb37e3271eb4df, type: 3}
+    projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 1, y: -0.2}
     projectileSpeed: 8
     projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
-    specialKind: 3
+    specialKind: 2
     chargeMaxMultiplier: 2.2
     canReflectProjectiles: 0
     dashSpeed: 12
-    hitboxOffset: {x: 0.9, y: 0.95}
+    hitboxOffset: {x: 0.4, y: 0.4}
     hitboxSize: {x: 1.35, y: 1.08}
     inputCommand: "\u2193 + K"
     description: "\u4E0B\u5FC5\u6740\uFF1A\u4ECE\u5730\u9762\u6293\u8D77\u77F3\u5934\u63B7\u51FA\uFF0C\u8F7B\u6309\u548C\u957F\u6309

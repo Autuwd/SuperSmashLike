@@ -240,14 +240,14 @@ MonoBehaviour:
     projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
     projectileSpawnOffset: {x: 0.6, y: 1}
     projectileSpeed: 17
-    projectileRange: 7
+    projectileRange: 4
     rangedAttack: 1
     specialUpDistance: 12
     specialKind: 0
     chargeMaxMultiplier: 2
     canReflectProjectiles: 0
     dashSpeed: 12
-    hitboxOffset: {x: 0.59, y: 0.88}
+    hitboxOffset: {x: 0.75, y: 0.35}
     hitboxSize: {x: 1.08, y: 1.12}
     inputCommand: "\u2193 + J"
     description: "\u4E0B\u5F3A\u653B\u51FB\u3002\u5730\u9762\u51FA\u62DB\u65F6\u9644\u5E26\u5C0F\u8DF3\uFF08\u7A7A\u4E2D\u6309\u4E0B\u5219\u53D8\u6210
@@ -660,17 +660,17 @@ MonoBehaviour:
     pixelFxId: nature_root-snare
     pixelFxCastId: 
     hitSound: {fileID: 0}
-    projectilePrefab: {fileID: 7836282259554438209, guid: 66f2e5ced3abe714cb4c6952267d035f, type: 3}
+    projectilePrefab: {fileID: 0}
     projectileSpawnOffset: {x: 0, y: 1.1}
     projectileSpeed: 10
     projectileRange: 0
     rangedAttack: 0
     specialUpDistance: 12
-    specialKind: 1
+    specialKind: 2
     chargeMaxMultiplier: 2
     canReflectProjectiles: 0
     dashSpeed: 12
-    hitboxOffset: {x: 0.9, y: 0.95}
+    hitboxOffset: {x: 0.9, y: 0.15}
     hitboxSize: {x: 0.9, y: 0.72}
     inputCommand: "\u2193 + K"
     description: "\u4E0B\u5FC5\u6740\uFF1A\u5C04\u51FA\u4E00\u652F\u6162\u901F\u7BAD\u3002"
