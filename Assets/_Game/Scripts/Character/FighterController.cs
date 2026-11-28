@@ -66,7 +66,8 @@ namespace SuperSmashLike.Core
         [Header("Attack")]
         public AttackData attackData;       // 当前攻击数据（起手/连段推进/缓冲消费共用）
         public bool isAttacking;            // 是否正在攻击动画中
-        public float attackTimer;           // 攻击剩余持续时间（当前只写不读，保留供 FrameMeter 扩展）
+        public float attackTimer;           // 【死字段】当前 4 处只写不读；帧面板用 FrameMeter 自建计时
+                                            //   保留原因：FrameMeter 未来若要读真值可直接接管，不必改写入点
         public float attackFallbackTimer;   // 攻击兜底计时（独立于 attackTimer，防事件链路断卡死）
         public float specialUpDistance = 12f;  // 上B瞬移高度
         public float farSpecialRange = 2.5f;  // 长按对应远距离位置

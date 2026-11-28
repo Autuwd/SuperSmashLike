@@ -934,7 +934,7 @@ namespace SuperSmashLike.Core
             }
 
             // 【新增 · D2-④】闪避 = 起跳 + 反向输入。
-            //   引擎【没有】dodge/roll API（FighterData.airDodgeCount 是"未实现"字段），
+            //   引擎【没有】dodge/roll API（FighterData.airDodgeCount 是死字段，无实现），
             //   只能这样组合。CanJumpNow() 自检预算的原因见该方法注释。
             if (state == CPUState.Evade)
             {

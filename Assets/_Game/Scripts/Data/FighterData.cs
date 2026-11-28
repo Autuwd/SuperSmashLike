@@ -39,9 +39,11 @@ namespace SuperSmashLike.Core
         public float runSpeed = 8f;          // 地面冲刺速度（双击方向键触发）
         public float airSpeed = 6f;          // 空中水平速度
         public float jumpForce = 12f;        // 一段跳初速度
-        public float doubleJumpForce = 9f;   // 二段跳初速度（当前未被使用，代码里是 jumpForce*0.85）
+        // 【死字段】二段跳实际用 jumpForce * 0.85 硬编码（见 FighterController 起跳分支），此值不参与计算
+        public float doubleJumpForce = 9f;
         public int jumpCount = 2;            // 可跳跃次数（大乱斗通常 2）
-        public int airDodgeCount = 1;        // 空中闪避次数（空中闪避功能未实现）
+        // 【死字段·空中闪避未实现】工程内无 Dodge/Roll/Dash 任何实现，此值无读取点
+        public int airDodgeCount = 1;
         public float fallSpeed = 8f;         // 下落速度上限
         public float fastFallSpeed = 15f;    // 速降速度（Fall 中按住 ↓ 时使用）
 
@@ -365,15 +367,20 @@ namespace SuperSmashLike.Core
 
         #endregion
 
-        #region 取消窗口（当前未实现）
+        #region 取消窗口（AttackData 字段）
 
+        // 【现状·2026-11-28 全量核对】
+        //   canSpecialCancel  = 【已生效】：FighterController.IsInSpecialCancelWindow() 读取
+        //                       （L2490），决定"攻击中能否被必杀技取消"（L1102 真判定路径）
+        //   cancelIntoAttacks = 【死字段】：只在 CloneAttackData 被复制，全程无逻辑读取
+        //   canJumpCancel     = 【死字段】：同上，"攻击中跳跃取消"从未实现
+        // 【要做跳跃取消】在 FighterController 的 TryJump 入口加一道：
+        //   若 isAttacking && attackData != null && attackData.canJumpCancel
+        //   && IsInComboWindow() → 先清理攻击态（关判定框/清连段）再放行跳跃
         [Header("Cancel")]
-        // 【注意】以下三个字段当前【没有任何逻辑读取】——
-        //   只在 FighterController.CloneAttackData 里被复制。
-        //   取消窗口系统（连段取消/跳跃取消/必杀取消）尚未实现。
-        public string[] cancelIntoAttacks;     // 可取消进入的下一个攻击
-        public bool canJumpCancel;             // 是否可跳跃取消
-        public bool canSpecialCancel;          // 是否可必杀技取消
+        public string[] cancelIntoAttacks;     // 【死字段】可取消进入的下一个攻击
+        public bool canJumpCancel;             // 【死字段】是否可跳跃取消
+        public bool canSpecialCancel;          // 【已生效】是否可必杀技取消
 
         #endregion
 
@@ -385,7 +392,8 @@ namespace SuperSmashLike.Core
         public string pixelFxId = "";
         [Tooltip("M14·施法/起手时在角色位置播放的像素特效 id（可选）")]
         public string pixelFxCastId = "";
-        public AudioClip hitSound;             // 命中音效（尚未接入）
+        // 【已生效】命中音：Hitbox L153 优先读它；未配则回落按伤害分级（重/中/轻）
+        public AudioClip hitSound;
 
         #endregion
 

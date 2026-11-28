@@ -92,7 +92,8 @@ namespace SuperSmashLike.Managers
         #region 3. 事件
 
         public System.Action<float> OnTimerUpdated;   // 计时更新（UI 监听刷新显示）
-        public System.Action<int> OnPlayerScored;     // 玩家得分（当前无 Invoke 方，功能未实现）
+        // 【死事件·计分制未实现】无任何 Invoke 方。比赛用命数制/时间制，不用计分制
+        public System.Action<int> OnPlayerScored;
         public System.Action<int> OnGameOver;         // 比赛结束（参数 = 胜者 ID，-1 表示平局/无胜者）
         public System.Action OnMatchStart;            // 比赛正式开始（倒计时结束、可以动的那一刻）
 

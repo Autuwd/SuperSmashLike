@@ -51,7 +51,9 @@ namespace SuperSmashLike.InputSystem
         public bool SpecialPressed { get; private set; }  // 必杀技（按下的瞬间）
         public bool ShieldHeld { get; private set; }      // 防御（按住/松开）
         public bool GrabPressed { get; private set; }     // 抓取（按下的瞬间）
-        public bool TauntPressed { get; private set; }    // 嘲讽（按下的瞬间，功能未实现）
+        // 【死字段·嘲讽未实现】只在 Consume/Reset 里被置 false，无任何消费方。
+        //   要做嘲讽：在 FighterController 加 Taunt 状态 + Animator 触发 + 一个嘲讽动画剪辑
+        public bool TauntPressed { get; private set; }
         public bool PausePressed { get; private set; }    // 暂停
         public bool AttackHeld { get; private set; }      // 攻击键是否按住（长按判定用）
         public float AttackPressTime { get; private set; }// 攻击按下的时刻

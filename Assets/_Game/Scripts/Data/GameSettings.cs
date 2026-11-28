@@ -12,8 +12,10 @@ using UnityEngine;
 //   右键 → Create → SuperSmashLike → Game Settings
 //   创建后拖到 GameManager.gameSettings 字段
 //
-// 【注意】本资产里有若干字段"配置了但运行时无人读取"（见各字段注释），
-//   属于未实现功能的占位配置，不要误以为改了就会生效。
+// 【注意】本资产里的字段分三类，改之前先看字段注释：
+//   【已生效】—— 运行时有读取点，改了立刻生效
+//   【死字段】—— 声明+序列化，但全工程 0 个读取点，改了【不会】有任何效果
+//   最近一次全量核对：2026-11-28（本次把多处"未实现"的过期注释纠正为实际状态）
 // ============================================================
 namespace SuperSmashLike.Core
 {
@@ -35,7 +37,7 @@ namespace SuperSmashLike.Core
         public int stockCount = 3;                      // 命数制：每人几条命（已生效）
         public float matchTimeSeconds = 300f;           // 时间制：比赛时长（秒）（已生效）
         public float damageRatio = 1f;                  // 伤害比例（全局难度缩放，已生效）
-        public bool enableTeamMode;                     // 团队模式（未实现，无人读取）
+        public bool enableTeamMode;                     // 【已生效】团队模式：CompetitionManager 写入 + Hitbox 读
 
         // 【M4-D3】CPU 难度（0=简单 1=普通 2=困难 3=疯狂）
         // 由规则选择界面写入，CPUPlayer 在进入战斗时读取覆盖自身档位。
@@ -46,31 +48,39 @@ namespace SuperSmashLike.Core
 
         #region 2. 出生与边界
 
+        // 【注意·死字段】下面两个是"每舞台出界边界"的早期设计，实际边界由 StageData 管
+        //   （StageData.blastZoneWidth/Height 才是运行时真值，见 StageSelectPanel 读法）。
+        //   这里保留是为了不破坏已有资产的序列化布局，改【不会】影响出界判定。
         [Header("Spawn")]
-        public Vector2 blastZoneWidth = new(30f, 30f);   // 出界边界宽（未实现，无人读取）
-        public float blastZoneHeight = 20f;              // 出界边界高（未实现，无人读取）
-        public float respawnTime = 3f;                   // 重生等待时间（已生效）
-        public int respawnInvincibilityFrames = 120;     // 重生无敌帧数（未实现，实际用 respawnTime）
+        public Vector2 blastZoneWidth = new(30f, 30f);   // 【死字段】真值在 StageData.blastZoneWidth
+        public float blastZoneHeight = 20f;              // 【死字段】真值在 StageData.blastZoneHeight
+        public float respawnTime = 3f;                   // 【已生效】重生等待时间
+        // 【死字段】重生无敌时长实际由 respawnTime 与 FighterController 内部常量控制
+        public int respawnInvincibilityFrames = 120;
 
         #endregion
 
         #region 3. 战斗
 
         [Header("Combat")]
-        public float hitstopScale = 1f;          // Hitstop 缩放（0=关，1=正常）（已生效）
-        public float shieldSize = 1.5f;          // 护盾大小（未实现，无人读取）
-        public float shieldMaxHP = 100f;         // 护盾最大耐久（已生效）
-        public float shieldRegenPerSecond = 10f; // 护盾每秒变化量（举盾时扣、松盾时回，已生效）
-        public bool enableFriendlyFire;          // 友军伤害（未实现，无人读取）
+        public float hitstopScale = 1f;          // 【已生效】Hitstop 缩放（0=关，1=正常）
+        // 【死字段】护盾视觉半径由 ShieldVisual 的预制体尺寸决定，无运行时读取
+        public float shieldSize = 1.5f;
+        public float shieldMaxHP = 100f;         // 【已生效】护盾最大耐久
+        public float shieldRegenPerSecond = 10f; // 【已生效】护盾每秒变化量（举盾时扣、松盾时回）
+        // 【已生效】友军伤害：Hitbox.IsFriendlyFireBlocked 读它决定同队是否免伤
+        public bool enableFriendlyFire;
 
         #endregion
 
-        #region 4. 道具（未实现）
+        #region 4. 道具（功能未实现 · 三个字段全是死字段）
 
+        // 【整块未实现】工程内没有 Item/Pickup 任何运行时脚本，这三个字段只被规则界面读写，
+        //   开关打开【不会】掉道具。要做道具系统需先建 Item 基类 + 刷怪 + 拾取判定。
         [Header("Items")]
-        public bool enableItems = true;          // 是否开启道具（未实现，无人读取）
-        public float itemSpawnInterval = 15f;    // 道具刷新间隔（未实现）
-        public int maxItemsOnField = 5;          // 场上最大道具数（未实现）
+        public bool enableItems = true;          // 【死字段】仅规则界面读写，无运行时消费方
+        public float itemSpawnInterval = 15f;    // 【死字段】道具刷新间隔
+        public int maxItemsOnField = 5;          // 【死字段】场上最大道具数
 
         #endregion
 
