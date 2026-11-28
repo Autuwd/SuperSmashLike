@@ -238,6 +238,10 @@ namespace SuperSmashLike.UI
             var img = btn.targetGraphic as Image;
             if (img == null) img = btn.GetComponent<Image>();
 
+            // 【M16】主题里配齐了按钮三态美术 → 走 SpriteSwap（常态/悬停/按下/禁用各自成图），
+            //   不再靠 ColorTint 乘法染色（那套在深棕框上几乎看不出悬停）。
+            if (ApplyButtonSprites(btn)) return;
+
             if (img != null)
             {
                 img.color = Color.white;   // 切片图自身带色，先归白
@@ -246,6 +250,62 @@ namespace SuperSmashLike.UI
             }
 
             ApplyButtonColors(btn);
+        }
+
+        /// <summary>主题是否配了整套按钮三态切片。</summary>
+        public static bool HasButtonSprites
+        {
+            get { var t = Theme; return t != null && t.HasButtonSprites; }
+        }
+
+        /// <summary>
+        /// 【M16 新增】把按钮切成 SpriteSwap 多态皮肤。
+        /// 【重点·为什么用 SpriteSwap 而不是 ColorTint】
+        ///   ColorTint 是**乘法**：白底框 × 金色 = 框被冲成纯黄白（木纹丢失，见 ApplyButtonColors 注释）；
+        ///   且悬停只改亮度，看不出"被指到"的设计感。
+        ///   SpriteSwap 每个状态换一张图 → 悬停可以做成"描边亮起 + 内部提亮"，按下可以"整体下沉变暗"。
+        /// 【注意·顺序陷阱】ApplyButtonColors 会把 transition 拽回 ColorTint，
+        ///   所以本方法必须在它之后调用（或干脆不调它）——见本方法末尾的 transition 赋值。
+        /// 【注意·targetGraphic】按钮高亮由 targetGraphic 驱动；若按钮的图不在 targetGraphic 上，
+        ///   这里会尝试把 Image 找回来，找不到就放弃（返回 false，退回旧行为，不抛异常）。
+        /// 返回 true = 已按 SpriteSwap 落地。
+        /// </summary>
+        public static bool ApplyButtonSprites(Button btn, UIThemeAsset.FrameKind kind = UIThemeAsset.FrameKind.Button)
+        {
+            if (btn == null) return false;
+            var theme = Theme;
+            if (theme == null || !theme.HasButtonSprites) return false;
+
+            var img = btn.targetGraphic as Image;
+            if (img == null) img = btn.GetComponent<Image>();
+            if (img == null) img = btn.GetComponentInChildren<Image>(true);
+            if (img == null) return false;
+
+            img.sprite = theme.buttonNormal;
+            img.type = Image.Type.Sliced;
+            img.color = Color.white;
+            ApplyBorderMultiplier(img, theme, kind);
+
+            var st = btn.spriteState;
+            st.highlightedSprite = theme.buttonHover != null ? theme.buttonHover : theme.buttonNormal;
+            st.pressedSprite = theme.buttonPressed != null ? theme.buttonPressed : theme.buttonNormal;
+            st.selectedSprite = theme.buttonHover != null ? theme.buttonHover : theme.buttonNormal;
+            st.disabledSprite = theme.buttonDisabled != null ? theme.buttonDisabled : theme.buttonNormal;
+            btn.spriteState = st;
+
+            // 【重点】SpriteSwap 下 colors 不再生效，但保留一份全白 colors 以防有人切回 ColorTint
+            var colors = btn.colors;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = Color.white;
+            colors.selectedColor = Color.white;
+            colors.pressedColor = Color.white;
+            colors.disabledColor = Color.white;
+            colors.colorMultiplier = 1f;
+            colors.fadeDuration = 0.05f;
+            btn.colors = colors;
+
+            btn.transition = Selectable.Transition.SpriteSwap;
+            return true;
         }
 
         /// <summary>
@@ -271,8 +331,10 @@ namespace SuperSmashLike.UI
             colors.fadeDuration = 0.05f;
             btn.colors = colors;
 
+            // 【M16】若已切成 SpriteSwap（有整套三态美术），不要拽回 ColorTint
             if (btn.transition != Selectable.Transition.ColorTint &&
-                btn.transition != Selectable.Transition.Animation)
+                btn.transition != Selectable.Transition.Animation &&
+                btn.transition != Selectable.Transition.SpriteSwap)
                 btn.transition = Selectable.Transition.ColorTint;
         }
 
@@ -382,16 +444,55 @@ namespace SuperSmashLike.UI
         #region 面板底
 
         /// <summary>
-        /// 全屏底：深胡桃木色 + 四角压暗的暗角层，让画面有纵深而不是一整片死色。
-        /// 【注意】不切片（全屏拉伸会破形），用纯色 + 叠加暗角图。
+        /// 全屏底：优先使用**设计好的美术底**，没有资源时才退回纯色。
+        /// 【重点·这就是"去掉一层滤镜"的落点】
+        ///   旧实现 sprite=null + color=theme.bg(0.18,0.14,0.105)：
+        ///   全屏 Image 被填成一块不透明灰棕纯色，视觉上就是蒙了一层滤镜，没有任何设计。
+        ///   现在分两种底：
+        ///     isTitle=true  → theme.titleBackdrop（整屏远景美术底：渐变+辉光+剪影+暗角，不透明）
+        ///     isTitle=false → theme.menuBackdrop （半透明暗角层：中心透出 3D 场景，四周压暗保文字可读）
+        ///   两者都没有时，才退回旧的纯色底（保证老工程不炸）。
+        /// 【注意】raycastTarget 必须关掉：全屏底吃到点击会把下面所有按钮废掉。
         /// </summary>
-        public static void ApplyBackdrop(Image img)
+        public static void ApplyBackdrop(Image img, bool isTitle = false, float alphaScale = 1f)
         {
             if (img == null) return;
             var theme = Theme;
+
+            // 【重点·两种全屏层，别混用】
+            //   alpha >= 0.9 → "整页"背景（标题页/选人页/结算页/舞台选择页/暂停页）：
+            //     原设计就是不透明地把 3D 场景盖住 → 用整屏美术底 titleBackdrop（渐变+辉光+剪影+暗角）。
+            //   alpha <  0.9 → "半透明遮罩"（移动表 0.39 / 设置弹窗 0.35）：
+            //     它的职责是压暗后面的东西 → 用暗角层 menuBackdrop，并按原 alpha 淡化。
+            //   这样既去掉了"一整片死色"，又不会把遮罩层误做成不透明底（那会让弹窗后面全黑）。
+            bool opaquePage = alphaScale >= 0.9f;
+
+            Sprite art = null;
+            if (theme != null)
+            {
+                art = (opaquePage || isTitle) ? theme.titleBackdrop : theme.menuBackdrop;
+                // 兜底：目标那张缺失时用另一张，避免退回纯色
+                if (art == null) art = (opaquePage || isTitle) ? theme.menuBackdrop : theme.titleBackdrop;
+            }
+
+            if (art != null)
+            {
+                img.sprite = art;
+                img.type = Image.Type.Simple;   // 整屏底不能切片（拉伸会破形）
+                img.preserveAspect = false;
+                float a = opaquePage
+                    ? 1f
+                    : Mathf.Clamp01(theme.backdropAlpha) * Mathf.Clamp01(alphaScale);
+                img.color = new Color(1f, 1f, 1f, a);
+                img.raycastTarget = false;
+                return;
+            }
+
             img.sprite = null;
             img.type = Image.Type.Simple;
-            img.color = theme != null ? theme.bg : new Color(0.098f, 0.075f, 0.058f, 1f);
+            var fallback = theme != null ? theme.bg : new Color(0.098f, 0.075f, 0.058f, 1f);
+            img.color = new Color(fallback.r, fallback.g, fallback.b, Mathf.Clamp01(alphaScale));
+            img.raycastTarget = false;
         }
 
         #endregion

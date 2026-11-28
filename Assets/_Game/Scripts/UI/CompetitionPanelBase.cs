@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SuperSmashLike.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -52,20 +53,58 @@ namespace SuperSmashLike.UI
         /// <summary>底层主菜单（TitlePanel/MainMenuRoot 那条 UI）显隐控制</summary>
         private static void HideUnderlyingMenu(bool hide)
         {
-            var root = GameObject.Find("Canvas");
+            var root = FindMainCanvas();
             if (root == null) return;
 
-            // MainMenuRoot 是 TitlePanel 的子物体；把 TitlePanel 整个收起即可
-            var tp = root.transform.Find("TitlePanel");
-            if (tp != null) tp.gameObject.SetActive(!hide);
+            // 【修复·M16】恢复时**不能**把所有页面一起点亮。
+            //   旧实现 close 时对 TitlePanel / CharacterSelectPanel / StageSelectPanel /
+            //   RuleSelectPanel 一律 SetActive(true)，而这四个页面在 Canvas 下是同级兄弟、
+            //   按层级顺序绘制 → 最后画的 RuleSelectPanel（比赛规则）盖在 TitlePanel 上，
+            //   玩家看到的就成了"从比赛模式返回后回到了比赛规则页"。
+            //   现在只恢复"当前 GameState 对应的那一页"，其余保持隐藏。
+            var st = GameManager.Instance != null
+                ? GameManager.Instance.CurrentGameState
+                : GameState.Title;
 
-            // 其余全屏页（选人/选图/结算）也一并收起，避免叠在一起
-            string[] others = { "CharacterSelectPanel", "StageSelectPanel", "RuleSelectPanel" };
-            foreach (var n in others)
+            SetPageActive(root, "TitlePanel", !hide && st == GameState.Title);
+            SetPageActive(root, "CharacterSelectPanel", !hide && st == GameState.CharacterSelect);
+            SetPageActive(root, "StageSelectPanel", !hide && st == GameState.StageSelect);
+            SetPageActive(root, "RuleSelectPanel", !hide && st == GameState.RuleSelect);
+        }
+
+        private static void SetPageActive(Transform root, string name, bool active)
+        {
+            var t = root.Find(name);
+            if (t != null) t.gameObject.SetActive(active);
+        }
+
+        // 【做什么】找场景里的主 Canvas（不是赛事面板自己建的那个）
+        // 【为什么不能只用 GameObject.Find("Canvas")】赛事面板的骨架也叫 "Canvas"，
+        //   Find 可能先命中它 → root.Find("TitlePanel") 返回 null → 主菜单收不起来，
+        //   表现为"打开赛事面板后主菜单还叠在底下"。
+        private static Transform FindMainCanvas()
+        {
+            // 【M16·确定性判定】原来的写法只看"不是赛事面板的根 Canvas"，
+            //   而场景里除了主 Canvas 还有 HUD/闪白等根 Canvas（CameraManager 动态建的
+            //   ParryFlashCanvas、UI_HUD (Runtime)）。FindObjectsOfType 的返回顺序不保证，
+            //   一旦先命中它们，root.Find("TitlePanel") 全是 null → 主菜单根本收不起来，
+            //   而赛事面板又已经盖上来了 → 切换瞬间能看到两层画面交替（闪烁）。
+            //   改为按"是否含 TitlePanel"这一**结构特征**来认主 Canvas，结果稳定可复现。
+            Transform fallback = null;
+
+            foreach (var c in FindObjectsOfType<Canvas>(false))
             {
-                var t = root.transform.Find(n);
-                if (t != null) t.gameObject.SetActive(!hide);
+                if (c == null || !c.isRootCanvas) continue;
+                if (c.GetComponentInParent<CompetitionPanelBase>() != null) continue;
+
+                var t = c.transform;
+                if (t.Find("TitlePanel") != null) return t;
+                if (fallback == null) fallback = t;
             }
+
+            var go = GameObject.Find("Canvas");
+            if (go != null && go.transform.Find("TitlePanel") != null) return go.transform;
+            return fallback;
         }
 
         /// <summary>赛事面板关闭时恢复主菜单</summary>
@@ -131,6 +170,13 @@ namespace SuperSmashLike.UI
 
         protected float OpenedAt;
 
+        // 【M16·防闪烁】皮肤只在面板构建完成时跑一次，然后关掉。
+        //   常驻的 UISkinApplier 会：①第一帧末再 Apply 一次（换底=闪烁）；
+        //   ②每 0.5s 增量重扫，反复改写文字颜色（又把页签深字翻白=闪烁）。
+        //   本基类的配色在 BuildContent + 一次 Apply 里已经全部落定，不需要它们。
+        private UISkinApplier _skinApplier;
+        private Image _bgImage;
+
         #endregion
 
         #region 生命周期模板
@@ -141,7 +187,37 @@ namespace SuperSmashLike.UI
             Font = ResolveFont();
             BuildSkeleton();
             BuildContent();
+
+            // 【M16·防闪烁·关键】皮肤在**同一帧内**一次跑完，然后立刻关闭组件。
+            //   【为什么要关】UISkinApplier 是给"场景里手搭的静态 UI"设计的：它 LateUpdate 第一帧
+            //   再 Apply 一次、之后每 0.5s 增量重扫。对运行时代码自建的面板来说，这两段都是多余的：
+            //     · 第一帧再 Apply → 背景/框/文字又换一遍 = 一眼可见的闪；
+            //     · 0.5s 重扫 → 把页签上的深色字按"暗底规则"反复翻白 = 持续的抽动。
+            //   面板的最终配色已在 BuildContent 里用 UISkin.* 直接写定，这里只需补一次全局兜底。
+            SettleSkinOnce();
+
             ApplyFocus(true);
+        }
+
+        /// <summary>
+        /// 把皮肤一次性落到本面板（含 BuildContent 期间新建的所有子物体），随即停用应用器。
+        /// 只跑一次 → 不会出现"先旧后新"的跳变，也没有后续定时重扫。
+        /// </summary>
+        private void SettleSkinOnce()
+        {
+            if (_skinApplier == null) return;
+
+            UISkinApplier.ForceVerbose = false;
+            _skinApplier.Apply();      // 唯一的应用点
+            _skinApplier.enabled = false;   // 之后不再 LateUpdate / 不再重扫
+
+            // 应用器可能把全屏底也当成"要暖化的块"，这里兜底校正回整屏美术底，
+            // 保证底始终是同一张图（不同图切换才会闪）。
+            if (_bgImage != null)
+            {
+                UISkin.ApplyBackdrop(_bgImage, true, 1f);
+                _bgImage.raycastTarget = false;
+            }
         }
 
         protected virtual void Update()
@@ -233,13 +309,14 @@ namespace SuperSmashLike.UI
                 StyleTab(_tabs[i], i == ActiveTabIndex);
         }
 
-        // 【做什么】页签配色：当前页 = 灰白高亮（区别于内容子对象的"黄色"高亮）
-        // 【注意·M11-5】视觉语言：
-        //   - Tab（当前页签）→ 灰白底，让玩家一眼知道"现在切到哪个分栏"
-        //   - 内容区/子对象（当前选项）→ 黄色（Accent/selectionColor）
-        //   这样玩家能清楚分辨"焦点在页签上"还是"焦点在子选项上"。
-        private static readonly Color TabActiveBg = new(0.87f, 0.89f, 0.93f, 1f);
-        private static readonly Color TabActiveText = new(0.09f, 0.10f, 0.12f, 1f);
+        // 【做什么】页签配色：当前页 = 暖金高亮（区别于内容子对象的"焦点黄"）
+        // 【M16·重做】旧配色是"亮灰底 0.87 + 深字 0.09"，那是给纯色方块按钮设计的。
+        //   M16 把按钮换成深色木纹九宫格贴图后，Image.color 变成了**乘法 tint**：
+        //   木纹(≈0.16) × 0.87 仍然是深色 → 深底配深字，激活页签几乎看不见（实测截图确认）。
+        //   现在改成"金色底 + 深字"：金 tint 乘在木纹上会得到明显的暖金块，
+        //   与未激活页签（深木 + 米白字）对比强烈，也与内容区的焦点黄形成层次（更暗更实）。
+        private static readonly Color TabActiveBg = new(1.00f, 0.78f, 0.32f, 1f);   // 暖金 tint
+        private static readonly Color TabActiveText = new(0.12f, 0.09f, 0.04f, 1f);  // 金底上的深字
 
         private void StyleTab(Button tab, bool active)
         {
@@ -247,7 +324,11 @@ namespace SuperSmashLike.UI
 
             var img = tab.targetGraphic as Image;
             if (img != null)
-                img.color = active ? TabActiveBg : CardColor;
+            {
+                // 【注意】激活态要**保留贴图**（九宫格木纹框），只改 tint；
+                //   若清 sprite 会退回纯色方块，与其它按钮风格不一致。
+                img.color = active ? TabActiveBg : Color.white;
+            }
 
             var lbl = tab.GetComponentInChildren<TMP_Text>(true);
             if (lbl != null)
@@ -451,15 +532,23 @@ namespace SuperSmashLike.UI
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
 
-            // 【M13·皮肤】赛事面板是运行时自建的 Canvas（不是场景里的根 Canvas），
-            //   自举挂载器不会命中它，所以在这里直接挂一个皮肤应用器。
-            //   顺序在 BuildContent 之前，但运行时新建的子对象由 LateUpdate 增量重扫兜底。
-            canvasGo.AddComponent<UISkinApplier>();
+            // 【M16·防闪烁 1】皮肤应用器**不在 Awake 阶段挂**。
+            //   Awake 里建 Canvas、挂 Applier，Applier 的 Awake 会立刻 Apply 一次，
+            //   而内容和 titleBackdrop 都要等到之后才就位 → 玩家看到"先旧配色、过一帧才变新"的一闪。
+            //   改为：整个面板建完后，在同一个调用栈里显式 Apply 一次，再把这个组件关掉。
+            //   这样"配色就位"和"面板第一次被看见"发生在同一帧，没有中间态。
+            _skinApplier = canvasGo.AddComponent<UISkinApplier>();
+            _skinApplier.manageButtons = false;   // 按钮由本基类自管（见 ApplyFocusVisual）
 
             // 全屏不透明底：彻底挡住底层主菜单，避免"半透明残影"
             var bg = CreateImage(canvasGo.transform, "Bg", BgColor);
             Stretch(bg.rectTransform);
-
+            // 【M16·防闪烁 2】全屏底**一开始就用主题的整屏美术图**，而不是纯色 theme.bg。
+            //   旧做法是"先纯色、再由 Applier 换成 titleBackdrop"，两张不同底之间切换 = 肉眼可见的一闪。
+            //   这里直接一次画对，Applier 后续也不会再改它（幂等）。
+            UISkin.ApplyBackdrop(bg, true, 1f);
+            bg.raycastTarget = false;
+            _bgImage = bg;
             // 【M13·皮肤】全屏底**不套九宫格框**。
             // 【为什么】实测把 Frame_Box_18（金刺大框）铺满 1920x1080 后，四个金刺被拉到
             //   屏幕四角压在 Bg 上 → 看起来像"两层 UI 叠着"（主人反馈的界面重叠直接原因）。

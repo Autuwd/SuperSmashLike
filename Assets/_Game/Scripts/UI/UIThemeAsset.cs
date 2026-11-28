@@ -90,6 +90,32 @@ namespace SuperSmashLike.UI
         public Sprite smallFrame;       // 小号金线框
         public Sprite tabActiveFrame;
 
+        // ---------- M16 新增：整屏背景资源（替掉"一层死滤镜"）----------
+        // 【重点·为什么要有这两个字段】
+        //   之前全屏底是**纯色** theme.bg（0.180,0.140,0.105）+ 全屏 Image 不透明，
+        //   于是整个菜单看上去像蒙了一层灰棕色滤镜，没有任何设计感。
+        //   现在拆成两张设计好的美术资源：
+        //     titleBackdrop —— 标题页整屏远景美术底（不透明，有渐变/辉光/剪影/暗角）
+        //     menuBackdrop  —— 游戏内面板的半透明暗角层（中心透出 3D 场景，四周压暗保可读）
+        [Header("M16 整屏背景资源（留空则退回纯色 theme.bg 旧行为）")]
+        public Sprite titleBackdrop;
+        public Sprite menuBackdrop;
+
+        [Tooltip("整屏背景整体浓度：1 = 原图；调小可让 3D 场景透出更多")]
+        [Range(0f, 1f)] public float backdropAlpha = 1f;
+
+        // ---------- M16 新增：按钮三态切片（SpriteSwap）----------
+        // 【重点】之前按钮只有一张常态框，高亮靠 Outline 描边，
+        //   悬停/按下在美术上看不出差别（主人反馈"按键没资源设计"）。
+        //   齐套后走 Selectable.Transition.SpriteSwap：常态/悬停/按下/禁用各自成图。
+        [Header("M16 按钮三态切片（留空则退回单框 + ColorTint 旧行为）")]
+        public Sprite buttonNormal;
+        public Sprite buttonHover;
+        public Sprite buttonPressed;
+        public Sprite buttonDisabled;
+
+        public bool HasButtonSprites => buttonNormal != null;
+
         [Header("目标渲染边角尺寸（画布单位，1920x1080 参考分辨率）")]
         public float panelBorder = 46f;
         public float cardBorder = 20f;

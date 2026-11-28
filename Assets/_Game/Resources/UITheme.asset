@@ -29,18 +29,25 @@ MonoBehaviour:
   titleFont: {fileID: 11400000, guid: b44396079db355247870be3addd9e4db, type: 2}
   bodyFont: {fileID: 11400000, guid: cc70130d300198f40849463d2ebf6882, type: 2}
   numberFont: {fileID: 11400000, guid: af430b28dddc14b44be08d7f19e80213, type: 2}
-  panelFrame: {fileID: 21300000, guid: 01ed339e5d211454e8dde245c9ff9c82, type: 3}
-  cardFrame: {fileID: 21300000, guid: 0cdc79f85bf8c464587df7955d26ba79, type: 3}
-  buttonFrame: {fileID: 21300000, guid: 96abb8c70de703d47a7918f325852741, type: 3}
+  panelFrame: {fileID: 21300000, guid: 7ac3f1e18f15cd7498087d7aebcc03ef, type: 3}
+  cardFrame: {fileID: 21300000, guid: 88308ab9ead446f4ab4cd52551d8dcdf, type: 3}
+  buttonFrame: {fileID: 21300000, guid: abff83e8695e9ac429a6dee0f9fa5eb0, type: 3}
   altFrame: {fileID: 21300000, guid: 016751a3c39f99f4b8a610e22681ebae, type: 3}
-  parchmentSprite: {fileID: 21300000, guid: 89e4bede538e2f043b7fbeaa57103878, type: 3}
-  barTrack: {fileID: 21300000, guid: 57d0924f001dedc49bcb9166262b4f23, type: 3}
-  barFill: {fileID: 21300000, guid: 06f7c60dc77c65c4584407a94662c00e, type: 3}
+  parchmentSprite: {fileID: 21300000, guid: ff791ab36231e37428fd4f2b7f80a7ca, type: 3}
+  barTrack: {fileID: 21300000, guid: 66d4c6297577ee143abb26f33932171a, type: 3}
+  barFill: {fileID: 21300000, guid: c2db89a6b5dbcbc4886a4cbe0c9f2ac9, type: 3}
   diamond: {fileID: 21300000, guid: 86df176308a508d4583ecfde3d4f81b1, type: 3}
   banner: {fileID: 21300000, guid: 87540dc2769d1c846862f80e07e2c153, type: 3}
-  header: {fileID: 21300000, guid: b5729df20a6c1314080f63b7f1036ade, type: 3}
-  smallFrame: {fileID: 21300000, guid: 6f4b6fb5815acb041a21a98b74cc5afa, type: 3}
-  tabActiveFrame: {fileID: 21300000, guid: 77a43d462c8ae4844811f91f6df95130, type: 3}
+  header: {fileID: 21300000, guid: c471ab686007743499ae2589e4224290, type: 3}
+  smallFrame: {fileID: 21300000, guid: a013e1156ab936145b846b0744967474, type: 3}
+  tabActiveFrame: {fileID: 21300000, guid: 6bce9eb81d4fffa4e8803ccbeaf71227, type: 3}
+  titleBackdrop: {fileID: 21300000, guid: 9de9d8089d589f84991b53d4aa1d3db7, type: 3}
+  menuBackdrop: {fileID: 21300000, guid: 205a926d8efca074cb57be9777ac3175, type: 3}
+  backdropAlpha: 1
+  buttonNormal: {fileID: 21300000, guid: abff83e8695e9ac429a6dee0f9fa5eb0, type: 3}
+  buttonHover: {fileID: 21300000, guid: 32defdcbde2e82b42b0dd08d6cae9de8, type: 3}
+  buttonPressed: {fileID: 21300000, guid: 2e9b6e01312b3184aacc1a26b9c61184, type: 3}
+  buttonDisabled: {fileID: 21300000, guid: d22eef7736275cf4aba1db09cc01fbdb, type: 3}
   panelBorder: 42
   cardBorder: 18
   buttonBorder: 16

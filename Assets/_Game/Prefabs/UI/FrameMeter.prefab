@@ -133,7 +133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.208, g: 0.157, b: 0.117, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2338,7 +2338,7 @@ MonoBehaviour:
   m_text: "\u53D1\u52A8 -- | \u603B\u8BA1 -- | \u5E27\u6570\u5DEE 0F"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cc70130d300198f40849463d2ebf6882, type: 2}
-  m_sharedMaterial: {fileID: 8965260884300151984, guid: cc70130d300198f40849463d2ebf6882, type: 2}
+  m_sharedMaterial: {fileID: -6381454038237269671, guid: cc70130d300198f40849463d2ebf6882, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2909,12 +2909,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerIndex: 0
+  frameRate: 30
   totalCells: 60
   cStartup: {r: 1, g: 0.85, b: 0.2, a: 1}
   cActive: {r: 1, g: 0.35, b: 0.25, a: 1}
   cRecovery: {r: 0.3, g: 0.6, b: 1, a: 1}
   cEmpty: {r: 1, g: 1, b: 1, a: 0.08}
-  debugLog: 0
 --- !u!1 &6320853901771775347
 GameObject:
   m_ObjectHideFlags: 0

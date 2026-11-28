@@ -88,7 +88,7 @@ namespace SuperSmashLike.UI
             AddItem(_startBtn);
 
             AddItem(CreateButton(PanelRoot, "退出", new Vector2(190f, -425f),
-                new Vector2(240f, 60f), () => SuperSmashLike.Core.CompetitionManager.ExitToTitle()));
+                new Vector2(240f, 60f), ExitToTitleAndClose));
 
             DrawBracket();
         }
@@ -262,7 +262,11 @@ namespace SuperSmashLike.UI
             _animStart = Time.unscaledTime;
         }
 
-        private void Update()
+        // 【M16】原来是 `private void Update()` —— 隐藏了基类的 `protected virtual void Update()`，
+        //   编译报 warning CS0114。功能上靠显式 `base.Update()` 侥幸正确，但这是"看起来在飞其实是撞大运"：
+        //   一旦有人把 base.Update() 删掉，基类的导航/提交/返回就会静默失效。
+        //   改成 override，让编译器替我们守住这条链。
+        protected override void Update()
         {
             // 先跑基类导航
             base.Update();
@@ -310,7 +314,16 @@ namespace SuperSmashLike.UI
 
         protected override void OnCancel()
         {
+            ExitToTitleAndClose();
+        }
+
+        // 【修复·M16】对阵表的"退出/返回"同样必须自己关面板：
+        //   只调 ExitToTitle() 的话赛事中止了，但本面板 Canvas（order=5100）仍在，
+        //   玩家看到的就是"界面没反应"。（与 RouteMapPanel 同一处 bug。）
+        private void ExitToTitleAndClose()
+        {
             SuperSmashLike.Core.CompetitionManager.ExitToTitle();
+            ClosePanel();
         }
 
         protected override void RefreshHighlights()

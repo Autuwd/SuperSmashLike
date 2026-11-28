@@ -101,7 +101,7 @@ namespace SuperSmashLike.UI
                 new Vector2(280f, 60f), ConfirmGo, 24f);
 
             _exitBtn = CreateButton(PanelRoot, "退出", new Vector2(170f, -432f),
-                new Vector2(220f, 56f), () => SuperSmashLike.Core.CompetitionManager.ExitToTitle());
+                new Vector2(220f, 56f), ExitToTitleAndClose);
 
             RefreshAll();
         }
@@ -359,6 +359,19 @@ namespace SuperSmashLike.UI
             RefreshGraphSelection();
         }
 
+        // 【M16 修复·左右键语义】记录"按方向键之前"焦点在哪一格。
+        // 【为什么不能记在 RefreshHighlights 里】基类 Update 的顺序是
+        //   Nav.Tick()（几何移动 → 焦点真的变了就立刻 ApplyFocus() → RefreshHighlights()）
+        //   → 之后才进 switch 调 OnHorizontal()；等 OnHorizontal 跑起来，Nav.Index 已经是新值了。
+        //   只有在 base.Update() 之前抓一份，才知道玩家按键时焦点原本在哪一行。
+        private int _navIdxBeforeTick = -1;
+
+        protected override void Update()
+        {
+            _navIdxBeforeTick = Nav.Index;
+            base.Update();
+        }
+
         // 【做什么】同步图上的"当前选中"写法：选中的候选节点亮黄，其余可走节点保持蓝灰
         // 【为什么】图上与底部候选按钮共用同一视觉语言：黄色 = 当前选择
         private void RefreshGraphSelection()
@@ -380,13 +393,46 @@ namespace SuperSmashLike.UI
             if (lb != null) lb.color = focused ? TextMain : TextDim;
         }
 
-        // 【M11-5】左右选择候选节点由"浏览态左右移动焦点"天然完成（NavList），
-        //   子选项在左右键下是"切换选择"，无需在这里手动干预。
-        protected override void OnHorizontal(int dir) { }
+        // 【M16 修复·左右键语义】玩家反馈："方向键左右移动不能在两个选项中移动"。
+        // 【根因】浏览态的左右是 NavList 的**几何**移动：score = 水平距离 + |垂直距离| × 3。
+        //   候选按钮在 y=-355 那一行，「前进 / 退出」在 y=-432 那一行；
+        //   从「补贴点」(x=-285) 按 → 时，「前进」的水平距离只有 115（候选「精英战」是 570），
+        //   115 + 77×3 = 346 < 570 → 焦点被吸到下一行的「前进」上，
+        //   于是玩家看到的就是"左右键在两个选项之间动不了"。
+        // 【修法】按键前焦点在候选行 → 左右只在候选之间切换，并手动把描边/放大/选中拉回来；
+        //   按键前焦点在「前进 / 退出」行 → 保留几何导航（它本来就能在这两个之间左右移动）。
+        protected override void OnHorizontal(int dir)
+        {
+            int n = _choiceBtns.Count;
+            if (n == 0) return;
+
+            bool wasOnChoice = _navIdxBeforeTick >= 0 && _navIdxBeforeTick < n;
+            if (!wasOnChoice) return;
+
+            int target = Mathf.Clamp(_navIdxBeforeTick + dir, 0, n - 1);
+            if (target == _navIdxBeforeTick && Nav.Index == target) return;
+
+            _choiceIdx = target;
+            if (target < Nav.Items.Count) Nav.SetIndex(target);
+            _detailText.text = "当前选择：" + (_choices.Count > target ? RewardText(_choices[target]) : "");
+            DrawGraph();
+            ApplyFocus();   // 描边/放大/EventSystem 选中一起跟到新候选
+        }
 
         protected override void OnCancel()
         {
+            ExitToTitleAndClose();
+        }
+
+        // 【修复·M16】退出/返回必须"先收赛事、再关面板"。
+        //   旧实现只调 CompetitionManager.ExitToTitle()：赛事确实中止了、
+        //   GameState 也回到了 Title，但本面板的 Canvas（sortingOrder = 5100）
+        //   没有任何人关闭它 → 玩家看到的还是这一页，表现为
+        //   "按 K / 点退出都没反应、卡死在这个界面"。
+        private void ExitToTitleAndClose()
+        {
             SuperSmashLike.Core.CompetitionManager.ExitToTitle();
+            ClosePanel();
         }
 
         private static string RewardText(BranchNode n)
