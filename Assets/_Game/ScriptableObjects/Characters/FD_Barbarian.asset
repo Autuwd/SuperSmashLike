@@ -27,6 +27,21 @@ MonoBehaviour:
   fastFallSpeed: 15
   weightClass: 3
   uiColor: {r: 0.17051923, g: 1, b: 0, a: 1}
+  skins:
+  - skinName: "\u8D64\u9B54"
+    skinPrefab: {fileID: 7541988065048707383, guid: f34c3a88db72ff84a9bf90bb45345965, type: 3}
+    skinPortrait: {fileID: 21300000, guid: 6ebd7888f7210e2468e9d4fd04237d07, type: 3}
+  - skinName: "\u5DE8\u9B54"
+    skinPrefab: {fileID: 9061353253682015905, guid: 6759e5fed533a47458778f5e325cc0c2, type: 3}
+    skinPortrait: {fileID: 21300000, guid: 5a3fe0e72539dc14991b63852d334958, type: 3}
+  - skinName: "\u732A\u5C60\u592B"
+    skinPrefab: {fileID: 5646655844652249518, guid: ba42c3b129ae69b4e8ebbb4eb8b15c57, type: 3}
+    skinPortrait: {fileID: 21300000, guid: de3521b836c148b4b96c46edea951603, type: 3}
+  palettes:
+  - {fileID: 2100000, guid: caf01dd5152f3934d8079e6160aa3b1e, type: 2}
+  - {fileID: 2100000, guid: b5b4c9a60b8ddf94e9882df9f54296d2, type: 2}
+  - {fileID: 2100000, guid: d4faeff94cff2794a82d1a9a3b9d4e02, type: 2}
+  - {fileID: 2100000, guid: 25e01712a1f68ef48a57dea7551cd8a4, type: 2}
   shieldMaxHPMultiplier: 1
   aiArchetype: 0
   aiTuning:

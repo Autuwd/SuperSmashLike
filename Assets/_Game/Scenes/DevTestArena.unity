@@ -546,6 +546,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4523789521531942654, guid: 18731bdda4b85f94ba8136d86b02f0bf, type: 3}
+      propertyPath: m_DefaultControlScheme
+      value: KeyboardP2
+      objectReference: {fileID: 0}
     - target: {fileID: 6592082993512997954, guid: 18731bdda4b85f94ba8136d86b02f0bf, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3
