@@ -53,6 +53,93 @@ namespace SuperSmashLike.Core
         public WeightClass weightClass = WeightClass.Medium;  // 体重分类（当前仅 Editor 显示用）
         public Color uiColor = Color.white;                   // UI 主题色
 
+        // ============================================================
+        // 【M17】皮肤与配色（选人界面 Q/E 切皮肤、确认后 ←/→ 切配色）
+        // ------------------------------------------------------------
+        // 【两级结构】
+        //   皮肤 skin = **整套模型**级别的差异（如剑士默认是狗头造型，可换成兽人酋长）。
+        //     每套皮肤有自己的斗士变体预制体（Visual 下挂不同 Synty 模型），
+        //     各自的 Animator 仍共用同一份 avatar + 每角色控制器，动作语言一致。
+        //   配色 palette = **同一模型换图集材质**。
+        //     Synty PolygonFantasyRivals 官方提供 4 套调色板（FantasyRivals_01_A..D），
+        //     六个角色的模型全部共用 01_A 这张图集 —— 换材质即换配色，
+        //     是美术调过色的成品，比自己 tint 材质可靠得多。
+        // 【为什么皮肤要"预制体"而不是"模型引用"】
+        //   武器挂点、朝向、缩放在这些预制体里已经各自调好（见 PaladinSetupWizard 的做法：
+        //   复制 Fighter_Knight 模板 → 换 Visual 下的模型 → 换武器 → 沿用 avatar）。
+        //   若只存模型引用，运行时还要重算武器挂点，容易再次出现"弓横握"这类老问题。
+        // ============================================================
+
+        [System.Serializable]
+        public class SkinEntry
+        {
+            [Tooltip("皮肤显示名，如「阿努比斯」")]
+            public string skinName = "默认";
+
+            [Tooltip("该皮肤的完整斗士变体预制体（Visual 下是该皮肤自己的模型）")]
+            public GameObject skinPrefab;
+
+            [Tooltip("该皮肤的卡片/信息框立绘（可选；留空则回退 portraitIcon）")]
+            public Sprite skinPortrait;
+        }
+
+        [Header("Skins（[0] 应为默认皮肤）")]
+        public List<SkinEntry> skins = new List<SkinEntry>();
+
+        [Header("Palettes（换图集材质 = 换配色；留空则不换色）")]
+        public List<Material> palettes = new List<Material>();
+
+        /// <summary>
+        /// 按索引取皮肤预制体；越界或该项为空时回退 <see cref="fighterPrefab"/>。
+        /// 【为什么兜底】选人界面会按 skins.Count 循环，但赛事强制阵容、旧存档等
+        ///   可能带着越界的 skinIndex 进来 —— 回退保证永远能生成出斗士。
+        /// </summary>
+        public GameObject GetSkinPrefab(int skinIndex)
+        {
+            if (skins != null && skinIndex >= 0 && skinIndex < skins.Count)
+            {
+                var e = skins[skinIndex];
+                if (e != null && e.skinPrefab != null) return e.skinPrefab;
+            }
+            return fighterPrefab;
+        }
+
+        /// <summary>按索引取皮肤显示名（越界回退「默认」）。</summary>
+        public string GetSkinName(int skinIndex)
+        {
+            if (skins != null && skinIndex >= 0 && skinIndex < skins.Count)
+            {
+                var e = skins[skinIndex];
+                if (e != null && !string.IsNullOrEmpty(e.skinName)) return e.skinName;
+            }
+            return "默认";
+        }
+
+        /// <summary>按索引取立绘（越界回退 portraitIcon）。</summary>
+        public Sprite GetSkinPortrait(int skinIndex)
+        {
+            if (skins != null && skinIndex >= 0 && skinIndex < skins.Count)
+            {
+                var e = skins[skinIndex];
+                if (e != null && e.skinPortrait != null) return e.skinPortrait;
+            }
+            return portraitIcon;
+        }
+
+        /// <summary>皮肤套数（至少 1，保证界面不会除零）。</summary>
+        public int SkinCount => (skins != null && skins.Count > 0) ? skins.Count : 1;
+
+        /// <summary>配色套数（0 = 不换配色）。</summary>
+        public int PaletteCount => palettes != null ? palettes.Count : 0;
+
+        /// <summary>按索引取配色材质（越界回退 null = 不改材质）。</summary>
+        public Material GetPalette(int paletteIndex)
+        {
+            if (palettes != null && paletteIndex >= 0 && paletteIndex < palettes.Count)
+                return palettes[paletteIndex];
+            return null;
+        }
+
         #endregion
 
         #region 3.5 防御（护盾）

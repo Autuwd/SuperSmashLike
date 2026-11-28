@@ -75,6 +75,18 @@ namespace SuperSmashLike.UI
             }
         }
 
+        /// <summary>
+        /// 【M18-A3】单独换立绘：选人页按玩家当前皮肤调 FighterData.GetSkinPortrait(idx)。
+        /// 与 SetData 的分工：SetData 用角色默认头像（portraitIcon）打底，
+        /// 皮肤切换时只调本方法，不动角色默认头像（它在卡牌之外还在用）。
+        /// s 为空时回退角色默认头像，保证卡片永远不出现空图。
+        /// </summary>
+        public void SetPortraitSprite(Sprite s)
+        {
+            if (portraitImage == null) return;
+            portraitImage.sprite = s != null ? s : (_fd != null ? _fd.portraitIcon : null);
+        }
+
         // 【核心】设置该卡牌的玩家标记状态（支持多玩家叠加）
         //   highlightMask：正在高亮（未确认）该卡牌的玩家位掩码
         //   confirmMask  ：已确认该卡牌的玩家位掩码

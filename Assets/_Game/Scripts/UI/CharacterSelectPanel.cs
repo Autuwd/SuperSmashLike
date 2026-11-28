@@ -63,6 +63,37 @@ namespace SuperSmashLike.UI
 
         private Graphic _startBlinkGraphic;   // "开始游戏"按钮闪烁提示用的图形（懒加载）
 
+        // ============================================================
+        // 【M17】皮肤 / 配色 / 3D 模型展示
+        // ------------------------------------------------------------
+        // 交互约定（主人指定）：
+        //   · 未确认时：Q / E 切皮肤（P2 用 小键盘7 / 小键盘8，避免与 P1 抢主键盘）
+        //              手柄：LB / RB（与全局"页签切换"同一套语义）
+        //   · 已确认后：← / → 切配色（手柄：左摇杆/十字键左右）
+        //              再按确认 = 锁定；按取消 = 退回选人（保留已选配色）
+        //   · 模型底部显示「皮肤名    配色N」
+        // ============================================================
+        private readonly int[] _skinIndex    = new int[4];
+        private readonly int[] _paletteIndex = new int[4];
+
+        [Header("3D Preview（M17）")]
+        [Tooltip("四个模型展示区的父节点（留空则运行时自动在对应预览框右侧创建）")]
+        [SerializeField] private Transform preview3DRootP1;
+        [SerializeField] private Transform preview3DRootP2;
+        [SerializeField] private Transform preview3DRootP3;
+        [SerializeField] private Transform preview3DRootP4;
+
+        [Tooltip("模型展示区相对信息框的偏移（自动创建模式用）")]
+        // 【M17·v6】preview3DOffset 已停用（旧版给挂在信息框旁边的方案做手工微调，
+        //   在固定机位下只会把模型推偏）。preview3DSize 与预览 RT(256x384) 同宽高比，
+        //   避免 RawImage 横向拉伸。
+        [SerializeField] private Vector2 preview3DOffset = Vector2.zero;
+        [SerializeField] private Vector2 preview3DSize   = new Vector2(200f, 300f);
+
+        private FighterPreviewStage _previewStage;
+        private float _gpAppearanceNext;
+        private const float GPAppearanceDelay = 0.22f;
+
         [Header("Start Button Blink")]
         [Tooltip("全部确认后'开始游戏'按钮的闪烁颜色（与菜单高亮同款黄色）")]
         [SerializeField] private Color startBlinkColor = new Color(1f, 0.85f, 0.2f, 1f);
@@ -73,6 +104,7 @@ namespace SuperSmashLike.UI
         {
             BuildRoster();
             ResetAllPlayers();
+            EnsurePreviewStage();       // 【M17】建 3D 展示台（选人页一离开就随本物体销毁）
             RefreshAllVisuals();
             UpdatePlayerPreviews();
             UpdateStartButton();
@@ -93,6 +125,21 @@ namespace SuperSmashLike.UI
             }
             _cards.Clear();
             _fighterList.Clear();
+
+            // 【M17】预览台也一并销毁：它内部持有 4 台相机 + RenderTexture + 模型实例，
+            //   留在场景里既泄漏显存，又会在战斗/结算画面上留下"幽灵模型"
+            //   （实测漏出过「魔神 配色1」「赤魔 配色1」两个标签 + 模型）。
+            if (_previewStage != null)
+            {
+                Destroy(_previewStage.gameObject);
+                _previewStage = null;
+            }
+            // 兜底：清掉可能残留的展示根（自动创建的那几个）
+            foreach (var name in new[] { "Preview3DRoot_P1", "Preview3DRoot_P2", "Preview3DRoot_P3", "Preview3DRoot_P4" })
+            {
+                var t = transform.Find(name);
+                if (t != null) Destroy(t.gameObject);
+            }
         }
 
         private void Update()
@@ -113,10 +160,12 @@ namespace SuperSmashLike.UI
             }
 
             // 按键与战斗键一一对应（见 Controls.inputactions）
-            HandlePlayerInput(0);  // P1: WASD（单人时也接受方向键）+ J=确认 K=取消 L=随机 Space=出招表
-            if (_humanCount > 1)
-                HandlePlayerInput(1);  // P2: ↑←↓→ + 小键盘1/2/3/0（多人时才启用，避免与单人方向键冲突）
-            HandleGamepadInput();  // 手柄: 单人=P1 / 多人=P2 + A=确认 X=出招表 LT=随机 B=取消/返回
+            // 【M18·缺口1】按"人类序号"派发输入，而不是固定 pid 0/1 ——
+            //   空位夹在中间时（如 [空位, 玩家, 空位, 玩家]），第 1 个人类可能在 pid 1。
+            int kbSlots = Mathf.Min(2, _humanCount);
+            for (int r = 0; r < kbSlots; r++)
+                HandlePlayerInput(r);
+            HandleGamepadInput();  // 手柄: 单人=第1个人类 / 多人=第2个人类 + A=确认 X=出招表 LT=随机 B=取消/返回
 
             UpdateStartButton();
         }
@@ -186,35 +235,39 @@ namespace SuperSmashLike.UI
                 _isCpu[i] = false;
             }
 
-            // 【问题②修复 2026-10-17】按菜单选择的玩家数/CPU数决定"框数"：
-            //   槽位 0..playerCount-1 = 人类；紧随其后的 aiCount 个槽位 = CPU。
-            int humanCount = 1;
-            int cpuCount = 0;
-            if (GameManager.Instance != null)
+            // 【M18·缺口1】槽位类型改由 GameManager.slotKinds 权威给出（玩家 / CPU / 空位可任意组合，
+            //   不再假设"人类占前 N 槽、CPU 紧随其后"）。空位可以夹在中间：
+            //   例如 [玩家, 空位, CPU, 玩家] 是合法的 4 槽配置。
+            var gm = GameManager.Instance;
+            if (gm != null)
             {
-                if (GameManager.Instance.trainingRequested)
+                if (gm.trainingRequested)
                 {
-                    // 【训练流程】固定 1v1：P1 人类 + P2 CPU（不沿用普通模式人数，避免额外玩家）
-                    humanCount = 1;
-                    cpuCount = 1;
+                    // 【训练流程】固定 1v1：槽0 人类 + 槽1 CPU（不沿用普通模式槽位配置）
+                    for (int i = 0; i < 4; i++)
+                    {
+                        _active[i] = i < 2;
+                        _isCpu[i] = i == 1;
+                    }
+                    _humanCount = 1;
+                    _cpuTotal = 1;
                 }
                 else
                 {
-                    humanCount = Mathf.Clamp(GameManager.Instance.playerCount, 1, 4);
-                    cpuCount = Mathf.Clamp(GameManager.Instance.aiCount, 0, 4 - humanCount);
+                    gm.SyncCountsFromSlots();
+                    for (int i = 0; i < 4; i++)
+                    {
+                        _active[i] = gm.IsSlotOccupied(i);
+                        _isCpu[i] = _active[i] && !gm.IsHumanSlot(i);
+                    }
+                    _humanCount = gm.playerCount;
+                    _cpuTotal = gm.aiCount;
                 }
             }
 
-            _cpuTotal = cpuCount;
-            _humanCount = humanCount;
-            for (int i = 0; i < 4; i++)
-            {
-                _active[i] = i < humanCount + cpuCount;
-                _isCpu[i] = i >= humanCount && i < humanCount + cpuCount;
-            }
-
-            // 手柄归属：单人时手柄操作 P1；多人时手柄操作 P2（键盘 P1/P2 区之外的补充设备）
-            _gamepadPid = (humanCount <= 1) ? 0 : 1;
+            // 手柄归属：按键/手柄的分配按"人类槽出现顺序"来算（不是按 pid 大小），
+            //   第 1 个人类 = 键盘P1区，第 2 个人类 = 键盘P2区 + 手柄。
+            _gamepadPid = ResolveGamepadPid();
 
             // 自动槽（CPU + 无输入设备的 P3/P4 人类）：随机选角 + 自动确认（结果写入 GameSettings）
             if (_fighterList.Count > 0)
@@ -235,6 +288,34 @@ namespace SuperSmashLike.UI
                 startButton.gameObject.SetActive(false);
 
             _moveListOwnerPid = -1;
+
+            // 【M17】皮肤/配色：从 GameSettings 读回（同一次开局的跨页面往返不丢选择）
+            var gsApp = GameManager.Instance != null ? GameManager.Instance.gameSettings : null;
+            for (int i = 0; i < 4; i++)
+            {
+                _skinIndex[i] = gsApp != null ? gsApp.GetSkin(i) : 0;
+                _paletteIndex[i] = gsApp != null ? gsApp.GetPalette(i) : 0;
+                ClampAppearance(i);
+            }
+        }
+
+        /// <summary>把某槽的皮肤/配色索引夹到该角色的合法范围（换角色后必须调）。</summary>
+        private void ClampAppearance(int pid)
+        {
+            var fd = CurrentFighterOf(pid);
+            if (fd == null) return;
+            _skinIndex[pid] = Mathf.Clamp(_skinIndex[pid], 0, fd.SkinCount - 1);
+            int palCount = Mathf.Max(1, fd.PaletteCount);
+            _paletteIndex[pid] = Mathf.Clamp(_paletteIndex[pid], 0, palCount - 1);
+        }
+
+        /// <summary>某槽当前指向的角色数据（未激活/越界返回 null）。</summary>
+        private FighterData CurrentFighterOf(int pid)
+        {
+            if (pid < 0 || pid > 3) return null;
+            int count = _fighterList.Count;
+            if (count == 0) return null;
+            return _fighterList[_highlightIndex[pid] % count];
         }
 
         #endregion
@@ -242,13 +323,21 @@ namespace SuperSmashLike.UI
         #region Input
 
         // P1: WASD + J/K/L/Space(攻击/必杀/防御/跳跃)   P2: ↑←↓→ + 小键盘1/2/3/0
-        private void HandlePlayerInput(int pid)
+        // 【M18·缺口1】入参是"人类序号"（0 = 第 1 个玩家，1 = 第 2 个玩家），
+        //   函数内部翻译成真实槽位 pid，后续所有 _active/pid 逻辑仍用 pid。
+        private void HandlePlayerInput(int humanRank)
         {
-            if (pid < 0 || pid > 1) return;
+            if (humanRank < 0 || humanRank > 1) return;
+
+            int pid = HumanPidAt(humanRank);
+            if (pid < 0) return;
             if (!IsOperableSlot(pid)) return;   // 【问题②】CPU/自动槽不接受输入
 
+            // 单键盘判定：只有 1 个人类时，第 1 个人也吃方向键 / 小键盘
+            bool isFirstHuman = humanRank == 0;
+
             KeyCode up, down, left, right, confirm, cancel, reroll, moves;
-            if (pid == 0)
+            if (isFirstHuman)
             {
                 // P1：与战斗键对应 —— J=攻击 K=必杀 L=防御 Space=跳跃
                 up = KeyCode.W;      down = KeyCode.S;
@@ -271,23 +360,36 @@ namespace SuperSmashLike.UI
             if (IsMoveListOpen)
             {
                 bool kbCancel = Input.GetKeyDown(cancel) || Input.GetKeyDown(KeyCode.Escape);
-                if (pid == 1) kbCancel |= Input.GetKeyDown(KeyCode.Keypad2);
+                if (!isFirstHuman) kbCancel |= Input.GetKeyDown(KeyCode.Keypad2);
                 if (kbCancel || (Input.GetKeyDown(moves) && _moveListOwnerPid == pid))
                     CloseMoveList();
                 return;
             }
 
             // 已确认：允许取消 / 出招表 / 全部确认时用确认键开始
+            // 【M17】已确认后 ← / → = 切换配色（主人指定：选颜色是在确定角色后左右键切换）
             if (_confirmed[pid])
             {
                 bool kbCancel2 = Input.GetKeyDown(cancel);
                 bool kbConfirm2 = Input.GetKeyDown(confirm);
-                // 小键盘只对 P2 生效
-                if (pid == 1)
+                // 小键盘只对第 2 个人类生效
+                if (!isFirstHuman)
                 {
                     kbCancel2 |= Input.GetKeyDown(KeyCode.Keypad2);
                     kbConfirm2 |= Input.GetKeyDown(KeyCode.Keypad1);
                 }
+
+                // ---- 配色切换（已确认态，左右键）----
+                // 【注意】单人时第 1 个人类同时接受方向键与 A/D；多人时第 1 个走 A/D、第 2 个走方向键
+                bool singleKb = isFirstHuman && _humanCount <= 1;
+                bool palLeft  = Input.GetKeyDown(left)  || (singleKb && Input.GetKeyDown(KeyCode.LeftArrow));
+                bool palRight = Input.GetKeyDown(right) || (singleKb && Input.GetKeyDown(KeyCode.RightArrow));
+                if (palLeft || palRight)
+                {
+                    CyclePalette(pid, palRight ? 1 : -1);
+                    return;   // 本帧只处理配色，避免同帧又被判成"取消/开始"
+                }
+
                 if (kbCancel2)
                     CancelPlayer(pid);
                 else if (Input.GetKeyDown(moves))
@@ -300,9 +402,9 @@ namespace SuperSmashLike.UI
             int count = _cards.Count;
             if (count == 0) return;
 
-            // 单人：方向键 + J/K 也归 P1（与手柄同一种操作方式）；
-            // 多人：方向键归 P2，不抢 P1 的 WASD。
-            bool singleKeyboard = pid == 0 && _humanCount <= 1;
+            // 单人：方向键 + J/K 也归第 1 个人类（与手柄同一种操作方式）；
+            // 多人：方向键归第 2 个人类，不抢第 1 个的 WASD。
+            bool singleKeyboard = isFirstHuman && _humanCount <= 1;
             bool leftDown = Input.GetKeyDown(left) || (singleKeyboard && Input.GetKeyDown(KeyCode.LeftArrow));
             bool rightDown = Input.GetKeyDown(right) || (singleKeyboard && Input.GetKeyDown(KeyCode.RightArrow));
             bool upDown = Input.GetKeyDown(up) || (singleKeyboard && Input.GetKeyDown(KeyCode.UpArrow));
@@ -330,8 +432,26 @@ namespace SuperSmashLike.UI
                 moved = true;
             }
 
+            // ---- 【M17】皮肤切换（未确认态，Q/E）----
+            // 【为什么第 2 个人类用小键盘 7/8】Q/E 在主键盘左侧，两人同按会抢同一物理键；
+            //   小键盘 7/8 位于第 2 个人的操作区（他本来就用小键盘 1/2/3/0），语义与 Q/E 一致。
+            {
+                bool skinPrev = isFirstHuman
+                    ? Input.GetKeyDown(KeyCode.Q)
+                    : Input.GetKeyDown(KeyCode.Keypad7);
+                bool skinNext = isFirstHuman
+                    ? Input.GetKeyDown(KeyCode.E)
+                    : Input.GetKeyDown(KeyCode.Keypad8);
+
+                if (skinPrev || skinNext)
+                {
+                    CycleSkin(pid, skinNext ? 1 : -1);
+                    return;   // 本帧只处理皮肤
+                }
+            }
+
             bool kbConfirmUnconfirmed = Input.GetKeyDown(confirm);
-            if (pid == 1) kbConfirmUnconfirmed |= Input.GetKeyDown(KeyCode.Keypad1);
+            if (!isFirstHuman) kbConfirmUnconfirmed |= Input.GetKeyDown(KeyCode.Keypad1);
             if (singleKeyboard) kbConfirmUnconfirmed |= Input.GetKeyDown(KeyCode.Keypad1);
 
             if (kbConfirmUnconfirmed)
@@ -340,7 +460,7 @@ namespace SuperSmashLike.UI
                 RandomizeFor(pid);
             else if (Input.GetKeyDown(moves) || (singleKeyboard && Input.GetKeyDown(KeyCode.Keypad0)))
                 ShowMoveListFor(pid);
-            else if (Input.GetKeyDown(cancel) || (pid == 1 && Input.GetKeyDown(KeyCode.Keypad2)))
+            else if (Input.GetKeyDown(cancel) || (!isFirstHuman && Input.GetKeyDown(KeyCode.Keypad2)))
                 CancelOrBack(pid);   // 已确认→取消自己；未确认→返回标题
 
             if (moved)
@@ -365,8 +485,20 @@ namespace SuperSmashLike.UI
             }
 
             // 已确认：B/Y=取消(先解除确认) / X=出招表 / 全部确认时 A=确定(开始)
+            // 【M17】已确认后 ← / → = 切配色（手柄：左摇杆/十字键左右，带重复延迟）
             if (_confirmed[pid])
             {
+                Vector2 navC = gp.leftStick.ReadValue();
+                Vector2 dpadC = gp.dpad.ReadValue();
+                if (dpadC.sqrMagnitude > navC.sqrMagnitude) navC = dpadC;
+
+                if (Time.unscaledTime >= _gpAppearanceNext && Mathf.Abs(navC.x) > 0.5f)
+                {
+                    CyclePalette(pid, navC.x > 0f ? 1 : -1);
+                    _gpAppearanceNext = Time.unscaledTime + GPAppearanceDelay;
+                    return;
+                }
+
                 if (gp.buttonNorth.wasPressedThisFrame || gp.buttonEast.wasPressedThisFrame)
                     CancelPlayer(pid);
                 else if (gp.buttonWest.wasPressedThisFrame)
@@ -395,6 +527,15 @@ namespace SuperSmashLike.UI
                 if (moved) { RefreshAllVisuals(); UpdatePlayerPreviews(); _gpNextMoveTime = Time.unscaledTime + GPRepeatDelay; }
             }
 
+            // 【M17】未确认时 LB / RB = 切皮肤（与全局"页签切换"同一套肩键语义，主人要求保持一致）
+            if (Time.unscaledTime >= _gpAppearanceNext)
+            {
+                if (gp.leftShoulder.wasPressedThisFrame)
+                { CycleSkin(pid, -1); _gpAppearanceNext = Time.unscaledTime + GPAppearanceDelay; return; }
+                if (gp.rightShoulder.wasPressedThisFrame)
+                { CycleSkin(pid, 1); _gpAppearanceNext = Time.unscaledTime + GPAppearanceDelay; return; }
+            }
+
             // 与战斗键对应：A=攻击(确认) / LT=防御(随机) / X=必杀(出招表) / B=取消或返回
             if (gp.buttonSouth.wasPressedThisFrame)        ConfirmPlayer(pid);   // A 确认
             else if (gp.leftTrigger.wasPressedThisFrame)   RandomizeFor(pid);    // LT 随机
@@ -405,6 +546,62 @@ namespace SuperSmashLike.UI
         #endregion
 
         #region Selection
+
+        // ============================================================
+        // 【M17】皮肤 / 配色切换
+        // ------------------------------------------------------------
+        // 【为什么分成两个方法而不是一个"切换外观"】
+        //   皮肤换的是**整套模型预制体**（要重建 3D 预览实例、可能要重算取景），
+        //   配色只换材质（预览实例复用，只换 sharedMaterial）。
+        //   混在一起会让"只按一下左右键换颜色"变成昂贵操作。
+        // ============================================================
+
+        /// <summary>未确认态：循环切换皮肤（dir = ±1）。</summary>
+        private void CycleSkin(int pid, int dir)
+        {
+            if (pid < 0 || pid > 3) return;
+            if (!_active[pid] || _confirmed[pid]) return;
+
+            var fd = CurrentFighterOf(pid);
+            if (fd == null) return;
+
+            int n = Mathf.Max(1, fd.SkinCount);
+            if (n <= 1) return;                       // 只有一套皮肤 → 不做无用刷新
+
+            _skinIndex[pid] = ((_skinIndex[pid] + dir) % n + n) % n;
+            _paletteIndex[pid] = Mathf.Clamp(_paletteIndex[pid], 0, Mathf.Max(0, fd.PaletteCount - 1));
+
+            PersistAppearance(pid);
+            RefreshAllVisuals();
+            UpdatePlayerPreviews();
+        }
+
+        /// <summary>已确认态：循环切换配色（dir = ±1）。</summary>
+        private void CyclePalette(int pid, int dir)
+        {
+            if (pid < 0 || pid > 3) return;
+            if (!_active[pid]) return;
+
+            var fd = CurrentFighterOf(pid);
+            if (fd == null) return;
+
+            int n = Mathf.Max(1, fd.PaletteCount);
+            if (n <= 1) return;
+
+            _paletteIndex[pid] = ((_paletteIndex[pid] + dir) % n + n) % n;
+
+            PersistAppearance(pid);
+            UpdatePlayerPreviews();   // 只刷预览（配色不改卡片外观，无需 RefreshAllVisuals）
+        }
+
+        /// <summary>把某槽的皮肤/配色写回 GameSettings（战斗开始时由 SpawnService 读取）。</summary>
+        private void PersistAppearance(int pid)
+        {
+            var gs = GameManager.Instance != null ? GameManager.Instance.gameSettings : null;
+            if (gs == null) return;
+            gs.SetSkin(pid, _skinIndex[pid]);
+            gs.SetPalette(pid, _paletteIndex[pid]);
+        }
 
         // 随机指定玩家的高亮（不改变其他玩家）
         private void RandomizeFor(int pid)
@@ -465,6 +662,12 @@ namespace SuperSmashLike.UI
             }
 
             _confirmed[pid] = true;
+
+            // 【M17】换角色后皮肤的合法范围可能变小，确认时必须夹一次，
+            //   否则会出现"皮肤索引越界 → GetSkinPrefab 回退默认"的静默降级。
+            ClampAppearance(pid);
+            PersistAppearance(pid);
+
             RefreshAllVisuals();
             UpdatePlayerPreviews();
             UpdateStartButton();
@@ -535,11 +738,69 @@ namespace SuperSmashLike.UI
 
         #region Participants / Labels（问题②：人数框数 + P1/P2/CPU 标识）
 
-        // 可操作槽位：前两个槽位中的人类玩家（CPU 槽与 P3/P4 无输入设备 → 自动槽，不接受输入）
-        private bool IsOperableSlot(int i) => _active[i] && !_isCpu[i] && i <= 1;
+        // ============================================================
+        // 【M18·缺口1】人类"第几个" ≠ pid
+        // ------------------------------------------------------------
+        // 【为什么】旧实现用 pid（槽位下标）当玩家编号：pid 0 = P1、pid 1 = P2。
+        //   但槽位类型可以自由组合后，pid 0..3 里哪些是人类是任意的 ——
+        //   例如 [空位, 玩家, 空位, 玩家]，两个人类分别在 pid 1 和 3。
+        //   此时"第 1 个玩家"仍是 pid 1（用键盘 P1 区），"第 2 个玩家"是 pid 3
+        //   （用键盘 P2 区 + 手柄），而不是按 pid 大小机械对应。
+        // 【做法】所有"第几个玩家"的判断统一走 HumanRank(pid)：
+        //   按 HumanPids 的先后顺序给出 0/1/2/3，非人类返回 -1。
+        // ============================================================
 
-        // 自动槽：CPU 槽 + 槽位 > 1 的人类（无输入设备 → 随机选角 + 自动确认）
-        private bool IsAutoSlot(int i) => _isCpu[i] || i > 1;
+        /// <summary>该槽是人类里的第几个（0 基）；不是人类或未激活返回 -1。</summary>
+        private int HumanRank(int pid)
+        {
+            if (pid < 0 || pid > 3) return -1;
+            if (!_active[pid] || _isCpu[pid]) return -1;
+
+            int rank = 0;
+            for (int i = 0; i < 4; i++)
+            {
+                if (!_active[i] || _isCpu[i]) continue;
+                if (i == pid) return rank;
+                rank++;
+            }
+            return -1;
+        }
+
+        /// <summary>按人类序号取槽位 pid（越界返回 -1）。</summary>
+        private int HumanPidAt(int rank)
+        {
+            int seen = 0;
+            for (int i = 0; i < 4; i++)
+            {
+                if (!_active[i] || _isCpu[i]) continue;
+                if (seen == rank) return i;
+                seen++;
+            }
+            return -1;
+        }
+
+        /// <summary>手柄归属：第 2 个人类（多人）或唯一那个人类（单人）；没有人类返回 -1。</summary>
+        private int ResolveGamepadPid()
+        {
+            int second = HumanPidAt(1);
+            if (second >= 0) return second;
+            return HumanPidAt(0);
+        }
+
+        // 可操作槽位：前两个人类玩家（第 3 个及以后的人类没有输入设备 → 自动槽，不接受输入）
+        private bool IsOperableSlot(int i)
+        {
+            int rank = HumanRank(i);
+            return rank >= 0 && rank <= 1;
+        }
+
+        // 自动槽：CPU 槽 + 第 3 个及以后的人类（无输入设备 → 随机选角 + 自动确认）
+        private bool IsAutoSlot(int i)
+        {
+            if (!_active[i]) return false;
+            if (_isCpu[i]) return true;
+            return HumanRank(i) > 1;
+        }
 
         // 槽位标签颜色：P1 红 / P2 蓝 / P3 黄 / P4 绿 / CPU 灰白
         private static readonly Color[] SlotLabelColors =
@@ -565,28 +826,66 @@ namespace SuperSmashLike.UI
                 if (nameText == null) return;
                 label = Instantiate(nameText, panel.transform);
                 label.gameObject.name = "PlayerLabel";
-                RectTransform rt = label.rectTransform;
-                rt.anchorMin = new Vector2(0.5f, 1f);
-                rt.anchorMax = new Vector2(0.5f, 1f);
-                rt.pivot = new Vector2(0.5f, 0f);
-                rt.anchoredPosition = new Vector2(0f, 8f);
                 label.raycastTarget = false;
             }
 
+            // ============================================================
+            // 【标签定位·v6】玩家 m04404 的截图暴露两个问题，都由这段负责修：
+            //   ① P1 / P2 的标签跑出了画布 —— 原实现一律把标签挂在上排面板的
+            //      "上方"（pivot(0.5,0) + anchoredPosition(0,8)），而上面板本身顶边
+            //      已经是画布顶（世界 y=1080），标签于是落在 y=1088~1138，
+            //      肉眼完全看不见（实测坐标）。
+            //   ② P4 的 CPU2 标签曾被右侧模型盖住（旧布局模型 x 1725~1875
+            //      正好压在标签 x 1640~1840 上）。
+            //   本版规则：
+            //     上排（pid 0/1）→ 标签放到面板**下方**外侧：y 约 830~880，
+            //        x 居中 80~280；该区左侧无其他 UI（中央卡片网格从 x≈598 起）。
+            //     下排（pid 2/3）→ 保持面板**上方**外侧：y 约 266~316；
+            //        新布局的模型已移到 x 1345 起，不再压这个标签。
+            // ============================================================
+            RectTransform lrt = label.rectTransform;
+            if (pid <= 1)
+            {
+                // 面板下方外侧
+                lrt.anchorMin = new Vector2(0.5f, 0f);
+                lrt.anchorMax = new Vector2(0.5f, 0f);
+                lrt.pivot     = new Vector2(0.5f, 1f);
+                lrt.anchoredPosition = new Vector2(0f, -6f);
+            }
+            else
+            {
+                // 面板上方外侧
+                lrt.anchorMin = new Vector2(0.5f, 1f);
+                lrt.anchorMax = new Vector2(0.5f, 1f);
+                lrt.pivot     = new Vector2(0.5f, 0f);
+                lrt.anchoredPosition = new Vector2(0f, 8f);
+            }
+
             label.text = GetSlotLabel(pid);
-            label.color = _isCpu[pid] ? CpuLabelColor : SlotLabelColors[Mathf.Clamp(pid, 0, SlotLabelColors.Length - 1)];
+            // 颜色按"第几个玩家"取（P1 红 / P2 蓝 / …），这样空位夹在中间时颜色也不会错位
+            int colorIdx = _isCpu[pid] ? 0 : Mathf.Clamp(HumanRank(pid), 0, SlotLabelColors.Length - 1);
+            label.color = _isCpu[pid] ? CpuLabelColor : SlotLabelColors[colorIdx];
         }
 
-        // 槽位标签：人类=P1..P4；CPU=单 CPU 显示"CPU"，多 CPU 显示"CPU1/CPU2/…"
+        // 槽位标签：人类按"第几个玩家"显示 P1/P2/P3/P4（不是 pid+1）；CPU 显示 CPU / CPU1 / CPU2
+        // 【M18·缺口1】旧实现用 pid+1，槽位可空后 pid=2 的人类会被标成 P3，
+        //   但他其实是本局第 1 个玩家（用键盘P1区），标签与操作方式会对不上。
         private string GetSlotLabel(int pid)
         {
-            if (!_isCpu[pid]) return $"P{pid + 1}";
+            if (!_active[pid]) return string.Empty;
+
+            if (!_isCpu[pid])
+            {
+                int rank = HumanRank(pid);
+                return $"P{(rank >= 0 ? rank : 0) + 1}";
+            }
+
             if (_cpuTotal <= 1) return "CPU";
 
             int n = 0;
             for (int i = 0; i <= pid && i < 4; i++)
             {
-                if (_isCpu[i]) n++;
+                if (_active[i] && _isCpu[i]) n++;
             }
             return $"CPU{Mathf.Max(1, n)}";
         }
@@ -594,6 +893,113 @@ namespace SuperSmashLike.UI
         #endregion
 
         #region UI
+
+        // ============================================================
+        // 【M17】3D 模型展示台
+        // ------------------------------------------------------------
+        // 【做什么】确保 4 个玩家信息框旁各有一块模型展示区，并挂上 FighterPreviewStage。
+        // 【两种模式】
+        //   ① Inspector 里显式指定了 preview3DRootP1..P4 → 就用那几个节点（美术已排版）
+        //   ② 没指定 → 运行时在对应预览框右侧自动生成一个 150x210 的占位区
+        //      （这样不用改场景也能立刻看到效果；之后想精调位置，把生成出来的节点
+        //       拖进 Inspector 即可，两种模式无缝衔接）
+        // ============================================================
+        private void EnsurePreviewStage()
+        {
+            if (_previewStage != null) return;
+
+            var stageGo = new GameObject("FighterPreviewStage");
+            stageGo.transform.SetParent(transform, false);
+            _previewStage = stageGo.AddComponent<FighterPreviewStage>();
+
+            // 逐槽准备 UI 父节点
+            SetupPreviewRoot(preview3DRootP1, previewP1, 0);
+            SetupPreviewRoot(preview3DRootP2, previewP2, 1);
+            SetupPreviewRoot(preview3DRootP3, previewP3, 2);
+            SetupPreviewRoot(preview3DRootP4, previewP4, 3);
+        }
+
+        /// <summary>给某个玩家槽准备模型展示区（已有显式引用则直接用，否则自动创建）。</summary>
+        private void SetupPreviewRoot(Transform explicitRoot, GameObject infoPanel, int pid)
+        {
+            if (infoPanel == null) return;   // 该槽未激活（人少时不显示）
+
+            Transform root = explicitRoot;
+
+            if (root == null)
+            {
+                // ============================================================
+                // 【修复·M17·布局 v4】四个模型竖直排列，不重叠
+                // ------------------------------------------------------------
+                // 【上一版问题】用"左/右两侧"定位，P1 与 P3 都落在左侧同一位置、
+                //   P2 与 P4 都落在右侧同一位置 → 4 个模型两两重叠（玩家截图确认）。
+                // 【本版】按玩家分四行竖直排：
+                //   P1 上排左、P2 上排右、P3 下排左、P4 下排右 —— 但**行间距拉开**，
+                //   且整体避开创部信息面板与底部 Hint 横条。
+                //   实际坐标系：画布 1920x1080，中心 (0,0)。
+                //     上排信息面板占 y ≈ +540 ~ +340（左上/右上角）
+                //     底部 Hint 横条约 y = -500
+                //     中间角色卡片网格 x ≈ -340 ~ +340
+                //   于是安全的展示位：
+                //     P1: (-620, +150)   P2: (+620, +150)     ← 上排信息面板下方
+                //     P3: (-620, -180)   P4: (+620, -180)     ← 下排信息面板上方
+                //   X 取 ±620（画布半宽 960 的 65%），明显在卡片网格之外。
+                // ============================================================
+                var go = new GameObject($"Preview3DRoot_P{pid + 1}", typeof(RectTransform));
+                go.transform.SetParent(transform, false);
+                var rt = go.GetComponent<RectTransform>();
+
+                rt.anchorMin = new Vector2(0.5f, 0.5f);
+                rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.pivot = new Vector2(0.5f, 0.5f);
+
+                // ============================================================
+                // 【布局 v6·紧贴各自信息面板】玩家 m04404 反馈：左侧模型位置不对 + 模型重叠。
+                // ------------------------------------------------------------
+                // 【v5 及之前的问题（实测定量）】
+                //   ① rt.anchoredPosition = pos + preview3DOffset，而 preview3DOffset 的
+                //      序列化值是 (200,0) —— 每个模型都被额外右推 200px，于是 P1 从
+                //      左上面板右边漂到了画面中间偏左的空白处，看起来和 P1 面板毫无关系。
+                //   ② preview3DSize 的序列化值是 (150,210)，宽高比 0.714，而预览 RT 是
+                //      256x384 = 0.667 —— RawImage 被横向拉伸，模型显小且变形。
+                //   ③ P4 模型纵向起点 y=270，而 CPU2 标签占 y=268~318，模型盖住标签
+                //      （玩家截图里 CPU2 被秘术师挡住）。
+                // 【本版原则】模型必须紧挨自己那名玩家的信息面板，一眼能对上号：
+                //   四个信息面板实测世界坐标（画布 1920x1080，原点左下）：
+                //     P1 左上面板 x    0~360   y 880~1080
+                //     P2 右上面板 x 1560~1920  y 880~1080
+                //     P3 左下面板 x    0~360   y  60~260
+                //     P4 右下面板 x 1560~1920  y  60~260
+                //   模型放在面板的靠画面中心那一侧，尺寸 200x300（与 RT 同宽高比）：
+                //     P1 / P3 世界 x  375~575；P2 / P4 世界 x 1345~1545
+                //     P1 / P2 世界 y  760~1060；P3 / P4 世界 y   60~360
+                //   这样：同侧上下两个模型间距 400px（不重叠）；左右模型间距 770px；
+                //   与中央角色卡片网格（x 598~1324）无交叠；与底部 Hint 横条（y 6~50）无交叠。
+                // ============================================================
+                const float modelW = 200f;
+                const float modelH = 300f;
+                rt.sizeDelta = new Vector2(modelW, modelH);
+
+                // 画布中心为原点：世界坐标 = (960 + ax, 540 + ay)
+                //   模型中心 P1 x=475 -> ax = -485；P2 x=1445 -> ax = +485
+                //   上排中心 y=910 -> ay = +370；下排中心 y=210 -> ay = -330
+                Vector2 pos;
+                switch (pid)
+                {
+                    case 0: pos = new Vector2(-485f,  370f); break;   // P1 左上面板内侧
+                    case 1: pos = new Vector2( 485f,  370f); break;   // P2 右上面板内侧
+                    case 2: pos = new Vector2(-485f, -330f); break;   // P3 左下面板内侧
+                    default:pos = new Vector2( 485f, -330f); break;   // P4 右下面板内侧
+                }
+                // 【注意】不再叠加 preview3DOffset。该偏移是给旧方案（挂在信息框旁边）
+                //   做手工微调用的，在固定机位下只会把模型推偏。
+                rt.anchoredPosition = pos;
+
+                root = rt;
+            }
+
+            _previewStage.SetupSlot(root, pid);
+        }
 
         private void RefreshAllVisuals()
         {
@@ -615,6 +1021,57 @@ namespace SuperSmashLike.UI
                 }
 
                 cv.SetState(highlightMask, confirmMask);
+            }
+
+            // 【M18-A3】皮肤立绘刷新：卡片状态设完后再换图，
+            //   顺序无所谓（两件事互不影响），但放在同一处便于维护。
+            RefreshCardPortraits();
+        }
+
+        /// <summary>
+        /// 【M18-A3】按玩家当前选中的角色 + 皮肤，刷新对应卡片的立绘。
+        ///
+        /// 【规则】一张卡片可能被多个玩家选中（同一角色），但卡片只有一张 →
+        ///   以**第一个**选中该角色的玩家为准（按 pid 从小到大），规则明确、不会来回闪。
+        ///   没有任何玩家选中的卡片，回退角色默认头像（CardView.SetPortraitSprite(null) 会兜底）。
+        ///
+        /// 【调用点】CycleSkin / ConfirmPlayer / RefreshAllVisuals 末尾（后者覆盖前两者，
+        ///   但前两者里也有只刷自身的路径，所以都保留调用，方法本身是幂等的）。
+        /// </summary>
+        private void RefreshCardPortraits()
+        {
+            if (_cards.Count == 0 || _fighterList.Count == 0) return;
+
+            // 每个卡片下标 → 第一个选中它的玩家的 pid（-1 = 无人选中）
+            int[] ownerOf = new int[_cards.Count];
+            for (int i = 0; i < ownerOf.Length; i++) ownerOf[i] = -1;
+
+            for (int p = 0; p < 4; p++)
+            {
+                if (!_active[p]) continue;
+                int cardIdx = _highlightIndex[p] % _cards.Count;
+                if (ownerOf[cardIdx] >= 0) continue;   // 已被更小的 pid 占住（每卡以第一个玩家为准）
+                ownerOf[cardIdx] = p;
+            }
+
+            for (int i = 0; i < _cards.Count; i++)
+            {
+                var cv = _cards[i].GetComponent<CardView>();
+                if (cv == null) continue;
+
+                int pid = ownerOf[i];
+                if (pid < 0)
+                {
+                    cv.SetPortraitSprite(null);        // 无人选中 → 角色默认头像
+                    continue;
+                }
+
+                var fd = cv.Data;
+                if (fd == null && i < _fighterList.Count) fd = _fighterList[i];
+                if (fd == null) continue;
+
+                int sk = Mathf.Clamp(_skinIndex[pid], 0, Mathf.Max(0, fd.SkinCount - 1));
+                cv.SetPortraitSprite(fd.GetSkinPortrait(sk));
             }
         }
 
@@ -645,7 +1102,21 @@ namespace SuperSmashLike.UI
             FighterData fd = _fighterList[idx];
 
             if (nameText != null)
+            {
+                // 【修复·M17】原来把皮肤名塞进角色名（"剑士（阿努比斯）"），
+                //   信息框只有 200 宽 → 强制换行成"（阿努比 / 斯）"，看起来很脏。
+                //   皮肤名 + 配色名统一由 3D 模型下方的 Caption 显示（主人要求的位置），
+                //   这里只写角色名。
                 nameText.text = fd.fighterName;
+            }
+
+            // 【M17】3D 模型展示：换角色/换皮肤/换配色都由它统一刷新
+            if (_previewStage != null)
+            {
+                int sk = Mathf.Clamp(_skinIndex[pid], 0, Mathf.Max(0, fd.SkinCount - 1));
+                int pal = Mathf.Clamp(_paletteIndex[pid], 0, Mathf.Max(0, fd.PaletteCount - 1));
+                _previewStage.Refresh(pid, fd, sk, pal);
+            }
 
             if (statusText != null)
             {
