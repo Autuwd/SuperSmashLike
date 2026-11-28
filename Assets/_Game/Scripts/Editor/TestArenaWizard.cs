@@ -46,18 +46,20 @@ namespace SuperSmashLike.EditorTools
             // 1) 新建空场景
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
-            // 2) 相机：与正式战斗一致的正交俯角
+            // 2) 相机：与正式战斗一致的**透视**俯角（2026-11-28 方案C 由正交改为透视）
             var camGo = new GameObject("MainCamera");
             camGo.tag = "MainCamera";
             var cam = camGo.AddComponent<Camera>();
-            cam.orthographic = true;
-            cam.orthographicSize = 12f;
+            cam.orthographic = false;
+            cam.fieldOfView = 50f;
             cam.nearClipPlane = 0.1f;
-            cam.farClipPlane = 200f;
+            cam.farClipPlane = 400f;
             cam.backgroundColor = new Color(0.18f, 0.14f, 0.105f);
             cam.clearFlags = CameraClearFlags.SolidColor;
-            camGo.transform.position = new Vector3(0f, 6f, -12f);
-            camGo.transform.rotation = Quaternion.Euler(26f, 0f, 0f);
+            // 俯角 6°、注视点 (0, 2.5, 0)、距离 30（与 CameraManager 的代表机位一致）
+            camGo.transform.position = new Vector3(0f, 2.5f + 30f * Mathf.Sin(6f * Mathf.Deg2Rad),
+                                                    -30f * Mathf.Cos(6f * Mathf.Deg2Rad));
+            camGo.transform.rotation = Quaternion.Euler(6f, 0f, 0f);
             camGo.AddComponent<AudioListener>();
 
             // 3) 灯光

@@ -22,6 +22,12 @@ namespace SuperSmashLike.Stage
         [Range(0f, 0.2f)] public float fogDensity = 0.008f;
         public bool enableFog = true;
 
+        [Header("天空盒（M13 天穹，第 1 层背景的兜底）")]
+        [Tooltip("本舞台的 Skybox 材质；赋值后 Apply() 会写进 RenderSettings.skybox，相机 ClearFlags=Skybox 时生效")]
+        public Material skyboxMaterial;
+        [Tooltip("是否把 skyboxMaterial 应用到 RenderSettings.skybox")]
+        public bool applySkybox = true;
+
         [Header("运行时应用")]
         [Tooltip("舞台被 StageManager 实例化后自动应用（关闭则需手动调 Apply()）")]
         public bool applyOnEnable = true;
@@ -41,6 +47,13 @@ namespace SuperSmashLike.Stage
             RenderSettings.fogMode = FogMode.ExponentialSquared;
             RenderSettings.fogColor = fogColor;
             RenderSettings.fogDensity = fogDensity;
+
+            // 天穹第 1 层：真正让相机看不清"画面外"的是天空盒，
+            // 但它只在 Camera.clearFlags = Skybox 时可见，所以 M13 还额外做了跟随相机的天穹背板兜底。
+            if (applySkybox && skyboxMaterial != null)
+            {
+                RenderSettings.skybox = skyboxMaterial;
+            }
         }
     }
 }

@@ -65,9 +65,18 @@ namespace SuperSmashLike.Stage
             GameObject prefab = (sd != null && sd.stagePrefab != null) ? sd.stagePrefab : fallbackStagePrefab;
             if (prefab == null) return;
 
-            if (_current != null) Destroy(_current);
-
             Transform parent = stageRoot != null ? stageRoot : transform;
+
+            // 【M16·修「多张地图重叠」】原来只 Destroy(_current) 一个引用：
+            //   ① Unity 的 Destroy 是**帧末**才真正移除，本帧里新旧舞台同时存在 →
+            //      新舞台的光照/背景层/环境件与旧舞台叠在一起（主人看到的多场景重合）；
+            //   ② 只要有任何一个舞台不是通过本类创建的（例如编辑器里手动摆过一个、
+            //      或者 _current 引用被场景重载清空），那个实例就永远留在 stageRoot 下，
+            //      每切一次地图就多叠一层。
+            //   改成：把 stageRoot 下**所有**子物体都清掉（改父子关系让它立刻离开渲染树，
+            //   再 Destroy），保证任何时刻 stageRoot 里只有一个舞台。
+            ClearStageRoot(parent);
+
             _current = Instantiate(prefab, parent);
             // 【关键】归一化根节点：BattleArena.prefab 内部根位置有偏移，而场景里原实例是 (0,0,0)。
             // 不归一化 → 舞台整体偏移 → 与相机边界/出界边界对不上。
@@ -90,6 +99,75 @@ namespace SuperSmashLike.Stage
             {
                 cameraManager.cameraBoundsMin = sd.cameraBoundsMin;
                 cameraManager.cameraBoundsMax = sd.cameraBoundsMax;
+            }
+        }
+
+        /// <summary>
+        /// 清空舞台容器下的所有实例，并回收场景里**游离的**舞台实例。
+        /// 【为什么先失活再 Destroy】Destroy 在本帧不会立刻生效，物体会继续渲染/参与光照，
+        ///   于是新旧舞台会叠一帧。
+        /// 【M16·为什么还要回收游离实例】实测 bug：场景根下曾残留一个 `Stage_Forest`
+        ///   预制体实例（与 StageRoot 平级）。它不在 stageRoot 下，所以只清 stageRoot
+        ///   永远清不到它 —— 表现为"每切一张图，旧森林就和新图叠在一起"，
+        ///   全局统计能看到两套 M13_Surroundings / M13_CameraAnchor / M13_Skydome。
+        ///   这里额外扫一遍场景根，凡名字等于某个 StageData.stageName 或舞台预制体名的
+        ///   游离根物体，一律回收。
+        /// </summary>
+        private void ClearStageRoot(Transform parent)
+        {
+            if (parent == null) return;
+
+            for (int i = parent.childCount - 1; i >= 0; i--)
+            {
+                var child = parent.GetChild(i);
+                if (child == null) continue;
+                child.gameObject.SetActive(false);
+                Destroy(child.gameObject);
+            }
+            _current = null;
+
+            ReclaimStrayStageInstances(parent);
+        }
+
+        /// <summary>回收场景里不在 stageRoot 下的舞台实例（编辑期误留 / 场景保存残留）。</summary>
+        private void ReclaimStrayStageInstances(Transform parent)
+        {
+            var keep = new HashSet<int> { parent.gameObject.GetInstanceID(), gameObject.GetInstanceID() };
+
+            // 收集"哪些名字算舞台"：所有已注册 StageData 的显示名 + 舞台预制体名
+            var stageNames = new HashSet<string>();
+            var gs = Core.GameManager.Instance != null ? Core.GameManager.Instance.gameSettings : null;
+            if (gs != null && gs.selectableStages != null)
+            {
+                foreach (var s in gs.selectableStages)
+                {
+                    if (s == null) continue;
+                    if (!string.IsNullOrEmpty(s.stageName)) stageNames.Add(s.stageName);
+                    if (s.stagePrefab != null) stageNames.Add(s.stagePrefab.name);
+                }
+            }
+            if (fallbackStagePrefab != null) stageNames.Add(fallbackStagePrefab.name);
+            // 兜底：常见舞台预制体名（即使 GameSettings 没列出来）
+            stageNames.Add("BattleArena");
+            stageNames.Add("Stage_Forest");
+            stageNames.Add("Stage_Dungeon");
+            stageNames.Add("Stage_Colosseum");
+            stageNames.Add("Stage_Tower");
+
+            var stray = new List<GameObject>();
+            foreach (var rootGo in gameObject.scene.GetRootGameObjects())
+            {
+                if (rootGo == null) continue;
+                if (keep.Contains(rootGo.GetInstanceID())) continue;
+                if (!stageNames.Contains(rootGo.name)) continue;
+                stray.Add(rootGo);
+            }
+
+            foreach (var go in stray)
+            {
+                Debug.LogWarning($"[StageManager] 回收游离舞台实例：{go.name}（不在 stageRoot 下，会在画面上与当前舞台叠加）");
+                go.SetActive(false);
+                Destroy(go);
             }
         }
 

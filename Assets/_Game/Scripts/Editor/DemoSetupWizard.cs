@@ -455,10 +455,19 @@ public class DemoSetupWizard : EditorWindow
         CreateBlastZone(stage, "BlastZone_Right", new Vector3(25f, 0f, 0f), new Vector2(2f, 40f), false, false, false, true);
 
         // SpawnPoints
-        CreateSpawnPoint(stage, "SpawnPoint_1", new Vector3(-4f, 3f, 0f));
-        CreateSpawnPoint(stage, "SpawnPoint_2", new Vector3(4f, 3f, 0f));
-        CreateSpawnPoint(stage, "SpawnPoint_3", new Vector3(-2f, 8f, 0f));
-        CreateSpawnPoint(stage, "SpawnPoint_4", new Vector3(2f, 8f, 0f));
+        // 【M18 二次修正·主人 Play 反馈「天空图落脚点与实际显示有差距」】
+        //   【原来的错】(-4, 3, 0) / (4, 3, 0) / (-2, 8, 0) / (2, 8, 0) 全是"悬空的数字"：
+        //     - y=3 比左右浮台顶面（-2+0.25=2.25）高 0.75 → 出生瞬间下落
+        //     - y=8 比顶部浮台顶面（5+0.25=5.25）高 2.75 → 从半空掉下来
+        //     - z=0 与平台不一致（平台在 z=0，但预制体根节点有偏移），
+        //       正交俯视下 z 差 1 单位 ≈ 屏幕纵向 0.42 单位 ≈ 24 像素错位
+        //   【现在】严格由平台几何推导：y = 平台 localPosition.y + localScale.y*0.5，
+        //     z 与平台一致（0，根节点的偏移由 localPosition 自动吸收）。
+        //   左右浮台顶面 = 2 + 0.25 = 2.25，顶部浮台顶面 = 5 + 0.25 = 5.25。
+        CreateSpawnPoint(stage, "SpawnPoint_1", new Vector3(-6f, 2.25f, 0f));
+        CreateSpawnPoint(stage, "SpawnPoint_2", new Vector3(6f, 2.25f, 0f));
+        CreateSpawnPoint(stage, "SpawnPoint_3", new Vector3(-2f, 5.25f, 0f));
+        CreateSpawnPoint(stage, "SpawnPoint_4", new Vector3(2f, 5.25f, 0f));
 
         string prefabPath = "Assets/_Game/Prefabs/Stages/BattleArena.prefab";
         PrefabUtility.SaveAsPrefabAsset(stage, prefabPath);
@@ -515,10 +524,16 @@ public class DemoSetupWizard : EditorWindow
         // === 2. Camera ===
         var camObj = new GameObject("MainCamera");
         var cam = camObj.AddComponent<Camera>();
-        cam.orthographic = true;
-        cam.orthographicSize = 12f;
+        // 【2026-11-28 方案C】战斗相机由正交改为**透视**：大乱斗的地平线在画面中部，
+        //   地面占下半、天空占上半。正交俯视做不到这点（俯视就是"整屏都是地"），
+        //   所以这里必须和 CameraManager 的 fieldOfView / cameraPitch 保持一致。
+        //   注意：CameraManager.Start() 里也会强制写一次，这里是让场景序列化值也正确，
+        //   避免在编辑器里直接预览时看到正交画面。
+        cam.orthographic = false;
+        cam.fieldOfView = 50f;
         cam.backgroundColor = new Color(0.2f, 0.2f, 0.25f);
-        camObj.transform.position = new Vector3(0f, 0f, -10f);
+        camObj.transform.position = new Vector3(0f, 2.5f + 30f * Mathf.Sin(6f * Mathf.Deg2Rad), -30f * Mathf.Cos(6f * Mathf.Deg2Rad));
+        camObj.transform.rotation = Quaternion.Euler(6f, 0f, 0f);
         var camMan = camObj.AddComponent<CameraManager>();
         camMan.targetCamera = cam;
         string sdPath = "Assets/_Game/ScriptableObjects/Stages/SD_Arena.asset";
