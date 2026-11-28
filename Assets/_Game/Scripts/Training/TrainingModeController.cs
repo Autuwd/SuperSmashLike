@@ -114,6 +114,19 @@ namespace SuperSmashLike.Training
             // H：HUD 开关
             if (kb.hKey.wasPressedThisFrame)
                 SetHudVisible(!_hudVisible);
+
+            // F：【M18-B1】直接打开摆位子页（省掉"Esc → 第 7 行 → 确认"三步）
+            if (kb.fKey.wasPressedThisFrame)
+                OpenPlacePage();
+        }
+
+        /// <summary>【M18-B1】打开训练菜单并直接跳到"摆位 / 状态"页。</summary>
+        public void OpenPlacePage()
+        {
+            SetMenu(true);
+            if (menuPanel == null) return;
+            var panel = menuPanel.GetComponent<TrainingMenuPanel>();
+            if (panel != null) panel.SelectTab(2);
         }
 
         // 【做什么】训练模式让 P1 同时接受 键盘P1 + 键盘P2(方向键/小键盘) + 手柄
@@ -157,6 +170,203 @@ namespace SuperSmashLike.Training
         {
             ResetBoth();
             RefreshMenu();
+        }
+
+        // ============================================================
+        // 【M18-B1】训练摆位 / 状态 API（缺口 3）
+        // ------------------------------------------------------------
+        // 【背景】以前训练只能"重置到出生点"（ResetBothPublic → ResetToSpawn），
+        //   练特定场景（比如"上平台被打到 120% 能不能活"）没法复现，
+        //   每次都要手动跳过去再挨打。
+        // 【原则】落点一律从真实几何推导，不写死坐标：
+        //   中/左/右 取 MatchManager.spawnPoints；
+        //   上平台取 MainPlatform/TopPlatform 等平台的 Renderer.bounds 顶面。
+        //   这样换图/改平台后摆位仍然正确，不会掉到空中。
+        // ============================================================
+
+        /// <summary>摆位预设种类（B1 的 4 个落点 + 出生点）。</summary>
+        public enum PlaceKind { Spawn = 0, Left = 1, Center = 2, Right = 3, Top = 4 }
+
+        /// <summary>预设数量（菜单生成按钮时用）。</summary>
+        public const int PlaceKindCount = 5;
+
+        private static readonly string[] PlaceKindNames = { "出生点", "左侧", "中央", "右侧", "上平台" };
+
+        public static string PlaceKindName(int idx)
+        {
+            if (idx < 0 || idx >= PlaceKindNames.Length) return "未知";
+            return PlaceKindNames[idx];
+        }
+
+        public FighterController GetPlayer(int pid)
+            => pid == 0 ? player1 : (pid == 1 ? player2 : null);
+
+        /// <summary>
+        /// 把某个玩家摆到指定预设落点。
+        /// 【实现】落点全部现算（读舞台真实对象），不缓存 —— 换图后旧坐标就失效了。
+        /// </summary>
+        public bool PlacePlayer(int pid, PlaceKind kind, bool? faceRight = null, float damage = -1f)
+        {
+            var f = GetPlayer(pid);
+            if (f == null) return false;
+
+            Vector3 pos = ResolvePlacePosition(kind, pid, f);
+            f.ResetToSpawn(pos, zeroDamage: false);
+
+            // 【顺序】ResetToSpawn 会按 isFacingRight 重建视觉镜像，
+            //   所以朝向必须在它之后设，否则会被旧朝向覆盖。
+            if (faceRight.HasValue) f.SetFacing(faceRight.Value);
+            if (damage >= 0f) SetPlayerDamage(pid, damage);
+
+            RefreshMenu();
+            return true;
+        }
+
+        /// <summary>按预设种类算世界坐标。算不出来时回退到出生点，绝不让角色掉到虚空。</summary>
+        private Vector3 ResolvePlacePosition(PlaceKind kind, int pid, FighterController f)
+        {
+            var mm = FindObjectOfType<MatchManager>();
+            Vector3 spawn = mm != null ? mm.GetSpawnPositionFor(f) : new Vector3(pid == 0 ? -1.5f : 1.5f, 0f, 0f);
+
+            switch (kind)
+            {
+                case PlaceKind.Spawn:
+                    return spawn;
+
+                case PlaceKind.Left:
+                case PlaceKind.Right:
+                {
+                    // 舞台对称：以出生点 z 为基准，左右各偏一个"半个主平台宽"
+                    Vector3 c = PlatformTopCenter("MainPlatform", spawn);
+                    float halfW = PlatformHalfWidth("MainPlatform", 6f) * 0.55f;
+                    return new Vector3(kind == PlaceKind.Left ? c.x - halfW : c.x + halfW, c.y, c.z);
+                }
+
+                case PlaceKind.Center:
+                {
+                    Vector3 c = PlatformTopCenter("MainPlatform", spawn);
+                    return c;
+                }
+
+                case PlaceKind.Top:
+                {
+                    // 优先 TopPlatform；没有就挑场景里最高的一块平台
+                    Vector3 c = PlatformTopCenter("TopPlatform", Vector3.zero);
+                    if (c == Vector3.zero) c = HighestPlatformTop(spawn);
+                    return c;
+                }
+            }
+            return spawn;
+        }
+
+        /// <summary>取某平台"顶面中心"（= 站上去的位置）。找不到返回 fallback。</summary>
+        private Vector3 PlatformTopCenter(string platformName, Vector3 fallback)
+        {
+            foreach (var t in FindObjectsOfType<Transform>(true))
+            {
+                if (t == null || t.name != platformName) continue;
+                var r = t.GetComponentInChildren<Renderer>();
+                if (r == null) continue;
+                var b = r.bounds;
+                return new Vector3(b.center.x, b.max.y, b.center.z);
+            }
+            return fallback;
+        }
+
+        private float PlatformHalfWidth(string platformName, float fallback)
+        {
+            foreach (var t in FindObjectsOfType<Transform>(true))
+            {
+                if (t == null || t.name != platformName) continue;
+                var r = t.GetComponentInChildren<Renderer>();
+                if (r == null) continue;
+                return r.bounds.extents.x;
+            }
+            return fallback;
+        }
+
+        /// <summary>场景里最高平台的顶面（用名字前缀 Platform 兜底，避免硬编码图名）。</summary>
+        private Vector3 HighestPlatformTop(Vector3 fallback)
+        {
+            float bestY = float.MinValue;
+            Vector3 best = fallback;
+            foreach (var r in FindObjectsOfType<Renderer>(true))
+            {
+                if (r == null || !r.enabled) continue;
+                if (!r.gameObject.name.Contains("Platform")) continue;
+                if (r.bounds.max.y > bestY)
+                {
+                    bestY = r.bounds.max.y;
+                    best = new Vector3(r.bounds.center.x, r.bounds.max.y, r.bounds.center.z);
+                }
+            }
+            return best;
+        }
+
+        /// <summary>
+        /// 直接设伤害百分比。
+        /// 【实现取舍】CurrentDamage 是 private set 的只读属性，没有公开 setter；
+        ///   这里走反射写入，避免为了训练功能去改战斗核心的封装
+        ///   （CurrentDamage 在 ApplyDamage 里有连段/击飞相关的不变式，开个公共 setter 会留下误用风险）。
+        /// 【副作用】写完后必须让 HUD 重读：TrainingHud.Update 每帧读 CurrentDamage，无需额外通知。
+        /// </summary>
+        public bool SetPlayerDamage(int pid, float percent)
+        {
+            var f = GetPlayer(pid);
+            if (f == null) return false;
+
+            float v = Mathf.Clamp(percent, 0f, 999f);
+            var prop = typeof(FighterController).GetProperty(
+                "CurrentDamage",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public);
+            if (prop != null && prop.CanWrite)
+            {
+                prop.SetValue(f, v);
+            }
+            else
+            {
+                // 回退：读字段（自动属性背后的 <CurrentDamage>k__BackingField）
+                var fld = typeof(FighterController).GetField(
+                    "<CurrentDamage>k__BackingField",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                if (fld == null)
+                {
+                    Debug.LogWarning("[Training] 无法写 CurrentDamage，摆位伤害未生效");
+                    return false;
+                }
+                fld.SetValue(f, v);
+            }
+
+            // 让 Animator 的受击参数也跟着走（否则模型还是满血姿态）
+            var anim = f.GetComponent<Animator>();
+            if (anim != null && anim.runtimeAnimatorController != null)
+                anim.SetFloat("Damage", v);
+
+            RefreshMenu();
+            return true;
+        }
+
+        public bool SetPlayerFacing(int pid, bool faceRight)
+        {
+            var f = GetPlayer(pid);
+            if (f == null) return false;
+            f.SetFacing(faceRight);
+            RefreshMenu();
+            return true;
+        }
+
+        /// <summary>X / Y 微调（每步 0.5，B1 验收要求）。</summary>
+        public bool NudgePlayer(int pid, float dx, float dy)
+        {
+            var f = GetPlayer(pid);
+            if (f == null) return false;
+            Vector3 p = f.transform.position + new Vector3(dx, dy, 0f);
+            // 【注意】不能直接用 ResetToSpawn：那会把速度和攻击状态全部清掉，
+            //   微调时玩家往往想保留当前状态。这里只挪位置。
+            f.transform.position = p;
+            if (f.rb != null) f.rb.velocity = Vector2.zero;
+            RefreshMenu();
+            return true;
         }
 
         // 【做什么】退出训练：恢复时标 + 停训练协程 + 回标题

@@ -191,11 +191,60 @@ namespace SuperSmashLike.InputSystem
             return entries;
         }
 
+        /// <summary>
+        /// 【M18-B3 新增】取某方案下某动作当前的按键路径（如 "&lt;Keyboard&gt;/j"）。
+        /// 训练按键可视化要"跟着自定义绑定走"：玩家把攻击改成 Y，显示条也必须读 Y。
+        /// 【返回】找不到（方案下无该绑定 / 未初始化）返回 null，调用方跳过该格。
+        /// </summary>
+        public static string GetBindingPath(string scheme, string actionName)
+        {
+            if (_master == null || string.IsNullOrEmpty(actionName)) return null;
+            var map = _master.FindActionMap("Gameplay");
+            if (map == null) return null;
+            var action = map.FindAction(actionName);
+            if (action == null) return null;
+
+            int idx = FindSchemeBindingIndex(action, scheme);
+            if (idx < 0) return null;
+            var binding = action.bindings[idx];
+            return string.IsNullOrEmpty(binding.effectivePath) ? null : binding.effectivePath;
+        }
+
+        /// <summary>
+        /// 【M18-B3 新增】取某方案下 Move（复合方向键）四个方向的按键路径。
+        /// Move 是 2DVector 复合绑定，不能走 GetBindingPath（那条路会跳过复合子键）。
+        /// 返回顺序固定：右 / 左 / 上 / 下（与显示条格子顺序一致），缺失的填 null。
+        /// </summary>
+        public static string[] GetMoveBindingPaths(string scheme, out string[] partNames)
+        {
+            partNames = new[] { "right", "left", "up", "down" };
+            var result = new string[4];
+            if (_master == null) return result;
+
+            var map = _master.FindActionMap("Gameplay");
+            var action = map != null ? map.FindAction("Move") : null;
+            if (action == null) return result;
+
+            var bindings = action.bindings;
+            for (int i = 0; i < bindings.Count; i++)
+            {
+                var b = bindings[i];
+                if (!b.isPartOfComposite) continue;
+                if (!GroupsContain(b.groups, scheme)) continue;
+
+                string part = b.name;
+                int slot = System.Array.IndexOf(partNames, part);
+                if (slot < 0) continue;
+                if (string.IsNullOrEmpty(result[slot]) && !string.IsNullOrEmpty(b.effectivePath))
+                    result[slot] = b.effectivePath;
+            }
+            return result;
+        }
+
         // 【做什么】冲突检测：同方案下其它动作是否已占用 controlPath
         // 【重点】扫描包含复合子键（如 Move 的 W/A/S/D）在内的一切同组绑定，
         //         这样把跳跃改到 W 会被"移动"拦下；路径比较大小写不敏感
-        public static bool HasConflict(string scheme, string actionName, string controlPath, out string conflictAction)
-        {
+        public static bool HasConflict(string scheme, string actionName, string controlPath, out string conflictAction)        {
             conflictAction = null;
             if (_master == null || string.IsNullOrEmpty(controlPath)) return false;
 

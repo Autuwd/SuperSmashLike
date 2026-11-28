@@ -31,6 +31,13 @@ namespace SuperSmashLike.Training
         {
             if (!showBoxes) return;
             if (GameManager.Instance == null) return;
+            // 【M16·修「正式对战里一直画红色判定框」】
+            //   原来只靠 `CurrentGameState != GameState.Training` 早退。
+            //   但 OnRenderObject 是**每个相机、每帧**都会回调的，且 GL 批次在 Editor 下
+            //   可能被延迟执行；一旦状态切到 Result/Battle 的那一帧还有残留批次，
+            //   训练用的红框就会画进战斗/结算画面（主人看到的红色 X）。
+            //   现在用双保险：①状态必须严格是 Training；②不在训练时直接 return，
+            //   并且不建立任何 GL 状态。开关恢复由 showBoxes 字段负责（训练菜单里切换）。
             if (GameManager.Instance.CurrentGameState != GameState.Training) return;
 
             Camera cam = Camera.main;

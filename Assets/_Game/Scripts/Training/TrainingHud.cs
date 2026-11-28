@@ -30,7 +30,32 @@ namespace SuperSmashLike.Training
             if (comboText != null)
                 comboText.text = "Combo: 0";
             if (hintText != null)
-                hintText.text = "Esc 菜单   R 重置   T CPU   I 无敌   H HUD（帧数据/慢动作见菜单）";
+                hintText.text = "Esc 菜单   R 重置   T CPU   I 无敌   H HUD   F 摆位（帧数据/慢动作见菜单）";
+
+            // 【M18-B3】按键显示条：挂在同一 Canvas 下，由 HUD 开关一起隐藏。
+            //   【为什么在这里自建而不是让向导摆】它是纯运行时 UI（16 个格子全靠代码生成），
+            //   摆进场景只会让预制体更难维护；挂到 HUD 根节点下即可随 HUD 一起显隐。
+            EnsureInputDisplay();
+        }
+
+        /// <summary>【M18-B3】确保输入显示条存在（幂等）。</summary>
+        private void EnsureInputDisplay()
+        {
+            if (GetComponentInChildren<TrainingInputDisplay>(true) != null) return;
+
+            var parent = transform as RectTransform;
+            if (parent == null) return;
+
+            var go = new GameObject("TrainingInputDisplay", typeof(RectTransform));
+            var rt = go.GetComponent<RectTransform>();
+            rt.SetParent(parent, false);
+            rt.anchorMin = new Vector2(0.5f, 0f);
+            rt.anchorMax = new Vector2(0.5f, 0f);
+            rt.pivot = new Vector2(0.5f, 0f);
+            rt.anchoredPosition = new Vector2(0f, 44f);
+            rt.sizeDelta = new Vector2(420f, 66f);
+
+            go.AddComponent<TrainingInputDisplay>();
         }
 
         // 【做什么】每次激活时重新绑定斗士引用与受击事件
