@@ -44,3 +44,38 @@ Assets/_Game/Fonts/*.ttc.meta
 # Unity-MCP 插件的 NuGet 依赖缓存（Editor domain reload 时自动恢复，不入库）
 Assets/Plugins/NuGet/
 Assets/Plugins/NuGet.meta
+
+# MCP/批处理调试用的临时查询参数（args_*.json 随会话产生，无长期价值）
+/args_*.json
+
+# 验证截图输出目录（临时证据，正式证据在 Assets/_Game/Art/StageVerify/）
+/_m16_check/
+
+# StageVerify 里的探索性调试图（逐层排查用，如 DBG_* / Q_Ring_* / no* 变体）
+# 【保留】正式验收图：StageVerify_<舞台>_<角落> / M18_Jump_* / M19_* / M16_Panel_* / M17_Skin_Preview*
+Assets/_Game/Art/StageVerify/M1[789]_DBG_*.png
+Assets/_Game/Art/StageVerify/M1[789]_DBG_*.png.meta
+Assets/_Game/Art/StageVerify/M18_Dbg_*.png
+Assets/_Game/Art/StageVerify/M18_Dbg_*.png.meta
+Assets/_Game/Art/StageVerify/M18_T_*.png
+Assets/_Game/Art/StageVerify/M18_T_*.png.meta
+Assets/_Game/Art/StageVerify/M19_D_*.png
+Assets/_Game/Art/StageVerify/M19_D_*.png.meta
+Assets/_Game/Art/StageVerify/M19_bgonly.png
+Assets/_Game/Art/StageVerify/M19_bgonly.png.meta
+Assets/_Game/Art/StageVerify/M19_onlybg.png
+Assets/_Game/Art/StageVerify/M19_onlybg.png.meta
+Assets/_Game/Art/StageVerify/M19_bigbg.png
+Assets/_Game/Art/StageVerify/M19_bigbg.png.meta
+Assets/_Game/Art/StageVerify/M19_v3bg.png
+Assets/_Game/Art/StageVerify/M19_v3bg.png.meta
+Assets/_Game/Art/StageVerify/Q_*.png
+Assets/_Game/Art/StageVerify/Q_*.png.meta
+Assets/_Game/Art/StageVerify/Q[0-9]_*.png
+Assets/_Game/Art/StageVerify/Q[0-9]_*.png.meta
+Assets/_Game/Art/StageVerify/M17_dbg_*.png
+Assets/_Game/Art/StageVerify/M17_dbg_*.png.meta
+
+# M16 调试期散落在 StageUI 里的截图（未接入任何资产，仅作人工核对）
+Assets/_Game/Art/StageUI/M16_*.png
+Assets/_Game/Art/StageUI/M16_*.png.meta
