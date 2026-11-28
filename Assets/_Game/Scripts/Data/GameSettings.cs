@@ -97,6 +97,37 @@ namespace SuperSmashLike.Core
         public FighterData GetSelection(int playerIndex)
             => playerIndex >= 0 && playerIndex < _selections.Length ? _selections[playerIndex] : null;
 
+        // ---- 【M17】皮肤 / 配色：同样按玩家槽位存，跨场景保持 ----
+        // 【为什么跟 _selections 一样用私有字段而不序列化】
+        //   这两项是"本次开局的临时选择"，不该写进 ScriptableObject 资产，
+        //   否则下次打开编辑器还会留着上一次的皮肤，容易误判成"默认值变了"。
+        private int[] _skinIndex    = new int[4];
+        private int[] _paletteIndex = new int[4];
+
+        public void SetSkin(int playerIndex, int skinIndex)
+        {
+            if (playerIndex >= 0 && playerIndex < _skinIndex.Length)
+                _skinIndex[playerIndex] = Mathf.Max(0, skinIndex);
+        }
+
+        public int GetSkin(int playerIndex)
+            => (playerIndex >= 0 && playerIndex < _skinIndex.Length) ? _skinIndex[playerIndex] : 0;
+
+        public void SetPalette(int playerIndex, int paletteIndex)
+        {
+            if (playerIndex >= 0 && playerIndex < _paletteIndex.Length)
+                _paletteIndex[playerIndex] = Mathf.Max(0, paletteIndex);
+        }
+
+        public int GetPalette(int playerIndex)
+            => (playerIndex >= 0 && playerIndex < _paletteIndex.Length) ? _paletteIndex[playerIndex] : 0;
+
+        /// <summary>清空全部皮肤/配色选择（回标题重开时复位，避免上一局残留）。</summary>
+        public void ResetAppearanceSelections()
+        {
+            for (int i = 0; i < 4; i++) { _skinIndex[i] = 0; _paletteIndex[i] = 0; }
+        }
+
         #endregion
 
         #region 5.5 舞台与单人流程（M4-D2 / D3）

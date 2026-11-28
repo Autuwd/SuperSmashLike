@@ -49,6 +49,14 @@ namespace SuperSmashLike.UI
         {
             Build();
             Refresh();
+
+            // 【M16·防闪烁】面板"打开瞬间闪一下、之后不再闪"的根因：
+            //   SetActive(true) 会先触发本组件的 OnEnable（上面两行在这里把缩略图/边框设成
+            //   白块占位与旧配色），而把它们改成暖色的工作发生在 UISkinApplier 的
+            //   「首帧末强制重压」或「0.5s 节点数变化重扫」里 —— 于是屏幕上会先出现一帧
+            //   "旧样式"，紧接着被换成"新样式"，肉眼就是闪一下。
+            //   这里在同一个 OnEnable 调用栈内主动请求一次皮肤定妆，让第一帧就是最终样式。
+            UISkinApplier.RequestSettleLayered(transform);
         }
 
         private void Update()
@@ -129,6 +137,15 @@ namespace SuperSmashLike.UI
                         var t = UISkin.Theme;
                         thumbnails[i].color = t != null ? t.cardAlt : new Color(0.129f, 0.098f, 0.075f, 0.95f);
                     }
+
+                    // 【M16·防闪烁·关键】缩略图"容器"的底板也要在这里一次设成暖色。
+                    //   原因：场景里 Thumb_1..3 预置的是**纯白占位**，UISkinApplier 会在
+                    //   「首帧末」或「0.5s 重扫」里把它改成暖色 —— 也就是说屏幕上会先出现
+                    //   一帧白板、再被替换成暖色，玩家看到的就是"打开地图页闪一下"。
+                    //   Refresh() 是打开面板时同步执行的，在这里直接给出最终色，就没有中间态了。
+                    var th = UISkin.Theme;
+                    var warm = th != null ? th.cardAlt : new Color(0.129f, 0.098f, 0.075f, 0.95f);
+                    if (thumb == null) thumbnails[i].color = warm;
                 }
                 if (thumbNames.Length > i && thumbNames[i] != null)
                     thumbNames[i].text = has ? _stages[i].stageName : "";
@@ -150,6 +167,16 @@ namespace SuperSmashLike.UI
             {
                 bigPreview.enabled = sd.stageThumbnail != null;
                 bigPreview.sprite = sd.stageThumbnail;
+
+                // 【M16·防闪烁·关键】大图预览的 color 之前完全没被设置过：
+                //   场景里预置的是**纯白**，而 skipNames 里没有它、keepWhiteNames 写的是
+                //   "BigPreview"（大小写对不上 "bigPreview"），于是 UISkinApplier 会在之后
+                //   某一帧把它染色 → 屏幕上先出现一大块白板、再变成正常图，就是"打开地图页
+                //   闪一下"。这里按"有没有缩略图"直接给出最终色，一次到位。
+                bigPreview.color = sd.stageThumbnail != null
+                    ? Color.white
+                    : (UISkin.Theme != null ? UISkin.Theme.cardAlt : new Color(0.129f, 0.098f, 0.075f, 0.95f));
+                bigPreview.raycastTarget = false;
             }
             if (infoText != null)
                 infoText.text = $"尺寸：{SizeLabel(sd)}    出界边界：{sd.blastZoneWidth:F0} × {sd.blastZoneHeight:F0}";

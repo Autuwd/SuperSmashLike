@@ -647,7 +647,12 @@ namespace SuperSmashLike.Managers
                 if (StageManager.Instance != null) StageManager.Instance.LoadSelectedStage();
                 settings = GameManager.Instance.gameSettings;   // 规则面板可能刚改过，重读引用
 
-                // M6-D1：按选人结果重建斗士（清场 → 按 human/CPU 数量逐槽生成）
+                // 【M18·缺口2】出生点开赛前随机一次，整局固定：
+                //   必须在舞台加载之后（此时 spawnPoints 才回填）、生成斗士之前。
+                if (GameManager.Instance != null)
+                    GameManager.Instance.RandomizeSpawnAssignment(spawnPoints != null ? spawnPoints.Length : 0);
+
+                // M6-D1：按选人结果重建斗士（清场 → 按槽位类型逐槽生成）
                 // 【顺序】必须先于 ResetMatchData —— 后者依赖 ActivePlayers 已就位
                 FighterSpawnService.SpawnForCurrentMatch();
 
@@ -707,7 +712,9 @@ namespace SuperSmashLike.Managers
                     {
                         playerID = f.playerID,
                         fighterName = f.fighterData != null ? f.fighterData.fighterName : f.name,
-                        isHuman = gm != null && f.playerID >= 0 && f.playerID < gm.playerCount,
+                        // 【M18·缺口1】不能再用 pid < playerCount 判人类：
+                        //   槽位可空后，pid 2 可能是第 1 个人类，也可能压根是空位/CPU。
+                        isHuman = gm != null && gm.IsHumanSlot(f.playerID),
                         kills = f.matchKills,
                         deaths = f.matchDeaths,
                         damageDealt = f.matchDamageDealt,
@@ -746,11 +753,17 @@ namespace SuperSmashLike.Managers
             return spawnPoints[Random.Range(0, spawnPoints.Length)];
         }
 
-        // 【做什么】开局出生点：按 playerID 固定分配（P1→idx0, P2→idx1），可复现、不重叠
+        // 【做什么】开局出生点
+        // 【M18·缺口2】改由 GameManager.spawnSlotAssignment 给出（开局前随机、整局固定），
+        //   与 FighterSpawnService.ResolveSpawnPosition 用同一份分配，保证生成位与复位位一致。
         private Transform GetSpawnPointFor(FighterController f)
         {
             if (spawnPoints == null || spawnPoints.Length == 0) return transform;
-            return spawnPoints[Mathf.Abs(f.playerID) % spawnPoints.Length];
+
+            GameManager gm = GameManager.Instance;
+            int idx = gm != null ? gm.GetSpawnIndexFor(f.playerID) : Mathf.Abs(f.playerID);
+            int count = spawnPoints.Length;
+            return spawnPoints[((idx % count) + count) % count];
         }
 
         // 【做什么】训练模式用：对外暴露某斗士的固定出生点坐标（复用 GetSpawnPointFor）

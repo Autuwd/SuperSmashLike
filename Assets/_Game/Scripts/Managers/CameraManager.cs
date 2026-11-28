@@ -17,9 +17,15 @@ using UnityEngine.UI;
 //
 // 关键技术：
 //   - SmoothDamp：平滑跟随，避免摄像机抖动
-//   - InverseLerp：把玩家分散距离映射到缩放系数
+//   - InverseLerp：把玩家分散距离映射到推拉距离
 //   - LateUpdate：在所有 Update 执行完后更新，确保玩家位置已更新
 // 【注意】必须在 LateUpdate 算相机 —— 放 Update 会因时序问题导致抖动
+//
+// 【2026-11-28 方案C：正交 → 透视】
+//   为什么要改：正交俯视下"地面必然占满画面"，远景背板只能在上下露一条边，
+//   和大乱斗（透视 + 地平线在画面中部、天空占上半）的观感差别很大。
+//   改法：orthographic=false + fieldOfView，变焦从"改 orthographicSize"改成"改相机到注视点的距离"（推拉）。
+//   关键换算：透视可见高度 = 2 * 距离 * tan(FOV/2)，所以旧 ortho 8~20 → 距离 17~43（FOV 50）。
 // ============================================================
 namespace SuperSmashLike.Managers
 {
@@ -29,12 +35,24 @@ namespace SuperSmashLike.Managers
 
         [Header("Camera Settings")]
         public Camera targetCamera;                        // 要控制的摄像机（默认 main camera）
-        public Vector3 cameraOffset = new(0f, 6f, -12f);   // 摄像机偏移（俯视 2.5D 视角）
 
-        [Header("Zoom")]
-        public float minZoom = 8f;               // 最近缩放（单人/贴在一起时）
-        public float maxZoom = 20f;              // 最远缩放（4人分散时）
-        public float zoomSmoothTime = 0.3f;      // 缩放平滑时间
+        // 【2026-11-28 方案C·正交→透视】不再用 orthographicSize，改用「透视 + 推拉变焦」
+        [Tooltip("透视相机的垂直视野角（度）。50 接近大乱斗的观感，越大越广角、纵深压缩越强")]
+        public float fieldOfView = 50f;
+
+        [Tooltip("俯角（度）。0 = 完全水平（地平线在画面正中，天空占上半、地面占下半）；越大越俯视（地面占得越多）")]
+        public float cameraPitch = 6f;
+
+        [Tooltip("注视点在角色中心之上多少（让角色略偏画面下方，上半留给天空）")]
+        public float focusHeight = 0.5f;
+
+        [Header("Zoom (dolly)")]
+        // 【换算依据】透视下"可见高度 = 2 * 距离 * tan(FOV/2)"。
+        //   旧正交 minZoom=8 / maxZoom=20 的可视高度是 16 / 40 世界单位，
+        //   FOV 50 时 tan(25°)=0.4663 → 距离 = 高度 / (2*0.4663) = 17.2 / 42.9，取 17 / 43。
+        public float minDistance = 17f;          // 最近距离（单人/贴在一起时）
+        public float maxDistance = 43f;          // 最远距离（4人分散时）
+        public float zoomSmoothTime = 0.3f;      // 缩放平滑时间（推拉速度）
 
         [Header("Movement")]
         public float moveSmoothTime = 0.15f;                // 移动平滑时间
@@ -45,9 +63,12 @@ namespace SuperSmashLike.Managers
 
         #region 2. 运行时状态
 
-        private Vector3 moveVelocity;  // SmoothDamp 速度引用（移动）
-        private float zoomVelocity;    // SmoothDamp 速度引用（缩放）
-        private float currentZoom;     // 当前正交尺寸
+        private Vector3 moveVelocity;      // SmoothDamp 速度引用（机位移动）
+        private Vector3 lookAtVelocity;    // SmoothDamp 速度引用（注视点）
+        private float zoomVelocity;       // SmoothDamp 速度引用（推拉距离）
+        private float currentDistance;    // 当前相机到注视点的距离（透视下取代 orthographicSize）
+        private Vector3 currentLookAt;    // 当前注视点（平滑后）
+        private bool viewInitialized;     // 首帧直接吸附，避免从场景里的旧位置飞过去
 
         // 震屏
         private float shakeIntensity;    // 当前震动强度
@@ -90,12 +111,21 @@ namespace SuperSmashLike.Managers
         {
             if (targetCamera == null) targetCamera = Camera.main;
 
-            // 强制覆盖 Inspector 旧值（历史坑：序列化旧值会盖掉代码默认值）
-            cameraOffset = new Vector3(0f, 6f, -12f);
-            currentZoom = targetCamera.orthographicSize;
+            // 【2026-11-28 方案C】透视相机：这里只做一次配置，之后不再每帧写 orthographicSize。
+            // 【历史坑】旧版曾在此强制覆盖 cameraOffset（序列化旧值会盖掉代码默认值）；
+            //   现在 offset 由 fieldOfView/cameraPitch/minDistance/maxDistance 推导，不再需要该覆盖。
+            if (targetCamera != null)
+            {
+                targetCamera.orthographic = false;
+                targetCamera.fieldOfView = fieldOfView;
+            }
+
+            currentDistance = minDistance;
+            currentLookAt = transform.position + transform.forward * currentDistance;
+            viewInitialized = false;
         }
 
-        // 【做什么】每帧跟随：算中心 → 算分散 → 定缩放 → 定位置 → 看向中心
+        // 【做什么】每帧跟随：算中心 → 算分散 → 定距离 → 定注视点 → 定机位 → 看向中心
         // 【注意】必须是 LateUpdate（等所有角色移动完成后再算）
         private void LateUpdate()
         {
@@ -108,30 +138,49 @@ namespace SuperSmashLike.Managers
             List<FighterController> activePlayers = gm.ActivePlayers;
             if (activePlayers == null || activePlayers.Count == 0) return;
 
+            if (targetCamera == null) return;
+
             // 1. 所有存活玩家的中心位置
             Vector3 center = CalculateCenter(activePlayers);
 
             // 2. 玩家分散程度（最远两名玩家的距离）
             float spread = CalculateSpread(activePlayers);
 
-            // 3. 分散距离映射到缩放：0 距离 → minZoom，30 距离 → maxZoom
-            float targetZoom = Mathf.Lerp(minZoom, maxZoom, Mathf.InverseLerp(0f, 30f, spread));
+            // 3. 分散距离映射到推拉距离：0 距离 → minDistance，30 距离 → maxDistance
+            float targetDistance = Mathf.Lerp(minDistance, maxDistance, Mathf.InverseLerp(0f, 30f, spread));
 
-            // 4. 平滑缩放
-            currentZoom = Mathf.SmoothDamp(currentZoom, targetZoom, ref zoomVelocity, zoomSmoothTime);
-            targetCamera.orthographicSize = currentZoom;
+            // 4. 平滑推拉
+            currentDistance = Mathf.SmoothDamp(currentDistance, targetDistance, ref zoomVelocity, zoomSmoothTime);
 
-            // 5. 目标位置（中心 + 偏移）并夹在边界内
-            Vector3 targetPosition = center + cameraOffset;
-            targetPosition.x = Mathf.Clamp(targetPosition.x, cameraBoundsMin.x, cameraBoundsMax.x);
-            targetPosition.y = Mathf.Clamp(targetPosition.y, cameraBoundsMin.y, cameraBoundsMax.y);
+            // 5. 注视点 = 角色中心 + 略抬高；夹在边界内（边界语义仍是"世界平面上的活动范围"）
+            Vector3 targetFocus = new Vector3(center.x, center.y + focusHeight, center.z);
+            targetFocus.x = Mathf.Clamp(targetFocus.x, cameraBoundsMin.x, cameraBoundsMax.x);
+            targetFocus.y = Mathf.Clamp(targetFocus.y, cameraBoundsMin.y, cameraBoundsMax.y);
 
-            // 6. 平滑移动 + 叠加震动偏移
-            Vector3 finalPosition = Vector3.SmoothDamp(transform.position, targetPosition, ref moveVelocity, moveSmoothTime);
+            // 6. 平滑注视点（首帧直接吸附，避免从场景里的旧机位飞过来）
+            if (!viewInitialized)
+            {
+                currentLookAt = targetFocus;
+                viewInitialized = true;
+            }
+            else
+            {
+                currentLookAt = Vector3.SmoothDamp(currentLookAt, targetFocus, ref lookAtVelocity, moveSmoothTime);
+            }
+
+            // 7. 由俯角推出机位：注视点沿 -forward 退到 currentDistance
+            //   【为什么不再用 center + cameraOffset】透视下画幅大小取决于"距离"，
+            //   而机位方向必须由俯角决定；把两者绑在一起才是大乱斗的运镜方式。
+            Quaternion viewRot = Quaternion.Euler(cameraPitch, 0f, 0f);
+            Vector3 back = viewRot * Vector3.back;                 // 相机的 -forward 方向
+            Vector3 desiredPosition = currentLookAt + back * currentDistance;
+
+            // 8. 平滑移动 + 叠加震动偏移
+            Vector3 finalPosition = Vector3.SmoothDamp(transform.position, desiredPosition, ref moveVelocity, moveSmoothTime);
             transform.position = finalPosition + CalculateShakeOffset();
 
-            // 7. 让相机看向角色中心（旋转后的画面中心 = 视线落点）
-            transform.LookAt(new Vector3(center.x, center.y + 0.5f, center.z));
+            // 9. 朝向注视点（角度由 cameraPitch 决定，因此 LookAt 结果与 viewRot 一致）
+            transform.LookAt(currentLookAt);
         }
 
         #endregion

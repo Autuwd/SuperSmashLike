@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using SuperSmashLike.Core;
+using SuperSmashLike.Managers;
 using CompetitionMode = SuperSmashLike.Competition.CompetitionMode;
 using TMPro;
 using UnityEngine;
@@ -36,6 +37,19 @@ namespace SuperSmashLike.UI
         public GameObject[] deviceRowObjs = new GameObject[4];
         public TMP_Text[] devLabels = new TMP_Text[4];
         [Range(0, 2)] public int[] devChoice = { 0, 2, 0, 2 };   // 0=键盘P1区 1=键盘P2区 2=手柄
+
+        // 【M18·缺口1】逐槽位配置：每个槽位独立选择「玩家(键盘P1区) / 玩家(键盘P2区) /
+        //   玩家(手柄) / CPU / 空位」。
+        //   0=玩家·键盘P1区  1=玩家·键盘P2区  2=玩家·手柄  3=CPU  4=空位
+        //   这就是《功能模块概要设计》二、多人模式里的"空位填补 CPU，可手动切换玩家/CPU/空位"。
+        //   槽位顺序（1..4）即 pid 0..3，与 GameManager.slotKinds 一一对应。
+        //   【重点】这里是本页的唯一权威数据：playerCount / aiCount 由它推导。
+        public int[] slotChoice = { 0, 3, 4, 4 };
+
+        [Header("逐槽位行（Page0 运行时生成 / 槽位 1..4）")]
+        public GameObject[] slotRowObjs = new GameObject[4];
+        public TMP_Text[] slotLabels = new TMP_Text[4];
+
 
         [Header("样式")]
         public Color selectionColor = new Color(1f, 0.85f, 0.2f, 1f);
@@ -76,6 +90,7 @@ namespace SuperSmashLike.UI
             MatchHistoryStore.OnHistoryChanged += UpdatePersonalStats;
             StyleRootButtons();
             ShowRoot();
+            EnsureSlotRows();          // 【M18·缺口1】逐槽位行（运行时生成，替代旧的人数/AI/设备三组控件）
             RefreshCounts();
             UpdatePersonalStats();
         }
@@ -242,7 +257,8 @@ namespace SuperSmashLike.UI
         {
             if (row == null) return false;
             string n = row.gameObject.name;
-            return DevIndexFromName(n) >= 0 || n.Contains("Player") || n.Contains("Ai");
+            return DevIndexFromName(n) >= 0 || SlotIndexFromName(n) >= 0
+                || n.Contains("Player") || n.Contains("Ai");
         }
 
         #region 主页 / 子页
@@ -313,11 +329,15 @@ namespace SuperSmashLike.UI
             {
                 var row = PickRowFocus(grp);
 
-                // 可调行（人数 / AI / 设备）：左右箭头语义 = 改数值
+                // 可调行（人数 / AI / 设备 / 逐槽位）：左右箭头语义 = 改数值
                 int devIdx = DevIndexFromName(row.gameObject.name);
                 if (devIdx >= 0)
                 {
                     EmitRow(devIdx, grp, row);
+                }
+                else if (SlotIndexFromName(row.gameObject.name) >= 0)
+                {
+                    EmitSlotRow(SlotIndexFromName(row.gameObject.name), grp, row);
                 }
                 else if (IsCountRow(row))
                 {
@@ -335,6 +355,27 @@ namespace SuperSmashLike.UI
             _rows.Add(row);
             _rowGroupMap[row] = grp;
             _rowAdjustMap[row] = d => { CycleDevice(devIdx, d); return true; };
+        }
+
+        /// <summary>【M18】把"逐槽位行"登记为可调行：左右键循环切换该槽位类型</summary>
+        private void EmitSlotRow(int slot, List<Selectable> grp, Selectable row)
+        {
+            _rows.Add(row);
+            _rowGroupMap[row] = grp;
+            int captured = slot;
+            _rowAdjustMap[row] = d => { CycleSlot(captured, d); return true; };
+        }
+
+        /// <summary>【M18】从按钮名 `Slot1..Slot4` 解析槽位序号（0..3），非槽位行返回 -1</summary>
+        private static int SlotIndexFromName(string n)
+        {
+            int i = n.IndexOf("Slot");
+            if (i < 0) return -1;
+            // 排除 SlotRow0 / SlotTitle0（它们不是焦点控件，但也别误判）
+            int d = i + 4;
+            if (d >= n.Length) return -1;
+            if (n[d] < '1' || n[d] > '4') return -1;
+            return n[d] - '1';
         }
 
         private void EmitCountRow(List<Selectable> grp, Selectable row)
@@ -736,6 +777,10 @@ namespace SuperSmashLike.UI
             int dp = DevIndexFromName(nm);
             if (dp >= 0) { CycleDevice(dp, 1); return; }
 
+            // 【M18】逐槽位行：按确认 = 循环到下一个类型（与左右键一致，鼠标点击也是这个入口）
+            int slotIdx = SlotIndexFromName(nm);
+            if (slotIdx >= 0) { CycleSlot(slotIdx, 1); return; }
+
             // 【重点·可调行按 J 不触发 onClick】PlayerDec/AiDec 这类"减号"按钮
             //   本身挂了 onClick = ChangeXxx(-1)。若这里直接 Invoke onClick，
             //   玩家按 J 想"确认进入"却变成了"减 1"。可调行只用左右调值。
@@ -785,6 +830,7 @@ namespace SuperSmashLike.UI
             string nm = s.gameObject.name;
             int dp = DevIndexFromName(nm);
             if (dp >= 0) CycleDevice(dp, dir);
+            else if (SlotIndexFromName(nm) >= 0) CycleSlot(SlotIndexFromName(nm), dir);
             else if (nm.Contains("Player")) ChangePlayer(dir);
             else if (nm.Contains("Ai")) ChangeAi(dir);
         }
@@ -1213,37 +1259,248 @@ namespace SuperSmashLike.UI
             return btn;
         }
 
-        // 【问题③修复】人数变化后同步重建子页行列表（设备行显隐随之变化）
-        // 【规则·M11-4】参与者总数（人类+AI）≤ 4；且：
-        //   - 玩家只有 1 人时，AI 至少 1（否则单人无法开战）
-        //   - 玩家 ≥ 2 人时，AI 可以从 0 开始（纯本地双人对战）
-        // 这比原来"AI 一律 0..(4-人类)"更符合单机习惯：
-        //   单人模式不该允许"1 人 + 0 AI"这种开不了局的组合。
-        public void ChangePlayer(int d)
+        // ============================================================
+        // 【M18·缺口1】逐槽位配置
+        //   设计文档要求："空位填补 CPU，可手动切换玩家 / CPU / 空位"，
+        //   以及"多人独立选人锁定"、"4 人位置随机生成"。
+        //   旧实现只有"玩家人数 / AI 数量"两个全局滑条 —— 它假设人类永远占前 N 槽，
+        //   无法表达"槽位 1 = CPU、槽位 2 = 玩家、槽位 3 = 空位"这种真实配置。
+        //   现在改为 4 行，每行独立循环 5 种取值。
+        // ============================================================
+
+        /// <summary>槽位取值 → 显示名</summary>
+        public static string SlotChoiceName(int c)
         {
-            int prevPlayers = playerCount;
-            playerCount = Mathf.Clamp(playerCount + d, 1, 4);
+            switch (c)
+            {
+                case 0: return "玩家·键盘P1区";
+                case 1: return "玩家·键盘P2区";
+                case 2: return "玩家·手柄";
+                case 3: return "CPU";
+                default: return "空位";
+            }
+        }
 
-            // 人类变多 → AI 上限收窄
-            int aiMax = 4 - playerCount;
-            aiCount = Mathf.Min(aiCount, aiMax);
+        /// <summary>槽位取值是否是玩家（0/1/2）</summary>
+        private static bool IsHumanChoice(int c) => c >= 0 && c <= 2;
 
-            // 人类降到 1 人 → 补足最少 1 个 AI
-            if (playerCount <= 1 && aiCount < 1 && aiMax >= 1)
-                aiCount = 1;
+        /// <summary>当前配置里的人类数量</summary>
+        public int SlotHumanCount
+        {
+            get
+            {
+                int n = 0;
+                for (int i = 0; i < 4; i++) if (IsHumanChoice(slotChoice[i])) n++;
+                return n;
+            }
+        }
 
+        /// <summary>当前配置里的 CPU 数量</summary>
+        public int SlotCpuCount
+        {
+            get
+            {
+                int n = 0;
+                for (int i = 0; i < 4; i++) if (slotChoice[i] == 3) n++;
+                return n;
+            }
+        }
+
+        /// <summary>
+        /// 【做什么】把槽位配置规整到"可开战"状态。
+        /// 【规则】① 至少 1 个玩家（全是 CPU 就没人玩了）；
+        ///        ② 至少 1 个对手（只有 1 个玩家时必须有至少 1 个 CPU，否则开不了局）；
+        ///        ③ 空位不占位，不受 4 人上限影响。
+        /// 【注意】规整会直接改 slotChoice，调用方随后必须 RefreshCounts 刷新显示。
+        /// </summary>
+        private void NormalizeSlotChoices()
+        {
+            if (slotChoice == null || slotChoice.Length < 4)
+            {
+                var grown = new int[4];
+                for (int i = 0; i < grown.Length; i++) grown[i] = 4;
+                if (slotChoice != null)
+                    for (int i = 0; i < slotChoice.Length && i < grown.Length; i++) grown[i] = slotChoice[i];
+                slotChoice = grown;
+            }
+
+            for (int i = 0; i < 4; i++)
+                if (slotChoice[i] < 0 || slotChoice[i] > 4) slotChoice[i] = 4;
+
+            // ① 没有玩家 → 槽位 1 变成玩家（键盘P1区）
+            if (SlotHumanCount == 0) slotChoice[0] = 0;
+
+            // ② 只有 1 个玩家且没有 CPU → 找第一个空位补一个 CPU
+            if (SlotHumanCount == 1 && SlotCpuCount == 0)
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    if (slotChoice[i] == 4) { slotChoice[i] = 3; break; }
+                }
+                // 全被占满（4 个玩家）时无需补：4 人本地对战本身就是合法局
+            }
+        }
+
+        /// <summary>循环改某个槽位的类型（dir=+1/-1）</summary>
+        public void CycleSlot(int slot, int dir)
+        {
+            if (slot < 0 || slot >= 4) return;
+            if (slotChoice == null || slotChoice.Length < 4) NormalizeSlotChoices();
+
+            slotChoice[slot] = (slotChoice[slot] + dir + 5) % 5;
+            NormalizeSlotChoices();
             RefreshCounts();
             RebuildRowsKeepSelection();
         }
 
+        /// <summary>
+        /// 【做什么】运行时在 Page0 生成 4 个槽位行，并隐藏旧的"玩家人数 / AI 数量 / 设备行"。
+        /// 【为什么】Page0 纵向已排满（StartGameBtn 在 anchorY=-0.1），旧两组滑条 + 4 行设备
+        ///   与新槽位行语义重叠；保留旧控件会让人误以为两处都能配。这里统一收敛到槽位行。
+        /// </summary>
+        private void EnsureSlotRows()
+        {
+            if (pages == null || pages.Length == 0 || pages[0] == null) return;
+
+            var page = pages[0].transform;
+
+            // 旧控件：隐藏（不销毁 —— 编辑器向导再生成时还要用这些名字接线）
+            string[] legacy =
+            {
+                "PlayerTitle", "PlayerDec", "PlayerCount", "PlayerInc",
+                "AiTitle", "AiDec", "AiCount", "AiInc",
+                "DevRow0", "DevRow1", "DevRow2", "DevRow3"
+            };
+            foreach (var nm in legacy)
+            {
+                var t = page.Find(nm);
+                if (t != null) t.gameObject.SetActive(false);
+            }
+            if (deviceRowObjs != null)
+                for (int i = 0; i < deviceRowObjs.Length; i++)
+                    if (deviceRowObjs[i] != null) deviceRowObjs[i].SetActive(false);
+
+            // 已生成则只刷新文字
+            var existing = page.Find("SlotRow0");
+            if (existing != null)
+            {
+                RefreshCounts();
+                return;
+            }
+
+            TMP_FontAsset font = null;
+            if (playerCountLabel != null) font = playerCountLabel.font;
+            if (font == null && aiCountLabel != null) font = aiCountLabel.font;
+            if (font == null) font = TMP_Settings.defaultFontAsset;
+
+            if (slotRowObjs == null || slotRowObjs.Length < 4) slotRowObjs = new GameObject[4];
+            if (slotLabels == null || slotLabels.Length < 4) slotLabels = new TMP_Text[4];
+
+            for (int i = 0; i < 4; i++)
+            {
+                float ay = 0.60f - i * 0.145f;   // 0.60 / 0.455 / 0.31 / 0.165
+
+                var row = new GameObject($"SlotRow{i}", typeof(RectTransform));
+                row.transform.SetParent(page, false);
+                var rrt = row.GetComponent<RectTransform>();
+                rrt.anchorMin = rrt.anchorMax = new Vector2(0.5f, ay);
+                rrt.pivot = new Vector2(0.5f, 0.5f);
+                rrt.sizeDelta = new Vector2(900f, 50f);
+                rrt.anchoredPosition = Vector2.zero;
+                slotRowObjs[i] = row;
+
+                var title = CreateMenuText(row.transform, $"SlotTitle{i}", $"槽位 {i + 1}",
+                    font, 30f, Color.black, new Vector2(-260f, 0f), new Vector2(200f, 44f),
+                    TextAlignmentOptions.Right);
+
+                int captured = i;
+                var btn = CreateMenuButton(row.transform, $"Slot{i + 1}",
+                    SlotChoiceName(slotChoice[i]), font, new Vector2(70f, 0f),
+                    new Vector2(340f, 48f), () => CycleSlot(captured, +1));
+                slotLabels[i] = btn.GetComponentInChildren<TMP_Text>(true);
+                if (slotLabels[i] != null) slotLabels[i].color = Color.white;
+
+                // 让标题文字与按钮文字同色（CreateMenuButton 的 label 是白色，行标题默认黑）
+                if (title != null) title.color = Color.black;
+            }
+
+            // 开始游戏按钮挪到更下方，避免与新行重叠
+            var start = page.Find("StartGameBtn");
+            if (start != null)
+            {
+                var srt = start as RectTransform;
+                if (srt != null)
+                {
+                    srt.anchorMin = srt.anchorMax = new Vector2(0.5f, 0.02f);
+                    srt.anchoredPosition = Vector2.zero;
+                }
+            }
+
+            RefreshCounts();
+        }
+
+        /// <summary>
+        /// 【做什么】循环改"玩家人数"（旧接口，保留给编辑器连线 / 外部脚本）。
+        /// 【M18 之后】语义 = 把第一个空位变玩家 / 把最后一个玩家变空位。
+        /// </summary>
+        public void ChangePlayer(int d)
+        {
+            if (d == 0) return;
+            if (d > 0)
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    if (slotChoice[i] == 4) { slotChoice[i] = 0; break; }
+                    if (slotChoice[i] == 3) { slotChoice[i] = 0; break; }
+                }
+            }
+            else
+            {
+                for (int i = 3; i >= 0; i--)
+                {
+                    if (IsHumanChoice(slotChoice[i]))
+                    {
+                        // 至少保留 1 个玩家
+                        if (SlotHumanCount <= 1) break;
+                        slotChoice[i] = 4;
+                        break;
+                    }
+                }
+            }
+            NormalizeSlotChoices();
+            RefreshCounts();
+            RebuildRowsKeepSelection();
+        }
+
+        /// <summary>
+        /// 【做什么】循环改"AI 数量"（旧接口，保留给编辑器连线 / 外部脚本）。
+        /// 【M18 之后】语义 = 把第一个空位变 CPU / 把最后一个 CPU 变空位。
+        /// </summary>
         public void ChangeAi(int d)
         {
-            // AI 下限随玩家数变化：单人时最少 1，多人时可为 0
-            int aiMin = playerCount <= 1 ? 1 : 0;
-            int aiMax = Mathf.Max(aiMin, 4 - playerCount);
-
-            aiCount = Mathf.Clamp(aiCount + d, aiMin, aiMax);
+            if (d == 0) return;
+            if (d > 0)
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    if (slotChoice[i] == 4) { slotChoice[i] = 3; break; }
+                }
+            }
+            else
+            {
+                for (int i = 3; i >= 0; i--)
+                {
+                    if (slotChoice[i] == 3)
+                    {
+                        slotChoice[i] = 4;
+                        break;
+                    }
+                }
+                // 单人不能没有对手：由 NormalizeSlotChoices 兜底补回
+            }
+            NormalizeSlotChoices();
             RefreshCounts();
+            RebuildRowsKeepSelection();
         }
 
         // 【做什么】当前 AI 的合法下限（供 UI 提示与调试）
@@ -1252,19 +1509,34 @@ namespace SuperSmashLike.UI
 
         private static string DeviceName(int d) => d == 2 ? "手柄" : (d == 1 ? "键盘P2区" : "键盘P1区");
 
+        /// <summary>
+        /// 【做什么】从 slotChoice 推导 playerCount / aiCount，并刷新所有显示。
+        /// 【重点】M18 起 slotChoice 是唯一权威数据源：playerCount / aiCount 只是它的投影，
+        ///   供旧代码（InputManager、MatchManager、FighterSpawnService 的兜底路径）读取。
+        /// </summary>
         private void RefreshCounts()
         {
+            NormalizeSlotChoices();
+
+            playerCount = Mathf.Max(1, SlotHumanCount);
+            aiCount = SlotCpuCount;
+
             if (playerCountLabel != null) playerCountLabel.text = playerCount.ToString();
             if (aiCountLabel != null) aiCountLabel.text = aiCount.ToString();
 
-            // 每个玩家一行；单人（1）→ 全隐（默认键鼠+手柄皆可）
-            for (int i = 0; i < deviceRowObjs.Length; i++)
+            for (int i = 0; i < 4; i++)
             {
-                if (deviceRowObjs[i] != null)
-                    deviceRowObjs[i].SetActive(playerCount > 1 && i < playerCount);
-                if (devLabels != null && i < devLabels.Length && devLabels[i] != null)
-                    devLabels[i].text = DeviceName(devChoice[i]);
+                if (slotLabels != null && i < slotLabels.Length && slotLabels[i] != null)
+                    slotLabels[i].text = SlotChoiceName(slotChoice[i]);
             }
+
+            // 旧设备行：M18 起已并入槽位行，全部保持隐藏
+            if (deviceRowObjs != null)
+                for (int i = 0; i < deviceRowObjs.Length; i++)
+                    if (deviceRowObjs[i] != null) deviceRowObjs[i].SetActive(false);
+            if (devLabels != null)
+                for (int i = 0; i < devLabels.Length; i++)
+                    if (devLabels[i] != null) devLabels[i].text = DeviceName(devChoice[i]);
         }
 
         private static int DevIndexFromName(string n)
@@ -1283,25 +1555,56 @@ namespace SuperSmashLike.UI
             RefreshCounts();
         }
 
+        /// <summary>
+        /// 【做什么】把主菜单的槽位配置写进 GameManager，然后进入选人。
+        /// 【写入内容】slotKinds（权威）+ playerDevice（每个 pid 的设备）+ playerCount/aiCount（投影）。
+        /// 【顺序】先写 slotKinds 再 SyncCountsFromSlots，保证三个字段一致。
+        /// </summary>
         public void StartGame()
         {
             var gm = GameManager.Instance;
             if (gm != null)
             {
-                gm.playerCount = playerCount;
-                gm.aiCount = aiCount;
-                // 单人：P1 默认"键鼠 + 手柄都可"（掩码在 InputManager.Start 里按 playerCount<=1 处理）
-                if (playerCount <= 1)
+                NormalizeSlotChoices();
+
+                if (gm.slotKinds == null || gm.slotKinds.Length < 4)
+                    gm.slotKinds = new GameManager.SlotKind[4];
+
+                for (int i = 0; i < 4; i++)
                 {
-                    gm.playerDevice[0] = 0;
-                    gm.playerDevice[1] = 2;
+                    int c = slotChoice[i];
+                    if (IsHumanChoice(c))
+                    {
+                        gm.slotKinds[i] = GameManager.SlotKind.Human;
+                        gm.playerDevice[i] = c;     // 0=键盘P1区 1=键盘P2区 2=手柄
+                    }
+                    else if (c == 3)
+                    {
+                        gm.slotKinds[i] = GameManager.SlotKind.Cpu;
+                        gm.playerDevice[i] = 2;     // CPU 不需要输入设备，占位写手柄
+                    }
+                    else
+                    {
+                        gm.slotKinds[i] = GameManager.SlotKind.Empty;
+                        gm.playerDevice[i] = 2;
+                    }
                 }
-                else
+
+                // 单人：唯一的人类同时接受键鼠与手柄（掩码在 InputManager.Start 里判定）
+                if (SlotHumanCount <= 1)
                 {
-                    for (int i = 0; i < gm.playerDevice.Length && i < devChoice.Length; i++)
-                        gm.playerDevice[i] = devChoice[i];
+                    int solo = -1;
+                    for (int i = 0; i < 4; i++)
+                        if (IsHumanChoice(slotChoice[i])) { solo = i; break; }
+                    if (solo >= 0) gm.playerDevice[solo] = 0;
                 }
+
+                gm.SyncCountsFromSlots();
+                // 开局前重新洗出生点，保证 4 人生成位置随机（缺口2）
+                var mm = MatchManager.Instance;
+                gm.RandomizeSpawnAssignment(mm != null && mm.spawnPoints != null ? mm.spawnPoints.Length : 0);
             }
+
             gm?.CancelTrainingRequest();
             gm?.SwitchState(GameState.CharacterSelect);
         }

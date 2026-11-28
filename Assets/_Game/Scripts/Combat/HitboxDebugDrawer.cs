@@ -10,7 +10,11 @@ namespace SuperSmashLike.Combat
     /// </summary>
     public class HitboxDebugDrawer : MonoBehaviour
     {
-        public bool drawEnabled = true;
+        // 【M16 修正】默认关闭。
+        //   原来 drawEnabled 默认 true，于是**正式对战**里角色身上一直画着红色判定框，
+        //   地牢 Play 截图里那两个红色 X 就是它（看着像贴图错误）。
+        //   判定框可视化是训练/调试用的：现在默认关，由 TrainingModeController 在训练模式打开。
+        public bool drawEnabled = false;
 
         [Tooltip("激活中的判定框颜色（正在出判定帧）")]
         public Color activeColor = new Color(1f, 0.25f, 0.2f, 0.9f);

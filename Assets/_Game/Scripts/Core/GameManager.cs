@@ -44,16 +44,168 @@ namespace SuperSmashLike.Core
         public bool skipToBattle;           // 调试用：勾选后跳过菜单直接进入战斗
 
         [Header("Players / Devices")]
-        [Tooltip("人类玩家数量（1 = 单人，隐藏设备选择，默认键鼠+手柄皆可）")]
+        [Tooltip("人类玩家数量（由 slotKinds 推导，供旧代码读取）")]
         public int playerCount = 1;
-        [Tooltip("AI 数量")]
+        [Tooltip("AI 数量（由 slotKinds 推导，供旧代码读取）")]
         public int aiCount = 1;
         [Tooltip("每个玩家的操作方式：0=键盘P1区  1=键盘P2区  2=手柄")]
         public int[] playerDevice = { 0, 2, 0, 2 };
 
+        // ============================================================
+        // 【M18·缺口1】逐槽位类型：玩家 / CPU / 空位
+        // ------------------------------------------------------------
+        // 【做什么】把"人数 + AI 数量"两个总数，升级成"每个槽位分别是什么"。
+        //   槽位下标 == playerID，顺序即 HUD / 出生点 / 统计的下标，不允许重排。
+        // 【为什么这样存】原有代码（HUD、伤害显示、受伤统计）全部按 pid 做数组下标，
+        //   若把空位从中间挪走重排，等于全工程改口径。保留"槽位固定、类型可空"最安全。
+        // 【兼容】playerCount / aiCount 仍保留，但改为本数组的派生值：
+        //   任何改动 slotKinds 的地方都要调用 SyncCountsFromSlots()。
+        // ============================================================
+        public enum SlotKind
+        {
+            Empty = 0,   // 空位：不生成斗士、不占 HUD
+            Human = 1,   // 玩家：接人类输入
+            Cpu = 2,     // CPU：接 AI
+        }
+
+        [Tooltip("4 个槽位分别是什么（下标 = playerID）。默认 P1 玩家 + CPU1，其余空位")]
+        public SlotKind[] slotKinds = { SlotKind.Human, SlotKind.Cpu, SlotKind.Empty, SlotKind.Empty };
+
+        // 【做什么】当前槽位里人类玩家的 playerID 列表（顺序即 P1/P2… 的显示顺序）
+        public readonly List<int> HumanPids = new List<int>(4);
+
+        // 【做什么】当前槽位里 CPU 的 playerID 列表
+        public readonly List<int> CpuPids = new List<int>(4);
+
+        // 【做什么】当前槽位里"有单位"的 playerID 列表（人类 + CPU，跳过空位）
+        public readonly List<int> ActivePids = new List<int>(4);
+
+        // 【做什么】把 playerCount / aiCount 从 slotKinds 重新推导，并刷新三个 pid 列表
+        // 【调用时机】主菜单改槽位类型、赛事模式写人数、载入默认配置之后都必须调一次
+        public void SyncCountsFromSlots()
+        {
+            if (slotKinds == null || slotKinds.Length < 4)
+            {
+                var fixedArr = new SlotKind[4];
+                if (slotKinds != null)
+                    System.Array.Copy(slotKinds, fixedArr, Mathf.Min(slotKinds.Length, 4));
+                slotKinds = fixedArr;
+            }
+
+            HumanPids.Clear();
+            CpuPids.Clear();
+            ActivePids.Clear();
+
+            int humans = 0;
+            int cpus = 0;
+            for (int i = 0; i < 4; i++)
+            {
+                if (slotKinds[i] == SlotKind.Human) { humans++; HumanPids.Add(i); ActivePids.Add(i); }
+                else if (slotKinds[i] == SlotKind.Cpu) { cpus++; CpuPids.Add(i); ActivePids.Add(i); }
+                else slotKinds[i] = SlotKind.Empty;
+            }
+
+            playerCount = humans;
+            aiCount = cpus;
+        }
+
+        // 【做什么】把旧的"人数 + AI 数量"写法翻译成槽位类型（人类占前 N 槽，CPU 紧随其后）
+        // 【为什么保留】赛事模式 / 旧存档 / 训练流程仍在写 playerCount / aiCount，
+        //   统一走这里翻译，避免两套口径各写一半。
+        public void ApplyCountsToSlots(int humans, int cpus)
+        {
+            humans = Mathf.Clamp(humans, 0, 4);
+            cpus = Mathf.Clamp(cpus, 0, 4 - humans);
+
+            if (slotKinds == null || slotKinds.Length < 4) slotKinds = new SlotKind[4];
+            for (int i = 0; i < 4; i++)
+                slotKinds[i] = i < humans ? SlotKind.Human
+                              : (i < humans + cpus ? SlotKind.Cpu : SlotKind.Empty);
+
+            SyncCountsFromSlots();
+        }
+
+        // 【做什么】pid 是否是人类槽（空位 / CPU 返回 false）
+        public bool IsHumanSlot(int pid)
+            => slotKinds != null && pid >= 0 && pid < 4 && slotKinds[pid] == SlotKind.Human;
+
+        // 【做什么】pid 是否是有单位的槽（人类或 CPU）
+        public bool IsSlotOccupied(int pid)
+            => slotKinds != null && pid >= 0 && pid < 4 && slotKinds[pid] != SlotKind.Empty;
+
+        // ============================================================
+        // 【M18·缺口1】人类"第几个" ≠ pid
+        // ------------------------------------------------------------
+        // 【为什么】槽位可空后，pid 0..3 里哪些是人类是任意的。输入分配 / 标签 / 统计
+        //   都按"人类序号"来算：第 1 个人类用键盘P1区，第 2 个人类用键盘P2区 + 手柄，
+        //   而不是机械地绑定 pid 0/1。
+        // ============================================================
+
+        /// <summary>该槽是人类里的第几个（0 基）；不是人类返回 -1。</summary>
+        public int HumanRankOf(int pid)
+        {
+            if (!IsHumanSlot(pid)) return -1;
+
+            int rank = 0;
+            for (int i = 0; i < HumanPids.Count; i++)
+            {
+                if (HumanPids[i] == pid) return rank;
+                rank++;
+            }
+            return -1;
+        }
+
+        /// <summary>按人类序号取槽位 pid（越界返回 -1）。</summary>
+        public int HumanPidAt(int rank)
+            => (rank >= 0 && rank < HumanPids.Count) ? HumanPids[rank] : -1;
+
         // 【做什么】取某玩家选定的操作方式（越界回退：P1=键盘P1区 / P2=手柄）
         public int GetDeviceForPlayer(int pid)
             => (pid >= 0 && pid < playerDevice.Length) ? playerDevice[pid] : (pid == 1 ? 2 : 0);
+
+        // ============================================================
+        // 【M18·缺口2】出生点随机分配
+        // ------------------------------------------------------------
+        // 【做什么】每局开始时把"槽位 → 出生点下标"打乱一次，让 4 人位置随机生成。
+        // 【为什么放这里】生成时机在 FighterSpawnService 清场之后、逐槽生成之前；
+        //   复活路径（MatchManager）也必须读同一份映射，否则复活会跳回旧点。
+        // ============================================================
+        [System.NonSerialized] public int[] spawnSlotAssignment = { 0, 1, 2, 3 };
+
+        // 【做什么】按给定出生点数量，为当前所有有单位的槽位随机分配互不重复的出生点下标
+        // 【注意】空位不参与分配；斗士数量大于出生点数量时按取模回绕（保证每人都有点）
+        public void RandomizeSpawnAssignment(int spawnPointCount)
+        {
+            if (spawnPointCount <= 0) return;
+
+            // 候选下标池 → Fisher-Yates 洗牌
+            var pool = new List<int>(spawnPointCount);
+            for (int i = 0; i < spawnPointCount; i++) pool.Add(i);
+            for (int i = pool.Count - 1; i > 0; i--)
+            {
+                int j = Random.Range(0, i + 1);
+                (pool[i], pool[j]) = (pool[j], pool[i]);
+            }
+
+            if (spawnSlotAssignment == null || spawnSlotAssignment.Length < 4)
+                spawnSlotAssignment = new int[4];
+
+            int cursor = 0;
+            for (int pid = 0; pid < 4; pid++)
+            {
+                if (!IsSlotOccupied(pid)) { spawnSlotAssignment[pid] = pid % spawnPointCount; continue; }
+                spawnSlotAssignment[pid] = pool[cursor % pool.Count];
+                cursor++;
+            }
+        }
+
+        // 【做什么】取某槽位本局的出生点下标（未随机化时回退到 pid 取模，保持旧行为）
+        public int GetSpawnIndexFor(int pid)
+        {
+            if (spawnSlotAssignment != null && pid >= 0 && pid < spawnSlotAssignment.Length)
+                return spawnSlotAssignment[pid];
+            return Mathf.Abs(pid);
+        }
 
         [Header("Time Scale")]
         [Tooltip("基础时间缩放（非暂停时生效，用于训练慢动作）")]
@@ -122,6 +274,11 @@ namespace SuperSmashLike.Core
             }
             Instance = this;
             DontDestroyOnLoad(gameObject);  // 场景切换时不销毁
+
+            // 【M18·缺口1】槽位类型是本局一切"人数/分区"的权威来源：
+            //   先把 slotKinds 整理成 4 长度并派生 playerCount/aiCount + pid 列表，
+            //   后面的 InputManager.Start / 选人界面 / FighterSpawnService 都读派生值。
+            SyncCountsFromSlots();
 
             // 【M8-D5】把「游戏设置页」保存的默认偏好种入本局 GameSettings
             ApplyGameplayDefaultsFromStore();
@@ -221,6 +378,10 @@ namespace SuperSmashLike.Core
             SwitchState(GameState.Training);
             if (StageManager.Instance != null)
                 StageManager.Instance.LoadSelectedStage();
+
+            // 【M18·缺口2】训练同样随机一次出生点（必须在舞台加载后、生成斗士前）
+            RandomizeSpawnAssignment(MatchManager.Instance != null && MatchManager.Instance.spawnPoints != null
+                ? MatchManager.Instance.spawnPoints.Length : 0);
 
             // M6-D1：训练开局同样按选人结果重建斗士（训练不走 MatchManager 的 Battle 状态分支）
             FighterSpawnService.SpawnForCurrentMatch();

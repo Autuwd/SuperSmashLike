@@ -96,8 +96,19 @@ namespace SuperSmashLike.InputSystem
                     // 不加 bindingMask 时两套 InputManager 都响应所有按键 → 双人同输入 Bug。
                     // 按 playerID 只保留本玩家的 control scheme 组。
                     int pid = fighterController != null ? fighterController.playerID : 0;
-                    string kbGroup = pid == 0 ? "KeyboardP1" : pid == 1 ? "KeyboardP2" : "Gamepad";
-                    bool ownsGamepad = (pid == 1);                     // 手柄固定给 P2
+
+                    // 【M18·缺口1】分区按"人类序号"给：第 1 个人类 = 键盘P1区，
+                    //   第 2 个人类 = 键盘P2区 + 手柄。槽位可空后 pid 与人类序号不再一致
+                    //   （例如 [空位, 玩家, 空位, 玩家]），按 pid 硬编码会分错键位。
+                    //   Awake 阶段 GameManager 可能还没就绪，取不到时退回旧行为。
+                    var gmAwake = GameManager.Instance;
+                    int humanRank = gmAwake != null ? gmAwake.HumanRankOf(pid) : pid;
+                    if (gmAwake == null) humanRank = pid;
+
+                    string kbGroup = humanRank == 0 ? "KeyboardP1"
+                                   : humanRank == 1 ? "KeyboardP2"
+                                   : "Gamepad";
+                    bool ownsGamepad = (humanRank == 1);               // 手柄给第 2 个人类
                     _defaultMask = ownsGamepad
                         ? InputBinding.MaskByGroups(kbGroup, "Gamepad")
                         : InputBinding.MaskByGroup(kbGroup);
@@ -130,7 +141,10 @@ namespace SuperSmashLike.InputSystem
 
             int pid = fighterController != null ? fighterController.playerID : 0;
 
-            if (gm.playerCount <= 1 && pid == 0)
+            // 【M18·缺口1】单人判定改用"人类序号"：只有 1 个人类时，他同时接受
+            //   键盘P1区 / 键盘P2区 / 手柄（与旧行为一致，但不再假设那个人一定是 pid 0）。
+            int rank = gm.HumanRankOf(pid);
+            if (gm.playerCount <= 1 && rank == 0)
             {
                 SetOwnAllSchemes(true);   // 单人：两种操作方式都可以
                 return;

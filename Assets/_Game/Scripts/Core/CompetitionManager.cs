@@ -198,8 +198,9 @@ namespace SuperSmashLike.Core
             var gm = GameManager.Instance;
             if (gm != null)
             {
-                gm.playerCount = 1;
-                gm.aiCount = 3;
+                // 【M18·缺口1】人数口径统一走 ApplyCountsToSlots，同步 slotKinds / playerCount / aiCount，
+                //   避免"字段改了但槽位没改"的脱节。
+                gm.ApplyCountsToSlots(1, 3);
                 gm.gameSettings.enableTeamMode = true;
                 gm.gameSettings.enableFriendlyFire = false;
                 gm.gameSettings.stockCount = 3;
@@ -555,8 +556,8 @@ namespace SuperSmashLike.Core
 
             // 【M11-5】赛事单场只让玩家选 P1：1 个人类槽、0 个 CPU 槽。
             //   CPU 对手由 PrepareDuel 用 forcedSlots 预置，不在选人界面手动挑。
-            gm.playerCount = 1;
-            gm.aiCount = 0;
+            // 【M18·缺口1】走 ApplyCountsToSlots，槽位与计数字段一起改。
+            gm.ApplyCountsToSlots(1, 0);
             gm.RequestCompetitionMatch();
         }
 
