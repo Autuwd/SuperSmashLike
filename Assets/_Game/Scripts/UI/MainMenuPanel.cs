@@ -962,7 +962,11 @@ namespace SuperSmashLike.UI
                     MatchModePanel.Show(MatchModePanel.Mode.Tournament);
                     break;
                 case 3:
-                    ArcadePanel.Show();
+                    // 【M22·角色专属剧情】冒险模式先选人：每个角色有自己的章节与关卡，
+                    //   角色不定下来就没法生成剧情。选完由 CompetitionManager.OpenArcadeAfterSelect
+                    //   打开冒险面板（那里会显示"你是谁的视角"）。
+                    SuperSmashLike.Core.CompetitionManager.EnsureInstance()
+                        .OpenCharacterSelectForArcade();
                     break;
                 case 4:
                     // 【M11-5】无尽流程：先选人 → 再难度 → 再路线

@@ -142,6 +142,37 @@ namespace SuperSmashLike.Managers
             matchCoroutine = StartCoroutine(MatchFlow());
         }
 
+        // 【做什么】强制重新开一场（用于"已经在 Battle 里再次开打"的场景）
+        // 【为什么需要】SwitchState(Battle) 在"本来就是 Battle"时不会触发 OnGameStateChanged，
+        //   于是下面那套开赛准备永远跑不到 —— 实测表现为 state=Battle 但 matchCoroutine=无、
+        //   倒计时不出现、画面停在上一局。赛事重开 / 连续选关都会踩到。
+        // 【与 StartMatch 的区别】StartMatch 只起协程；这里把"开赛前准备"完整走一遍
+        //   （舞台 / 出生点 / 重建斗士 / HUD 复位 / 赛事修饰），与首次进战斗等价。
+        public void ForceRestartMatch()
+        {
+            if (GameManager.Instance == null) return;
+
+            if (StageManager.Instance != null) StageManager.Instance.LoadSelectedStage();
+            settings = GameManager.Instance.gameSettings;
+
+            GameManager.Instance.RandomizeSpawnAssignment(
+                spawnPoints != null ? spawnPoints.Length : 0);
+
+            FighterSpawnService.SpawnForCurrentMatch();
+
+            ResetMatchData();
+            BindPortraits();
+
+            if (CompetitionManager.Instance != null)
+                CompetitionManager.Instance.ApplyPendingModifiersToFighters();
+
+            StartMatch();
+            _matchStarted = true;
+
+            var players = GameManager.Instance.ActivePlayers;
+            foreach (var f in players) RebindFighterEvents(f);
+        }
+
         // 【做什么】结束比赛：先做统计快照 → 播 GAME! 过渡 → 广播结果 → 切结算
         // 【注意】**不要在这里注销斗士** —— 斗士是场景常驻对象，
         //   ActivePlayers 必须始终保留他们（相机跟随 / 帧数表 / 下一局都依赖）。
@@ -149,6 +180,10 @@ namespace SuperSmashLike.Managers
         //   MatchFlow 存活检测(0≤1) 直接判结束 = 秒结束。
         public void EndMatch(int winnerID = -1)
         {
+            if (SmashDebug.IsOn(DebugChannel.Match))
+                SmashDebug.Log(DebugChannel.Match,
+                    $"[EndMatch] winner={winnerID} 来自：" + new System.Diagnostics.StackTrace(1, false).GetFrame(1));
+
             if (_isMatchEnding) return;
             _isMatchEnding = true;
 
@@ -256,10 +291,27 @@ namespace SuperSmashLike.Managers
         // 【阶段2】每帧扣时间；时间制到点结束；命数制存活 ≤1 结束
         private IEnumerator MatchFlow()
         {
+            // 【M24·诊断】协程进出都留痕
+            if (SmashDebug.IsOn(DebugChannel.Match))
+                SmashDebug.Log(DebugChannel.Match,
+                    $"[MatchFlow] 启动 _trainingMode={_trainingMode} _matchStarted={_matchStarted} " +
+                    $"hud={(_hudInstance != null)} cd={(countdownUI != null)} state={(GameManager.Instance != null ? GameManager.Instance.CurrentGameState.ToString() : "-")}");
+
             // HUD 可能因 Start 顺序还没生成 → 惰性补生成，保证 countdownUI 就绪
             if (_hudInstance == null) SpawnAndBindHUD();
             if (countdownUI == null)
                 Debug.LogWarning("[MatchManager] countdownUI 为空，倒计时不会显示");
+
+            // 【M24·诊断】确认倒计时组件内部状态（label 为 null 会让 Play 抛 NRE）
+            if (SmashDebug.IsOn(DebugChannel.Match))
+            {
+                var cdType = countdownUI != null ? countdownUI.GetType() : null;
+                var labelF = cdType?.GetField("label",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                bool labelNull = labelF == null || labelF.GetValue(countdownUI) == null;
+                SmashDebug.Log(DebugChannel.Match,
+                    $"[MatchFlow] countdownUI={(countdownUI != null)} label为null={labelNull} countdownTime={countdownTime} training={_trainingMode}");
+            }
 
             // ===== 阶段1：开局倒计时 =====
             if (!_trainingMode)
@@ -633,43 +685,80 @@ namespace SuperSmashLike.Managers
                              || prev == GameState.Paused
                              || prev == GameState.Result;
 
+            if (newState == GameState.Battle)
+            {
+                // 【M23·R1 二次补修·关键】进战斗时**先看守卫再决定要不要开赛**。
+                //   【为什么不能在上面的 leavingMatch 分支 return】那段 return 会把
+                //     "进入 Battle"这一条通知也吞掉 —— 实测表现是 state=Battle 却
+                //     _matchStarted=False / coroutine=无（MatchFlow 压根没启动），
+                //     比原来的 bug 更彻底。守卫只应影响"离开清场"那一个分支。
+                if (CompetitionManager.Instance != null && CompetitionManager.Instance.RestartingRun)
+                {
+                    if (SmashDebug.IsOn(DebugChannel.Match))
+                        SmashDebug.Log(DebugChannel.Match,
+                            "[RestartGuard] 赛事重开中进入 Battle，跳过本次离开清场判定");
+                }
+
+                if (!_matchStarted)
+                {
+                    // M4-D2：开赛前先加载所选舞台（回填出生点 / 相机边界）
+                    if (StageManager.Instance != null) StageManager.Instance.LoadSelectedStage();
+                    settings = GameManager.Instance.gameSettings;   // 规则面板可能刚改过，重读引用
+
+                    // 【M18·缺口2】出生点开赛前随机一次，整局固定：
+                    //   必须在舞台加载之后（此时 spawnPoints 才回填）、生成斗士之前。
+                    if (GameManager.Instance != null)
+                        GameManager.Instance.RandomizeSpawnAssignment(spawnPoints != null ? spawnPoints.Length : 0);
+
+                    // M6-D1：按选人结果重建斗士（清场 → 按槽位类型逐槽生成）
+                    // 【顺序】必须先于 ResetMatchData —— 后者依赖 ActivePlayers 已就位
+                    FighterSpawnService.SpawnForCurrentMatch();
+
+                    ResetMatchData();                                // 按新规则复位命数/HUD/位置
+                    BindPortraits();                                 // 绑定各玩家头像到菱形 HUD
+
+                    // 【M11】赛事关卡特殊规则（低重力 / 巨大化 / 高速）在斗士生成后应用
+                    if (CompetitionManager.Instance != null)
+                        CompetitionManager.Instance.ApplyPendingModifiersToFighters();
+
+                    StartMatch();
+                    _matchStarted = true;
+                }
+
+                // 【保留旧行为】进 Battle 后把所有斗士的事件重绑一遍
+                //   （SpawnForCurrentMatch 可能刚重建了实例，旧订阅已失效）
+                var players = GameManager.Instance.ActivePlayers;
+                foreach (var f in players) RebindFighterEvents(f);
+                return;
+            }
+
+            // 【M23·R1 二次补修】赛事"重新开始"期间，冒险面板会短暂 SwitchState(Title)。
+            //   没有这一道守卫时，"离开对局就清场"分支会把刚开好的比赛一起清掉。
+            // 【注意】守卫只作用于本分支（newState 不是 Battle 的离开场景），
+            //   绝不能像上一版那样写到上面去 —— 那样会把"进入 Battle"也吞掉。
+            bool restartGuarded = CompetitionManager.Instance != null
+                                  && CompetitionManager.Instance.RestartingRun;
+
             if ((newState == GameState.Title || newState == GameState.CharacterSelect
                  || newState == GameState.StageSelect || newState == GameState.RuleSelect) && leavingMatch)
             {
+                if (restartGuarded)
+                {
+                    if (SmashDebug.IsOn(DebugChannel.Match))
+                        SmashDebug.Log(DebugChannel.Match,
+                            $"[RestartGuard] 赛事重开中，跳过离开清场（{prev} → {newState}）");
+                    return;
+                }
+
                 ResetMatchData();     // 只有"打完/暂停后离开"才清零一次
                 return;
             }
 
             if (newState != GameState.Battle) return;       // 其它状态照旧早退
 
-            if (!_matchStarted)
-            {
-                // M4-D2：开赛前先加载所选舞台（回填出生点 / 相机边界）
-                if (StageManager.Instance != null) StageManager.Instance.LoadSelectedStage();
-                settings = GameManager.Instance.gameSettings;   // 规则面板可能刚改过，重读引用
-
-                // 【M18·缺口2】出生点开赛前随机一次，整局固定：
-                //   必须在舞台加载之后（此时 spawnPoints 才回填）、生成斗士之前。
-                if (GameManager.Instance != null)
-                    GameManager.Instance.RandomizeSpawnAssignment(spawnPoints != null ? spawnPoints.Length : 0);
-
-                // M6-D1：按选人结果重建斗士（清场 → 按槽位类型逐槽生成）
-                // 【顺序】必须先于 ResetMatchData —— 后者依赖 ActivePlayers 已就位
-                FighterSpawnService.SpawnForCurrentMatch();
-
-                ResetMatchData();                                // 按新规则复位命数/HUD/位置
-                BindPortraits();                                 // 绑定各玩家头像到菱形 HUD
-
-                // 【M11】赛事关卡特殊规则（低重力 / 巨大化 / 高速）在斗士生成后应用
-                if (CompetitionManager.Instance != null)
-                    CompetitionManager.Instance.ApplyPendingModifiersToFighters();
-
-                StartMatch();
-                _matchStarted = true;
-            }
-
-            var players = GameManager.Instance.ActivePlayers;
-            foreach (var f in players) RebindFighterEvents(f);
+            // 【M23·R1 二次补修】Battle 分支已在上方统一处理并 return，
+            //   走到这里说明 newState 既不是 Battle 也不是离开态 —— 直接结束。
+            //   （原"开赛准备"代码块已合并进上方 Battle 分支，避免两份逻辑分叉）
         }
 
         #endregion
@@ -825,6 +914,10 @@ namespace SuperSmashLike.Managers
         // 【做什么】重开后清零：比分、命数、伤害显示全部归位
         public void StopTrainingMatch()
         {
+            if (SmashDebug.IsOn(DebugChannel.Match))
+                SmashDebug.Log(DebugChannel.Match,
+                    "[StopTrainingMatch] 停协程 来自：" + new System.Diagnostics.StackTrace(1, false).GetFrame(1));
+
             if (matchCoroutine != null)
             {
                 StopCoroutine(matchCoroutine);
@@ -840,6 +933,11 @@ namespace SuperSmashLike.Managers
 
         public void ResetMatchData()
         {
+            // 【M24·诊断】记录是谁在清场（仅在开启 Match 调试通道时）
+            if (SmashDebug.IsOn(DebugChannel.Match))
+                SmashDebug.Log(DebugChannel.Match,
+                    "[ResetMatchData] 调用来自：" + new System.Diagnostics.StackTrace(1, false).GetFrame(1));
+
             // 1. 停掉正在跑的比赛流程 —— 关键！否则旧 MatchFlow 协程还活着，对局会"继续"
             if (matchCoroutine != null) { StopCoroutine(matchCoroutine); matchCoroutine = null; }
             IsMatchActive = false;

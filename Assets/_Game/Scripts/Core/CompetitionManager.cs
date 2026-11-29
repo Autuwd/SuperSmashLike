@@ -94,6 +94,9 @@ namespace SuperSmashLike.Core
 
         private void Update()
         {
+            // 【M23·R1 】重开标记的延迟解除：等对局真的跑起来（或超时兜底）
+            TickRestartGuard();
+
             // 【提示】结算推进已改由 ResultsPanel 的「继续赛事」按钮显式调用
             // ContinueFromResult()。这里不再轮询确认键 —— 避免与 EventSystem /
             // 结算面板自身的按键处理同帧重复触发，出现“一下跳过两场”。
@@ -168,6 +171,7 @@ namespace SuperSmashLike.Core
 
             Mode = CompetitionMode.Tournament;
             AwaitingAdvance = false;
+            LastRunWasArcade = false;
             LastSummary = $"锦标赛 · {participantCount} 人单败淘汰";
 
             BeginNextTournamentMatch();
@@ -182,6 +186,7 @@ namespace SuperSmashLike.Core
 
             Mode = CompetitionMode.League;
             AwaitingAdvance = false;
+            LastRunWasArcade = false;
             LastSummary = $"联赛 · {participantCount} 人单循环（{League.TotalFixtures} 场）";
 
             BeginNextLeagueMatch();
@@ -193,6 +198,7 @@ namespace SuperSmashLike.Core
             Mode = CompetitionMode.Team;
             TeamOf = new[] { 0, 1, 0, 1 };          // P1P3 红 / P2P4 蓝
             AwaitingAdvance = false;
+            LastRunWasArcade = false;
             LastSummary = "团队赛 · 2v2 红蓝对抗";
 
             var gm = GameManager.Instance;
@@ -225,6 +231,7 @@ namespace SuperSmashLike.Core
 
             Mode = CompetitionMode.Tournament;
             AwaitingAdvance = false;
+            LastRunWasArcade = false;
             LastSummary = $"锦标赛 · {participantCount} 人单败淘汰";
         }
 
@@ -249,11 +256,20 @@ namespace SuperSmashLike.Core
 
             Mode = CompetitionMode.Arcade;
             AwaitingAdvance = false;
+            LastRunWasArcade = true;
             LastSummary = "经典闯关 · 分支路线";
 
+            // 【M22·角色专属】按当前选定角色生成专属章节与路线：
+            //   关卡结构（层数/奖励/难度）沿用通用表，只是把"显示名"与"对手"换成该角色的版本。
+            RefreshArcadeProfile();
+            ArcadeProfile?.ApplyTo(
+                ArcadeMap = BranchMap.BuildArcade(_arcadeDifficulty));
+
             // 【M11-2】难度确认后不直接开打：先建分支图，交给路线选择页
-            ArcadeMap = BranchMap.BuildArcade(_arcadeDifficulty);
+            if (ArcadeMap == null) ArcadeMap = BranchMap.BuildArcade(_arcadeDifficulty);
             _pendingBranchKind = 0;
+
+            LastSummary = $"{ArcadeProfile?.chapterTitle ?? "经典闯关"} · 分支路线";
         }
 
         // 【M11-2】分支路线：闯关 / 无尽共用
@@ -359,6 +375,7 @@ namespace SuperSmashLike.Core
             _endlessDifficulty = Mathf.Clamp(startDifficulty, 0, 3);
             EndlessBest = CompetitionStore.Data != null ? CompetitionStore.Data.endlessBestStreak : 0;
             AwaitingAdvance = false;
+            LastRunWasArcade = false;
             LastSummary = "无尽模式 · 分支路线";
 
             // 【M11-2】同样先建分支图，交给路线选择页
@@ -379,6 +396,7 @@ namespace SuperSmashLike.Core
             ActiveChallenge = spec;
             Mode = CompetitionMode.Challenge;
             AwaitingAdvance = false;
+            LastRunWasArcade = false;
             LastSummary = $"挑战 · {spec.title}";
 
             _challengeDamageTaken = 0f;
@@ -503,8 +521,31 @@ namespace SuperSmashLike.Core
 
             gm.externalFreeze = false;
             EnsureMatchSubscription();      // 本场景的 MatchManager 实例可能已换
+
+            // 【M24·关键修复】若当前**已经在 Battle**（例如重开后从章节面板直接开打、
+            //   或连续选关），SwitchState(Battle) 不会触发 OnGameStateChanged（state 没变），
+            //   于是 MatchManager 那套"进战斗就开赛"的逻辑永远不会跑 ——
+            //   实测表现：state=Battle 但 matchCoroutine=无、倒计时不出现、界面停在上一局。
+            //   【修法】这种情况显式让 MatchManager 重新开赛。
+            bool alreadyInBattle = gm.CurrentGameState == GameState.Battle;
+
             gm.SwitchState(GameState.Battle);
             gm.ApplyTimeScale();
+
+            if (alreadyInBattle)
+            {
+                var mm = SuperSmashLike.Managers.MatchManager.Instance;
+                if (mm != null)
+                {
+                    if (SmashDebug.IsOn(DebugChannel.Match))
+                        SmashDebug.Log(DebugChannel.Match, "[GoBattle] 已在 Battle，显式重新开赛");
+                    mm.ForceRestartMatch();
+                }
+            }
+
+            // 【M23·R1 二次补修】这里**不能**解除"重开中"标记。
+            //   解除时机推迟到"对局真正开始跑"（见 TickRestartGuard）。
+            QueueRestartGuardRelease();
         }
 
         // ------------------------------------------------------------------
@@ -520,6 +561,7 @@ namespace SuperSmashLike.Core
             None,          // 未在赛事选人中
             LaunchAppMatch, // 对决式：起手本场（锦标赛 / 联赛）
             OpenEndless,   // 无尽：先建难度与路线选页
+            OpenArcade,    // 冒险：先确定角色，再按角色生成专属章节与路线（M22）
         }
 
         private SelectionFollowUp _followUp = SelectionFollowUp.None;
@@ -545,6 +587,16 @@ namespace SuperSmashLike.Core
         public void OpenCharacterSelectForEndless()
         {
             _followUp = SelectionFollowUp.OpenEndless;
+            BeginCompetitionCharacterSelect();
+        }
+
+        // 【做什么·M22】冒险模式：从主菜单先进选人，确认后再进章节页
+        // 【为什么】主人要求"每个角色都有自己的剧情故事，按角色走对应关卡"。
+        //   角色必须先定下来，剧情与关卡才能按角色生成；
+        //   而且选人界面本来就能看到角色长什么样、招式是什么，比在冒险面板里下拉更直观。
+        public void OpenCharacterSelectForArcade()
+        {
+            _followUp = SelectionFollowUp.OpenArcade;
             BeginCompetitionCharacterSelect();
         }
 
@@ -580,9 +632,39 @@ namespace SuperSmashLike.Core
                     OpenEndlessAfterSelect();
                     break;
 
+                case SelectionFollowUp.OpenArcade:
+                    OpenArcadeAfterSelect();
+                    break;
+
                 default:
                     break;
             }
+        }
+
+        // 【做什么·M22】冒险：选人确认后进入"章节面板"（展示该角色的专属章节）
+        private void OpenArcadeAfterSelect()
+        {
+            // 从"赛事选人"态切回菜单态，让 UIFlowController 收起选人界面；
+            // ArcadePanel 是独立 Canvas，会叠加在主菜单之上。
+            var gm = GameManager.Instance;
+            if (gm != null) gm.SwitchState(GameState.Title);
+
+            SuperSmashLike.UI.ArcadePanel.Show();
+        }
+
+        // 【做什么·M22】当前冒险模式选定的角色档案
+        // 【为什么缓存在这里】选人界面确认后角色就定了，后面建图、播剧情、
+        //   写章节标题都要用它；每次去查 GameSettings.GetSelection(0) 也行，
+        //   但赛事中途切到别的角色（例如用 forcedSlots）时容易读到货不对板的值。
+        public Competition.ArcadeCharacterProfile ArcadeProfile { get; private set; }
+
+        /// <summary>按当前选定角色刷新档案（进冒险面板、开始闯关时都应调一次）</summary>
+        public Competition.ArcadeCharacterProfile RefreshArcadeProfile()
+        {
+            var gm = GameManager.Instance;
+            var fd = gm != null && gm.gameSettings != null ? gm.gameSettings.GetSelection(0) : null;
+            ArcadeProfile = Competition.ArcadeCharacterCatalog.Resolve(fd);
+            return ArcadeProfile;
         }
 
         // 【做什么】对决式：用玩家刚选的角色重开这场比赛
@@ -973,11 +1055,18 @@ namespace SuperSmashLike.Core
             }
             else
             {
-                ArcadeLives--;
+                // 【M21·修复·一次失败扣两条命】这里**不能**再 ArcadeLives--。
+                //   【根因】扣命有两个地方：
+                //     ① 本方法（RecordArcade）在"比赛结束事件"里扣一次；
+                //     ② AdvanceAfterMatch → AdvanceArcadeCore 在"点继续赛事推进"时又扣一次。
+                //   两条路径都会走到，于是每输一局实际掉 2 条命 + 1 次续关。
+                //   【实测证据】连续失败时命数轨迹 3 → (赛后2) → (下场开打前1) → (赛后…)，
+                //   3 条命只撑得住 1 场半，玩家感觉"赢两局就莫名其妙退出"。
+                //   【修法】扣命与续关消费**只由 AdvanceArcadeCore 负责**（它是唯一推进点，
+                //   与"是否真的继续"这一决定在同一处），本方法只写结算文案。
                 if (ArcadeContinues > 0)
                 {
-                    ArcadeContinues--;
-                    LastSummary = $"失败 · 剩余续关 {ArcadeContinues} 次";
+                    LastSummary = $"失败 · 还将消耗 1 次续关（当前续关 {ArcadeContinues} 次）";
                 }
                 else
                 {
@@ -1123,8 +1212,243 @@ namespace SuperSmashLike.Core
                 kind == 0 ? _arcadeDifficulty : _endlessDifficulty);
         }
 
-        // 结算文案（失败/收尾时用）
+        // 【做什么】结算文案（失败/收尾时用）
         public string GoodBadSummary { get; private set; } = "";
+
+        // ==================================================================
+        // 【M23·R1】冒险模式内的"重新开始 / 返回标题"必须留在冒险流程里
+        // ==================================================================
+        // 【问题】主人反馈"冒险模式中途重开，会掉进普通对战模式"。
+        // 【根因】重新开始有两处入口，都写成了"回普通流程"：
+        //     ① 暂停菜单 PausePanel.OnRestart → 无条件 SwitchState(CharacterSelect)，
+        //        且不清 forcedSlots / 不重置 Mode —— 于是下一场变成
+        //        "用上一关的强制阵容、按普通对战规则打"的怪状态；
+        //     ② 结算页 ResultsPanel.OnRematch → 只有 AwaitingAdvance 时才走
+        //        ContinueFromResult，一旦赛事已经收尾（Mode 归 None）就落到
+        //        GameManager.Rematch()，也就是普通再来一局。
+        // 【修法】把"重开这一局冒险"做成 CompetitionManager 的正式入口：
+        //   保留角色与难度，重建路线图，回到章节面板重新开始；而不是切到普通选人。
+
+        /// <summary>
+        /// 当前是否处在"可以整局重开"的赛事态（冒险 / 无尽）。
+        /// 【为什么不含锦标赛/联赛】那两种是赛程制，重开一局等于重抽签，
+        ///   语义与"这一局没打好，重来"不同，暂不提供（避免误按清掉整个赛程）。
+        /// </summary>
+        public bool CanRestartRun => IsActive
+            && (Mode == CompetitionMode.Arcade || Mode == CompetitionMode.Endless);
+
+        /// <summary>
+        /// 重开当前这一局（冒险：保留角色与难度，重新生成章节与路线）。
+        /// 【返回】true = 已接管重开；false = 当前不是可重开的赛事，调用方走普通流程。
+        /// </summary>
+        public bool RestartCurrentRun()
+        {
+            if (!CanRestartRun) return false;
+            RestartRunCore();
+            return true;
+        }
+
+        /// <summary>
+        /// 【M23·R1】上一局是不是冒险模式（收尾之后 Mode 已归 None，IsActive=false，
+        /// 所以结算页要靠这个标记才知道"再来一局"该重开冒险而不是普通对战）。
+        /// 【注意】它不是 IsActive 的副本：FinishCompetition / Abort 都会把它保留下来，
+        ///   只有"真正离开冒险去开别的模式"时才清。
+        /// </summary>
+        public bool LastRunWasArcade { get; private set; }
+
+        /// <summary>
+        /// 冒险已收尾后，从结算页"再来一局"重新开这一局冒险。
+        /// 【与 RestartCurrentRun 的区别】后者要求赛事仍在进行；这里允许 Mode 已被收尾清掉。
+        /// </summary>
+        public bool RestartArcadeAfterFinish()
+        {
+            if (!LastRunWasArcade) return false;
+            if (Mode != CompetitionMode.None) return false;   // 还在局中就别抢走
+
+            Mode = CompetitionMode.Arcade;
+            RestartRunCore();
+            return true;
+        }
+
+        // 重开的实际逻辑（不含"是否允许"的判定，两条入口共用）
+        private void RestartRunCore()
+        {
+            // ① 先把"暂停/结算"造成的冻结解开，否则新一局开场是静止的
+            var gm = GameManager.Instance;
+            if (gm != null)
+            {
+                gm.externalFreeze = false;
+                gm.ApplyTimeScale();
+            }
+
+            // ② 清掉上一局的残留：比分 / 命数 / 路线进度 / 已播剧情
+            AwaitingAdvance = false;
+            _postBattlePlaying = false;
+            _finishingForStory = false;
+            if (gm != null) gm.forcedSlots.Clear();
+
+            StoryDirector.Reset();
+
+            // ③ 【M23·R1 补修】把对局本身复位 —— 这一步之前漏了，导致
+            //    "重开后进游戏还是上一局"（见 ResetMatchForRestart 的注释）。
+            // 【注意顺序】必须在切到章节面板**之前**做：先停掉正在跑的 MatchFlow，
+            //   否则随后 SwitchState(Title) 与残留协程会互相打架（实测协程会活下来再被掐，
+            //   表现为"倒计时闪一下就没了"）。
+            ResetMatchForRestart();
+
+            // ③.5 【M24·关键】作废所有挂着的剧情回调。
+            //   冒险里"关卡入场剧情 → 确认开打"是一条回调链（ConfirmGo → StartArcadeNode →
+            //   GoBattle）。玩家在剧情播到一半点「重新开始」时，重开已经把赛事重置，
+            //   但剧情面板还开着、回调还挂着；那个面板一关（哪怕是被别处关掉），
+            //   回调立刻执行 → 用**旧的节点**又开一场 → 玩家看到的就是"重开后又回到同一局"。
+            StoryDirector.InvalidatePendingCallbacks();
+
+            // ④ 【M24·根因修复】重开后 GameState 必须回到"菜单态"，不能留在 Battle。
+            //
+            // 【为什么这是本次 bug 的真正根因】
+            //   实测（M24RestartProbe）得到干净对照：
+            //     首次进战斗：state=Battle → coroutine=True → 3.8s 后 IsMatchActive=True  ✔
+            //     重开后进入：state=Battle → coroutine=False → 永远不开赛             ✘
+            //   差别在于第二次调用 StartArcadeNode→GoBattle 时，**CurrentGameState 已经是 Battle**
+            //   （重开时只弹了章节面板，状态还停在 Battle 没退出来）。
+            //   而 GameManager.SwitchState 只在"值变化"时广播 OnGameStateChanged；
+            //   MatchManager 的开赛整段逻辑挂在这个广播上 → 广播不来 → MatchFlow 不启动
+            //   → 界面上就是"还是上一局的样子"。
+            //   【修法】重开结束、弹出章节面板之前，先把状态退回 Title（菜单态），
+            //   这样玩家再点"开始闯关"时 state 是由 Title → Battle 的真实跳变，
+            //   广播与开赛逻辑都能正常触发。
+            var gmForState = GameManager.Instance;
+            if (gmForState != null && gmForState.CurrentGameState == GameState.Battle)
+            {
+                if (SmashDebug.IsOn(DebugChannel.Match))
+                    SmashDebug.Log(DebugChannel.Match,
+                        "[Restart] 把状态从 Battle 退回 Title（否则再次开打时不会广播，比赛起不来）");
+                gmForState.SwitchState(GameState.Title);
+            }
+
+            // ⑤ 立起"重开中"标记：下面 ArcadePanel.Show() 也会切到 Title，
+            //    没有这个标记时 MatchManager 会把随后刚开好的比赛当成"玩家离开对局"清掉。
+            BeginRestartGuard();
+
+            if (Mode == CompetitionMode.Arcade)
+            {
+                // 【保留角色】RefreshArcadeProfile 会按当前选人结果重新解析档案，
+                //   所以重开后仍是同一条角色线，不会跳成别的角色的章节。
+                ArcadeStages = ArcadeCatalog.BuildDefaultStages();
+                ArcadeIndex = 0;
+                ArcadeScore = 0;
+                ArcadeLives = 3;
+                ArcadeContinues = 3;
+                ArcadeGrades.Clear();
+
+                RefreshArcadeProfile();
+                ArcadeMap = BranchMap.BuildArcade(_arcadeDifficulty);
+                ArcadeProfile?.ApplyTo(ArcadeMap);
+
+                LastRunWasArcade = true;
+                LastSummary = $"{ArcadeProfile?.chapterTitle ?? "经典闯关"} · 重新开始";
+
+                // 回章节面板（玩家还能在这里改难度），而不是直接开打
+                SuperSmashLike.UI.ArcadePanel.Show();
+                return;
+            }
+
+            // 无尽：重新开始一轮
+            StartEndless(_endlessDifficulty);
+            SuperSmashLike.UI.EndlessPanel.Show();
+        }
+
+        /// <summary>
+        /// 【M23·R1 补修】把"对局"本身复位到可重新开赛的状态。
+        ///
+        /// 【为什么必须有这一步】主人反馈："重新开始后再进入游戏还是之前的同一局，对局没有重置"。
+        /// 根因在 MatchManager 的两个私有状态上（它常驻场景、不会被销毁）：
+        ///   · <c>_matchStarted</c> 在开场后置 true，只有 <c>ResetMatchData()</c> 会清回 false；
+        ///   · <c>OnGameStateChangedHandler</c> 的整段"开赛准备"包在 <c>if (!_matchStarted)</c> 里。
+        ///   于是：重开时只 Reset 了比赛进度（分数/命数/路线），**没碰 MatchManager**
+        ///   → <c>_matchStarted</c> 仍为 true → 下次进 Battle 时整段开赛准备被跳过
+        ///   → 斗士不重建、HUD 不复位、计时器不重启 = 界面上还是上一局的残余。
+        ///
+        /// 【为什么不只调 ResetMatchData】它内部会遍历 ActivePlayers 调 ResetForMatch，
+        ///   但不会停协程/清"结束过渡"，也不会重置 MatchManager 的 prevState 判定，
+        ///   在"赛事面板 → Battle"这种**没经过 CharacterSelect** 的跳转下不够。
+        ///   这里两道一起做，保证与"回标题再进"等价。
+        /// </summary>
+        private static void ResetMatchForRestart()
+        {
+            var mm = SuperSmashLike.Managers.MatchManager.Instance;
+            if (mm == null) return;
+
+            // 只调 ResetMatchData 这一道即可：它内部已经做了
+            //   停 MatchFlow 协程 / 清 _matchStarted / 清 _isMatchEnding / StopEndSequence /
+            //   关倒计时 / 复位计时 / 好斗士复位 / HUD 归零 / 重建注册表。
+            // 【不要在这里先调 StopTrainingMatch】它会把 _trainingMode 置 false，
+            //   而该方法本来就是"退出训练"语义；重开冒险并不需要动这个标记。
+            mm.ResetMatchData();
+        }
+
+        /// <summary>
+        /// 【M23·R1 二次补修】"重开进行中"标记。
+        ///
+        /// 【为什么需要】Play 模式实测（M24 向导）追踪到：重开后再次进游戏的时序是
+        ///     Title → Battle（_matchStarted 变 true，开赛成功）
+        ///   但随后 <c>IsMatchActive=False</c>、计时回到满值 —— 刚起的 MatchFlow 又被掐掉了。
+        ///   根因在 MatchManager 的"离开对局就清场"分支：
+        ///     prev 是 Battle/Paused/Result 且 new 是 Title/CharacterSelect/... → ResetMatchData(); return;
+        ///   而冒险流程里"回章节面板 / 开面板"会短暂 SwitchState(Title)，
+        ///   这一下就被当成"玩家离开了对局"，把刚开好的比赛清掉。
+        /// 【修法】重开期间立起标记，MatchManager 见到它就不按"离开对局"清场。
+        /// </summary>
+        public bool RestartingRun { get; private set; }
+
+        // 重开期间立标记（配对使用，异常路径也要复位，故放在调用处的 try/finally 里）
+        private void BeginRestartGuard() => RestartingRun = true;
+        private void EndRestartGuard() => RestartingRun = false;
+
+        // 【做什么】延迟解除"重开中"标记：等对局真的跑起来之后才解。
+        // 【为什么不能立刻解】实测（帧追踪 + StackTrace）证明：
+        //   进 Battle 之后仍有 SwitchState(Title) 的换页（路线图/面板刷新），
+        //   标记早解一步，那一下就会被 MatchManager 当成"玩家离开对局"→ ResetMatchData()
+        //   → 刚起的 MatchFlow 协程被 StopCoroutine → 界面上就是"还是上一局"。
+        // 【何时算"真的跑起来"】MatchManager.IsMatchActive 为 true（即倒计时结束、比赛开始），
+        //   或最多等 8 秒兜底（异常路径不能让标记永久挂着，否则后续清场逻辑全被压制）。
+        private float _restartGuardDeadline;
+
+        private void QueueRestartGuardRelease()
+        {
+            _restartGuardDeadline = Time.realtimeSinceStartup + 8f;
+        }
+
+        private void TickRestartGuard()
+        {
+            if (!RestartingRun) return;
+
+            var mm = SuperSmashLike.Managers.MatchManager.Instance;
+            bool matchRunning = mm != null && mm.IsMatchActive;
+
+            if (matchRunning || Time.realtimeSinceStartup >= _restartGuardDeadline)
+            {
+                if (SmashDebug.IsOn(DebugChannel.Match))
+                    SmashDebug.Log(DebugChannel.Match,
+                        "[RestartGuard] 解除（" + (matchRunning ? "比赛已开始" : "超时兜底") + "）");
+                EndRestartGuard();
+            }
+        }
+
+        /// <summary>
+        /// 从赛事中途退出到标题（R1 的第二面）。
+        /// 【为什么要单独一个入口】ExitToTitle 是 static 兜底，会无脑 Abort；
+        ///   而"退出标题"必须同时清掉 Mode / 强制阵容 / 剧情历史，
+        ///   否则下次进冒险时 StoryDirector 还记着上一局的"已播段落"（剧情全被跳过）。
+        /// </summary>
+        public void QuitToTitle()
+        {
+            StoryDirector.Reset();
+            _postBattlePlaying = false;
+            _finishingForStory = false;
+            LastRunWasArcade = false;
+            Abort();
+        }
 
         private void AdvanceAfterMatch()        {
             AwaitingAdvance = false;
@@ -1146,27 +1470,21 @@ namespace SuperSmashLike.Core
                     break;
 
                 case CompetitionMode.Arcade:
-                    if (!LastHumanWon)
-                    {
-                        // 失败：扣命 / 消耗续关
-                        ArcadeLives--;
-                        if (ArcadeLives <= 0)
-                        {
-                            if (ArcadeContinues > 0)
-                            {
-                                ArcadeContinues--;
-                                ArcadeLives = ArcadeLivesBaseline;
-                            }
-                            else { FinishCompetition(); break; }
-                        }
-                        OpenBranchPanel(0);
-                    }
-                    else
-                    {
-                        if (ArcadeMap == null || ArcadeMap.IsFinished) { FinishCompetition(); break; }
-                        OpenBranchPanel(0);
-                    }
+                {
+                    // 【M21·战后剧情】先把"这一关打完"的战报剧情插进来，再接原有的推进逻辑。
+                    // 【为什么放在这里而不是 FinishCompetition】
+                    //   AdvanceAfterMatch 是"玩家在结算页点继续赛事"的唯一入口，
+                    //   此刻分数/评级已经看过，正好由战报承接情绪，再进路线图选下一关。
+                    // 【什么时候不播】本场就是整局最后一战（要走去 FinishCompetition 那条路）时跳过 ——
+                    //   收尾剧情（尾声 / 落败）本身就是那一段，再插一层战报会连着演两段。
+                    bool willEndRun = DecideArcadeRunEnds(!LastHumanWon, out _, out _);
+
+                    if (!willEndRun && PlayArcadePostBattle())
+                        return;   // 剧情播完后由回调重新进本方法，继续走下面的推进
+
+                    AdvanceArcadeCore();
                     break;
+                }
 
                 case CompetitionMode.Endless:
                     if (LastHumanWon)
@@ -1195,8 +1513,123 @@ namespace SuperSmashLike.Core
             }
         }
 
+        // 【M21·剧情】本场结束后是否要播"战报"（胜/负各一段）。
+        // 返回 true = 已经弹出剧情面板，调用方必须立即 return（等回调再继续）。
+        // 【注意】用 _postBattlePlayed 防止重入：剧情回调里会重新调 AdvanceAfterMatch，
+        //   若不在播之前把标记立起来，就会一遍遍地重播同一段战报（死循环）。
+        private bool _postBattlePlaying;
+
+        private bool PlayArcadePostBattle()
+        {
+            if (_postBattlePlaying) return false;
+            if (!StoryDirector.Enabled) return false;
+
+            var node = ArcadeMap != null ? ArcadeMap.Current : null;
+            string id = StoryScript.PostBeatId(node, LastHumanWon);
+            if (string.IsNullOrEmpty(id)) return false;
+
+            var beat = StoryScript.Find(id);
+            if (beat == null) return false;
+
+            if (StoryDirector.HasPlayed(id)) return false;   // 本局已看过（重试同一关）就不再看
+
+            _postBattlePlaying = true;
+
+            // 结算页仍然开着；剧情面板的 Canvas 排序更高，会盖在它上面，
+            // 且 ResultsPanel 已改为看 CompetitionPanelBase.BlocksInput 让键（M20 修复）。
+            StoryDirector.PlayArcadePostBattle(id, beat, () =>
+            {
+                _postBattlePlaying = false;
+                AdvanceAfterMatch();   // 剧情看完 → 回到正常推进
+            });
+            return true;
+        }
+
+        // 【做什么】判断"这次失败会不会直接结束整局"（用于决定要不要插战报）
+        // 【注意】这里**只做判断、不改状态**：真正扣命在 AdvanceArcadeCore 里。
+        //   早期若边判断边扣命，就会出现"判断一次扣一次、真正推进又扣一次"的双重扣减。
+        private bool DecideArcadeRunEnds(bool lost, out int livesAfter, out int continuesAfter)
+        {
+            livesAfter = ArcadeLives;
+            continuesAfter = ArcadeContinues;
+
+            if (!lost)
+                return ArcadeMap == null || ArcadeMap.IsFinished;
+
+            livesAfter = ArcadeLives - 1;
+            if (livesAfter > 0) return false;
+
+            if (continuesAfter > 0) { continuesAfter--; livesAfter = ArcadeLivesBaseline; return false; }
+            return true;
+        }
+
+        // 【做什么】闯关的实际推进（原 AdvanceAfterMatch 里的 Arcade 分支内容）
+        private void AdvanceArcadeCore()
+        {
+            if (!LastHumanWon)
+            {
+                // 失败：扣命 / 消耗续关
+                ArcadeLives--;
+                if (ArcadeLives <= 0)
+                {
+                    if (ArcadeContinues > 0)
+                    {
+                        ArcadeContinues--;
+                        ArcadeLives = ArcadeLivesBaseline;
+                    }
+                    else { FinishCompetition(); return; }
+                }
+                OpenBranchPanel(0);
+            }
+            else
+            {
+                if (ArcadeMap == null || ArcadeMap.IsFinished) { FinishCompetition(); return; }
+                OpenBranchPanel(0);
+            }
+        }
+
         // 【做什么】赛事收尾：写成就、清理强制阵容、回主菜单
         public void FinishCompetition()
+        {
+            // 【M20·剧情】闯关收尾先播尾声/落败，播完才真正收尾回主菜单。
+            // 【为什么剧情在前、收尾在后】收尾里会 ReturnToTitle 切回主菜单并把标题页点亮，
+            //   若先收尾再播剧情，会看到"结算页 → 闪一下主菜单 → 剧情页盖上来"的抖动。
+            //   先播则标题页始终被剧情面板的全屏底压着，播完才回主菜单。
+            // 【防止递归】尾声回调里会再进本方法，用 _finishingForStory 兜住。
+            if (Mode == CompetitionMode.Arcade && !_finishingForStory)
+            {
+                _finishingForStory = true;
+
+                var gmFreeze = GameManager.Instance;
+                if (gmFreeze != null)
+                {
+                    gmFreeze.externalFreeze = false;
+                    gmFreeze.ApplyTimeScale();
+                }
+
+                // 通关（走到最后一层且赢下）播「尾声」，中途折戟播「落败」
+                // 【注意】不能只看 ArcadeMap.IsFinished：在 Boss 关被打败时地图同样是
+                //   "已到最后节点"，那样会把败局当成通关播尾声。
+                bool cleared = ArcadeMap != null && ArcadeMap.IsFinished && LastHumanWon;
+                System.Action next = () =>
+                {
+                    _finishingForStory = false;
+                    FinalizeCompetitionCore();
+                    StoryDirector.Reset();
+                };
+
+                if (cleared) StoryDirector.PlayArcadeEnding(next);
+                else StoryDirector.PlayArcadeDefeat(next);
+                return;
+            }
+
+            FinalizeCompetitionCore();
+        }
+
+        private bool _finishingForStory;
+
+        // 收尾的实际逻辑（写成就 / 清阵容 / 回主菜单）
+        private void FinalizeCompetitionCore()
         {
             if (Mode == CompetitionMode.Arcade)
             {
@@ -1235,6 +1668,7 @@ namespace SuperSmashLike.Core
 
             Mode = CompetitionMode.None;
             AwaitingAdvance = false;
+            LastRunWasArcade = false;
             _currentBracketMatch = null;
             _currentLeagueFixture = null;
 

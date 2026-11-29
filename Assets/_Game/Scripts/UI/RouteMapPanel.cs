@@ -79,17 +79,28 @@ namespace SuperSmashLike.UI
 
         protected override void BuildContent()
         {
+            // 【M21·10 层适配】原布局是给 5 层设计的，扩到 10 层后图区底部直接压到
+            //   候选按钮上（实测第 1 层节点与按钮重叠）。
+            // 【竖向坐标预算】参考分辨率 1920x1080，y 正向上、负向下，可见区间约 ±540：
+            //     骨架标题  y=+455（48 号字，占 +419..+491）—— 基线不改，其它元素避开它
+            //     状态行    y=+400（25 号字，占 +381..+419）
+            //     图   区   中心 +18、高 700（占 -332..+368）  ← 全部省出来的空间给它
+            //     说明行    y=-352（21 号字，占 -367..-337）
+            //     候选行    y=-402、高 70（占 -437..-367）
+            //     前进/退出 y=-462、高 52（占 -488..-436）
+            //     底部提示  y=-500（骨架，占 -518..-482）
             _statusText = CreateText(PanelRoot, "Status", "", 25f, TextMain,
-                new Vector2(0f, 410f), new Vector2(1700f, 42f), FontStyles.Bold);
+                new Vector2(0f, 400f), new Vector2(1700f, 40f), FontStyles.Bold);
 
-            _graphRoot = CreateBox("Graph", new Vector2(0f, 60f), new Vector2(1700f, 620f),
+            _graphRoot = CreateBox("Graph", new Vector2(0f, 18f), new Vector2(1700f, 700f),
                 new Color(0f, 0f, 0f, 0f));
 
-            _detailText = CreateText(PanelRoot, "Detail", "", 22f, Accent,
-                new Vector2(0f, -300f), new Vector2(1600f, 36f), FontStyles.Normal);
+            // 说明行贴在候选行上方（层数多时这句要让它别压到图上）
+            _detailText = CreateText(PanelRoot, "Detail", "", 21f, Accent,
+                new Vector2(0f, -352f), new Vector2(1600f, 30f), FontStyles.Normal);
 
             // 下一层的候选按钮（左右切换，J 确认前进）
-            var row = CreateBox("ChoiceRow", new Vector2(0f, -355f), new Vector2(1700f, 70f),
+            var row = CreateBox("ChoiceRow", new Vector2(0f, -402f), new Vector2(1700f, 70f),
                 new Color(0f, 0f, 0f, 0f));
             _choiceRow = row;
 
@@ -97,11 +108,11 @@ namespace SuperSmashLike.UI
             // 【注意】前进/退出不在这里 AddItem 进导航 ——
             //   导航顺序要求"候选按钮在前、前进/退出在后"（左右先在候选间选路线），
             //   由 RefreshAll → RebuildNavigation 在候选之后统一追加。
-            _goBtn = CreateButton(PanelRoot, "前进", new Vector2(-170f, -432f),
-                new Vector2(280f, 60f), ConfirmGo, 24f);
+            _goBtn = CreateButton(PanelRoot, "前进", new Vector2(-170f, -462f),
+                new Vector2(280f, 52f), ConfirmGo, 23f);
 
-            _exitBtn = CreateButton(PanelRoot, "退出", new Vector2(170f, -432f),
-                new Vector2(220f, 56f), ExitToTitleAndClose);
+            _exitBtn = CreateButton(PanelRoot, "退出", new Vector2(170f, -462f),
+                new Vector2(220f, 48f), ExitToTitleAndClose);
 
             RefreshAll();
         }
@@ -217,10 +228,30 @@ namespace SuperSmashLike.UI
             int rows = _map.RowCount;
             if (rows == 0) return;
 
-            // 图区高 620 → 留边距后按层均分
+            // 【M21·10 层适配】图区高 700（中心 +18，占 -332..+368），层图往下留给候选按钮。
+            // 【为什么 usableH 是 560 而不是 640】图区中心在 +18、半径 350，可用下界约 -332；
+            //   而说明行在 -352、候选行中心 -402。若让层图铺满 640（底到 -302）还能接受，
+            //   但第 1 层节点框会有半个身子垂到 -332 以下、贴住说明行（实测重叠）。
+            //   取 560 让底层节点中心落在约 -280、底边 -310，与说明行留出 20px 空隙。
             float usableH = 560f;
             float rowH = rows > 1 ? usableH / (rows - 1) : 0f;
-            float bottomY = -usableH * 0.5f;
+
+            // 【为什么要有上限】层数少时（5 层）层距会到 140，节点之间空得太开、
+            //   整张图"散掉"；上限 96 保持聚拢。
+            // 【为什么下限是 50】18 层（无尽）时 560/17 = 33 —— 再压缩节点就认不出字了，
+            //   此时宁可让图略微超出图区，也不要把节点压成一条线。
+            rowH = Mathf.Clamp(rowH, 50f, 96f);
+
+            // 【关键】实际占用高度要重新按 clamp 后的层距算，否则 10 层时
+            //   clamp 到 96 → 实际只占 864 > 560，图会以 -432 为中心铺到 -350 以下。
+            float actualH = rowH * (rows - 1);
+            float bottomY = -actualH * 0.5f + 32f;   // +32：整体上抬，给底层节点让出说明行的空隙
+
+            // 节点尺寸随层距收缩（留 10px 上下缝）
+            float boxH = Mathf.Clamp(rowH - 10f, 42f, 68f);
+            float boxW = Mathf.Clamp(boxH * 4.3f, 200f, 300f);
+            float nameSize = boxH >= 64f ? 20f : 17f;
+            float rewSize = boxH >= 64f ? 16f : 14f;
 
             for (int r = 0; r < rows; r++)
             {
@@ -253,7 +284,7 @@ namespace SuperSmashLike.UI
                     else { bg = new Color(0.09f, 0.10f, 0.13f, 0.7f); txt = new Color(0.38f, 0.40f, 0.45f); }
 
                     var box = CreateBox($"N{r}_{i}", new Vector2(startX + i * spacing, y),
-                        new Vector2(300f, 70f), bg);
+                        new Vector2(boxW, boxH), bg);
 
                     // 可走节点登记进 _nodeVisuals，供左右切换时同步"当前选择"高亮
                     var boxImg = box.GetComponent<Image>();
@@ -261,19 +292,21 @@ namespace SuperSmashLike.UI
                         _nodeVisuals.Add((node, boxImg));
 
                     // 当前节点加一个明显的"你在这里"标记
-                    string head = isCur ? "【当前】" : (isNext ? "【可选】" : "");
-                    CreateText(box, "Name", head + node.label, 20f, txt,
-                        new Vector2(0f, 14f), new Vector2(290f, 26f), FontStyles.Bold);
-                    CreateText(box, "Rew", RewardText(node), 16f,
+                    // 【窄框时缩短前缀】"【当前】"占 4 个字，框窄了会挤掉关卡名
+                    string head = isCur ? (boxW >= 260f ? "【当前】" : "▶") 
+                                : isNext ? (boxW >= 260f ? "【可选】" : "") : "";
+                    CreateText(box, "Name", head + node.label, nameSize, txt,
+                        new Vector2(0f, boxH * 0.18f), new Vector2(boxW - 10f, nameSize + 8f), FontStyles.Bold);
+                    CreateText(box, "Rew", RewardText(node), rewSize,
                         isNext || isCur ? TextDim : new Color(0.34f, 0.36f, 0.40f),
-                        new Vector2(0f, -14f), new Vector2(290f, 22f), FontStyles.Normal);
+                        new Vector2(0f, -boxH * 0.18f), new Vector2(boxW - 10f, rewSize + 6f), FontStyles.Normal);
 
                     // 向上连线：当前节点 → 下一层候选
                     if (isNext && rowH > 20f)
                     {
-                        CreateText(_graphRoot, "Up" + r + "_" + i, "^", 20f, Accent,
+                        CreateText(_graphRoot, "Up" + r + "_" + i, "^", 18f, Accent,
                             new Vector2(startX + i * spacing, y + rowH * 0.5f),
-                            new Vector2(24f, 24f), FontStyles.Bold);
+                            new Vector2(24f, 20f), FontStyles.Bold);
                     }
                 }
             }
@@ -302,8 +335,18 @@ namespace SuperSmashLike.UI
             ClosePanel();
 
             var cm = CompetitionManager.Instance;
-            if (_kind == Kind.Arcade) cm?.StartArcadeNode(_map, node);
-            else cm?.StartEndlessNode(_map, node);
+            if (_kind == Kind.Arcade)
+            {
+                // 【M20·剧情】每关开打前播本节点的对话 + CG，播完才真正开打。
+                // 【顺序】ClosePanel → 剧情 → StartArcadeNode：
+                //   剧情面板是赛事独占页（sortingOrder 5100），会在 ClaimInstance 里
+                //   顶掉仍存活的路线图；先关掉自己可避免"两层独占页互相关闭"的闪屏。
+                StoryDirector.PlayArcadeNode(node, () => cm?.StartArcadeNode(_map, node));
+            }
+            else
+            {
+                cm?.StartEndlessNode(_map, node);
+            }
         }
 
         private void ApplyReward(BranchNode node)

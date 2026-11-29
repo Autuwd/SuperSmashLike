@@ -510,6 +510,14 @@ namespace SuperSmashLike.UI
             if (navButtons == null || navButtons.Length == 0) return;
             if (Time.unscaledTime < _openedAt + 0.15f) return;
 
+            // 【M20·剧情】赛事独占页（剧情 / 路线图）盖在结算页上时，结算页必须让出按键。
+            //   【为什么必须管】剧情页和结算页是两个各自轮询键盘的组件，
+            //   谁都没拦谁 → 玩家按 J 推进台词的同时，结算页也判到 J，
+            //   可能顺手触发「继续赛事」或「返回标题」，把赛事推进两次 / 直接退出。
+            //   CompetitionPanelBase.BlocksInput 是工程既有的"独占页占用输入"判据，
+            //   TitlePanel / MainMenuPanel 早就用了，结算页漏掉了。
+            if (CompetitionPanelBase.BlocksInput) return;
+
             int dir = 0;
 
             if (MenuInput.LeftPressed() || MenuInput.UpPressed())
@@ -620,6 +628,14 @@ namespace SuperSmashLike.UI
                 cm.ContinueFromResult();
                 return;
             }
+
+            // 【M23·R1】赛事已收尾但玩家是在冒险里打的：再来一局应该"重开这一局冒险"，
+            //   而不是掉进普通对战（GameManager.Rematch）。
+            //   【为什么会走到这里】FinishCompetition 会把 Mode 归 None 并回主菜单，
+            //   此后 Instance 仍在但 IsActive=false；旧代码在这里直接落到普通 Rematch。
+            //   【判据】用"上一局是不是冒险"而不是 IsActive —— 赛事已经结束了。
+            if (cm != null && cm.RestartArcadeAfterFinish())
+                return;
 
             if (GameManager.Instance != null)
                 GameManager.Instance.Rematch();

@@ -263,9 +263,19 @@ namespace SuperSmashLike.UI
 
         // 【做什么】重新开始 —— 参考 ResultsPanel.OnRematch 的写法，
         //   场景名是否有效需按你项目实际场景确认（项目当前只有一个 BattleTest 场景）
+        // 【M23·R1】冒险 / 无尽进行中：重开必须留在赛事流程里。
+        //   【修掉的 bug】旧实现无条件 SwitchState(CharacterSelect)：
+        //     · 赛事 Mode 没清、forcedSlots 没清 → 下一场变成"普通对战但用着上一关的强制阵容"
+        //     · 冒险的章节与路线被丢掉，玩家体感就是"重开一下，冒险没了"
+        //   【顺序】先 ResumeGame 解冻（否则新面板 timeScale=0 会冻住），再交给赛事层重开。
         private void OnRestart()
         {
             GameManager.Instance.ResumeGame();   // 先恢复 timeScale，避免新场景冻结
+
+            var cm = Core.CompetitionManager.Instance;
+            if (cm != null && cm.RestartCurrentRun()) return;
+
+            // 非赛事（普通对战 / 训练）：保持原行为
             GameManager.Instance.SwitchState(GameState.CharacterSelect);
         }
 
@@ -293,9 +303,15 @@ namespace SuperSmashLike.UI
 
 
         // 【做什么】返回标题 —— 同上思路
+        // 【M23·R1】赛事进行中退出：必须清干净赛事态（Mode / 强制阵容 / 剧情历史），
+        //   否则下次进冒险时 StoryDirector 还记着上一局的已播段落，剧情会被整段跳过。
         private void OnQuit()
         {
             GameManager.Instance.ResumeGame();   // 先恢复 timeScale，避免标题界面冻结
+
+            var cm = Core.CompetitionManager.Instance;
+            if (cm != null && cm.IsActive) { cm.QuitToTitle(); return; }
+
             GameManager.Instance.SwitchState(GameState.Title);
         }
 

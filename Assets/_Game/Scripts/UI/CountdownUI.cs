@@ -1,4 +1,4 @@
-﻿using TMPro;
+using TMPro;
 using UnityEngine;
 
 public class CountdownUI : MonoBehaviour
@@ -39,6 +39,16 @@ public class CountdownUI : MonoBehaviour
     // 【做什么】播放 from→1 的数字 + FIGHT!
     public System.Collections.IEnumerator Play(int from, float stepTime, float fightHold)
     {
+        // 【M24·防御】label 为 null 时直接结束，而不是抛 NRE。
+        //   【为什么必须加】协程里抛异常会让协程永久中止，但外层保存的 Coroutine 句柄
+        //   仍然非空 —— 于是 MatchManager 看起来"协程还在跑"，实际上早就死了：
+        //   IsMatchActive 永远为 false、比赛永不开始。实测表现就是"重开后还是上一局"。
+        if (label == null)
+        {
+            Debug.LogWarning("[CountdownUI] label 为空，跳过倒计时（比赛直接开始）");
+            yield break;
+        }
+
         for (int n = from; n >= 1; n--)
             yield return PlayNumber(n.ToString(), stepTime);
 

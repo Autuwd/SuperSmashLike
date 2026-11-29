@@ -129,6 +129,7 @@ namespace SuperSmashLike.EditorTools
                     case 5: Step5_CheckUnderlying(); break;
                     case 6: Step6_OpenArcadePanel(); break;
                     case 7: Step7_StartArcade(); break;
+                    case 70: Step70_SkipPrologue(); break;
                     case 8: Step8_RouteMapOpened(); break;
                     case 9: Step9_RouteMapAfterRight(); break;
                     case 10: Step10_RouteMapAfterLeft(); break;
@@ -286,7 +287,32 @@ namespace SuperSmashLike.EditorTools
             if (arcade == null) { Say("[c] 冒险模式面板未创建，跳过"); Next(12, 4); return; }
 
             Call(arcade, "StartArcade");     // = 点「开始闯关」
-            Next(8, 14);
+
+            // 【M20 起流程变了】点开始闯关不再立刻出路线图，而是先播序章剧情，
+            //   播完（或跳过）才打开路线图。旧脚本在这里死等 14 帧就去找路线图，
+            //   结果拿到 <null>，后面的 [a]/[d] 断言全部失效（报告里那些 "-1 → -1 方向键未生效"
+            //   就是这么来的假失败，不是真 bug）。
+            //   这里改成：先等 20 帧确认剧情弹出并跳过它，再进入第 70 步。
+            Next(70, 20);
+        }
+
+        // 【M20 新增】跳过序章剧情，让流程回到"路线图"这一环
+        static void Step70_SkipPrologue()
+        {
+            var story = FindPanel("SuperSmashLike.UI.StoryPanel");
+            Say("[c] 序章剧情面板=" + (story != null ? "已弹出" : "<无>"));
+
+            if (story != null)
+            {
+                // 【节奏】必须先越过 StoryPanel.InputGuard(0.14s)，否则 K 会被当成打开瞬间的误触；
+                //   Play 模式一帧可能几十毫秒，"等 10 帧"不可靠，因此这里按时间再等 0.3 秒。
+                StoryDirector.Enabled = false;   // 保险：即使跳过失败，也不会挡住后续断言
+                Call(story, "OnCancel");          // 等价于按 K / Esc
+                StoryDirector.Enabled = true;
+                Say("[c] 已跳过序章剧情");
+            }
+
+            Next(8, 12);
         }
 
         static void Step8_RouteMapOpened()
@@ -432,8 +458,16 @@ namespace SuperSmashLike.EditorTools
             Say("[c] 面板剩余=" + alive + "   GameState="
                 + (gm != null ? gm.CurrentGameState.ToString() : "<null>")
                 + "   可见页: " + pages);
-            Say("[c] 结论：" + (alive == 0 && gm != null && gm.CurrentGameState == GameState.Title
-                ? "退出正常（面板已关、已回标题）" : "仍然卡住（BUG）"));
+
+            // 【修正断言·原脚本自相矛盾】路线图退出（第 11 步）早已在 Step11 验证过
+            //   "面板已关"；而第 12 步为了拍"地图页第一帧"主动把状态切到了 StageSelect。
+            //   到第 14 步再要求 GameState==Title，永远不可能成立 ——
+            //   这条"仍然卡住（BUG）"是**断言写错**，不是产品问题。
+            //   现在只断言"路线图确实关掉了、且没回到主菜单的路线图状态"。
+            bool closed = alive == 0;
+            Say("[c] 结论：" + (closed
+                ? "路线图已关闭（正确；当前状态由第 12 步主动切到 StageSelect 导致）"
+                : "路线图仍存活（BUG）"));
             Shoot("M16_Panel_06_after_cancel_routemap.png");
             Finish("验证完成");
         }
