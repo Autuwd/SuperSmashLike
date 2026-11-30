@@ -442,10 +442,18 @@ namespace SuperSmashLike.Core
         //   此前各通道各自维护静态冷却、互不知情 → 同一帧"先暂停、再恢复"，净零。
         //   现在收敛为本类唯一的静态冷却：一次按键周期只允许切换一次。
         private static float s_lastPauseToggleTime = -10f;
+        private static int s_lastPauseToggleFrame = -1;
 
         public void TogglePause()
         {
+            // 【M26·双人键盘】同一按键周期只允许切换一次。
+            // 【为什么还要帧判定】双人键盘时 Esc 同属 KeyboardP1 / KeyboardP2 两组，
+            //   P1、P2 两个 InputManager 会在**同一帧**各收到一次 Pause.started；
+            //   若两次都执行，就是"先暂停再恢复" → 玩家看到毫无反应。
+            //   帧号判定把这一帧内的后续调用全部吞掉，语义比时间窗更直接。
+            if (Time.frameCount == s_lastPauseToggleFrame) return;
             if (Time.unscaledTime - s_lastPauseToggleTime < 0.2f) return;
+            s_lastPauseToggleFrame = Time.frameCount;
             s_lastPauseToggleTime = Time.unscaledTime;
 
             if (CurrentGameState == GameState.Battle) PauseGame();

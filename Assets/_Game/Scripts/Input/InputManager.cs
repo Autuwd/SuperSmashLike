@@ -110,10 +110,8 @@ namespace SuperSmashLike.InputSystem
                     string kbGroup = humanRank == 0 ? "KeyboardP1"
                                    : humanRank == 1 ? "KeyboardP2"
                                    : "Gamepad";
-                    bool ownsGamepad = (humanRank == 1);               // 手柄给第 2 个人类
-                    _defaultMask = ownsGamepad
-                        ? InputBinding.MaskByGroups(kbGroup, "Gamepad")
-                        : InputBinding.MaskByGroup(kbGroup);
+                    bool mobile = SuperSmashLike.UI.MobileTouchControls.Active;
+                    _defaultMask = InputBinding.MaskByGroups(RankMaskGroups(humanRank, mobile));
                     runtimeActions.bindingMask = _defaultMask;
 
                     // M8-D3：初始化重绑定服务（master 克隆 + 应用已存覆盖），
@@ -160,9 +158,8 @@ namespace SuperSmashLike.InputSystem
         {
             if (runtimeActions == null) return;
 
-            _defaultMask = device == 2
-                ? InputBinding.MaskByGroup("Gamepad")
-                : (device == 1 ? InputBinding.MaskByGroup("KeyboardP2") : InputBinding.MaskByGroup("KeyboardP1"));
+            _defaultMask = InputBinding.MaskByGroups(
+                DeviceMaskGroups(device, SuperSmashLike.UI.MobileTouchControls.Active));
             runtimeActions.bindingMask = _defaultMask;
 
             if (gameplayMap != null) { gameplayMap.Disable(); gameplayMap.Enable(); }
@@ -171,14 +168,51 @@ namespace SuperSmashLike.InputSystem
                 SmashDebug.Log(DebugChannel.Input, $"[InputManager] 设备掩码={device} playerID={fighterController?.playerID}");
         }
 
+        // ============================================================
+        // 【M26】掩码决策收敛为纯函数，便于不依赖场景/设备做单测
+        // ============================================================
+
+        /// <summary>
+        /// 按"操作方式"算掩码分组。
+        /// device：0=键盘P1区 1=键盘P2区 2=手柄。
+        /// 【手机】虚拟按键在数据上就是一个 Gamepad 设备，全屏只有一套键，
+        ///        所以任何键盘区都要并上 Gamepad 组，否则手机上分到键盘区的人没有输入。
+        /// </summary>
+        public static string[] DeviceMaskGroups(int device, bool mobile)
+        {
+            string kb = device == 1 ? "KeyboardP2" : "KeyboardP1";
+            if (device == 2) return new[] { "Gamepad" };
+            return mobile ? new[] { kb, "Gamepad" } : new[] { kb };
+        }
+
+        /// <summary>
+        /// 按"人类序号"算掩码分组（Awake 阶段用；此时 GameManager 可能还没就绪）。
+        /// 【手柄归属】桌面端给第 2 个人类（P2 用键盘P2区 + 手柄）；
+        ///   【手机】只有一个虚拟手柄，且 2P 没有独立虚拟键 → 只给第 1 个人类，
+        ///   避免两个 InputManager 抢同一个 Gamepad 设备。
+        /// 第 3 个及以后的人类没有独占设备，退回 Gamepad 组（历史上就是这么快）。
+        /// </summary>
+        public static string[] RankMaskGroups(int humanRank, bool mobile)
+        {
+            string kbGroup = humanRank == 0 ? "KeyboardP1"
+                           : humanRank == 1 ? "KeyboardP2"
+                           : "Gamepad";
+            bool ownsGamepad = mobile ? (humanRank == 0) : (humanRank == 1);
+            return ownsGamepad ? new[] { kbGroup, "Gamepad" } : new[] { kbGroup };
+        }
+
         // 【做什么】训练/单人模式：让本 InputManager 接管全部设备方案
         //   （键盘 P1 + 键盘 P2 方向键/小键盘 + 手柄），保证训练时玩家用任何设备都能操作 P1
         // 【注意】P2 在训练里是 CPU（其 InputManager 被禁用），故不会与 P1 抢输入
         public void SetOwnAllSchemes(bool own)
         {
             if (runtimeActions == null) return;
+            // 【M26】补上 KeyboardP2：单人时方向键 + 小键盘也能操作（主人 11-29 需求）。
+            // 【为什么不用再担心 Escape 重复解析】InputBinding.Matches 的组匹配是
+            //   "两个分组串有任一交集即通过"（CharacterSeparatedListsHaveAtLeastOneCommonElement），
+            //   一条绑定同时标 ;KeyboardP1;KeyboardP2 只会解析成一个控件，不会报两次。
             runtimeActions.bindingMask = own
-                ? InputBinding.MaskByGroups("KeyboardP1", "Gamepad")   // 避开 Escape 同时属 P1/P2 两组的重复解析
+                ? InputBinding.MaskByGroups("KeyboardP1", "KeyboardP2", "Gamepad")
                 : _defaultMask;
 
             // 强制重新解析绑定：asset 级 mask 变更后需重开地图才会生效

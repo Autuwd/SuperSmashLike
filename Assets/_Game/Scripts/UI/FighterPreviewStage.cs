@@ -53,6 +53,9 @@ namespace SuperSmashLike.UI
         private readonly List<Slot> _slots = new List<Slot>();
         private readonly List<GameObject> _owned = new List<GameObject>();
 
+        /// <summary>姿态累计时间：用 unscaled 计，选人页即使 timeScale=0 也照常摆动。</summary>
+        private float _spinTime;
+
         // ---- 可调参数（主人在 Inspector 里能改）----
         [Header("取景")]
         [Tooltip("相机距离（只影响裁剪，不影响模型大小；一般不用改）")]
@@ -65,11 +68,36 @@ namespace SuperSmashLike.UI
         [Range(1.0f, 2.5f)] public float padding = 1.1f;
 
         [Header("姿态")]
-        [Tooltip("每秒自转角度（0 = 不自转）")]
+        [Tooltip("整圈模式的角速度（度/秒）。仅 fullTurntable 勾选时生效；0 = 静止")]
         public float spinDegPerSec = 12f;
+
+        [Tooltip("整圈转台：勾上 = 从正面开始 360° 一直转（会周期性转到背面）；不勾 = 在正面左右往复摆动（默认）")]
+        public bool fullTurntable = false;
+
+        [Tooltip("摆动周期（秒）：仅 fullTurntable 未勾选时生效。默认 6 秒一个来回")]
+        public float swingPeriodSec = 6f;
+
+        [Tooltip("摆动幅度（度）：仅 fullTurntable 未勾选时生效，围绕正面左右各摆这么多度")]
+        [Range(0f, 60f)] public float spinSwingDeg = 22f;
 
         [Tooltip("朝向偏角：让模型略微侧身，比正面死板好看")]
         public float yawOffset = 20f;
+
+        // ============================================================
+        // 【修复·11-29 选人页从背后起转】
+        //   【症状】主人反馈「选择角色界面的模型旋转是从背后开始旋转的」。
+        //   【根因】美术约定与代码里的常量不一致：
+        //     ① 斗士模型的美术正面朝 **+X**（不是 +Z）——证据是 FighterController.SetFacing
+        //        用 visual.localScale.x 取正负来镜像转身，说明"朝右"= +X。
+        //     ② 预览相机在 -Z 一侧朝 +Z 看（FrameModel 里两行：position.z = center.z - dist，
+        //        rotation = identity）。要让美术正面(+X)对准相机(-Z)，模型必须绕 Y 转 **+90°**。
+        //     ③ 而旧代码写的是 180f + yawOffset = 200° ≈ 背面偏侧 —— 正是"从背后起转"。
+        //   【实测】用 PreviewRenderUtility 对 Fighter_Knight 按 0/90/180/270 四个 yaw 各渲一张：
+        //     90° = 正脸完整；270° = 纯背面；0°/180° = 左右侧脸。确证 BaseYaw 应为 90。
+        //   【注意】以后换美术资源（Mixamo / Synty 其它包）朝向约定可能不同，
+        //     验一张图就知道：正的 = 看得到脸和胸甲，歪的 = 只看到肩线。
+        // ============================================================
+        private const float BaseYaw = 90f;
 
         [Header("灯光")]
         public Color keyLightColor = new Color(1f, 0.96f, 0.88f);
@@ -191,7 +219,7 @@ namespace SuperSmashLike.UI
         {
             if (prefab == null) return null;
 
-            var go = Instantiate(prefab, ModelAnchor(pid), Quaternion.identity);
+            var go = Instantiate(prefab, ModelAnchor(pid), PoseRotation(0f));
             go.name = $"PreviewModel_P{pid + 1}";
             go.hideFlags = HideFlags.DontSave;
 
@@ -225,12 +253,42 @@ namespace SuperSmashLike.UI
             foreach (var r in go.GetComponentsInChildren<Rigidbody>(true)) Destroy(r);
             foreach (var r in go.GetComponentsInChildren<Rigidbody2D>(true)) Destroy(r);
 
-            // ---- 姿态：朝向相机 + 侧身 ----
-            // 【注意】Synty 角色模型的正面朝 +Z/相机方向需要按工程约定摆；
-            //   这里用 LookAt 相机，再叠一个 yaw 偏角做"侧身"。
+            // ---- 姿态：面向相机 + 侧身 ----
+            // 【修复·11-29】以前在这里什么都不做，姿态全靠 FrameModel 里补一次 ——
+            //   结果实例化到第一帧渲染之间模型是 identity（正面朝 +X = 侧对/背对相机），
+            //   这就是"从背后开始转"的第二半原因。现在实例化即给正确姿态。
             _owned.Add(go);
-            if (keepPose) { /* 保持上一次姿态（换配色时不重置旋转）*/ }
+            ApplyPose(go, keepPose);
             return go;
+        }
+
+        /// <summary>
+        /// 【做什么】把「美术正面 +X + 相机在 -Z」换算成模型需要的 Y 轴旋转，再叠侧身偏角。
+        /// 【为什么单独抽出来】实例化、重建取景、每帧摆动三处都要用同一份角度，
+        ///   散落三份 90f 迟早又对不上（这次 bug 就是常量写错）。
+        /// </summary>
+        private Quaternion PoseRotation(float extraYaw)
+            => Quaternion.Euler(0f, BaseYaw + yawOffset + extraYaw, 0f);
+
+        /// <summary>
+        /// 【做什么】在整圈自转与正面左右摆动之间二选一，返回当前应叠加的 Y 轴偏角。
+        /// 【为什么默认摆动】整圈 12°/秒 转一圈要 30 秒，其中约 1/3 时间必然露背面或侧面 ——
+        ///   主人要的是"从正面开始"，整圈起步再准也还是会转过去。摆动则永远留在正面附近。
+        /// </summary>
+        private float YawAt(float t)
+        {
+            if (fullTurntable) return spinDegPerSec * t;
+            if (spinSwingDeg <= 0.01f) return 0f;
+            float period = Mathf.Max(0.5f, swingPeriodSec);
+            return spinSwingDeg * Mathf.Sin(t / period * Mathf.PI * 2f);
+        }
+
+        /// <summary>立即把某个模型实例摆到当前姿态；keepPhase=true 时保留摆动相位。</summary>
+        private void ApplyPose(GameObject model, bool keepPhase)
+        {
+            if (model == null) return;
+            if (!keepPhase) _spinTime = 0f;
+            model.transform.rotation = PoseRotation(YawAt(_spinTime));
         }
 
         /// <summary>某个槽的模型世界锚点（每槽拉开 SlotSpacing，互不干扰）。</summary>
@@ -311,7 +369,10 @@ namespace SuperSmashLike.UI
 
             // 关掉自转/朝向影响后再算包围盒（用 Renderer.bounds 拿的是当前姿态的真实尺寸）
             slot.model.transform.position = ModelAnchor(slot.pid);
-            slot.model.transform.rotation = Quaternion.Euler(0f, 180f + yawOffset, 0f);
+            // 【修复·11-29】这里原来无条件写 rotation = 180+yawOffset，既写错常量又把
+            //   摆动相位抹掉。姿态统一交给 ApplyPose；取景只需要位置确定。
+            //   包围盒按"摆到正中的那一帧"算，避免取景随摆动忽大忽小。
+            slot.model.transform.rotation = PoseRotation(0f);
 
             // 收集包围盒
             var rends = slot.model.GetComponentsInChildren<Renderer>(true);
@@ -365,11 +426,24 @@ namespace SuperSmashLike.UI
 
         private void Update()
         {
-            float spin = spinDegPerSec * Time.unscaledDeltaTime;
-            if (Mathf.Abs(spin) < 0.0001f) return;
-            foreach (var s in _slots)
-                if (s.model != null)
-                    s.model.transform.Rotate(Vector3.up, spin, Space.World);
+            bool any = false;
+            for (int i = 0; i < _slots.Count; i++) if (_slots[i].model != null) { any = true; break; }
+            if (!any) return;
+
+            _spinTime += Time.unscaledDeltaTime;
+
+            // ============================================================
+            // 【修复·11-29】原来是每帧 Rotate(Vector3.up, spin, Space.World) 无界累加，
+            //   转一圈 30 秒，必然周期性转到背面 —— 这就是"从背后开始转"的另一半。
+            //   改为按相位**绝对赋值**：误差不累积，也不会因为换配色重建而跳角。
+            // ============================================================
+            float yaw = YawAt(_spinTime);
+            var rot = PoseRotation(yaw);
+            for (int i = 0; i < _slots.Count; i++)
+            {
+                var s = _slots[i];
+                if (s.model != null) s.model.transform.rotation = rot;
+            }
         }
 
         /// <summary>
