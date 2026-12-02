@@ -103,21 +103,17 @@ namespace SuperSmashLike.UI
         // 【做什么】主菜单页在交互式重绑定期间必须暂停自己的方向键/确认键处理
         public bool IsRebinding => _rebinding;
 
-        // 【做什么】下拉框展开时，输入归 TMP_Dropdown，主菜单不得再移动选中行
-        public bool IsDropdownExpanded =>
-            (resolutionDropdown != null && resolutionDropdown.IsExpanded) ||
-            (fullScreenDropdown != null && fullScreenDropdown.IsExpanded) ||
-            (fpsDropdown != null && fpsDropdown.IsExpanded) ||
-            (qualityDropdown != null && qualityDropdown.IsExpanded) ||
-            (defaultModeDropdown != null && defaultModeDropdown.IsExpanded) ||
-            (defaultStockDropdown != null && defaultStockDropdown.IsExpanded) ||
-            (defaultDifficultyDropdown != null && defaultDifficultyDropdown.IsExpanded);
+        // 【做什么】下拉框是否处于展开态
+        // 【Q09 变更】本面板已不再弹出 TMP 的浮层列表（改为左右循环取值），
+        //   所以这里恒为 false —— 保留该属性是为了不改动外部（MainMenuPanel）的调用点。
+        public bool IsDropdownExpanded => false;
 
         // 当前 Tab 高亮色（契约 §8.1：黄色）
         private static readonly Color TabActiveColor = new Color(1f, 0.85f, 0.2f, 1f);
 
         private bool _suppressCallbacks;   // 程序化回填时吞掉 onValueChanged
         private bool _rebinding;           // 交互式重绑定进行中（吞掉关闭键）
+        private float _rebindDeadline;     // 【Q08】等待态超时时刻（unscaledTime）；0 = 未在等待
         private string _currentScheme = InputRebindService.SchemeKeyboardP1;
 
         private TMP_Text[] _tabLabels;     // 四个 Tab 的文字（用于高亮切换）
@@ -165,7 +161,6 @@ namespace SuperSmashLike.UI
         private void OnEnable()
         {
             InputRebindService.OnOverridesChanged += OnOverridesChanged;
-
             _suppressCallbacks = true;
             PullAudioFromStore();
             PullGraphicsFromStore();
@@ -175,6 +170,7 @@ namespace SuperSmashLike.UI
             // 向导生成的下拉框默认是“深色透明底 + 空 Sprite 箭头”，
             // 画面上看起来像普通文本；每次打开时补齐可见底框与箭头。
             StyleOptionRows();
+            ConvertDropdownsToCyclers();       // 【Q09】下拉框改成"左右切换的值行"，不再弹浮层
 
             _navIndex = 0;
             SelectTab(0);                       // 默认落在音频页
@@ -187,6 +183,63 @@ namespace SuperSmashLike.UI
             }
         }
 
+        /// <summary>
+        /// 【Q09 最终方案】把设置页里的 TMP_Dropdown 改造成"左右切换的值行"。
+        /// ---------------------------------------------------------------------------
+        /// 【放弃弹层列表的原因（B4 实测三个连锁问题）】
+        ///   ① TMP_Dropdown.Show() 会在根 Canvas 上造一块全屏透明 Blocker
+        ///      （"点外面关闭"用），配合向导生成的死高度模板，视觉上就是"其它内容全被盖住"；
+        ///   ② 条目被 Viewport 的 RectMask2D 裁掉，只能看见最后一条（内容高于裁剪框）；
+        ///   ③ 展开后方向键归 TMP 内部列表，与主菜单导航互相抢键，无法上下滚动。
+        ///   这三点都源自 TMP 组件本身，改模板只能治标，且每次打开都要重新对齐。
+        ///
+        /// 【本方案的交互】与同页的滑块/开关完全一致：
+        ///   左右（或手柄摇杆/十字键左右）= 切换取值；确认键 = 往后循环一格。
+        ///   没有任何浮层 → 不遮挡、不裁剪、不抢键，手柄和键盘天然可用。
+        ///
+        /// 【视觉】把 caption 文字包成「◄  当前值  ►」，让玩家一眼看出"这一行可以左右改"。
+        /// 幂等：可重复调用（OnEnable 每次都会跑一遍）。
+        /// ---------------------------------------------------------------------------
+        private static void ConvertDropdownsToCyclers()
+        {
+            // 遍历面板下所有 Dropdown（含暂停菜单与主菜单两份面板）
+            var all = Object.FindObjectsOfType<TMP_Dropdown>(true);
+            for (int i = 0; i < all.Length; i++) ConvertOneDropdown(all[i]);
+        }
+
+        private static void ConvertOneDropdown(TMP_Dropdown dd)
+        {
+            if (dd == null) return;
+
+            // ① 彻底禁用弹层入口：把 template 摘掉，TMP 内部就无处可克隆
+            //    （IsExpanded 永远为 false，Show() 直接 return）
+            dd.template = null;
+
+            // ② caption 两侧加 ◄ ►（只加一次，靠文本前缀判断幂等）
+            var cap = dd.captionText;
+            if (cap == null) return;
+
+            cap.alignment = TextAlignmentOptions.Center;
+
+            // ③ 箭头图标不再有意义（没有弹出列表），隐藏掉避免误导
+            Transform arrow = dd.transform.Find("Arrow");
+            if (arrow != null) arrow.gameObject.SetActive(false);
+
+            // ④ 把"左右可切换"画出来：直接改 caption 文本，并在每次变化时重新补标记
+            RefreshCyclerCaption(dd);
+            DecorateCyclerCaption(cap);
+        }
+
+        /// <summary>把 caption 文本包成「◄  值  ►」（幂等）。</summary>
+        private static void DecorateCyclerCaption(TMP_Text cap)
+        {
+            if (cap == null) return;
+            string raw = cap.text;
+            if (raw.StartsWith("◄") && raw.EndsWith("►")) return;
+            raw = raw.Trim().TrimStart('◄').TrimEnd('►').Trim();
+            cap.text = $"◄  {raw}  ►";
+        }
+
         private void OnDisable()
         {
             ClearNavTextHighlight();
@@ -195,6 +248,10 @@ namespace SuperSmashLike.UI
 
         private void Update()
         {
+            // 【Q08】等待态超时兜底：必须放在最前面，且不受 handleCloseInput 影响，
+            //   否则主菜单页（handleCloseInput=false）会丢掉这层保护。
+            TickRebindTimeout();
+
             // 【重点】Esc 屏蔽：KeyHintBar.HandleEsc 与 InputManager 的 Pause 动作都会
             //   调 GameManager.TogglePause → Paused 状态下会 ResumeGame（恢复比赛）。
             //   若不拦，"Esc 关设置面板" 会同帧变成 "关面板 + 恢复比赛"，违反契约
@@ -511,8 +568,15 @@ namespace SuperSmashLike.UI
             }
             else if (current is TMP_Dropdown dropdown)
             {
-                if (dropdown.IsExpanded) dropdown.Hide();
-                else dropdown.Show();
+                // 【Q09 最终方案】确认键 = 往后循环一格，**不再弹出 TMP 的浮层列表**。
+                // 为什么放弃弹层：TMP_Dropdown.Show() 会在根 Canvas 上创建一块全屏 Blocker
+                // 并克隆模板生成浮层，在项目这套自定义主题下会带来三个连锁问题
+                // （其它内容被遮、条目被 RectMask2D 裁掉、展开后无法用方向键操作）。
+                // 改成本项目已成熟的"左右循环"交互后：
+                //   · 没有任何浮层 → 不会遮挡其它内容，也不存在裁剪问题
+                //   · 左右/确认/手柄方向键全部沿用现有导航，天然可用
+                //   · 视觉上与同一页的滑块、开关（左右调值）完全一致
+                CycleDropdown(dropdown, 1);
             }
         }
 
@@ -923,24 +987,56 @@ namespace SuperSmashLike.UI
         }
 
         // 【做什么】点击某行的按键按钮 → 进入等待态，发起交互式重绑定
+        // 【Q08 修复 2026-12-02】旧版一旦 BeginRebind 内部抛异常（scheme 的 devicePath 为空
+        //   就会抛），onDone 永远不来 → _rebinding 永久为 true → 整个界面吞掉所有输入，
+        //   连 Esc/K 都不响应，只能强杀进程。现在有三层保护：
+        //   ① InputRebindService.BeginRebind 内部保证必回调；
+        //   ② 这里用 try/finally 兜住返回值异常；
+        //   ③ Update 里加超时兜底（_rebindDeadline），到点强制退出等待态。
         private void OnRebindClicked(RebindEntry entry, TMP_Text btnLabel)
         {
             if (_rebinding) return;   // 已有一次重绑定在等待，忽略连点
             _rebinding = true;
+            // 超时兜底：正常 5s 超时 + 2s 缓冲，超过就一定强制复位，避免"永远等按键"
+            _rebindDeadline = Time.unscaledTime + 8f;
 
             if (btnLabel != null) btnLabel.text = "按任意键…";
             SetHint("等待按键…（Esc 取消）");
 
-            InputRebindService.BeginRebind(entry.scheme, entry.action, (ok, msg) =>
+            try
             {
+                InputRebindService.BeginRebind(entry.scheme, entry.action, (ok, msg) =>
+                {
+                    _rebinding = false;
+                    _rebindDeadline = 0f;
+
+                    // 无论成功/失败都重建行：成功刷新显示新键，失败恢复原文本
+                    RefreshControlRows();
+
+                    if (ok) SetHint("已更新按键");
+                    else SetHint(string.IsNullOrEmpty(msg) ? "重绑定失败" : msg);
+                });
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogWarning($"[SettingsPanel] 重绑定调用异常：{e.Message}");
                 _rebinding = false;
-
-                // 无论成功/失败都重建行：成功刷新显示新键，失败恢复原文本
+                _rebindDeadline = 0f;
                 RefreshControlRows();
+                SetHint("重绑定失败：" + e.Message);
+            }
+        }
 
-                if (ok) SetHint("已更新按键");
-                else SetHint(string.IsNullOrEmpty(msg) ? "重绑定失败" : msg);
-            });
+        // 【做什么】等待态超时兜底（Update 每帧检查）
+        private void TickRebindTimeout()
+        {
+            if (!_rebinding || _rebindDeadline <= 0f) return;
+            if (Time.unscaledTime < _rebindDeadline) return;
+
+            _rebinding = false;
+            _rebindDeadline = 0f;
+            RefreshControlRows();
+            SetHint("重绑定超时，已退出等待（请重试）");
         }
 
         // 【做什么】恢复当前方案默认按键（OnOverridesChanged 会触发行刷新）
@@ -1195,6 +1291,25 @@ namespace SuperSmashLike.UI
             return b != null ? b.GetComponentInChildren<TMP_Text>(true) : null;
         }
 
+        // ============================================================
+        // 【Q09 修复 2026-12-02】下拉框展开异常
+        // ------------------------------------------------------------
+        // 现象（B4 实测）：① 展开后其它内容全部消失；② 列表不能上下滚动；
+        //                  ③ "无边框窗口"与"全屏"没区别。
+        //
+        // 根因（逐条对应）：
+        //   ① TMP_Dropdown.Show() 会 CreateBlocker(rootCanvas) —— 它在**根 Canvas** 下
+        //      建一个全屏透明遮挡层，用来"点外面关闭列表"。这是 TMP 的正常行为，
+        //      但向导生成的 Template 只有一个默认高度 150 的固定框、没有 ScrollRect，
+        //      列表本身就压在面板正中间，视觉上等于"其它内容全被盖住"。
+        //   ② Template/Viewport 上没有 ScrollRect，条目一多就只能溢出、无法滚动。
+        //   ③ 显示模式切换走 GraphicsSettingsApplier.ApplyFullScreenMode，
+        //      它用 Screen.width/height 再 SetResolution 一次；窗口模式下
+        //      屏幕分辨率被沿用，于是"无边框窗口"看起来跟全屏一样。
+        //      修法：切到窗口/无边框时用一个明确小于屏幕的窗口尺寸。
+        //   → ①② 的最终解法见 ConvertDropdownsToCyclers（改左右切换，不再弹浮层）
+        //   → ③ 的解法见 GraphicsSettingsApplier.ApplyFullScreenMode
+
         // 【做什么】整表替换 Dropdown 候选文本并刷新显示
         private static void SetDropdownOptions(TMP_Dropdown dd, string[] labels)
         {
@@ -1205,7 +1320,19 @@ namespace SuperSmashLike.UI
 
             dd.options.Clear();
             dd.AddOptions(opts);
+            RefreshCyclerCaption(dd);
+        }
+
+        /// <summary>
+        /// 【Q09】把 caption 刷成「◄  当前值  ►」。
+        /// TMP 的 RefreshShownValue() 会把 caption 覆盖成裸选项文本，
+        /// 所以凡是改过 value / options 的地方都必须再走一次这里补回标记。
+        /// </summary>
+        private static void RefreshCyclerCaption(TMP_Dropdown dd)
+        {
+            if (dd == null) return;
             dd.RefreshShownValue();
+            DecorateCyclerCaption(dd.captionText);
         }
 
         // 【做什么】回填 Dropdown 当前值（钳制到候选范围，刷新显示文本）
@@ -1214,7 +1341,7 @@ namespace SuperSmashLike.UI
             if (dd == null || dd.options.Count == 0) return;
 
             dd.value = Mathf.Clamp(idx, 0, dd.options.Count - 1);
-            dd.RefreshShownValue();
+            RefreshCyclerCaption(dd);
         }
 
         // 【做什么】运行时生成 TMP 文字（重绑定行用；向导侧另有一份同名实现）

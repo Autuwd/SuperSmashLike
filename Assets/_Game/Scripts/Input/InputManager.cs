@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using SuperSmashLike.Core;
@@ -43,6 +44,12 @@ namespace SuperSmashLike.InputSystem
         private InputActionAsset runtimeActions;  // 运行时克隆的独立资产（InputUser 无法污染）
         private InputBinding _defaultMask;        // 默认绑定掩码（按 playerID 分组）；训练"接管全部设备"后用于还原
         private InputActionMap gameplayMap;       // Gameplay 地图（启用中）
+
+        // 【Q05 修复 2026-12-02】本玩家独占的手柄设备（null = 不独占任何设备）。
+        //   两个人都选手柄时，只有靠 asset.devices 独占才能做到"一柄一人"——
+        //   仅靠 bindingMask 分组无法区分同一手柄的不同实例。
+        private InputDevice _exclusiveDevice;
+        private int _gamepadIndex = -1;
 
         // ---- Action 回调写入的输入状态（在 Update 中消费）----
         public Vector2 MoveInput { get; private set; }    // 移动方向（左摇杆/WASD）
@@ -113,7 +120,6 @@ namespace SuperSmashLike.InputSystem
                     bool mobile = SuperSmashLike.UI.MobileTouchControls.Active;
                     _defaultMask = InputBinding.MaskByGroups(RankMaskGroups(humanRank, mobile));
                     runtimeActions.bindingMask = _defaultMask;
-
                     // M8-D3：初始化重绑定服务（master 克隆 + 应用已存覆盖），
                     // 再把已存的按键覆盖应用到本运行时资产（空 JSON 时为 no-op）
                     SuperSmashLike.InputSystem.InputRebindService.Initialize(playerInput.actions);
@@ -134,6 +140,8 @@ namespace SuperSmashLike.InputSystem
         // 【做什么】按 GameManager 里的"每玩家操作方式"设置本 InputManager 的绑定掩码
         //   GameManager.Awake 保证在所有 Start 之前 → 这里读 Instance 一定就绪
         //   单人（playerCount<=1）：P1 同时接受 键盘P1 + 键盘P2 + 手柄
+        // 【Q05 修复 2026-12-02】多人时不再按"人类序号"硬编码设备，
+        //   改为走 PlayerInputBinding.Resolve：选手柄的玩家按顺序各自独占一个物理手柄。
         private void Start()
         {
             var gm = GameManager.Instance;
@@ -150,22 +158,94 @@ namespace SuperSmashLike.InputSystem
                 return;
             }
 
-            SetMaskByDevice(gm.GetDeviceForPlayer(pid));
+            ApplyPlayerBinding();
         }
 
-        // 【做什么】按操作方式（0=键盘P1区 1=键盘P2区 2=手柄）设掩码
-        public void SetMaskByDevice(int device)
+        // 【做什么】按「本局玩家配置」解析并应用本玩家的绑定（Q05 修复的唯一入口）
+        // 【重点】必须在 GameManager 的 slotKinds / playerDevice 都写完之后调用；
+        //   任何"改了设备配置"的路径（主菜单开局、重启一局）都应重新触发一次。
+        public void ApplyPlayerBinding()
         {
             if (runtimeActions == null) return;
 
-            _defaultMask = InputBinding.MaskByGroups(
-                DeviceMaskGroups(device, SuperSmashLike.UI.MobileTouchControls.Active));
+            var gm = GameManager.Instance;
+            if (gm == null) return;
+
+            int pid = fighterController != null ? fighterController.playerID : 0;
+            bool mobile = SuperSmashLike.UI.MobileTouchControls.Active;
+
+            _exclusiveDevice = null;
+            _gamepadIndex = -1;
+
+            bool soloAll = gm.playerCount <= 1 && gm.HumanRankOf(pid) == 0;
+            if (soloAll)
+            {
+                SetOwnAllSchemes(true);
+                return;
+            }
+
+            int device = gm.GetDeviceForPlayer(pid);
+
+            // 【Q05 核心】统一走 PlayerInputBinding.Resolve（纯函数，可单测），
+            //   由它决定「要匹配的分组」与「要独占的物理手柄」：
+            //   · 第 N 个选手柄的玩家 → 独占 Gamepad.all[N]（一柄一人）
+            //   · 手柄不够 / 一台都没有 → 退化，不与他人抢同一套键
+            var humans = gm.HumanPids;
+            var resolveIds = new List<int>(humans.Count);
+            for (int i = 0; i < humans.Count; i++)
+            {
+                if (gm.IsHumanSlot(humans[i])) resolveIds.Add(humans[i]);
+            }
+
+            var pads = new List<Gamepad>(Gamepad.all);
+            var bindings = PlayerInputBinding.Resolve(
+                resolveIds,
+                p => gm.GetDeviceForPlayer(p),
+                pads,
+                mobile);
+
+            string[] groups;
+            if (bindings.TryGetValue(pid, out var pb))
+            {
+                groups = pb.groups;
+                _exclusiveDevice = pb.exclusiveDevice;
+                _gamepadIndex = pb.gamepadIndex;
+
+                if (pb.degraded && device == 2)
+                {
+                    Debug.LogWarning(
+                        $"[InputManager] P{pid + 1} 选了手柄，但手柄数量不足" +
+                        $"（本局共 {pads.Count} 台）→ 已退化分配，避免与其他玩家抢键。");
+                }
+            }
+            else
+            {
+                groups = PlayerInputBinding.GroupsForDevice(device, mobile);
+            }
+
+            _defaultMask = InputBinding.MaskByGroups(groups);
             runtimeActions.bindingMask = _defaultMask;
+
+            // 【Q05 核心】把资产限制到独占设备：
+            //   InputActionAsset.devices 非空时，所有绑定只在这一台设备上解析。
+            //   这正是"一柄一人"唯一可行的官方手段（bindingMask 只能按分组过滤，分不出实例）。
+            runtimeActions.devices = _exclusiveDevice != null
+                ? new InputDevice[] { _exclusiveDevice }
+                : null;
 
             if (gameplayMap != null) { gameplayMap.Disable(); gameplayMap.Enable(); }
 
             if (SmashDebug.IsOn(DebugChannel.Input))
-                SmashDebug.Log(DebugChannel.Input, $"[InputManager] 设备掩码={device} playerID={fighterController?.playerID}");
+                SmashDebug.Log(DebugChannel.Input,
+                    $"[InputManager] 绑定应用 pid={pid} device={device} pad={_gamepadIndex} " +
+                    $"独占={(_exclusiveDevice != null ? _exclusiveDevice.name : "无")}");
+        }
+
+        // 【做什么】按操作方式（0=键盘P1区 1=键盘P2区 2=手柄）设掩码
+        // 【保留】旧接口，内部转到 ApplyPlayerBinding（设备独占逻辑在新方法里）
+        public void SetMaskByDevice(int device)
+        {
+            ApplyPlayerBinding();
         }
 
         // ============================================================
@@ -214,6 +294,9 @@ namespace SuperSmashLike.InputSystem
             runtimeActions.bindingMask = own
                 ? InputBinding.MaskByGroups("KeyboardP1", "KeyboardP2", "Gamepad")
                 : _defaultMask;
+
+            // 单人接管全部设备时清掉独占限制（否则会把自己锁在某一台手柄上）
+            if (own) runtimeActions.devices = null;
 
             // 强制重新解析绑定：asset 级 mask 变更后需重开地图才会生效
             if (gameplayMap != null)

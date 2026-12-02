@@ -5,7 +5,7 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Game/Scenes/DevTestArena.unity
     guid: 15c25a2477bc28b43b6a8567303688cc
   - enabled: 1

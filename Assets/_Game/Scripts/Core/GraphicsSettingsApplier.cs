@@ -78,9 +78,12 @@ namespace SuperSmashLike.Core
             }
         }
 
-        // 【做什么】按索引切换显示模式，切换后重设一次当前分辨率让模式真正生效
-        // 【重点】部分平台仅设置 Screen.fullScreenMode 不会立刻重建窗口，
-        //   紧跟一次 SetResolution(当前宽高, 新模式) 才能保证生效
+        // 【做什么】按索引切换显示模式，切换后重设一次分辨率让模式真正生效
+        // 【Q09 修复 2026-12-02】旧实现用 Screen.width/height 再 SetResolution 一次，
+        //   于是"窗口 / 无边框窗口"沿用了全屏分辨率 —— 三者看起来完全一样
+        //   （B4 实测：无边框窗口与全屏没区别）。
+        //   现在：全屏用候选分辨率；窗口/无边框按"屏幕工作区的一个合适比例"给窗口尺寸，
+        //   保证窗口边界真的可见。
         public static void ApplyFullScreenMode(int index)
         {
             int clamped = Mathf.Clamp(index, 0, FullScreenLabels.Length - 1);
@@ -96,13 +99,47 @@ namespace SuperSmashLike.Core
             {
                 Screen.fullScreenMode = mode;
 
-                // 用当前窗口宽高 + 新模式再设一次，强制窗口按新模式重建
-                Screen.SetResolution(Screen.width, Screen.height, mode);
+                if (mode == FullScreenMode.Windowed)
+                {
+                    // 窗口：取其宽高，窗口边界可见（这才是与"全屏"的肉眼差别）
+                    Vector2Int win = WindowedSize();
+                    Screen.SetResolution(win.x, win.y, FullScreenMode.Windowed);
+                }
+                else if (mode == FullScreenMode.FullScreenWindow)
+                {
+                    // 无边框：铺满屏幕但保留 Alt-Tab 行为；用"屏幕分辨率"而非候选表，
+                    // 避免把 1920x1080 强加给 2K/4K 屏幕上导致被系统缩放。
+                    Screen.SetResolution(Display.main.systemWidth, Display.main.systemHeight, mode);
+                }
+                else
+                {
+                    // 独占全屏：用玩家在"分辨率"里选的那一档
+                    Vector2Int res = Resolutions[Mathf.Clamp(CurrentResolutionIndex(), 0, Resolutions.Length - 1)];
+                    Screen.SetResolution(res.x, res.y, mode);
+                }
             }
             catch (System.Exception e)
             {
                 Debug.LogWarning($"[GraphicsSettingsApplier] 设置显示模式失败：{e.Message}");
             }
+        }
+
+        // 【做什么】窗口模式该用多大：屏幕的 80%，并夹到候选表的最大档以内
+        private static Vector2Int WindowedSize()
+        {
+            int sw = Mathf.Max(1280, Display.main.systemWidth);
+            int sh = Mathf.Max(720, Display.main.systemHeight);
+            int w = Mathf.RoundToInt(sw * 0.8f);
+            int h = Mathf.RoundToInt(sh * 0.8f);
+            return new Vector2Int(w, h);
+        }
+
+        // 【做什么】当前生效的候选分辨率下标（找不到匹配时返回 0）
+        private static int CurrentResolutionIndex()
+        {
+            for (int i = 0; i < Resolutions.Length; i++)
+                if (Resolutions[i].x == Screen.width && Resolutions[i].y == Screen.height) return i;
+            return 0;
         }
 
         // 【做什么】按索引设置帧率上限

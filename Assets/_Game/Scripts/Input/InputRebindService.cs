@@ -319,6 +319,14 @@ namespace SuperSmashLike.InputSystem
         // 【做什么】发起一次交互式重绑定，完成后经 onDone(success, message) 回调
         // 【重点】RebindingOperation 必须在完成/取消后 Dispose，否则按键监听泄漏，
         //         连续多次重绑会不断累积事件订阅
+        // 【Q08 修复 2026-12-02】旧实现在这里抛过两种异常，都会让调用方
+        //   SettingsPanel._rebinding 永久停在 true（界面卡死、按什么都没反应）：
+        //   ① control scheme 的 devicePath 为空 → PerformInteractiveRebinding 内部
+        //      WithControlsHavingToMatchPath("") 抛 ArgumentNullException；
+        //   ② 动作处于 enabled 状态 → WithAction 抛 InvalidOperationException。
+        //   现在：先自己挑出"设备过滤路径"（跳过空 devicePath），
+        //   并强制保证动作在重绑期间是禁用状态，最后把整段包进 try/catch，
+        //   无论如何都回调 onDone，绝不把等待状态留给调用方。
         public static void BeginRebind(string scheme, string actionName, Action<bool, string> onDone)
         {
             // 空安全：未初始化 / 参数缺失 -> 以"未找到该绑定"回调而不是抛异常
@@ -337,59 +345,87 @@ namespace SuperSmashLike.InputSystem
                 return;
             }
 
-            action.PerformInteractiveRebinding(bindingIndex)
-                // 只接受对应设备类型的控件（键盘方案含鼠标以外的 Keyboard，手柄只匹配 <Gamepad>）
-                .WithControlsHavingToMatchPath(scheme == SchemeGamepad ? "<Gamepad>" : "<Keyboard>")
-                .WithCancelingThrough("<Keyboard>/escape")
-                .WithTimeout(5f)
-                .OnComplete(op =>
-                {
-                    try
+            // ------------------------------------------------------------
+            // ① 自己算设备路径，不再让 Input System 从 scheme 里读（那一步会炸）
+            // ------------------------------------------------------------
+            string devicePath = scheme == SchemeGamepad ? "<Gamepad>" : "<Keyboard>";
+
+            // 动作必须是禁用状态才能发起重绑（master 平时不启用，这里再兜一次）
+            bool wasEnabled = action.enabled;
+            if (wasEnabled) action.Disable();
+
+            UnityEngine.InputSystem.InputActionRebindingExtensions.RebindingOperation op = null;
+
+            void Done(bool ok, string msg)
+            {
+                // 恢复动作原启用状态
+                if (wasEnabled && !action.enabled) action.Enable();
+                onDone?.Invoke(ok, msg);
+            }
+
+            try
+            {
+                op = action.PerformInteractiveRebinding(bindingIndex)
+                    // 只接受对应设备类型的控件（键盘方案含鼠标以外的 Keyboard，手柄只匹配 <Gamepad>）
+                    .WithControlsHavingToMatchPath(devicePath)
+                    .WithCancelingThrough("<Keyboard>/escape")
+                    .WithTimeout(5f)
+                    .OnComplete(o =>
                     {
-                        if (op.canceled)
+                        try
                         {
-                            onDone?.Invoke(false, "已取消");
-                            return;
+                            if (o.canceled)
+                            {
+                                Done(false, "已取消");
+                                return;
+                            }
+
+                            // 新路径：重绑成功后 Input System 已把结果写入 overridePath
+                            var binding = action.bindings[bindingIndex];
+                            string newPath = string.IsNullOrEmpty(binding.overridePath)
+                                ? binding.effectivePath
+                                : binding.overridePath;
+
+                            // 冲突：撤销本次覆盖（保持原键），UI 显示占用者
+                            if (HasConflict(scheme, actionName, newPath, out string conflictAction))
+                            {
+                                action.RemoveBindingOverride(bindingIndex);
+                                Done(false, "该按键已被「" + conflictAction + "」使用");
+                                return;
+                            }
+
+                            // 成功：写回 SettingsStore + 广播（InputManager 重新 ApplyTo + 重启地图）
+                            SaveOverrides();
+                            if (SmashDebug.IsOn(DebugChannel.Input))
+                                SmashDebug.Log(DebugChannel.Input,
+                                    $"[InputRebindService] 重绑定成功: {scheme}/{actionName} -> {newPath}");
+                            Done(true, null);
                         }
-
-                        // 新路径：重绑成功后 Input System 已把结果写入 overridePath
-                        var binding = op.action.bindings[bindingIndex];
-                        string newPath = string.IsNullOrEmpty(binding.overridePath)
-                            ? binding.effectivePath
-                            : binding.overridePath;
-
-                        // 冲突：撤销本次覆盖（保持原键），UI 显示占用者
-                        if (HasConflict(scheme, actionName, newPath, out string conflictAction))
+                        finally
                         {
-                            op.action.RemoveBindingOverride(bindingIndex);
-                            onDone?.Invoke(false, "该按键已被「" + conflictAction + "」使用");
-                            return;
+                            o.Dispose();
                         }
-
-                        // 成功：写回 SettingsStore + 广播（InputManager 重新 ApplyTo + 重启地图）
-                        SaveOverrides();
-                        if (SmashDebug.IsOn(DebugChannel.Input))
-                            SmashDebug.Log(DebugChannel.Input,
-                                $"[InputRebindService] 重绑定成功: {scheme}/{actionName} -> {newPath}");
-                        onDone?.Invoke(true, null);
-                    }
-                    finally
+                    })
+                    .OnCancel(o =>
                     {
-                        op.Dispose();
-                    }
-                })
-                .OnCancel(op =>
-                {
-                    try
-                    {
-                        onDone?.Invoke(false, "已取消");
-                    }
-                    finally
-                    {
-                        op.Dispose();
-                    }
-                })
-                .Start();
+                        try
+                        {
+                            Done(false, "已取消");
+                        }
+                        finally
+                        {
+                            o.Dispose();
+                        }
+                    })
+                    .Start();
+            }
+            catch (Exception e)
+            {
+                // 任何配置异常都必须回一个失败，否则调用方会永远停在"按任意键…"
+                Debug.LogWarning($"[InputRebindService] 重绑定启动失败（{scheme}/{actionName}）：{e.Message}");
+                try { op?.Dispose(); } catch { /* 已释放 */ }
+                Done(false, "重绑定不可用：" + e.Message);
+            }
         }
 
         #endregion

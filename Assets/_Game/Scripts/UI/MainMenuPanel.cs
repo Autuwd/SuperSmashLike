@@ -86,6 +86,7 @@ namespace SuperSmashLike.UI
             ResolveSettingsPanel();
             ApplyPageLayout();
             EnsurePersonalCenterPage();
+            EnsureQuitButton();        // 【Q07】补"退出游戏"入口（打包版没有退出途径）
             MatchHistoryStore.OnHistoryChanged -= UpdatePersonalStats;
             MatchHistoryStore.OnHistoryChanged += UpdatePersonalStats;
             StyleRootButtons();
@@ -102,8 +103,129 @@ namespace SuperSmashLike.UI
             MatchHistoryStore.OnHistoryChanged -= UpdatePersonalStats;
         }
 
+        // ============================================================
+        // 【Q07 修复 2026-12-02】补"退出游戏"入口
+        // ------------------------------------------------------------
+        // 现象（B7 实测）：打包版主界面没有退出入口，按 Esc 也退不出，
+        //   演示结束只能 Alt+F4 / 任务管理器 —— 答辩现场不体面。
+        // 做法：运行时在主页竖直按钮列表末尾追加一个"退出游戏"按钮，
+        //   参与同一套方向键导航（rootButtons 数组扩容 + 重新排布整列）。
+        //   同时让 Esc 在标题/主页直接退出（见 HandleQuitHotkey）。
+        // 为什么用运行时追加：主页按钮是编辑器向导（TrainingSceneWizard）生成的，
+        //   改向导要重跑向导才能生效；运行时追加对现有场景零改动、可重复执行。
+        // ============================================================
+        private const string QuitButtonName = "RootBtnQuit";
+
+        private void EnsureQuitButton()
+        {
+            if (rootButtons == null || rootButtons.Length == 0) return;
+
+            // 已经有了就只刷新排布（OnEnable 会多次调用）
+            Button quit = null;
+            for (int i = 0; i < rootButtons.Length; i++)
+                if (rootButtons[i] != null && rootButtons[i].name == QuitButtonName) { quit = rootButtons[i]; break; }
+
+            if (quit == null)
+            {
+                // 克隆最后一个按钮当模板（保留字体/配色/九宫格边框）
+                var template = rootButtons[rootButtons.Length - 1];
+                if (template == null) return;
+
+                var go = Instantiate(template.gameObject, template.transform.parent);
+                go.name = QuitButtonName;
+                quit = go.GetComponent<Button>();
+
+                var label = go.GetComponentInChildren<TMP_Text>(true);
+                if (label != null) label.text = "退出游戏";
+
+                // 追加到导航数组末尾
+                var grown = new Button[rootButtons.Length + 1];
+                System.Array.Copy(rootButtons, grown, rootButtons.Length);
+                grown[rootButtons.Length] = quit;
+                rootButtons = grown;
+
+                // 页面数组必须同长，否则 ShowRoot 的索引越界
+                if (pages != null && pages.Length < rootButtons.Length)
+                {
+                    var grownPages = new GameObject[rootButtons.Length];
+                    System.Array.Copy(pages, grownPages, pages.Length);
+                    pages = grownPages;
+                }
+
+                quit.onClick.RemoveAllListeners();
+                quit.onClick.AddListener(ConfirmRootButtonQuit);
+            }
+
+            RelayoutRootButtons();
+        }
+
+        /// <summary>把主页按钮竖直重排（追加退出键后整列要重新居中）。</summary>
+        private void RelayoutRootButtons()
+        {
+            if (rootButtons == null || rootButtons.Length == 0) return;
+
+            const float btnH = 56f, btnGap = 14f;
+            int n = rootButtons.Length;
+            float totalH = n * btnH + (n - 1) * btnGap;
+
+            for (int i = 0; i < n; i++)
+            {
+                var b = rootButtons[i];
+                if (b == null) continue;
+                var srt = b.transform as RectTransform;
+                if (srt == null) continue;
+                srt.anchorMin = srt.anchorMax = new Vector2(0.5f, 0.5f);
+                srt.pivot = new Vector2(0.5f, 0.5f);
+                srt.sizeDelta = new Vector2(420f, btnH);
+                srt.anchoredPosition = new Vector2(0f, totalH / 2f - btnH / 2f - i * (btnH + btnGap));
+            }
+        }
+
+        /// <summary>退出游戏（编辑器里只停止播放，不关 Unity）。</summary>
+        private void ConfirmRootButtonQuit()
+        {
+            QuitGame();
+        }
+
+        /// <summary>【Q07】统一的退出入口：先存盘，再退出。</summary>
+        public static void QuitGame()
+        {
+            try { SettingsStore.Save(); } catch { /* 落盘失败不阻塞退出 */ }
+
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+
+        /// <summary>
+        /// 【Q07】标题/主页 Esc = 退出游戏（与"游戏内 Esc = 暂停"互不冲突：
+        /// 这里只在 Title 状态生效，且要求当前没有任何子页/面板在前台）。
+        /// </summary>
+        private void HandleQuitHotkey()
+        {
+            var gm = GameManager.Instance;
+            if (gm == null || gm.CurrentGameState != GameState.Title) return;
+            if (_page >= 0) return;                       // 在子页里：Esc 是"返回主页"
+            if (CompetitionPanelBase.BlocksInput) return;
+            if (MatchHistoryPanel.BlocksInput) return;
+
+            bool esc = false;
+            try { esc = Input.GetKeyDown(KeyCode.Escape); } catch { /* 纯 InputSystem 工程 */ }
+            if (!esc)
+            {
+                var kb = Keyboard.current;
+                esc = kb != null && kb.escapeKey.wasPressedThisFrame;
+            }
+            if (esc) QuitGame();
+        }
+
         private void Update()
         {
+            // 【Q07】标题/主页 Esc = 退出游戏（子页里由下面的 Cancel 分支负责"返回主页"）
+            HandleQuitHotkey();
+
             // 对战记录面板打开时，主页菜单不消费任何输入（面板自己处理 Esc/K/B）
             if (MatchHistoryPanel.BlocksInput) return;
 
@@ -271,11 +393,22 @@ namespace SuperSmashLike.UI
                 for (int i = 0; i < pages.Length; i++)
                     if (pages[i] != null) pages[i].SetActive(false);
 
+            // 【Q07 修复】回到主页时恢复根按钮显示（进入子页时会被隐藏，见 OpenPage）
+            SetRootButtonsVisible(true);
+
             if (rootButtons != null && rootButtons.Length > 0)
             {
                 _rootIndex = Mathf.Clamp(_rootIndex, 0, rootButtons.Length - 1);
                 HighlightRoot(_rootIndex);
             }
+        }
+
+        /// <summary>【Q07】显示/隐藏主页竖直按钮列（"退出游戏"也在其中）。</summary>
+        private void SetRootButtonsVisible(bool visible)
+        {
+            if (rootButtons == null) return;
+            for (int i = 0; i < rootButtons.Length; i++)
+                if (rootButtons[i] != null) rootButtons[i].gameObject.SetActive(visible);
         }
 
         private void OpenPage(int i)
@@ -294,6 +427,11 @@ namespace SuperSmashLike.UI
             _page = i;
             for (int k = 0; k < pages.Length; k++)
                 if (pages[k] != null) pages[k].SetActive(k == i);
+
+            // 【Q07 修复】进子页时把主页按钮列隐藏掉 ——
+            //   旧版从不隐藏，于是设置页下半部分能透出"开始游戏…退出游戏"整列按钮，
+            //   既挡内容又容易误点。
+            SetRootButtonsVisible(false);
 
             BuildRows();
             if (_rows.Count > 0) SelectRow(_row = 0);
@@ -764,12 +902,14 @@ namespace SuperSmashLike.UI
             var tg = s.GetComponent<Toggle>();
             if (tg != null) { tg.isOn = !tg.isOn; return; }
 
-            // 设置页下拉：按 J/小键盘1 直接展开候选列表，而不是只能左右循环。
+            // 设置页下拉：按确认 = 往后循环一格
+            // 【Q09 变更】不再弹 TMP 浮层（那会创建全屏 Blocker 并让条目被裁剪框切掉），
+            //   与 SettingsPanel 内保持一致：确认键等价于"右"。
             var dropdown = s.GetComponent<TMP_Dropdown>();
-            if (dropdown != null)
+            if (dropdown != null && dropdown.options.Count > 0)
             {
-                if (dropdown.IsExpanded) dropdown.Hide();
-                else dropdown.Show();
+                dropdown.value = (dropdown.value + 1) % dropdown.options.Count;
+                dropdown.RefreshShownValue();
                 return;
             }
 
@@ -826,7 +966,6 @@ namespace SuperSmashLike.UI
                 dropdown.RefreshShownValue();
                 return;
             }
-
             string nm = s.gameObject.name;
             int dp = DevIndexFromName(nm);
             if (dp >= 0) CycleDevice(dp, dir);

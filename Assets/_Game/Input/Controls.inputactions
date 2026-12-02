@@ -430,7 +430,7 @@
             "bindingGroup": "KeyboardP1",
             "devices": [
                 {
-                    "devicePath": "",
+                    "devicePath": "<Keyboard>",
                     "isOptional": false,
                     "isOR": false
                 }
@@ -441,7 +441,7 @@
             "bindingGroup": "KeyboardP2",
             "devices": [
                 {
-                    "devicePath": "",
+                    "devicePath": "<Keyboard>",
                     "isOptional": false,
                     "isOR": false
                 }
@@ -452,7 +452,7 @@
             "bindingGroup": "Gamepad",
             "devices": [
                 {
-                    "devicePath": "",
+                    "devicePath": "<Gamepad>",
                     "isOptional": false,
                     "isOR": false
                 }

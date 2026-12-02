@@ -50,13 +50,23 @@ namespace SuperSmashLike.UI
         // 手柄归属槽位：单人=0(P1)，多人=1(P2)
         private int _gamepadPid = 1;
 
+        // 【Q01/Q05 修复 2026-12-02】每个手柄 → 一个玩家槽位。
+        //   旧实现只认 Gamepad.current 一个手柄，且固定归第 2 个人类，
+        //   于是 4 人局里第 3/4 个人类被当成"自动槽"直接随机确认（P3/P4 动不了），
+        //   两个手柄又都指向同一个玩家（一柄控两人）。
+        //   现在按"选手柄的玩家顺序"逐个配对 Gamepad.all[i]。
+        private readonly List<Gamepad> _pads = new List<Gamepad>();
+        private readonly Dictionary<int, int> _padPidOfSlot = new Dictionary<int, int>(); // pid → 手柄序号
+        private readonly Dictionary<int, float> _padNextMove = new Dictionary<int, float>();
+
         // 本局人类玩家数：单人时方向键+J/K 也要能操作 P1（与手柄一致）
         private int _humanCount = 1;
 
         private readonly List<GameObject> _cards = new List<GameObject>();
         private readonly List<FighterData> _fighterList = new List<FighterData>();
 
-        private float _gpNextMoveTime;
+        // 【Q05 修复】旧版全局一个 _gpNextMoveTime，多个手柄共用会互相锁住；
+        //   现改为按手柄序号分别计时（见 _padNextMove）。
         private const float GPRepeatDelay = 0.18f;
 
         private int _moveListOwnerPid = -1; // 当前打开出招表的玩家，-1=未打开（用于再按一次关闭）
@@ -162,10 +172,12 @@ namespace SuperSmashLike.UI
             // 按键与战斗键一一对应（见 Controls.inputactions）
             // 【M18·缺口1】按"人类序号"派发输入，而不是固定 pid 0/1 ——
             //   空位夹在中间时（如 [空位, 玩家, 空位, 玩家]），第 1 个人类可能在 pid 1。
-            int kbSlots = Mathf.Min(2, _humanCount);
-            for (int r = 0; r < kbSlots; r++)
+            // 【Q01 修复 2026-12-02】不再限制"只有前 2 个人类可操作"：
+            //   键盘区只有两套、但**手柄可以一人一个**，所以第 3/4 个人类（选手柄时）
+            //   也必须能操作。谁能操作改由 IsOperableSlot 统一判定。
+            for (int r = 0; r < _humanCount; r++)
                 HandlePlayerInput(r);
-            HandleGamepadInput();  // 手柄: 单人=第1个人类 / 多人=第2个人类 + A=确认 X=出招表 LT=随机 B=取消/返回
+            HandleGamepadInput();  // 每个手柄驱动它认领的那个槽位（见 RebuildGamepadAssignments）
 
             UpdateStartButton();
         }
@@ -267,7 +279,7 @@ namespace SuperSmashLike.UI
 
             // 手柄归属：按键/手柄的分配按"人类槽出现顺序"来算（不是按 pid 大小），
             //   第 1 个人类 = 键盘P1区，第 2 个人类 = 键盘P2区 + 手柄。
-            _gamepadPid = ResolveGamepadPid();
+            RebuildGamepadAssignments();
 
             // 自动槽（CPU + 无输入设备的 P3/P4 人类）：随机选角 + 自动确认（结果写入 GameSettings）
             if (_fighterList.Count > 0)
@@ -470,13 +482,28 @@ namespace SuperSmashLike.UI
             }
         }
 
+        // 【做什么】逐个手柄驱动它认领的槽位（Q01/Q05 修复 2026-12-02）
+        // 【旧行为】只看 Gamepad.current，且固定归第 2 个人类 → 一柄控两人、P3/P4 无法选
+        // 【新行为】Gamepad.all[i] 按"选手柄的玩家顺序"一一配对，每个手柄独立处理自己的槽位
         private void HandleGamepadInput()
         {
-            var gp = Gamepad.current;
-            if (gp == null) return;
-            int pid = _gamepadPid;                   // 手柄归属：单人=P1，多人=P2
-            if (!IsOperableSlot(pid)) return;
+            if (_pads.Count == 0) return;
 
+            for (int i = 0; i < _pads.Count; i++)
+            {
+                var gp = _pads[i];
+                if (gp == null || !gp.added) continue;
+
+                int pid = PidForGamepadIndex(i);
+                if (pid < 0 || !IsOperableSlot(pid)) continue;
+
+                HandleOneGamepad(gp, i, pid);
+            }
+        }
+
+        // 【做什么】单个手柄 → 单个槽位的输入处理
+        private void HandleOneGamepad(Gamepad gp, int padIndex, int pid)
+        {
             // 出招表打开时：方向键归出招表切换 Tab；B=返回，关闭出招表。
             if (IsMoveListOpen)
             {
@@ -512,11 +539,14 @@ namespace SuperSmashLike.UI
             if (count == 0) return;
 
             // 方向：摇杆优先，其次十字键；边沿触发 + 重复延迟（防一帧跳多格）
+            // 【Q04 注意】这里只改 _highlightIndex（玩家选择），绝不碰"设备选择"，
+            //   上下/左右职责分离由本函数保证。
             Vector2 nav = gp.leftStick.ReadValue();
             Vector2 dpad = gp.dpad.ReadValue();
             if (dpad.sqrMagnitude > nav.sqrMagnitude) nav = dpad;
 
-            if (Time.unscaledTime >= _gpNextMoveTime)
+            _padNextMove.TryGetValue(padIndex, out float nextMove);
+            if (Time.unscaledTime >= nextMove)
             {
                 bool moved = false;
                 if      (nav.x >  0.5f) { _highlightIndex[pid] = (_highlightIndex[pid] + 1) % count; moved = true; }
@@ -524,7 +554,12 @@ namespace SuperSmashLike.UI
                 else if (nav.y >  0.5f) { _highlightIndex[pid] = (_highlightIndex[pid] - gridCols + count) % count; moved = true; }
                 else if (nav.y < -0.5f) { _highlightIndex[pid] = (_highlightIndex[pid] + gridCols) % count; moved = true; }
 
-                if (moved) { RefreshAllVisuals(); UpdatePlayerPreviews(); _gpNextMoveTime = Time.unscaledTime + GPRepeatDelay; }
+                if (moved)
+                {
+                    RefreshAllVisuals();
+                    UpdatePlayerPreviews();
+                    _padNextMove[padIndex] = Time.unscaledTime + GPRepeatDelay;
+                }
             }
 
             // 【M17】未确认时 LB / RB = 切皮肤（与全局"页签切换"同一套肩键语义，主人要求保持一致）
@@ -779,27 +814,72 @@ namespace SuperSmashLike.UI
             return -1;
         }
 
-        /// <summary>手柄归属：第 2 个人类（多人）或唯一那个人类（单人）；没有人类返回 -1。</summary>
-        private int ResolveGamepadPid()
+        // ============================================================
+        // 【Q01/Q05 修复 2026-12-02】每个手柄认领一个玩家槽位
+        // ------------------------------------------------------------
+        // 【旧行为】ResolveGamepadPid() 只返回"第 2 个人类"一个 pid，
+        //   所有手柄输入都被灌到那一个人身上 → 一柄控两人；同时
+        //   IsOperableSlot 把第 3/4 个人类判为"不可操作"→ 他们被自动随机确认。
+        // 【新行为】按"选手柄的玩家顺序"逐个配对 Gamepad.all[0..]。
+        //   手柄数量不足时，多出来的手柄玩家退化为共享最后一个手柄（并告警），
+        //   但仍然保持"可操作"，不再被静默自动确认。
+        // ============================================================
+
+        /// <summary>重建「手柄序号 ↔ 玩家槽位」映射（ResetAllPlayers 时调用）。</summary>
+        private void RebuildGamepadAssignments()
         {
-            int second = HumanPidAt(1);
-            if (second >= 0) return second;
-            return HumanPidAt(0);
+            _padPidOfSlot.Clear();
+            _pads.Clear();
+            _padNextMove.Clear();
+
+            foreach (var gp in Gamepad.all)
+                if (gp != null && gp.added) _pads.Add(gp);
+
+            int padCursor = 0;
+            for (int i = 0; i < 4; i++)
+            {
+                if (!_active[i] || _isCpu[i]) continue;
+                if (!SlotUsesGamepad(i)) continue;
+
+                // 手柄不够 → 复用最后一个（保持可操作，只是共享）
+                int idx = _pads.Count > 0 ? Mathf.Min(padCursor, _pads.Count - 1) : -1;
+                if (idx >= 0)
+                {
+                    _padPidOfSlot[i] = idx;
+                    padCursor++;
+                }
+            }
+
+            _gamepadPid = HumanPidAt(0);
         }
 
-        // 可操作槽位：前两个人类玩家（第 3 个及以后的人类没有输入设备 → 自动槽，不接受输入）
+        /// <summary>该槽位配置的操作方式是手柄吗？（读 GameManager.playerDevice）</summary>
+        private bool SlotUsesGamepad(int pid)
+        {
+            var gm = GameManager.Instance;
+            return gm != null && gm.GetDeviceForPlayer(pid) == 2;
+        }
+
+        /// <summary>按手柄序号反查它认领的槽位 pid；没认领返回 -1。</summary>
+        private int PidForGamepadIndex(int padIndex)
+        {
+            foreach (var kv in _padPidOfSlot)
+                if (kv.Value == padIndex) return kv.Key;
+            return -1;
+        }
+
+        // 可操作槽位：所有人类槽都能操作（键盘两套 + 手柄可一人一个）
+        // 【Q01】旧实现限制 rank<=1，导致第 3/4 个人类被当成自动槽。
         private bool IsOperableSlot(int i)
         {
-            int rank = HumanRank(i);
-            return rank >= 0 && rank <= 1;
+            return HumanRank(i) >= 0;
         }
 
-        // 自动槽：CPU 槽 + 第 3 个及以后的人类（无输入设备 → 随机选角 + 自动确认）
+        // 自动槽：只剩 CPU（人类一律可操作；没有对应设备时由输入层退化处理并告警）
         private bool IsAutoSlot(int i)
         {
             if (!_active[i]) return false;
-            if (_isCpu[i]) return true;
-            return HumanRank(i) > 1;
+            return _isCpu[i];
         }
 
         // 槽位标签颜色：P1 红 / P2 蓝 / P3 黄 / P4 绿 / CPU 灰白

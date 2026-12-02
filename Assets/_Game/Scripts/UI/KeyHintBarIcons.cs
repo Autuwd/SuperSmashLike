@@ -44,6 +44,24 @@ namespace SuperSmashLike.UI
         private readonly List<Sprite> _cache = new();
         private static readonly Dictionary<string, Sprite> SpriteCache = new();
 
+        /// <summary>上一次 SetHints 是否真的出现了图标（供 KeyHintBar 决定要不要显示大段文字）。</summary>
+        public bool HasAnyIcon { get; private set; }
+
+        // 上次内容签名：用于"内容没变就不重建"
+        private string _lastSignature;
+
+        private static string BuildSignature(HintEntry[] entries)
+        {
+            if (entries == null || entries.Length == 0) return string.Empty;
+            var sb = new System.Text.StringBuilder();
+            foreach (var e in entries)
+                sb.Append(e.iconPath).Append('|').Append(e.text).Append(';');
+            return sb.ToString();
+        }
+
+        private static bool SignatureEquals(HintEntry[] entries, string signature)
+            => string.Equals(BuildSignature(entries), signature, System.StringComparison.Ordinal);
+
         private static readonly string[] KeyBasePaths =
         {
             "Synty/InterfaceCore/Icons_Input",   // 若将来移到 Resources
@@ -57,7 +75,15 @@ namespace SuperSmashLike.UI
         /// <summary>设置一组提示：每个条目 = 一个图标名 + 一段文字</summary>
         public void SetHints(params HintEntry[] entries)
         {
-            Clear();
+            // 【Q02 修复·性能与正确性】内容没变就直接返回。
+            //   旧版每帧都销毁重建一遍，既产生大量 GC，又因为 Destroy 延迟到帧末
+            //   导致新旧两批同时渲染（底部叠字）。
+            if (SignatureEquals(entries, _lastSignature)) return;
+            _lastSignature = BuildSignature(entries);
+
+            DestroySpawned();
+
+            HasAnyIcon = false;
 
             if (entries == null || entries.Length == 0) return;
 
@@ -88,17 +114,24 @@ namespace SuperSmashLike.UI
             }
 
             // 整体居中：把内容左移一半宽度
-            if (iconRow != null)
+            // 【Q02 修复】旧版只做水平居中，垂直方向沿用 iconRow 的中心 ——
+            //   iconRow 若被拉伸成整条高度（anchors 0..1），图标会贴到条子中间偏上；
+            //   这里统一把每项显式垂直居中，保证"图标 + 文字"在同一水平线。
+            if (iconRow != null && _spawned.Count > 0)
             {
                 float total = Mathf.Max(0f, x - labelGap);
                 foreach (var go in _spawned)
                 {
+                    if (go == null) continue;
                     var rt = go.GetComponent<RectTransform>();
-                    rt.anchoredPosition += new Vector2(-total * 0.5f, 0f);
+                    var p = rt.anchoredPosition;
+                    rt.anchoredPosition = new Vector2(p.x - total * 0.5f, 0f);
                 }
             }
 
             // 没有任何图标时，退化成纯文字（把整段文字写进 label）
+            HasAnyIcon = anyIcon;
+
             if (!anyIcon && label != null)
             {
                 var sb = new System.Text.StringBuilder();
@@ -109,7 +142,12 @@ namespace SuperSmashLike.UI
             }
             else if (label != null)
             {
-                label.enabled = false;   // 有图标时用逐条文字，不用大段文字
+                // 【Q02 修复】有图标时必须把大段文字关掉。
+                //   旧版只写 label.enabled = false，但 KeyHintBar.UpdateVisibility 每帧
+                //   又会把 hintText.enabled 置回 true 并写入整段文案 →
+                //   结果是"逐条文字 + 整段文字"叠在同一行（实测底部出现叠字）。
+                label.enabled = false;
+                label.text = string.Empty;
             }
         }
 
@@ -184,13 +222,43 @@ namespace SuperSmashLike.UI
 
         public void Clear()
         {
+            DestroySpawned();
+            _lastSignature = null;   // 对外清空：下次 SetHints 一定重建
+        }
+
+        /// <summary>只销毁已生成对象，不动签名（SetHints 内部用，避免签名被清掉又重复重建）。</summary>
+        private void DestroySpawned()
+        {
             for (int i = 0; i < _spawned.Count; i++)
             {
                 if (_spawned[i] == null) continue;
-                _spawned[i].SetActive(false);
-                Destroy(_spawned[i]);
+                // 【Q02 修复】必须先 SetActive(false) 再 Destroy：
+                //   Destroy() 只是"标记为待销毁"，真正的移除发生在帧末，
+                //   而本组件的内容可能在同一帧内重建（切换键鼠/手柄提示）——
+                //   旧对象在帧末之前仍然可见，于是底部会短暂叠出两套（实测 7 个孩子只剩 3 个该留）。
+                //   DestroyImmediate 不能用在运行时（Unity 会警告且可能破坏帧内对象引用），
+                //   所以这里靠"先隐藏 + 帧末销毁"保证视觉上永远只有一套。
+                var go = _spawned[i];
+                go.SetActive(false);
+                Destroy(go);
             }
             _spawned.Clear();
+            HasAnyIcon = false;
+
+            // 【兜底】清掉任何"不是本组件创建"的遗留子节点（同样先隐藏）
+            if (iconRow != null)
+            {
+                for (int i = iconRow.childCount - 1; i >= 0; i--)
+                {
+                    var child = iconRow.GetChild(i);
+                    if (child == null) continue;
+                    if (child.name != "HintIcon" && child.name != "HintLabel") continue;
+
+                    var go = child.gameObject;
+                    go.SetActive(false);
+                    Destroy(go);
+                }
+            }
         }
 
         private void OnDestroy() => Clear();
