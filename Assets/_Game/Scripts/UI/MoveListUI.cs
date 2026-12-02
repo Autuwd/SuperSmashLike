@@ -120,10 +120,19 @@ namespace SuperSmashLike.UI
                 dir = 1;
 
             // 手柄：摇杆优先，其次十字键；边沿 + 重复延迟（防一帧跳多格）
+            // 【Q12 修复 2026-12-02】把"面键/肩键"与"方向输入"显式分开：
+            //   个别手柄驱动在按面键时会把 leftStick 的合成值抬起来，
+            //   导致按键被误判成方向输入、反复 CycleTab。
+            //   这里只在"本帧有面键按下"时**忽略摇杆**，十字键仍然照常生效
+            //   （十字键是明确的离散方向输入，不会被面键串扰）。
             if (dir == 0 && gp != null && Time.unscaledTime >= _nextTabTime)
             {
                 Vector2 nav = gp.leftStick.ReadValue();
                 Vector2 dpad = gp.dpad.ReadValue();
+
+                // 有面键/肩键按下时，摇杆读数不可信 → 只用十字键
+                if (AnyFaceOrShoulderPressedThisFrame(gp)) nav = Vector2.zero;
+
                 if (dpad.sqrMagnitude > nav.sqrMagnitude) nav = dpad;
 
                 if      (nav.x >  0.5f || nav.y < -0.5f) dir = 1;
@@ -135,6 +144,16 @@ namespace SuperSmashLike.UI
                 CycleTab(dir);
                 _nextTabTime = Time.unscaledTime + tabRepeatDelay;
             }
+        }
+
+        /// <summary>本帧是否有面键/肩键刚按下（用于把"按面键"与"推摇杆"区分开）。</summary>
+        private static bool AnyFaceOrShoulderPressedThisFrame(Gamepad gp)
+        {
+            if (gp == null) return false;
+            return gp.buttonSouth.wasPressedThisFrame || gp.buttonEast.wasPressedThisFrame ||
+                   gp.buttonWest.wasPressedThisFrame  || gp.buttonNorth.wasPressedThisFrame ||
+                   gp.leftShoulder.wasPressedThisFrame || gp.rightShoulder.wasPressedThisFrame ||
+                   gp.leftTrigger.wasPressedThisFrame  || gp.rightTrigger.wasPressedThisFrame;
         }
 
         public void Show(FighterData data)

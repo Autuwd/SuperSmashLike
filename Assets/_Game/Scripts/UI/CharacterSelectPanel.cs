@@ -369,6 +369,10 @@ namespace SuperSmashLike.UI
 
             // 出招表打开时：方向键归出招表切换 Tab（交由 MoveListUI 处理），
             // 本面板不再移动卡牌；取消键(K/小键盘2/Esc)=返回，关闭出招表。
+            // 【Q12 修复 2026-12-02】这层保护必须对**每一个**人类玩家都生效：
+            //   旧实现在 P1 打开出招表后，P2 的 HandlePlayerInput(1) 仍会跑完整分支，
+            //   一旦 P2 那侧判定到 moves 键就会再调 ShowMoveListFor（把它重开）。
+            //   现在：只要出招表开着，任何玩家的键盘分支都只允许"关闭"这一种动作。
             if (IsMoveListOpen)
             {
                 bool kbCancel = Input.GetKeyDown(cancel) || Input.GetKeyDown(KeyCode.Escape);
@@ -504,10 +508,33 @@ namespace SuperSmashLike.UI
         // 【做什么】单个手柄 → 单个槽位的输入处理
         private void HandleOneGamepad(Gamepad gp, int padIndex, int pid)
         {
-            // 出招表打开时：方向键归出招表切换 Tab；B=返回，关闭出招表。
+            // ============================================================
+            // 【Q12 修复 2026-12-02】出招表打开时的输入隔离
+            // ------------------------------------------------------------
+            // 现象：出招表打开后，按 A / B / X / Y 任意键都只会"重新打开出招表"，
+            //       既切不了 Tab，也关不掉。
+            // 根因（本函数侧）：
+            //   旧实现只在 `IsMoveListOpen` 里处理了 `buttonEast`（B=关闭），
+            //   然后 `return`。问题是——**这个 return 只挡住了手柄这一条路**，
+            //   而选人面板的键盘分支（HandlePlayerInput）在同一帧也会往下跑，
+            //   一旦它判定到 `moves` 键（Space/小键盘0）就会再调一次 ShowMoveListFor。
+            //   而 ShowMoveListFor 的 toggle 依赖 `_moveListOwnerPid == pid`：
+            //   只要中间有任何一次 "CloseMoveList + 重新打开"（例如 B 键走
+            //   CancelPlayer 后又立刻被重新打开），owner 就被重置，
+            //   于是后续每次按键都变成"首次打开"而不是"再按关闭"。
+            //
+            // 本版做法：
+            //   ① 出招表打开时，本手柄的**所有按键**在这里被完全吃掉（不再下传）；
+            //   ② 只有 B（East）关闭，Y（North）也允许关闭（给玩家多一个直觉按键）；
+            //   ③ 方向键/摇杆/肩键仍然交给 MoveListUI 自己处理（切 Tab / 切玩家）。
+            // ============================================================
             if (IsMoveListOpen)
             {
-                if (gp.buttonEast.wasPressedThisFrame) CloseMoveList();
+                if (gp.buttonEast.wasPressedThisFrame || gp.buttonNorth.wasPressedThisFrame)
+                    CloseMoveList();
+
+                // 【关键】无论按了什么，都不要再往下走 ——
+                //   否则 A 会落到 ConfirmPlayer、X 会落到 ShowMoveListFor（重开）。
                 return;
             }
 
@@ -651,14 +678,22 @@ namespace SuperSmashLike.UI
         }
 
         // 显示当前玩家的高亮角色出招表；同一玩家再按一次对应键 → 关闭（toggle）
+        // 【Q12 修复 2026-12-02】toggle 判据从"owner 匹配"放宽为"面板已打开"。
+        // 【为什么】旧判据 `_moveListOwnerPid == pid && activeSelf` 太脆弱：
+        //   owner 只要被任何一次 CloseMoveList 清成 -1，或者调用方传进来的 pid
+        //   与当初打开时的 pid 不同（多手柄/多人类槽场景很容易发生），
+        //   就会走"重新打开"分支而不是"关闭"，玩家体感就是"按什么都没反应，
+        //   只能反复弹出同一个面板"。
+        //   现在：面板只要是开着的，任何再次触发都视为"关闭"——
+        //   这与玩家的直觉（再按一次就收起）一致，也不会出现关不掉的情况。
         private void ShowMoveListFor(int pid)
         {
             if (pid < 0 || pid > 3) return;
             if (!_active[pid]) return;
             if (_fighterList.Count == 0 || moveListUI == null) return;
 
-            // 再按一次对应按键即可关闭
-            if (_moveListOwnerPid == pid && moveListUI.gameObject.activeSelf)
+            // 只要已经打开，任何再次触发都关闭（不再强依赖 owner 是否相等）
+            if (moveListUI.gameObject.activeSelf)
             {
                 CloseMoveList();
                 return;
