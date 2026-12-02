@@ -171,6 +171,7 @@ namespace SuperSmashLike.UI
             // 画面上看起来像普通文本；每次打开时补齐可见底框与箭头。
             StyleOptionRows();
             ConvertDropdownsToCyclers();       // 【Q09】下拉框改成"左右切换的值行"，不再弹浮层
+            CleanupStrayDropdownLists();       // 【Q09】清掉旧版本弹层留下的 "Dropdown List" 残留
 
             _navIndex = 0;
             SelectTab(0);                       // 默认落在音频页
@@ -211,11 +212,14 @@ namespace SuperSmashLike.UI
         {
             if (dd == null) return;
 
-            // ① 彻底禁用弹层入口：把 template 摘掉，TMP 内部就无处可克隆
-            //    （IsExpanded 永远为 false，Show() 直接 return）
+            // ① 禁用弹层：把 template 置空，TMP 的 Show() 会立刻 `if (!m_Template) return`，
+            //    永远不会克隆列表，也就不会创建全屏 Blocker / 不会被 RectMask2D 裁剪。
+            // 【注意】置空后**绝不能再调 RefreshShownValue()** —— TMP 在 template == null 时
+            //   会打红色报错 "The dropdown template is not assigned."。
+            //   本文件里所有 caption 刷新都走 RefreshCyclerCaption()（自己写文本，不碰 TMP）。
             dd.template = null;
 
-            // ② caption 两侧加 ◄ ►（只加一次，靠文本前缀判断幂等）
+            // ② caption 居中 + ◄ ► 标记
             var cap = dd.captionText;
             if (cap == null) return;
 
@@ -225,19 +229,42 @@ namespace SuperSmashLike.UI
             Transform arrow = dd.transform.Find("Arrow");
             if (arrow != null) arrow.gameObject.SetActive(false);
 
-            // ④ 把"左右可切换"画出来：直接改 caption 文本，并在每次变化时重新补标记
+            // ④ 把"左右可切换"画出来
             RefreshCyclerCaption(dd);
-            DecorateCyclerCaption(cap);
+        }
+
+        /// <summary>
+        /// 【Q09】清掉旧版本弹层留下的 "Dropdown List" 残留对象。
+        /// 这些是 TMP 展开时在 Dropdown 下克隆出来的副本（含 Blocker），
+        /// 旧代码在隐藏列表时可能没完全销毁，留着会遮挡画面。
+        /// </summary>
+        private static void CleanupStrayDropdownLists()
+        {
+            var trs = Object.FindObjectsOfType<RectTransform>(true);
+            for (int i = 0; i < trs.Length; i++)
+            {
+                var rt = trs[i];
+                if (rt == null) continue;
+                if (rt.name != "Dropdown List" && rt.name != "Blocker") continue;
+                rt.gameObject.SetActive(false);
+                Destroy(rt.gameObject);
+            }
         }
 
         /// <summary>把 caption 文本包成「◄  值  ►」（幂等）。</summary>
+        private const string CyclerLeft = "\u25C4";    // ◄
+        private const string CyclerRight = "\u25BA";   // ►
+
         private static void DecorateCyclerCaption(TMP_Text cap)
         {
             if (cap == null) return;
-            string raw = cap.text;
-            if (raw.StartsWith("◄") && raw.EndsWith("►")) return;
-            raw = raw.Trim().TrimStart('◄').TrimEnd('►').Trim();
-            cap.text = $"◄  {raw}  ►";
+            string raw = cap.text ?? string.Empty;
+
+            // 去掉上一次加的标记（用 char 比较，避免字面量差异）
+            raw = raw.Trim();
+            raw = raw.TrimStart(CyclerLeft.ToCharArray()[0]).TrimEnd(CyclerRight.ToCharArray()[0]).Trim();
+
+            cap.text = $"{CyclerLeft}  {raw}  {CyclerRight}";
         }
 
         private void OnDisable()
@@ -588,7 +615,8 @@ namespace SuperSmashLike.UI
             if (next == dropdown.value) return;
 
             dropdown.value = next;
-            dropdown.RefreshShownValue();
+            // 【Q09】不能用 RefreshShownValue（template 已摘除，会打报错）
+            RefreshCyclerCaption(dropdown);
         }
 
         // 【做什么】按当前 Tab 重建导航列表：四个 Tab + 当前页控件 + 关闭按钮。
@@ -1331,8 +1359,21 @@ namespace SuperSmashLike.UI
         private static void RefreshCyclerCaption(TMP_Dropdown dd)
         {
             if (dd == null) return;
-            dd.RefreshShownValue();
-            DecorateCyclerCaption(dd.captionText);
+
+            var cap = dd.captionText;
+            if (cap == null) return;
+
+            // 【Q09】本面板的下拉框已被改造成"左右切换的值行"（template 被摘掉）。
+            //   TMP 的 RefreshShownValue() 在 template == null 时会打红色报错
+            //   "The dropdown template is not assigned."，所以这里自己写 caption。
+            if (dd.options != null && dd.options.Count > 0)
+            {
+                int idx = Mathf.Clamp(dd.value, 0, dd.options.Count - 1);
+                string label = dd.options[idx] != null ? dd.options[idx].text : string.Empty;
+                cap.text = label;
+            }
+
+            DecorateCyclerCaption(cap);
         }
 
         // 【做什么】回填 Dropdown 当前值（钳制到候选范围，刷新显示文本）

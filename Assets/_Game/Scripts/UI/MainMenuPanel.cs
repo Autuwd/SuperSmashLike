@@ -249,10 +249,12 @@ namespace SuperSmashLike.UI
             //   不再自己解析按键 —— 这是"人数行上下变成横着走"的根因修复点。
             var action = UINavigator.Poll();
 
-            // 设置页：鼠标点选后同步 _row，避免键盘从旧行开始移动。
-            if (_page == 6 && _settingsPanel != null && action != NavAction.None)
-                SyncRowFromSelection();
-
+            // 【Q10 修复】原来这里每次按键都调 SyncRowFromSelection()，
+            //   把 `_row` 覆盖成"EventSystem 上一次的选中项"。而 EventSystem 的选中项
+            //   在鼠标点选之外基本不更新（StandaloneInputModule 已被停用），
+            //   于是每按一次键都会把焦点拽回旧位置 —— 表现为"隔格跳 / 只能调一次"。
+            //   现在 `_row` 是唯一权威；鼠标点选的行变化改由 SelectRow 的单向写入覆盖，
+            //   鼠标悬停场景另有 PointerEnter 直接改 `_row`（见 StyleRootButtons）。
             switch (action)
             {
                 case NavAction.Cancel:
@@ -300,10 +302,34 @@ namespace SuperSmashLike.UI
         //   这里统一用 RectTransform 坐标比较，保证上下键真的上下走。
         private void MoveFocus(NavAction action)
         {
-            // 设置页优先交给它自己的按位置移动逻辑（它有 Tab 行 + 子页两层）
-            if (_page == 6 && _settingsPanel != null && !IsSettingsAdjustableCurrent())
+            // 【Q10 修复】设置页一律交给 MoveSettings（顺序导航），
+            //   不再区分"可调/不可调"两套路径 —— 旧版在滑块上把左右走
+            //   AdjustCurrent，紧接着又落到几何导航，于是"调一次就被弹到顶部"。
+            if (_page == 6 && _settingsPanel != null)
             {
-                MoveSettings(UINavigator.HorizontalDir(action), UINavigator.VerticalDir(action));
+                int hx = UINavigator.HorizontalDir(action);
+                int vy = UINavigator.VerticalDir(action);
+
+                // 可调项：左右先用于调值，调完就结束本帧（不移动焦点）
+                if (hx != 0)
+                {
+                    Selectable cur0 = (_row >= 0 && _row < _rows.Count) ? _rows[_row] : null;
+                    if (cur0 != null)
+                    {
+                        if (_rowAdjustMap.TryGetValue(cur0, out var adjust))
+                        {
+                            adjust(hx);
+                            return;
+                        }
+                        if (IsAdjustableRow(cur0))
+                        {
+                            AdjustCurrent(hx);
+                            return;
+                        }
+                    }
+                }
+
+                MoveSettings(hx, vy);
                 return;
             }
 
@@ -373,11 +399,20 @@ namespace SuperSmashLike.UI
             }
         }
 
-        // 【做什么】判断某行是否是"可调整数值"的行（人数 / AI / 设备）
+        // 【做什么】判断某行是否是"可调整数值"的行
         // 【为什么】这些行的左右键语义是改数值，不是移动焦点
+        // 【Q10 修复 2026-12-02】旧实现**只按名字**判断（Player / Ai / Dev / Slot），
+        //   于是设置页里所有 Slider / Toggle / Dropdown 都被当成"普通行" →
+        //   左右键走的是焦点移动而不是调值，手感就是"调一下焦点就跳走"。
+        //   现在先按**控件类型**判断（这才是设置页的主力），再兜住旧的名字判据。
         private static bool IsAdjustableRow(Selectable row)
         {
             if (row == null) return false;
+
+            // ① 控件类型：设置页的滑块 / 开关 / 下拉框天生就是"左右调值"
+            if (row is Slider || row is Toggle || row is TMP_Dropdown) return true;
+
+            // ② 名字判据：主页的人数 / AI / 设备 / 逐槽位行（兼容旧布局）
             string n = row.gameObject.name;
             return DevIndexFromName(n) >= 0 || SlotIndexFromName(n) >= 0
                 || n.Contains("Player") || n.Contains("Ai");
@@ -909,7 +944,7 @@ namespace SuperSmashLike.UI
             if (dropdown != null && dropdown.options.Count > 0)
             {
                 dropdown.value = (dropdown.value + 1) % dropdown.options.Count;
-                dropdown.RefreshShownValue();
+                RefreshCyclerCaption(dropdown);
                 return;
             }
 
@@ -963,7 +998,7 @@ namespace SuperSmashLike.UI
             if (dropdown != null && dropdown.options.Count > 0)
             {
                 dropdown.value = (dropdown.value + dir + dropdown.options.Count) % dropdown.options.Count;
-                dropdown.RefreshShownValue();
+                RefreshCyclerCaption(dropdown);
                 return;
             }
             string nm = s.gameObject.name;
@@ -1014,50 +1049,110 @@ namespace SuperSmashLike.UI
             return s is Slider || s is TMP_Dropdown || s is Toggle;
         }
 
-        // 【做什么】设置页按画面位置移动：顶部 Tab 行 ↔ 子页内容，子页内按真实上下/左右走
+        // 【做什么】设置页移动焦点
+        // 【Q10 修复 2026-12-02】旧实现全程用 MenuLayoutNavigation.FindNext 做**几何查找**，
+        //   这在设置页会跳格：
+        //     · 顶部 Tab 之间水平间距很大（约 300px），而 FindNext 的评分
+        //       = 距离 + 垂直偏移×3，一次右移经常直接跳到"下下个"或跨到别的行；
+        //     · 内容区的滑块更糟：从 Slider 右移可能算到关掉按钮上。
+        //   实测：从 TabAudio 右移一次得到 Slider（索引 5），再右移得到 TabGameplay（索引 3）。
+        // 【改法】设置页完全改成**顺序索引**移动（_rows 本身就是按视觉从上到下、从左到右排好的）：
+        //     · 左右 = 在"顶栏行"和"当前页内容区"内部 ±1（各自独立，不跨区）；
+        //     · 上下 = 顶栏 ↔ 内容区之间跳，内容区内 ±1。
+        //   顺序移动不会有评分歧义，手柄推一下就走一格，手感稳定可预期。
         private void MoveSettings(int dx, int dy)
         {
             if (_rows.Count == 0) return;
 
-            SyncRowFromSelection();
+            // 【Q10 修复·关键】这里**绝对不能**再调 SyncRowFromSelection()。
+            //   旧实现在移动前同步 `_row = EventSystem 当前选中项`，于是：
+            //     · 面板刚打开时 EventSystem 还停在别的控件（实测是上一个页面的 MuteToggle），
+            //       `_row` 被瞬间改成 9，接着的 ±1 就从 9 开始算 → 表现成"跳到奇怪的位置"；
+            //     · 调完滑块后 EventSystem 选中项没变，下一帧又把这个旧值同步回来，
+            //       于是"只能调一次，然后焦点跳走"。
+            //   现在 `_row` 是唯一权威，EventSystem 的选中态只由 SelectRow() 单向下发。
             _row = Mathf.Clamp(_row, 0, _rows.Count - 1);
             var current = _rows[_row];
             if (current == null) return;
 
-            if (IsSettingsTopBar(current))
+            bool onTopBar = IsSettingsTopBar(current);
+
+            // ---- 顶栏行（四个 Tab + 关闭）----
+            if (onTopBar)
             {
                 if (dy > 0)
                 {
-                    var down = MenuLayoutNavigation.FindNext(
-                        _rows, current, 0, 1, item => !IsSettingsTopBar(item));
-                    if (down != null) SelectSettingsRow(down);
+                    // 下：进入当前页第一条内容（找不到就停在原地）
+                    int first = FindFirstContentRowIndex();
+                    if (first >= 0) SelectRow(first);
+                    return;
                 }
-                else if (dx != 0)
+                if (dx != 0)
                 {
-                    var side = MenuLayoutNavigation.FindNext(
-                        _rows, current, dx, 0, IsSettingsTopBar);
-                    if (side != null) SelectSettingsRow(side);
+                    int next = StepWithin(_row, dx, IsSettingsTopBar);
+                    if (next >= 0) SelectRow(next);
                 }
                 return;
             }
 
+            // ---- 内容区 ----
             if (dy < 0)
             {
-                // 子页内容内部上移；首行保持不动，不跨到父级 Tab 行。
-                // 返回父级统一由 K/Esc/B 触发，避免方向键误跳出子页。
-                var up = MenuLayoutNavigation.FindNext(
-                    _rows, current, 0, -1, item => !IsSettingsTopBar(item));
-                if (up != null) SelectSettingsRow(up);
+                // 上：回到顶栏的当前 Tab（比"原地不动"更符合直觉，也方便切页）
+                int top = FindTopBarRowIndex();
+                if (top >= 0) SelectRow(top);
+                else SelectRow(Mathf.Max(0, _row - 1));
                 return;
             }
 
-            int moveX = dy != 0 ? 0 : dx;
-            int moveY = dy;
-            if (moveX == 0 && moveY == 0) return;
+            if (dx != 0)
+            {
+                // 左右：内容区内 ±1（滑块/Dropdown/Toggle 的调值由上层 AdjustCurrent 处理，
+                //       走到这里说明是不可调项，按顺序移动即可）
+                int next = StepWithin(_row, dx, item => !IsSettingsTopBar(item));
+                if (next >= 0) SelectRow(next);
+                return;
+            }
 
-            var next = MenuLayoutNavigation.FindNext(
-                _rows, current, moveX, moveY, item => !IsSettingsTopBar(item));
-            if (next != null) SelectSettingsRow(next);
+            if (dy > 0)
+            {
+                int next = StepWithin(_row, dy, item => !IsSettingsTopBar(item));
+                if (next >= 0) SelectRow(next);
+            }
+        }
+
+        /// <summary>在满足 predicate 的连续区段内按 dir(±1) 走一格；越界返回 -1（不环绕）。</summary>
+        private int StepWithin(int from, int dir, System.Func<Selectable, bool> predicate)
+        {
+            int i = from + dir;
+            while (i >= 0 && i < _rows.Count)
+            {
+                if (predicate(_rows[i])) return i;
+                i += dir;
+            }
+            return -1;
+        }
+
+        /// <summary>当前页第一条内容行（跳过顶栏）的索引；没有返回 -1。</summary>
+        private int FindFirstContentRowIndex()
+        {
+            for (int i = 0; i < _rows.Count; i++)
+                if (!IsSettingsTopBar(_rows[i])) return i;
+            return -1;
+        }
+
+        /// <summary>顶栏里当前 Tab 所在行的索引；没有返回 -1。</summary>
+        private int FindTopBarRowIndex()
+        {
+            var tab = _settingsPanel != null ? _settingsPanel.ActiveTabButton : null;
+            if (tab != null)
+            {
+                int idx = _rows.IndexOf(tab);
+                if (idx >= 0) return idx;
+            }
+            for (int i = 0; i < _rows.Count; i++)
+                if (IsSettingsTopBar(_rows[i])) return i;
+            return -1;
         }
 
         private void WireButtons()
@@ -1644,6 +1739,22 @@ namespace SuperSmashLike.UI
             NormalizeSlotChoices();
             RefreshCounts();
             RebuildRowsKeepSelection();
+        }
+
+        // 【做什么】设置页下拉框的 caption 刷新（不依赖 TMP 模板）
+        // 【Q09】这些下拉框的 template 已被摘除（改成左右切换的值行），
+        //   调 RefreshShownValue() 会打 "template is not assigned" 的红色报错，
+        //   所以这里自己写 caption 文本并补上 ◄ ► 标记。
+        private static void RefreshCyclerCaption(TMP_Dropdown dd)
+        {
+            if (dd == null || dd.captionText == null) return;
+            if (dd.options == null || dd.options.Count == 0) return;
+
+            int idx = Mathf.Clamp(dd.value, 0, dd.options.Count - 1);
+            string label = dd.options[idx] != null ? dd.options[idx].text : string.Empty;
+            // 用 \u 转义而不是字面量，避免源码编码/编辑器差异带来的字面量问题
+            dd.captionText.text = "\u25C4  " + label + "  \u25BA";   // ◄ 值 ►
+            dd.captionText.alignment = TextAlignmentOptions.Center;
         }
 
         // 【做什么】当前 AI 的合法下限（供 UI 提示与调试）

@@ -88,10 +88,18 @@ namespace SuperSmashLike.UI
         // 【为什么必须换】StandaloneInputModule 走的是旧 Input Manager（Input.mousePosition
         //   之类），在移动端既不能把 Touch 正确映射成指针，又会在纯新输入系统配置下报错。
         //   InputSystemUIInputModule.AssignDefaultActions() 会一次性绑定好
-        //   Point/Click 到 <Touchscreen>/touch*/position|press，触屏点 UI 立刻可用；
-        //   同时它还会把 Navigate/Submit/Cancel 绑到 Gamepad —— 虚拟手柄刚好接管。
+        //   Point/Click 到 <Touchscreen>/touch*/position|press，触屏点 UI 立刻可用。
         // 【为什么运行时换而不是改场景】两个场景 + 两个编辑器向导都要改，容易漏；
         //   这里一处收口，任何场景启动都自动修正（幂等）。
+        //
+        // 【Q10 修复 2026-12-02】旧代码只在手机端（Application.isMobilePlatform）才走
+        //   自举流程，PC 上从未执行 → 场景里一直是 StandaloneInputModule。
+        //   它在 PC 上会把"方向键 / 手柄左摇杆·十字键"当作 UGUI Navigation 来读，
+        //   与项目自己的 UINavigator / SettingsPanel 轮询**同时**生效：
+        //     · 一边跳 1 格，一边又跳 1 格 → 表现为"隔一个按钮跳转"；
+        //     · 调滑块时 UGUI 把焦点弹回顶部 Tab → 表现为"只能调一次"。
+        //   修法：PC 上也会执行本方法（见 RegisterUiNavigationFix），
+        //   并且统一关掉 EventSystem 的自动导航（sendNavigationEvents = false）。
         private void EnsureEventSystem()
         {
             var es = EventSystem.current;
@@ -102,19 +110,59 @@ namespace SuperSmashLike.UI
                 DontDestroyOnLoad(esGo);
             }
 
-            var legacy = es.GetComponent<StandaloneInputModule>();
-            if (legacy != null) Destroy(legacy);
+            FixEventSystem(es);
+        }
 
-            var uiModule = es.GetComponent<InputSystemUIInputModule>();
-            if (uiModule == null)
+        /// <summary>
+        /// 【Q10】EventSystem 整形（不依赖移动端状态，PC 也能调用，幂等）。
+        /// 【关键】`EventSystem.sendNavigationEvents = false`
+        ///   —— 这是关闭 UGUI "自动方向键导航"的唯一开关。
+        ///   关掉之后：方向键/摇杆只由项目自己的 UINavigator / MenuInput 读取，
+        ///   不再出现两套导航各跳一格、或调滑块时焦点被弹回顶部。
+        /// 指针（鼠标/触屏点击）不受影响，仍然正常。
+        /// </summary>
+        public static void FixEventSystem(EventSystem es)
+        {
+            if (es == null) return;
+
+            // ① 关掉 UGUI 自动导航 —— 这条是 Q10 的根治点
+            es.sendNavigationEvents = false;
+
+            // ② 移动端才需要把旧输入模块换成新输入模块（触屏映射）
+            if (Application.isMobilePlatform || ForceShowInEditor)
             {
-                uiModule = es.gameObject.AddComponent<InputSystemUIInputModule>();
-                uiModule.AssignDefaultActions();
+                var legacy = es.GetComponent<StandaloneInputModule>();
+                if (legacy != null) Destroy(legacy);
+
+                var uiModule = es.GetComponent<InputSystemUIInputModule>();
+                if (uiModule == null)
+                {
+                    uiModule = es.gameObject.AddComponent<InputSystemUIInputModule>();
+                    uiModule.AssignDefaultActions();
+                }
+                else if (uiModule.actionsAsset == null)
+                {
+                    uiModule.AssignDefaultActions();
+                }
+
+                // 新模块默认会把 Navigate/Submit/Cancel 绑到 Gamepad，
+                // 即使 sendNavigationEvents=false 也建议摘掉，避免它抢按键事件
+                uiModule.move = null;
+                uiModule.submit = null;
+                uiModule.cancel = null;
             }
-            else if (uiModule.actionsAsset == null)
-            {
-                uiModule.AssignDefaultActions();
-            }
+        }
+
+        /// <summary>
+        /// 【Q10】任何平台都要跑一次的 EventSystem 整形入口。
+        /// 用 RuntimeInitializeOnLoadMethod 而不是挂在本脚本上 ——
+        /// 因为本脚本在 PC 上会自己 Destroy，挂在它身上就永远跑不到。
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void RegisterUiNavigationFix()
+        {
+            var es = EventSystem.current;
+            if (es != null) FixEventSystem(es);
         }
 
         // ------------------------------------------------------------
