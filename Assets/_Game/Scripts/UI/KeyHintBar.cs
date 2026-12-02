@@ -127,7 +127,7 @@ namespace SuperSmashLike.UI
         {
             var s = GameManager.Instance != null ? GameManager.Instance.CurrentGameState : GameState.Boot;
 
-            bool combat = s == GameState.Battle || s == GameState.BattleLoading;
+            bool combat = s == GameState.Battle;
             bool menuLike = !combat && s != GameState.Result;
 
             // 【Q06】战斗（含暂停叠加在战斗上）绝不显示
@@ -389,7 +389,6 @@ namespace SuperSmashLike.UI
                         : "Q/E 切换页      ↑↓ 选择      J/小键盘1 确认      K/小键盘2 关闭";
 
                 case GameState.Battle:
-                case GameState.BattleLoading:
                     return "";   // 游戏开始后不再显示底部按键提示
 
                 case GameState.Result:

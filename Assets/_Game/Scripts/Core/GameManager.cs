@@ -22,7 +22,6 @@ namespace SuperSmashLike.Core
         CharacterSelect,   // 选人界面（多人依次选择）
         StageSelect,       // 地图选择界面（单人流程 · M4-D2）
         RuleSelect,        // 规则选择界面（单人流程 · M4-D3）
-        BattleLoading,     // 加载战斗场景
         Battle,            // 战斗中（核心玩法进行中）
         Paused,            // 暂停（Time.timeScale = 0）
         Result,            // 结算画面（显示排名/统计数据）

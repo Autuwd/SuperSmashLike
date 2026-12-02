@@ -246,7 +246,7 @@ namespace SuperSmashLike.Core
             _bgmRoutine = StartCoroutine(CrossfadeRoutine(clip, loop, fadeSeconds));
         }
 
-        // 随 GameManager 状态切曲（Paused/Boot/BattleLoading 不在映射内 => 保持当前 BGM）
+        // 随 GameManager 状态切曲（Paused/Boot 不在映射内 => 保持当前 BGM）
         public void PlayMusicForState(GameState state)
         {
             switch (state)
@@ -262,7 +262,7 @@ namespace SuperSmashLike.Core
                     PlayMusic(MusicId.Battle); break;
                 case GameState.Result:
                     PlayMusic(MusicId.Result); break;
-                // Paused：继续播当前曲；Boot / BattleLoading：尚未进入主题阶段，不动
+                // Paused：继续播当前曲；Boot：尚未进入主题阶段，不动
                 default:
                     break;
             }

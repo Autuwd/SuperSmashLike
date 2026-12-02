@@ -1,0 +1,63 @@
+# ============================================================
+# Unity 工程 Git 配置
+# ------------------------------------------------------------
+# 【为什么需要】
+#   BattleTest.unity 是 Unity YAML 文本场景（Force Text 序列化，m_SerializationMode: 2）。
+#   没有 merge 规则时，两个分支各改一处 UI，git 会当成「同一个巨型文本文件」冲突，
+#   只能整份二选一 —— 冲突现场等于丢掉一边的全部改动。
+#
+# 【UnityYAMLMerge 做什么】
+#   它理解 Unity YAML 的对象结构（--- !u!<classId> &<fileId>），能按「对象」为单位三方合并：
+#   两边改的是不同 GameObject/组件时自动合并成功，只有同一对象同一字段才真正冲突。
+#
+# 【前置条件】本机必须存在 UnityYAMLMerge.exe，并已注册到 git config（仓库级已配）：
+#   git config merge.unityyamlmerge.name "Unity SmartMerge"
+#   git config merge.unityyamlmerge.driver '"<路径>/UnityYAMLMerge.exe" merge -p --force %O %B %A %A'
+#   本机路径：G:/Unity6Hub/Unity2022/Editor/Data/Tools/UnityYAMLMerge.exe
+#
+# 【为什么必须带 --force】（实测踩坑）
+#   git 给 merge driver 的临时文件叫 merge_file_xxxxx，没有 .unity 扩展名。
+#   不带 --force 时 SmartMerge 报
+#     "Couldn't locate merge tool to handle extension merge_file_a55588 in mergespecfile.txt"
+#   然后退回普通文本合并 → 仍然整文件冲突，等于白配。
+#   实测命令：改不同对象的两处 m_Name，带 --force 后自动合并成功且两处改动都在。
+#
+# 【刻意不写 eol=/text 的原因】
+#   本仓库 core.autocrlf=true 已全局接管行尾。实测若对 *.unity/*.prefab/*.cs 强制 eol=lf，
+#   `git add --renormalize` 会一次性改写 22589 个文件（含 Synty 第三方资源 79 个 CRLF 的 .cs），
+#   产生与本次改动无关的巨型 diff。合并冲突问题只需 merge 驱动解决，故此处只声明 merge。
+# ============================================================
+
+# Unity YAML 场景 / 预制体 / 资产：走 SmartMerge
+*.unity              merge=unityyamlmerge
+*.prefab             merge=unityyamlmerge
+*.asset              merge=unityyamlmerge
+*.mat                merge=unityyamlmerge
+*.anim               merge=unityyamlmerge
+*.controller         merge=unityyamlmerge
+*.overrideController merge=unityyamlmerge
+*.physicMaterial     merge=unityyamlmerge
+*.meta               merge=unityyamlmerge
+*.inputactions       merge=unityyamlmerge
+
+# Unity 自动生成的工程文件：不参与 diff（内容每次打开工程都会重写）
+#   【注意】不要写 merge=ours —— git 内置只有 binary/text/union 三个 driver，
+#   ours 需要额外在 git config 里定义，未定义时 commit 会直接报错。
+*.csproj     -diff
+*.sln        -diff
+ProjectSettings/ProjectVersion.txt -diff
+
+# 二进制资产：git 不尝试文本合并/差异
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tga binary
+*.psd binary
+*.fbx binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.dll binary
+*.so binary
+*.ttf binary
+*.otf binary
