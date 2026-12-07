@@ -57,6 +57,7 @@ namespace SuperSmashLike.UI
         //   现在按"选手柄的玩家顺序"逐个配对 Gamepad.all[i]。
         private readonly List<Gamepad> _pads = new List<Gamepad>();
         private readonly Dictionary<int, int> _padPidOfSlot = new Dictionary<int, int>(); // pid → 手柄序号
+        private readonly Dictionary<int, int> _slotOfPad = new Dictionary<int, int>();    // 手柄序号 → pid（反向直查）
         private readonly Dictionary<int, float> _padNextMove = new Dictionary<int, float>();
 
         // 本局人类玩家数：单人时方向键+J/K 也要能操作 P1（与手柄一致）
@@ -67,7 +68,7 @@ namespace SuperSmashLike.UI
 
         // 【Q05 修复】旧版全局一个 _gpNextMoveTime，多个手柄共用会互相锁住；
         //   现改为按手柄序号分别计时（见 _padNextMove）。
-        private const float GPRepeatDelay = 0.18f;
+        private const float GPRepeatDelay = MenuInput.NavInitialDelay;
 
         private int _moveListOwnerPid = -1; // 当前打开出招表的玩家，-1=未打开（用于再按一次关闭）
 
@@ -101,8 +102,12 @@ namespace SuperSmashLike.UI
         [SerializeField] private Vector2 preview3DSize   = new Vector2(200f, 300f);
 
         private FighterPreviewStage _previewStage;
-        private float _gpAppearanceNext;
         private const float GPAppearanceDelay = 0.22f;
+
+        // 【Q14 2026-12-03】皮肤/配色切换的冷却必须**按手柄**分开。
+        //   旧实现是单个全局 _gpAppearanceNext：一柄手柄按住 LB 会把另一柄的切皮肤也锁住
+        //   （与 _padNextMove 早期踩过的"全局冷却互锁"是同一类问题）。
+        private readonly Dictionary<int, float> _padAppearanceNext = new Dictionary<int, float>();
 
         [Header("Start Button Blink")]
         [Tooltip("全部确认后'开始游戏'按钮的闪烁颜色（与菜单高亮同款黄色）")]
@@ -159,11 +164,65 @@ namespace SuperSmashLike.UI
             if (GameManager.Instance != null && GameManager.Instance.StateChangedThisFrame)
                 return;
 
+            // ============================================================
+            // 【Q12 根治 2026-12-05】出招表打开时的"最高优先级关闭闸门"
+            // ------------------------------------------------------------
+            // 【上一版为什么没修好】
+            //   旧闸门把 `MenuInput.Down(KeyCode.Space)` 也列为"关闭"，而空格同时是
+            //   **P1 的开表键**（moves = KeyCode.Space）。于是同一次物理按键会：
+            //     闸门判 Space → CloseMoveList()（关）
+            //     ↓ 同一帧/下一帧继续走 → HandlePlayerInput 判 moves(Space) → ShowMoveListFor（又开）
+            //   体感就是"闪着开、关不掉"。Steam 把 ABXY 全部映射成空格时，
+            //   这个循环会被**任何面键**反复触发 —— 正是清单 Q23 记录的真机现象。
+            //
+            // 【本版做法】把「关闭」与「开关」彻底拆成两件事：
+            //   · 关闭：只认明确的退出键（B / Y / LB / K / 小键盘2 / Esc）；
+            //   · 开关：只认**开表键本身**（键盘 Space / 小键盘0 / 手柄 X）；
+            //     并且开关走同一个入口 ShowMoveListFor 的 toggle，不再分两条路径。
+            //   这样空格只有"一次按键 = 一次 toggle"，不会再出现关掉又立刻重开。
+            // ============================================================
+            if (IsMoveListOpen)
+            {
+                // ---- ① 明确的退出键（不含开表键，避免与 toggle 争抢）----
+                bool anyCancel =
+                    MenuInput.Down(KeyCode.K, Key.K) ||                // P1 取消
+                    MenuInput.Down(KeyCode.Keypad2, Key.Numpad2) ||    // P2 取消
+                    MenuInput.Down(KeyCode.Escape, Key.Escape) ||      // 统一返回
+                    MenuInput.GamepadButtonEastPressed() ||            // 手柄 B
+                    MenuInput.GamepadButtonNorthPressed() ||           // 手柄 Y
+                    MenuInput.GamepadLeftShoulderPressed();            // 手柄 LB
+
+                if (anyCancel)
+                {
+                    CloseMoveList();
+                    return;   // 吞掉本帧，绝不让它再落到下面的开关分支
+                }
+
+                // ---- ② 开表键再按一次 = toggle 关闭 ----
+                //   【为什么放在闸门里】否则同一帧会先关再被 HandlePlayerInput 重开。
+                //   【谁的键】只有"当前开表的人"的开表键才生效，避免 P2 的空格误关 P1 的表。
+                bool anyToggle = MenuInput.GamepadButtonWestPressed();  // 手柄 X（任何一柄都能关，符合直觉）
+                if (_moveListOwnerPid >= 0 && _moveListOwnerPid < 4)
+                {
+                    bool ownerIsFirst = HumanRank(_moveListOwnerPid) == 0;
+                    anyToggle |= ownerIsFirst
+                        ? MenuInput.Down(KeyCode.Space, Key.Space)
+                        : MenuInput.Down(KeyCode.Keypad0, Key.Numpad0);
+                }
+
+                if (anyToggle)
+                {
+                    CloseMoveList();
+                    return;
+                }
+
+                return;   // 出招表开着时，本面板不做任何其它事（方向交给 MoveListUI 切 Tab）
+            }
+
             // 【统一返回】Esc 始终回标题；K/小键盘2/B 由各输入分支处理，
             // 避免"已确认的 P1 想按 K 取消自己"却被全局返回先吞掉。
-            if (!IsMoveListOpen && Input.GetKeyDown(KeyCode.Escape))
+            if (MenuInput.Down(KeyCode.Escape))
             {
-                CloseMoveList();
                 if (GameManager.Instance != null)
                     GameManager.Instance.SwitchState(GameState.Title);
                 return;
@@ -339,6 +398,11 @@ namespace SuperSmashLike.UI
         //   函数内部翻译成真实槽位 pid，后续所有 _active/pid 逻辑仍用 pid。
         private void HandlePlayerInput(int humanRank)
         {
+            // 【Q14 2026-12-03】旧实现 `humanRank > 1` 直接 return，而 Update 是按
+            //   `for (r = 0; r < _humanCount; r++)` 遍历 —— 于是第 3/4 个人类**任何输入都进不来**
+            //   （他们只能靠手柄，而手柄分支当时又因为设备判定全空而失效 → 完全卡死）。
+            //   键盘只有两套（P1 区 / P2 区），所以第 3 名及以后的人类这里直接跳过，
+            //   交给 HandleGamepadInput 驱动，不再被这句早退挡掉。
             if (humanRank < 0 || humanRank > 1) return;
 
             int pid = HumanPidAt(humanRank);
@@ -367,39 +431,29 @@ namespace SuperSmashLike.UI
                 reroll = KeyCode.Keypad3;  moves = KeyCode.Keypad0;
             }
 
-            // 出招表打开时：方向键归出招表切换 Tab（交由 MoveListUI 处理），
-            // 本面板不再移动卡牌；取消键(K/小键盘2/Esc)=返回，关闭出招表。
-            // 【Q12 修复 2026-12-02】这层保护必须对**每一个**人类玩家都生效：
-            //   旧实现在 P1 打开出招表后，P2 的 HandlePlayerInput(1) 仍会跑完整分支，
-            //   一旦 P2 那侧判定到 moves 键就会再调 ShowMoveListFor（把它重开）。
-            //   现在：只要出招表开着，任何玩家的键盘分支都只允许"关闭"这一种动作。
-            if (IsMoveListOpen)
-            {
-                bool kbCancel = Input.GetKeyDown(cancel) || Input.GetKeyDown(KeyCode.Escape);
-                if (!isFirstHuman) kbCancel |= Input.GetKeyDown(KeyCode.Keypad2);
-                if (kbCancel || (Input.GetKeyDown(moves) && _moveListOwnerPid == pid))
-                    CloseMoveList();
-                return;
-            }
+            // 【Q12 根治 2026-12-05】出招表打开时，关表/开关都由 Update 顶部闸门唯一负责。
+            //   这里必须**直接返回、不做任何动作**：上一版这里还会 `CloseMoveList()`，
+            //   与闸门形成"同帧关两次"，之后又被 moves 键重开 —— 表现为面键一闪一弹。
+            if (IsMoveListOpen) return;
 
             // 已确认：允许取消 / 出招表 / 全部确认时用确认键开始
             // 【M17】已确认后 ← / → = 切换配色（主人指定：选颜色是在确定角色后左右键切换）
             if (_confirmed[pid])
             {
-                bool kbCancel2 = Input.GetKeyDown(cancel);
-                bool kbConfirm2 = Input.GetKeyDown(confirm);
+                bool kbCancel2 = MenuInput.Down(cancel);
+                bool kbConfirm2 = MenuInput.Down(confirm);
                 // 小键盘只对第 2 个人类生效
                 if (!isFirstHuman)
                 {
-                    kbCancel2 |= Input.GetKeyDown(KeyCode.Keypad2);
-                    kbConfirm2 |= Input.GetKeyDown(KeyCode.Keypad1);
+                    kbCancel2 |= MenuInput.Down(KeyCode.Keypad2);
+                    kbConfirm2 |= MenuInput.Down(KeyCode.Keypad1);
                 }
 
                 // ---- 配色切换（已确认态，左右键）----
                 // 【注意】单人时第 1 个人类同时接受方向键与 A/D；多人时第 1 个走 A/D、第 2 个走方向键
                 bool singleKb = isFirstHuman && _humanCount <= 1;
-                bool palLeft  = Input.GetKeyDown(left)  || (singleKb && Input.GetKeyDown(KeyCode.LeftArrow));
-                bool palRight = Input.GetKeyDown(right) || (singleKb && Input.GetKeyDown(KeyCode.RightArrow));
+                bool palLeft  = MenuInput.Down(left)  || (singleKb && MenuInput.Down(KeyCode.LeftArrow));
+                bool palRight = MenuInput.Down(right) || (singleKb && MenuInput.Down(KeyCode.RightArrow));
                 if (palLeft || palRight)
                 {
                     CyclePalette(pid, palRight ? 1 : -1);
@@ -408,7 +462,7 @@ namespace SuperSmashLike.UI
 
                 if (kbCancel2)
                     CancelPlayer(pid);
-                else if (Input.GetKeyDown(moves))
+                else if (MenuInput.Down(moves))
                     ShowMoveListFor(pid);
                 else if (kbConfirm2 && AllConfirmed())
                     StartMatch();
@@ -418,46 +472,29 @@ namespace SuperSmashLike.UI
             int count = _cards.Count;
             if (count == 0) return;
 
-            // 单人：方向键 + J/K 也归第 1 个人类（与手柄同一种操作方式）；
-            // 多人：方向键归第 2 个人类，不抢第 1 个的 WASD。
-            bool singleKeyboard = isFirstHuman && _humanCount <= 1;
-            bool leftDown = Input.GetKeyDown(left) || (singleKeyboard && Input.GetKeyDown(KeyCode.LeftArrow));
-            bool rightDown = Input.GetKeyDown(right) || (singleKeyboard && Input.GetKeyDown(KeyCode.RightArrow));
-            bool upDown = Input.GetKeyDown(up) || (singleKeyboard && Input.GetKeyDown(KeyCode.UpArrow));
-            bool downDown = Input.GetKeyDown(down) || (singleKeyboard && Input.GetKeyDown(KeyCode.DownArrow));
-
-            bool moved = false;
-            if (leftDown)
-            {
-                _highlightIndex[pid] = (_highlightIndex[pid] - 1 + count) % count;
-                moved = true;
-            }
-            else if (rightDown)
-            {
-                _highlightIndex[pid] = (_highlightIndex[pid] + 1) % count;
-                moved = true;
-            }
-            else if (upDown)
-            {
-                _highlightIndex[pid] = (_highlightIndex[pid] - gridCols + count) % count;
-                moved = true;
-            }
-            else if (downDown)
-            {
-                _highlightIndex[pid] = (_highlightIndex[pid] + gridCols) % count;
-                moved = true;
-            }
+            // ============================================================
+            // 【Q18 2026-12-03】选人页「一次操作走两格」的最终根因
+            // ------------------------------------------------------------
+            // 现象：十字键/方向键推一下，光标跳 2 格（不是逐个走）。
+            // 根因：**同一个玩家的方向输入被两条互相独立的路径各消费一次**：
+            //   ① 本方法（HandlePlayerInput）用 MenuInput.Down(A/D/W/S…) 直接改 _highlightIndex；
+            //   ② HandleGamepadInput → HandleOneGamepad 又用 ResolveAxis 改同一个 _highlightIndex。
+            //   两条路径各有各的冷却/去重，互不知情 → 一次推方向 = 两次移动。
+            // 【修法】把"方向"从本方法里**彻底剥离**，只保留按键动作（确认/取消/随机/出招表/皮肤）。
+            //   方向统一由 HandleOneGamepad 里那一次 ResolveAxis 负责（键盘与手柄一起传进去），
+            //   这样任何设备、任何人类序号，一帧都只会移动一格。
+            // ============================================================
 
             // ---- 【M17】皮肤切换（未确认态，Q/E）----
             // 【为什么第 2 个人类用小键盘 7/8】Q/E 在主键盘左侧，两人同按会抢同一物理键；
             //   小键盘 7/8 位于第 2 个人的操作区（他本来就用小键盘 1/2/3/0），语义与 Q/E 一致。
             {
                 bool skinPrev = isFirstHuman
-                    ? Input.GetKeyDown(KeyCode.Q)
-                    : Input.GetKeyDown(KeyCode.Keypad7);
+                    ? MenuInput.Down(KeyCode.Q)
+                    : MenuInput.Down(KeyCode.Keypad7);
                 bool skinNext = isFirstHuman
-                    ? Input.GetKeyDown(KeyCode.E)
-                    : Input.GetKeyDown(KeyCode.Keypad8);
+                    ? MenuInput.Down(KeyCode.E)
+                    : MenuInput.Down(KeyCode.Keypad8);
 
                 if (skinPrev || skinNext)
                 {
@@ -466,24 +503,22 @@ namespace SuperSmashLike.UI
                 }
             }
 
-            bool kbConfirmUnconfirmed = Input.GetKeyDown(confirm);
-            if (!isFirstHuman) kbConfirmUnconfirmed |= Input.GetKeyDown(KeyCode.Keypad1);
-            if (singleKeyboard) kbConfirmUnconfirmed |= Input.GetKeyDown(KeyCode.Keypad1);
+            // 【Q18】方向已从本方法剥离（见上方注释），这里只处理"按键动作"。
+            //   单人时把小键盘也并入第 1 人类的动作键（与旧手感一致）。
+            bool singleKeyboard = isFirstHuman && _humanCount <= 1;
+
+            bool kbConfirmUnconfirmed = MenuInput.Down(confirm);
+            if (!isFirstHuman) kbConfirmUnconfirmed |= MenuInput.Down(KeyCode.Keypad1);
+            if (singleKeyboard) kbConfirmUnconfirmed |= MenuInput.Down(KeyCode.Keypad1);
 
             if (kbConfirmUnconfirmed)
                 ConfirmPlayer(pid);
-            else if (Input.GetKeyDown(reroll) || (singleKeyboard && Input.GetKeyDown(KeyCode.Keypad3)))
+            else if (MenuInput.Down(reroll) || (singleKeyboard && MenuInput.Down(KeyCode.Keypad3)))
                 RandomizeFor(pid);
-            else if (Input.GetKeyDown(moves) || (singleKeyboard && Input.GetKeyDown(KeyCode.Keypad0)))
+            else if (MenuInput.Down(moves) || (singleKeyboard && MenuInput.Down(KeyCode.Keypad0)))
                 ShowMoveListFor(pid);
-            else if (Input.GetKeyDown(cancel) || (!isFirstHuman && Input.GetKeyDown(KeyCode.Keypad2)))
+            else if (MenuInput.Down(cancel) || (!isFirstHuman && MenuInput.Down(KeyCode.Keypad2)))
                 CancelOrBack(pid);   // 已确认→取消自己；未确认→返回标题
-
-            if (moved)
-            {
-                RefreshAllVisuals();
-                UpdatePlayerPreviews();
-            }
         }
 
         // 【做什么】逐个手柄驱动它认领的槽位（Q01/Q05 修复 2026-12-02）
@@ -491,7 +526,14 @@ namespace SuperSmashLike.UI
         // 【新行为】Gamepad.all[i] 按"选手柄的玩家顺序"一一配对，每个手柄独立处理自己的槽位
         private void HandleGamepadInput()
         {
-            if (_pads.Count == 0) return;
+            // 【Q14】进面板后才插上手柄 / 手柄被系统重新枚举时，OnEnable 里那份映射是空的，
+            //   会导致"手柄按键无效"看起来像完全没接。这里做一次轻量自愈：
+            //   已连接手柄数变了就重建映射（RebuildGamepadAssignments 本身很轻，且幂等）。
+            int livePads = 0;
+            foreach (var p in Gamepad.all) if (p != null && p.added) livePads++;
+            if (livePads != _pads.Count) RebuildGamepadAssignments();
+
+            if (_pads.Count == 0) goto KeyboardOnly;
 
             for (int i = 0; i < _pads.Count; i++)
             {
@@ -502,6 +544,272 @@ namespace SuperSmashLike.UI
                 if (pid < 0 || !IsOperableSlot(pid)) continue;
 
                 HandleOneGamepad(gp, i, pid);
+            }
+            return;
+
+        // ============================================================
+        // 【Q18 2026-12-03】纯键盘玩家的方向处理
+        // ------------------------------------------------------------
+        // 上一版把方向从 HandlePlayerInput 里剥离后，没有手柄的玩家会彻底走不动。
+        // 这里补一条"只吃键盘"的方向通道：仍然走 ResolveAxis（一帧一个方向），
+        // 只是不传手柄、用独立 channel，绝不会和手柄那条路重复移动。
+        // ============================================================
+        KeyboardOnly:
+            HandleKeyboardOnlyDirections();
+        }
+
+        /// <summary>没有手柄认领该槽位时，键盘方向单独驱动它（一帧一格）。</summary>
+        private void HandleKeyboardOnlyDirections()
+        {
+            for (int rank = 0; rank < _humanCount; rank++)
+            {
+                int pid = HumanPidAt(rank);
+                if (pid < 0 || !IsOperableSlot(pid)) continue;
+                if (_padPidOfSlot.ContainsKey(pid)) continue;   // 该槽位已由手柄接管
+                if (_confirmed[pid]) continue;                  // 已确认态的方向 = 切配色，另行处理
+
+                bool first = rank == 0;
+                bool singleKb = first && _humanCount <= 1;
+
+                bool kUp, kDown, kLeft, kRight;
+                if (first)
+                {
+                    kUp    = MenuInput.Down(KeyCode.W, Key.W);
+                    kDown  = MenuInput.Down(KeyCode.S, Key.S);
+                    kLeft  = MenuInput.Down(KeyCode.A, Key.A);
+                    kRight = MenuInput.Down(KeyCode.D, Key.D);
+                }
+                else
+                {
+                    kUp    = MenuInput.Down(KeyCode.UpArrow, Key.UpArrow);
+                    kDown  = MenuInput.Down(KeyCode.DownArrow, Key.DownArrow);
+                    kLeft  = MenuInput.Down(KeyCode.LeftArrow, Key.LeftArrow);
+                    kRight = MenuInput.Down(KeyCode.RightArrow, Key.RightArrow);
+                }
+                if (singleKb)
+                {
+                    kUp    |= MenuInput.Down(KeyCode.UpArrow, Key.UpArrow);
+                    kDown  |= MenuInput.Down(KeyCode.DownArrow, Key.DownArrow);
+                    kLeft  |= MenuInput.Down(KeyCode.LeftArrow, Key.LeftArrow);
+                    kRight |= MenuInput.Down(KeyCode.RightArrow, Key.RightArrow);
+                }
+
+                Vector2 axis = MenuInput.ResolveAxis(kUp, kDown, kLeft, kRight, 0f, "charselect_kb" + pid);
+                if (axis == Vector2.zero) continue;
+
+                MoveHighlight(pid, axis);
+            }
+        }
+
+        /// <summary>
+        /// 选人网格的**唯一**移动实现：手柄与键盘都走这里，保证一帧一格。
+        ///
+        /// 【2026-12-06 重写：改为二维网格循环导航】
+        /// ------------------------------------------------------------
+        /// 【主人反馈】"上下不能换行，左右会穿到下一行，我希望是左右在当前行循环移动，
+        ///   到边界后再移动跳到另一个边界，上下也是在当前列进行循环移动选择。"
+        ///
+        /// 【旧实现为什么错】旧代码是**一维取模**：
+        ///     ↑：idx = (idx - gridCols + count) % count
+        ///     ↓：idx = (idx + gridCols) % count
+        ///     ←：idx = (idx - 1 + count) % count      ← 跨行！
+        ///     →：idx = (idx + 1) % count              ← 跨行！
+        ///   ① 左右是"整条链 ±1"，第 4 张按右键会走到第 5 张（下一行行首）→ 就是"穿到下一行"；
+        ///   ② 上下加减固定列数，第 2 行只有 2 张时（索引 4、5），
+        ///      (4 + 4) % 6 = 2 → 从第 2 行第 1 列跳到第 1 行第 3 列，列号对不上 → 就是"不能换行/乱跳"；
+        ///   ③ 而且 `gridCols` 序列化值是 **3**，实际布局是**每行 4 张**（实测：cards=6，
+        ///      第一行 4 张，第二行 2 张）→ 连"加减几格"这个前提都是错的。
+        ///
+        /// 【新规则（严格按主人要求）】
+        ///   · 左右：**只在当前行内循环**。行尾再按 → 回到该行行首；行首再按 ← 回到该行行尾。
+        ///   · 上下：**只在当前列内循环**。列底再按 ↓ 回到该列列首；列顶再按 ↑ 回到该列列尾。
+        ///   · 列数从**实际布局**推导（同一 y 上有几张牌），不再信任写死的 gridCols。
+        ///
+        /// 【上下跨越时的列对齐】列可能有"缺位"（第 2 行只有 2 张，第 3、4 列空）。
+        ///   此时上下会落到"该列最近的一张"，保证不会跳到不存在的格子。
+        /// </summary>
+        private void MoveHighlight(int pid, Vector2 axis)
+        {
+            int count = _cards.Count;
+            if (count <= 0) return;
+            if (pid < 0 || pid > 3) return;
+
+            int cur = Mathf.Clamp(_highlightIndex[pid], 0, count - 1);
+            int next = cur;
+
+            // 先按"行"分组（同一 y = 同一行），并求出真实列数
+            var rows = BuildRowBuckets(out int cols);
+            if (rows == null || rows.Count == 0 || cols <= 0) return;
+
+            // 当前所在行
+            int rowIdx = -1;
+            for (int r = 0; r < rows.Count; r++)
+            {
+                if (rows[r].Contains(cur)) { rowIdx = r; break; }
+            }
+            if (rowIdx < 0) return;   // 不在任何行里（理论上不会发生）
+
+            if (axis.x < 0f || axis.x > 0f)
+            {
+                // 左右：只在当前行内循环（取这一行的真实数量）
+                var row = rows[rowIdx];
+                int at = row.IndexOf(cur);
+                if (at < 0) return;
+                int c2 = axis.x < 0f ? (at - 1 + row.Count) % row.Count
+                                     : (at + 1) % row.Count;
+                next = row[c2];
+            }
+            else
+            {
+                // 上下：只在当前列内循环
+                // 【关键·2026-12-06 修正】列号必须用**全局列位**（按 x 坐标算），
+                //   不能用"行内下标"。反例（重写前的 bug）：
+                //     第 1 行 [4,5]，索引 5 的行内下标是 1，被当成"第 2 列"，
+                //     而第 0 行第 2 列是索引 2 → 上移跳到 1 或 2，完全错位。
+                //   用全局列位后：索引 5 的 x 与索引 1 相同 → 同属第 1 列 → 上移正确落到 1 或 4。
+                int curCol = ColumnOf(cur, rows);
+                if (curCol < 0) return;
+
+                var column = new List<int>();
+                for (int r = 0; r < rows.Count; r++)
+                {
+                    foreach (int idx in rows[r])
+                    {
+                        if (ColumnOf(idx, rows) == curCol) column.Add(idx);
+                    }
+                }
+                if (column.Count <= 1) return;   // 该列只有自己，不动
+
+                int at = column.IndexOf(cur);
+                if (at < 0) at = 0;
+                int n = axis.y < 0f ? (at - 1 + column.Count) % column.Count
+                                    : (at + 1) % column.Count;
+                next = column[n];
+            }
+
+            if (next == cur) return;
+
+            _highlightIndex[pid] = next;
+            RefreshAllVisuals();
+            UpdatePlayerPreviews();
+        }
+
+        // ============================================================
+        // 【做什么】求某个卡牌的**全局列位**（按 x 坐标落在哪一列）
+        // 【为什么不能用行内下标】各行长度可以不同（实测第 1 行 4 张、第 2 行 2 张）。
+        //   第 2 行只有 2 张时，"行内下标 1" 与"全局第 2 列"是两回事：
+        //     · 用行内下标 → 索引 5 被当成第 2 列 → 上移跑到索引 1/2，错位；
+        //     · 用 x 坐标   → 索引 5 的 x 与索引 1 相同 → 同属第 1 列 → 上移正确。
+        // 【实现】把全表所有 x 去重排序，找出与目标 x 最接近的那一列的序号。
+        // ============================================================
+        private int ColumnOf(int cardIndex, List<List<int>> rows)
+        {
+            if (rows == null) return -1;
+
+            // 收集所有列的 x（去重，容差 20px）
+            var xs = new List<float>();
+            foreach (var row in rows)
+            {
+                foreach (int idx in row)
+                {
+                    float x = XOf(idx);
+                    bool found = false;
+                    foreach (float v in xs)
+                        if (Mathf.Abs(v - x) < 20f) { found = true; break; }
+                    if (!found) xs.Add(x);
+                }
+            }
+            if (xs.Count == 0) return -1;
+            xs.Sort();
+
+            float target = XOf(cardIndex);
+            int best = 0;
+            float bestD = float.MaxValue;
+            for (int i = 0; i < xs.Count; i++)
+            {
+                float d = Mathf.Abs(xs[i] - target);
+                if (d < bestD) { bestD = d; best = i; }
+            }
+            return bestD < 20f ? best : -1;
+        }
+
+        private float XOf(int cardIndex)
+        {
+            if (cardIndex < 0 || cardIndex >= _cards.Count) return 0f;
+            var c = _cards[cardIndex];
+            if (c == null) return 0f;
+            var t = c.GetComponent<RectTransform>();
+            return t != null ? t.anchoredPosition.x : 0f;
+        }
+
+        // ============================================================
+        // 【做什么】把卡牌按 y 坐标分行，返回 rows[行号][列号] = 卡牌索引
+        // 【为什么按 y 分而不按 gridCols 均分】实测布局是"第一行 4 张、第二行 2 张"，
+        //   行长度不相等；按固定列数均分会把第 2 行的牌算到第 1 行去。
+        //   按 y 分组能自动适应任何行长度（以后加角色、改布局都不用动这里）。
+        // 【排序】同一行内按 x 升序，保证"左→右"与视觉一致。
+        // ============================================================
+        private List<List<int>> BuildRowBuckets(out int cols)
+        {
+            cols = 0;
+            int count = _cards.Count;
+            if (count <= 0) return null;
+
+            // 1. 收集 (y, x, index)
+            var items = new List<(float y, float x, int idx)>(count);
+            for (int i = 0; i < count; i++)
+            {
+                var card = _cards[i];
+                if (card == null) continue;
+                var rt = card.GetComponent<RectTransform>();
+                if (rt == null) continue;
+                Vector2 p = rt.anchoredPosition;
+                items.Add((p.y, p.x, i));
+            }
+            if (items.Count == 0) return null;
+
+            // 2. 按 y 从高到低分组（y 大 = 视觉上更靠上 = 第 0 行）
+            items.Sort((a, b) =>
+            {
+                // y 降序；同 y 时 x 升序
+                int cmp = b.y.CompareTo(a.y);
+                if (Mathf.Abs(a.y - b.y) < 1f) cmp = a.x.CompareTo(b.x);
+                return cmp;
+            });
+
+            // 3. 相邻 y 差值 < 行高一半 → 视为同一行
+            const float RowTolerance = 40f;
+
+            var rows = new List<List<int>>();
+            var current = new List<int>();
+            float curY = items[0].y;
+
+            foreach (var it in items)
+            {
+                if (Mathf.Abs(it.y - curY) > RowTolerance && current.Count > 0)
+                {
+                    current.Sort((a, b) => GetX(a).CompareTo(GetX(b)));
+                    rows.Add(current);
+                    current = new List<int>();
+                    curY = it.y;
+                }
+                current.Add(it.idx);
+            }
+            if (current.Count > 0)
+            {
+                current.Sort((a, b) => GetX(a).CompareTo(GetX(b)));
+                rows.Add(current);
+            }
+
+            foreach (var r in rows) cols = Mathf.Max(cols, r.Count);
+            return rows;
+
+            float GetX(int idx)
+            {
+                var c = _cards[idx];
+                if (c == null) return 0f;
+                var t = c.GetComponent<RectTransform>();
+                return t != null ? t.anchoredPosition.x : 0f;
             }
         }
 
@@ -523,79 +831,118 @@ namespace SuperSmashLike.UI
             //   CancelPlayer 后又立刻被重新打开），owner 就被重置，
             //   于是后续每次按键都变成"首次打开"而不是"再按关闭"。
             //
-            // 本版做法：
-            //   ① 出招表打开时，本手柄的**所有按键**在这里被完全吃掉（不再下传）；
-            //   ② 只有 B（East）关闭，Y（North）也允许关闭（给玩家多一个直觉按键）；
-            //   ③ 方向键/摇杆/肩键仍然交给 MoveListUI 自己处理（切 Tab / 切玩家）。
+            // 本版做法（Q17 逐步收敛后的最终版）：
+            //   ① 出招表打开时，本手柄的**所有按键**在这里被吃掉（不再下传）；
+            //   ② 只有 B（East）/ Y（North）/ LB 关闭 —— 这三个是"退出"语义；
+            //   ③ **X（West）也是关闭**：它就是开表键，再按一次 = toggle 回去。
+            //   ④ A（South）**不关闭**：A 是"确认"键，玩家按 A 不该关表，
+            //      更不该把已确认的角色取消掉。
+            //   ⑤ 方向键/摇杆/肩键仍然交给 MoveListUI 自己处理（切 Tab / 切玩家）。
             // ============================================================
-            if (IsMoveListOpen)
-            {
-                if (gp.buttonEast.wasPressedThisFrame || gp.buttonNorth.wasPressedThisFrame)
-                    CloseMoveList();
-
-                // 【关键】无论按了什么，都不要再往下走 ——
-                //   否则 A 会落到 ConfirmPlayer、X 会落到 ShowMoveListFor（重开）。
-                return;
-            }
+            // 【Q12 根治 2026-12-05】出招表打开时，本函数的按键处理全部让位给 Update 里的闸门。
+            //   【为什么不能再在这里关表】上一版这里也判 buttonWest/buttonEast 并 CloseMoveList，
+            //   而 Update 的闸门同时也判 —— 同一个按键被**两条路径各关一次**，
+            //   第二条必然落在"已关闭"状态上，随后又被 HandlePlayerInput 的 moves 键重开，
+            //   表现出来就是"面键一按就闪一下出招表"。
+            //   现在唯一关表入口 = Update 顶部闸门；这里只负责把方向让给 MoveListUI。
+            if (IsMoveListOpen) return;
 
             // 已确认：B/Y=取消(先解除确认) / X=出招表 / 全部确认时 A=确定(开始)
             // 【M17】已确认后 ← / → = 切配色（手柄：左摇杆/十字键左右，带重复延迟）
             if (_confirmed[pid])
             {
-                Vector2 navC = gp.leftStick.ReadValue();
-                Vector2 dpadC = gp.dpad.ReadValue();
-                if (dpadC.sqrMagnitude > navC.sqrMagnitude) navC = dpadC;
-
-                if (Time.unscaledTime >= _gpAppearanceNext && Mathf.Abs(navC.x) > 0.5f)
+                // 【Q18】配色切换同样必须主轴化：旧实现直接读原始向量，
+                //   斜向时 `Mathf.Abs(navC.x) > 0.5f` 会在"推上/推下"时也成立 →
+                //   表现为"上下移动却换了配色"。这里改用 ResolveAxis，只认真实左右。
+                if (Time.unscaledTime >= GetAppearanceNext(padIndex))
                 {
-                    CyclePalette(pid, navC.x > 0f ? 1 : -1);
-                    _gpAppearanceNext = Time.unscaledTime + GPAppearanceDelay;
-                    return;
+                    // 【Q11 2026-12-07】同上：只看本槽位自己的手柄，别扫全表。
+                    Vector2 axisC = MenuInput.ResolveAxis(false, false, false, false, 0f, "charselect_palette", gp);
+                    if (axisC.x != 0f)
+                    {
+                        CyclePalette(pid, axisC.x > 0f ? 1 : -1);
+                        SetAppearanceNext(padIndex, Time.unscaledTime + GPAppearanceDelay);
+                        return;
+                    }
                 }
 
                 if (gp.buttonNorth.wasPressedThisFrame || gp.buttonEast.wasPressedThisFrame)
                     CancelPlayer(pid);
                 else if (gp.buttonWest.wasPressedThisFrame)
                     ShowMoveListFor(pid);
-                else if (gp.buttonSouth.wasPressedThisFrame && AllConfirmed())
-                    StartMatch();
+                else if (gp.buttonSouth.wasPressedThisFrame)
+                {
+                    // 【Q14 2026-12-03】与键盘对齐：键盘 confirm 在"已确认且全部确认"时开赛，
+                    //   否则什么都不做（不会把自己取消掉）。旧实现只在 AllConfirmed() 时开赛，
+                    //   其余情况静默 —— 保持这个语义，但补上"未全部确认时给点反馈"的容错：
+                    //   这里仍然不动作，避免 A 键被误当成取消。
+                    if (AllConfirmed()) StartMatch();
+                }
                 return;
             }
 
             int count = _cards.Count;
             if (count == 0) return;
 
-            // 方向：摇杆优先，其次十字键；边沿触发 + 重复延迟（防一帧跳多格）
-            // 【Q04 注意】这里只改 _highlightIndex（玩家选择），绝不碰"设备选择"，
-            //   上下/左右职责分离由本函数保证。
-            Vector2 nav = gp.leftStick.ReadValue();
-            Vector2 dpad = gp.dpad.ReadValue();
-            if (dpad.sqrMagnitude > nav.sqrMagnitude) nav = dpad;
-
-            _padNextMove.TryGetValue(padIndex, out float nextMove);
-            if (Time.unscaledTime >= nextMove)
+            // ============================================================
+            // 【Q18 2026-12-03】选人页方向错乱的根因
+            // ------------------------------------------------------------
+            // 现象（主人实测）：① 上下移动不会切换行，反而左右移动；
+            //                  ② 左右移动不是逐个走，而是隔格跳。
+            // 根因（本函数）：
+            //   ① 这里直接读 gp.leftStick/dpad 的**原始向量**，完全绕过了
+            //      MenuInput 里的「死区 + 主轴化」。摇杆只要带一点斜分量
+            //      （实测 (-0.53, 0.53)），就同时满足 x 与 y 的阈值。
+            //   ② 下面的判断顺序是 **x 优先**（`if (nav.x > 0.5f) … else if (nav.y …)`），
+            //      于是"推上"被斜向分量判成了"右" —— 上下变成了左右。
+            //   ③ 一个斜向输入每帧只消费一个轴、下一帧再消费另一个轴，
+            //      体感就是"隔一个跳一个"，而不是逐个走。
+            // 修法：改用 MenuInput.ResolveAxis（死区 + 主轴化 + 一帧一个方向），
+            //   并把 Keyboard 的 WASD/方向键也一起传进去，键盘与手柄完全对称。
+            // ============================================================
+            bool kbUp    = false, kbDown = false, kbLeft = false, kbRight = false;
+            bool firstHuman = HumanRank(pid) == 0;
+            bool singleKb   = firstHuman && _humanCount <= 1;
+            if (firstHuman)
             {
-                bool moved = false;
-                if      (nav.x >  0.5f) { _highlightIndex[pid] = (_highlightIndex[pid] + 1) % count; moved = true; }
-                else if (nav.x < -0.5f) { _highlightIndex[pid] = (_highlightIndex[pid] - 1 + count) % count; moved = true; }
-                else if (nav.y >  0.5f) { _highlightIndex[pid] = (_highlightIndex[pid] - gridCols + count) % count; moved = true; }
-                else if (nav.y < -0.5f) { _highlightIndex[pid] = (_highlightIndex[pid] + gridCols) % count; moved = true; }
-
-                if (moved)
+                kbUp    = MenuInput.Down(KeyCode.W, Key.W);
+                kbDown  = MenuInput.Down(KeyCode.S, Key.S);
+                kbLeft  = MenuInput.Down(KeyCode.A, Key.A);
+                kbRight = MenuInput.Down(KeyCode.D, Key.D);
+                if (singleKb)
                 {
-                    RefreshAllVisuals();
-                    UpdatePlayerPreviews();
-                    _padNextMove[padIndex] = Time.unscaledTime + GPRepeatDelay;
+                    kbUp    |= MenuInput.Down(KeyCode.UpArrow, Key.UpArrow);
+                    kbDown  |= MenuInput.Down(KeyCode.DownArrow, Key.DownArrow);
+                    kbLeft  |= MenuInput.Down(KeyCode.LeftArrow, Key.LeftArrow);
+                    kbRight |= MenuInput.Down(KeyCode.RightArrow, Key.RightArrow);
                 }
             }
 
+            // 【Q20 2026-12-03】原来这里还有一层面板级冷却 _padNextMove，
+            //   和 MenuInput 的时间闸门叠在一起，等于"两套节流"：
+            //   一次点按若跨过两道闸门就会走两格（"隔一个跳一个"的另一半原因）。
+            //   现在 GamepadNavRepeat 已是「边沿触发 + 长按连发」，节流归它统一负责，
+            //   这里不再自己拦时间，只做"一帧一次"的自然语义。
+            // 【Q11 2026-12-07】必须把「本槽位自己的手柄」传进去：
+            //   旧实现每柄各调一次 ResolveAxis，而它内部扫的是 Gamepad.all 全表最强者，
+            //   于是任意一柄推方向 → 四个槽位一起动（Q05/Q11 的根因之一）。
+            Vector2 axis = MenuInput.ResolveAxis(kbUp, kbDown, kbLeft, kbRight,
+                                                 MenuInput.NavInitialDelay, "charselect_pad" + padIndex, gp);
+
+            if (axis != Vector2.zero)
+            {
+                // 【Q18】移动逻辑收敛到 MoveHighlight —— 与纯键盘那条路共用同一实现，
+                //   保证"一次推方向 = 一格"，不会因为两条路各算一次而跳格。
+                MoveHighlight(pid, axis);
+            }
+
             // 【M17】未确认时 LB / RB = 切皮肤（与全局"页签切换"同一套肩键语义，主人要求保持一致）
-            if (Time.unscaledTime >= _gpAppearanceNext)
+            if (Time.unscaledTime >= GetAppearanceNext(padIndex))
             {
                 if (gp.leftShoulder.wasPressedThisFrame)
-                { CycleSkin(pid, -1); _gpAppearanceNext = Time.unscaledTime + GPAppearanceDelay; return; }
+                { CycleSkin(pid, -1); SetAppearanceNext(padIndex, Time.unscaledTime + GPAppearanceDelay); return; }
                 if (gp.rightShoulder.wasPressedThisFrame)
-                { CycleSkin(pid, 1); _gpAppearanceNext = Time.unscaledTime + GPAppearanceDelay; return; }
+                { CycleSkin(pid, 1); SetAppearanceNext(padIndex, Time.unscaledTime + GPAppearanceDelay); return; }
             }
 
             // 与战斗键对应：A=攻击(确认) / LT=防御(随机) / X=必杀(出招表) / B=取消或返回
@@ -604,6 +951,16 @@ namespace SuperSmashLike.UI
             else if (gp.buttonWest.wasPressedThisFrame)    ShowMoveListFor(pid); // X 出招表
             else if (gp.buttonEast.wasPressedThisFrame)    CancelOrBack(pid);    // B 取消自己/返回标题
         }
+
+        // 每柄手柄独立的皮肤/配色切换冷却（见 _padAppearanceNext）
+        private float GetAppearanceNext(int padIndex)
+        {
+            _padAppearanceNext.TryGetValue(padIndex, out float next);
+            return next;
+        }
+
+        private void SetAppearanceNext(int padIndex, float value)
+            => _padAppearanceNext[padIndex] = value;
 
         #endregion
 
@@ -692,6 +1049,12 @@ namespace SuperSmashLike.UI
             if (!_active[pid]) return;
             if (_fighterList.Count == 0 || moveListUI == null) return;
 
+            // 【Q22 2026-12-03】开关防抖：一次物理按键在个别手柄/驱动上可能连续
+            //   产生两次"刚按下"（或同一帧被两条路径各读一次），体感就是"按 A 也弹、
+            //   按 B 也弹、关掉又立刻弹回来"。这里加 0.25s 门限：
+            //   刚打开或刚关闭后的 0.25s 内，任何"打开"请求直接忽略。
+            if (Time.unscaledTime < _moveListInputLockUntil) return;
+
             // 只要已经打开，任何再次触发都关闭（不再强依赖 owner 是否相等）
             if (moveListUI.gameObject.activeSelf)
             {
@@ -702,7 +1065,11 @@ namespace SuperSmashLike.UI
             int idx = _highlightIndex[pid] % _fighterList.Count;
             moveListUI.ShowFor(_fighterList[idx], pid);
             _moveListOwnerPid = pid;
+            _moveListInputLockUntil = Time.unscaledTime + 0.25f;
         }
+
+        // 【Q22】出招表开关的输入锁（见 ShowMoveListFor / CloseMoveList）
+        private float _moveListInputLockUntil;
 
         // 出招表是否处于打开状态
         private bool IsMoveListOpen => moveListUI != null && moveListUI.gameObject.activeSelf;
@@ -712,6 +1079,7 @@ namespace SuperSmashLike.UI
         {
             if (moveListUI != null) moveListUI.Close();
             _moveListOwnerPid = -1;
+            _moveListInputLockUntil = Time.unscaledTime + 0.25f;   // 【Q22】关掉后短暂上锁，防止立刻被重新弹开
         }
 
         private void ConfirmPlayer(int pid)
@@ -861,29 +1229,76 @@ namespace SuperSmashLike.UI
         // ============================================================
 
         /// <summary>重建「手柄序号 ↔ 玩家槽位」映射（ResetAllPlayers 时调用）。</summary>
+        // ============================================================
+        // 【Q14 修复 2026-12-03】选人界面手柄"完全无效"的根因
+        // ------------------------------------------------------------
+        // 现象：主人反馈"在选人界面手柄按键无效，不能进行操作，但键盘可以选人"。
+        // 根因（实测场景数据 GameManager.slotKinds / playerDevice）：
+        //   默认配置是 slotKinds = [Human, Cpu, Empty, Empty]，playerDevice = [0, 2, 0, 2]。
+        //   唯一的人类（pid 0）用的是**键盘P1区**（device = 0），
+        //   而旧实现只给 `SlotUsesGamepad(pid)` 为真的槽位配手柄 →
+        //   **没有任何槽位认领手柄** → _padPidOfSlot 为空 → HandleGamepadInput 里
+        //   `pid < 0` 全部 continue → 手柄一个键都进不来。
+        // 修法：两轮分配
+        //   ① 先满足"配置成手柄"的槽位（一人一柄，保持原有语义）；
+        //   ② 剩下没认领的手柄，再分给其余人类槽位（键盘玩家也能用手柄操作）。
+        //      这与 InputManager 单人时 SetOwnAllSchemes(true)（键鼠 + 手柄都能玩）一致，
+        //      也让"手柄键位和键盘键位一一对应"真正成立 —— 两种设备都能操作同一个玩家。
+        // ============================================================
         private void RebuildGamepadAssignments()
         {
             _padPidOfSlot.Clear();
+            _slotOfPad.Clear();
             _pads.Clear();
             _padNextMove.Clear();
+            _padAppearanceNext.Clear();
 
             foreach (var gp in Gamepad.all)
                 if (gp != null && gp.added) _pads.Add(gp);
 
-            int padCursor = 0;
+            // 本局所有可操作的人类槽位（pid 升序）
+            var humans = new List<int>(4);
             for (int i = 0; i < 4; i++)
-            {
-                if (!_active[i] || _isCpu[i]) continue;
-                if (!SlotUsesGamepad(i)) continue;
+                if (_active[i] && !_isCpu[i]) humans.Add(i);
 
-                // 手柄不够 → 复用最后一个（保持可操作，只是共享）
-                int idx = _pads.Count > 0 ? Mathf.Min(padCursor, _pads.Count - 1) : -1;
-                if (idx >= 0)
-                {
-                    _padPidOfSlot[i] = idx;
-                    padCursor++;
-                }
+            if (_pads.Count == 0 || humans.Count == 0)
+            {
+                _gamepadPid = HumanPidAt(0);
+                return;
             }
+
+            // ---- 第 1 轮：配置成"手柄"的槽位优先认领 ----
+            int padCursor = 0;
+            for (int h = 0; h < humans.Count; h++)
+            {
+                int pid = humans[h];
+                if (!SlotUsesGamepad(pid)) continue;
+                int idx = Mathf.Min(padCursor, _pads.Count - 1);   // 手柄不够时复用最后一柄
+                _padPidOfSlot[pid] = idx;
+                padCursor++;
+            }
+
+            // ---- 第 2 轮：剩下的手柄给还没认领的人类槽位（键盘玩家也能用手柄）----
+            for (int h = 0; h < humans.Count; h++)
+            {
+                int pid = humans[h];
+                if (_padPidOfSlot.ContainsKey(pid)) continue;
+                if (padCursor >= _pads.Count) break;               // 手柄已分完
+                _padPidOfSlot[pid] = padCursor;
+                padCursor++;
+            }
+
+            // ---- 兜底：一柄手柄都没分出去（例如所有槽位都被判成"键盘"）----
+            //   把第 1 柄给第 1 个人类，保证手柄至少能操作一个槽位。
+            if (_padPidOfSlot.Count == 0 && humans.Count > 0)
+                _padPidOfSlot[humans[0]] = 0;
+
+            // ---- 两轮分配完成后一次性生成反向表 ----
+            //   【为什么用反向表】PidForGamepadIndex 旧实现每次调用都遍历整个字典，
+            //   而且在"多柄复用同一序号"（手柄不够）时会返回第一个匹配，
+            //   结果只有一柄能操作、其余全落空。反向表按序号直查，语义明确。
+            foreach (var kv in _padPidOfSlot)
+                if (!_slotOfPad.ContainsKey(kv.Value)) _slotOfPad[kv.Value] = kv.Key;
 
             _gamepadPid = HumanPidAt(0);
         }
@@ -898,9 +1313,7 @@ namespace SuperSmashLike.UI
         /// <summary>按手柄序号反查它认领的槽位 pid；没认领返回 -1。</summary>
         private int PidForGamepadIndex(int padIndex)
         {
-            foreach (var kv in _padPidOfSlot)
-                if (kv.Value == padIndex) return kv.Key;
-            return -1;
+            return _slotOfPad.TryGetValue(padIndex, out int pid) ? pid : -1;
         }
 
         // 可操作槽位：所有人类槽都能操作（键盘两套 + 手柄可一人一个）

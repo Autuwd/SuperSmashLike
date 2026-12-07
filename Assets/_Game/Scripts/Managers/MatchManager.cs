@@ -1,5 +1,6 @@
 using SuperSmashLike.Core;
 using SuperSmashLike.Stage;
+using SuperSmashLike.UI;   // Q25：CountdownCameraDirector
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -194,6 +195,18 @@ namespace SuperSmashLike.Managers
             // 1) 先快照：此时斗士的伤害/命数/统计还没被 ResetMatchData 清掉
             _lastMatchStats = BuildMatchStats(winnerID);
 
+            // 【Q30】结束录制：片段挂到本场记录上（供回放页读取）
+            if (ReplayRecorder.IsRecording)
+            {
+                var clip = ReplayRecorder.Stop();
+                if (clip != null && _lastMatchStats != null)
+                {
+                    clip.stageName = _lastMatchStats.stageName;
+                    clip.mode = _lastMatchStats.mode;
+                    ReplayStore.Add(clip);
+                }
+            }
+
             // M9-D2：正式对局写入本地历史（训练模式不记录）
             if (!_trainingMode)
                 MatchHistoryStore.Add(_lastMatchStats);
@@ -271,14 +284,21 @@ namespace SuperSmashLike.Managers
 
             fighter.Kill();   // 触发 OnKilled 事件 → 扣命 UI
 
-            if (settings.matchMode == GameSettings.MatchMode.Stock && fighter.remainingStocks > 0)
+            // 【Q33 2026-12-05 根因修复】
+            // 【旧行为】只有 `matchMode == Stock` 才进重生分支 → 时间制里出界后player 永远停在
+            //   Dead（实测：mode=Time stocks=2 state=Dead pos.y=-484 一直往下掉），
+            //   玩家体感就是"死了不复活"。
+            // 【正确语义】时间制同样是**多命制**：命数 > 0 就复活继续打，命数耗尽才退场；
+            //   对局仍由计时器决定何时结束（结算按 命数 → 击飞值 判定）。
+            //   所以重生条件只看"还有没有命"，与模式无关。
+            if (fighter.remainingStocks > 0)
             {
                 StartCoroutine(RespawnAfterDelay(fighter));
             }
             else if (SmashDebug.IsOn(DebugChannel.Match))
             {
                 SmashDebug.Log(DebugChannel.Match,
-                    $"不重生: mode={settings.matchMode} 命数={fighter.remainingStocks}");
+                    $"命数耗尽，不再重生: mode={settings.matchMode} 命数={fighter.remainingStocks}");
             }
         }
 
@@ -314,17 +334,76 @@ namespace SuperSmashLike.Managers
             }
 
             // ===== 阶段1：开局倒计时 =====
+            // 【Q25 2026-12-05】倒计时期间同时播"逐个玩家聚焦"运镜，到 FIGHT 时交还战斗镜头。
+            //   做法：先进入演出模式（让 CameraManager 让位），再把运镜协程与倒计时并行跑，
+            //   两者都结束后统一 RefreshInstant() 回到常态机位。
             if (!_trainingMode)
             {
+                CountdownCameraDirector director = null;
+                var camMgr = FindObjectOfType<CameraManager>();
+                var mainCam = Camera.main;
+
+                if (mainCam != null && !_trainingMode)
+                {
+                    if (camMgr != null) camMgr.CinematicMode = true;   // 让出机位
+                    director = CountdownCameraDirector.Begin(mainCam);
+                }
+
+                Coroutine camCo = null;
+                if (director != null)
+                {
+                    var active = GameManager.Instance != null ? GameManager.Instance.ActivePlayers : null;
+                    if (active != null && active.Count > 0)
+                        camCo = StartCoroutine(director.Play(active));
+                    else
+                        director.Abort();   // 没人可拍 → 直接收尾，别把相机留在演出模式
+                }
+
                 if (countdownUI != null)
                     yield return countdownUI.Play((int)countdownTime, 1f, fightHoldTime);
                 else
                     yield return new WaitForSeconds(countdownTime);   // 兜底
+
+                // 倒计时先结束也要等运镜收尾，再交还相机（避免半途被抢回来）
+                // 【Q32 2026-12-05】加超时等待：运镜协程若被异常打断，`yield return camCo`
+                //   会永久挂起 → IsMatchActive 永远为 false → 对局不结束。
+                //   这里改为"最多等 N 秒"，超时就直接强制收尾继续开赛。
+                if (camCo != null && director != null)
+                {
+                    float deadline = Time.unscaledTime + 12f;
+                    while (director != null && Time.unscaledTime < deadline)
+                        yield return null;
+
+                    if (director != null) director.Abort();   // 超时兜底：交还相机
+                }
+
+                if (camMgr != null) camMgr.RefreshInstant();   // FIGHT 时回战斗镜头
             }
 
             // ===== 阶段2：比赛进行 =====
             IsMatchActive = true;
             _matchStartTime = Time.time;   // M9-D1：记录时长起点
+
+            // 【Q30 2026-12-05】开始录制输入（回放系统数据层）
+            //   · 训练模式不录（训练是无限时长，没有"复盘一整局"的语义）
+            //   · 录制内容只有输入边沿，体积小；结束/中断时 Stop 并可写入记录
+            if (!_trainingMode)
+            {
+                var playersForRec = GameManager.Instance != null ? GameManager.Instance.ActivePlayers : null;
+                if (playersForRec != null && playersForRec.Count > 0)
+                {
+                    var ids = new int[playersForRec.Count];
+                    var names = new string[playersForRec.Count];
+                    for (int i = 0; i < playersForRec.Count; i++)
+                    {
+                        ids[i] = playersForRec[i] != null ? playersForRec[i].playerID : i;
+                        names[i] = playersForRec[i] != null && playersForRec[i].fighterData != null
+                            ? playersForRec[i].fighterData.fighterName : "";
+                    }
+                    ReplayRecorder.Begin(settings != null ? settings.matchMode.ToString() : "",
+                        StageManager.Instance != null ? "" : "", ids, names);
+                }
+            }
 
             // 【第4期】入场表现：倒计时结束、斗士能动的那一刻广播，供表现层播放入场特效
             OnMatchStart?.Invoke();
@@ -338,6 +417,18 @@ namespace SuperSmashLike.Managers
                 {
                     yield return null;
                     continue;   // 训练模式：不递减时间、不判定结束
+                }
+
+                // 【Q30】逐帧录制输入（只在比赛进行中）
+                var recPlayers = GameManager.Instance != null ? GameManager.Instance.ActivePlayers : null;
+                if (recPlayers != null && recPlayers.Count > 0)
+                {
+                    // 【Q32】录制前剔除已销毁的斗士引用，否则 ReplayRecorder 里的
+                    //   fc.GetComponent 会抛 MissingReferenceException，把本协程整条打断。
+                    for (int i = recPlayers.Count - 1; i >= 0; i--)
+                        if (recPlayers[i] == null) recPlayers.RemoveAt(i);
+
+                    if (recPlayers.Count > 0) ReplayRecorder.Capture(recPlayers.ToArray());
                 }
 
                 // 计时钳到 0（不显示负数时间）
@@ -355,6 +446,12 @@ namespace SuperSmashLike.Managers
                 if (settings.matchMode == GameSettings.MatchMode.Stock)
                 {
                     var allPlayers = GameManager.Instance.ActivePlayers;
+
+                    // 【Q32】先剔除僵尸引用：否则 p.StateMachine 会抛 MissingReferenceException，
+                    //   协程一断，IsMatchActive 永远停在 false，对局再也不结束。
+                    for (int i = allPlayers.Count - 1; i >= 0; i--)
+                        if (allPlayers[i] == null) allPlayers.RemoveAt(i);
+
                     _aliveScratch.Clear();
                     for (int i = 0; i < allPlayers.Count; i++)
                     {
@@ -666,7 +763,9 @@ namespace SuperSmashLike.Managers
             if (killerId >= 0 && killerId < _koCounts.Length && killerId != id)
                 _koCounts[killerId]++;
 
-            if (settings.matchMode != GameSettings.MatchMode.Stock) return;
+            // 【Q33 2026-12-05 根因修复】旧实现在这里 `if (matchMode != Stock) return;`
+            //   → 时间制下生命数**永远不刷新**（HUD 恒显示 3），玩家看到"死亡不扣命"。
+            //   生命数在两种模式下都是真实规则（时间制也是多命制），所以去掉模式判断。
             if (id < 0 || id >= _stockDisplays.Length || _stockDisplays[id] == null) return;
 
             _stockDisplays[id].SetStock(victim.remainingStocks);

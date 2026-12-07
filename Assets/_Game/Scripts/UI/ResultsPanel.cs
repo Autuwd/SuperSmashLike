@@ -35,7 +35,7 @@ namespace SuperSmashLike.UI
         [Tooltip("方向键/手柄选中的按钮高亮色")]
         [SerializeField] private Color selectionColor = new Color(1f, 0.85f, 0.2f, 1f);
         [Tooltip("手柄方向重复延迟（秒）")]
-        [SerializeField] private float navRepeatDelay = 0.18f;
+        [SerializeField] private float navRepeatDelay = MenuInput.NavInitialDelay;
 
         [Header("M9-D1 Ranking")]
         [SerializeField] private float cardWidth = 300f;
@@ -58,7 +58,6 @@ namespace SuperSmashLike.UI
         private readonly List<GameObject> _cards = new();
 
         private int _navIndex;
-        private float _nextNavTime;
         private float _openedAt;
 
         private static readonly Color Gold = new(1f, 0.82f, 0.29f);
@@ -79,7 +78,6 @@ namespace SuperSmashLike.UI
         private void OnEnable()
         {
             _openedAt = Time.unscaledTime;
-            _nextNavTime = 0f;
 
             EnsureLayout();
             WireButtons();
@@ -525,9 +523,9 @@ namespace SuperSmashLike.UI
             else if (MenuInput.RightPressed() || MenuInput.DownPressed())
                 dir = 1;
 
-            if (dir == 0 && Time.unscaledTime >= _nextNavTime)
+            if (dir == 0)
             {
-                Vector2 nav = MenuInput.GamepadNav();
+                Vector2 nav = MenuInput.GamepadNavRepeat(navRepeatDelay, "results");
                 if (nav.x > 0.5f || nav.y < -0.5f) dir = 1;
                 else if (nav.x < -0.5f || nav.y > 0.5f) dir = -1;
             }
@@ -536,11 +534,10 @@ namespace SuperSmashLike.UI
             {
                 _navIndex = (_navIndex + dir + navButtons.Length) % navButtons.Length;
                 SelectNav(_navIndex);
-                _nextNavTime = Time.unscaledTime + navRepeatDelay;
                 return;
             }
 
-            if (MenuInput.KeyboardSubmitPressed())
+            if (MenuInput.SubmitPressed())
             {
                 var button = navButtons[_navIndex];
                 if (button != null && button.interactable)

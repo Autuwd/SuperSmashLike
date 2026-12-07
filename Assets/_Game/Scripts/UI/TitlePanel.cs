@@ -83,7 +83,8 @@ namespace SuperSmashLike.UI
                 return;
 
             // T：进入训练流程（选人 → 选图 → 训练）
-            if (Input.GetKeyDown(KeyCode.T))
+            // 【Q15】键盘 T / 手柄 Y(North) —— 给纯手柄玩家一个进入训练的入口（键位一一对应）。
+            if (MenuInput.Down(KeyCode.T, Key.T) || MenuInput.GamepadButtonNorthPressed())
             {
                 GameManager.Instance?.RequestTraining();
                 return;

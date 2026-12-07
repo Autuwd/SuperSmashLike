@@ -65,7 +65,6 @@ namespace SuperSmashLike.UI
         // 【M11-3】行 → 该行包含的全部控件（高亮时整行一起亮）
         private readonly Dictionary<Selectable, List<Selectable>> _rowGroupMap = new();
         private int _row;
-        private float _nextNav;
         private float _nextAdj;   // 手柄水平调整冷却时间戳（问题③）
 
         // 【做什么】主页「设置」页（Page6）复用的 SettingsPanel
@@ -210,6 +209,7 @@ namespace SuperSmashLike.UI
             if (_page >= 0) return;                       // 在子页里：Esc 是"返回主页"
             if (CompetitionPanelBase.BlocksInput) return;
             if (MatchHistoryPanel.BlocksInput) return;
+            if (CareerPanel.IsOpen) return;               // 【U08/U09】生涯面板打开时由它自己处理退出
 
             bool esc = false;
             try { esc = Input.GetKeyDown(KeyCode.Escape); } catch { /* 纯 InputSystem 工程 */ }
@@ -231,6 +231,10 @@ namespace SuperSmashLike.UI
 
             // 【M11】任一赛事/模式面板打开时，主页菜单不消费输入，避免 K 一次退两级
             if (CompetitionPanelBase.BlocksInput) return;
+
+            // 【U08/U09】角色生涯面板打开时，主页菜单同样不消费输入
+            //   （否则同一帧 K/Esc 既关面板又退主页，玩家体感是"面板闪一下就没了"）
+            if (CareerPanel.IsOpen) return;
 
             // 设置页的关闭按钮会直接隐藏 Page6；下一帧把主页状态同步回来，
             // 避免 _page 仍为 6、方向键却去操作一个已隐藏页面的行。
@@ -258,6 +262,8 @@ namespace SuperSmashLike.UI
             switch (action)
             {
                 case NavAction.Cancel:
+                    // 【Q13 调整态】先退出调整态，再按第二次才走"返回"
+                    if (ExitAdjust()) return;
                     HandleCancel();
                     return;
 
@@ -275,6 +281,8 @@ namespace SuperSmashLike.UI
                 case NavAction.Down:
                 case NavAction.Left:
                 case NavAction.Right:
+                    // 【Q13 调整态】上下移动视同"离开当前行"，自动退出调整态
+                    if (action == NavAction.Up || action == NavAction.Down) ExitAdjust();
                     MoveFocus(action);
                     return;
             }
@@ -300,16 +308,37 @@ namespace SuperSmashLike.UI
         // 【做什么】按视觉位置移动焦点（全局 2D 导航）
         // 【重点】主页面板是竖排按钮、子页是"标题 + 数值 + 加减号"的多列布局，
         //   这里统一用 RectTransform 坐标比较，保证上下键真的上下走。
+        //
+        // 【Q13 调整态 2026-12-03】主人反馈"手柄 A 键不是确定，而是顺序切换选项"。
+        //   根因：可调行（人数 / 设备 / 逐槽位 / 滑块 / 下拉 / 开关）的左右键语义是"改值"，
+        //   而旧实现把**确认键**也接成了"改值"（ConfirmRow 里 dropdown→+1、DevP→CycleDevice、
+        //   Slot→CycleSlot）。键盘 J 走同一条路，所以键盘也有同样毛病，只是没人抱怨。
+        //   现在引入和 NavList（赛事面板）一致的"调整态"：
+        //     · 确认键 = 进入调整态（不改变数值）—— 与"J 确认"心智一致；
+        //     · 调整态内左右 = 改值（连续可调），确认/返回 = 退出；
+        //     · 调整态内上下 = 退出并移动焦点；
+        //     · 按钮类行：确认 = 直接 onClick（和鼠标点击完全等价）。
         private void MoveFocus(NavAction action)
         {
+            int hx = UINavigator.HorizontalDir(action);
+            int vy = UINavigator.VerticalDir(action);
+
+            // ---- 调整态：左右只改值，不移动焦点 ----
+            if (_adjusting)
+            {
+                if (hx != 0)
+                {
+                    AdjustCurrent(hx);
+                    return;
+                }
+                return;   // 调整态内上下已在 Update 里通过 ExitAdjust 退出，这里不再移动
+            }
+
             // 【Q10 修复】设置页一律交给 MoveSettings（顺序导航），
             //   不再区分"可调/不可调"两套路径 —— 旧版在滑块上把左右走
             //   AdjustCurrent，紧接着又落到几何导航，于是"调一次就被弹到顶部"。
             if (_page == 6 && _settingsPanel != null)
             {
-                int hx = UINavigator.HorizontalDir(action);
-                int vy = UINavigator.VerticalDir(action);
-
                 // 可调项：左右先用于调值，调完就结束本帧（不移动焦点）
                 if (hx != 0)
                 {
@@ -334,17 +363,17 @@ namespace SuperSmashLike.UI
             }
 
             // 子页里当前行是"可调项"时，左右先用于调值
-            if (_page >= 0 && UINavigator.HorizontalDir(action) != 0)
+            if (_page >= 0 && hx != 0)
             {
                 Selectable cur = (_row >= 0 && _row < _rows.Count) ? _rows[_row] : null;
                 if (cur != null && _rowAdjustMap.TryGetValue(cur, out var adjust))
                 {
-                    adjust(UINavigator.HorizontalDir(action));
+                    adjust(hx);
                     return;
                 }
                 if (cur != null && IsAdjustableRow(cur))
                 {
-                    AdjustCurrent(UINavigator.HorizontalDir(action));
+                    AdjustCurrent(hx);
                     return;
                 }
             }
@@ -423,6 +452,7 @@ namespace SuperSmashLike.UI
         private void ShowRoot()
         {
             _page = -1;
+            _adjusting = false;                    // 【Q13】换页必须离开调整态
             ClearRowTextHighlight();
             if (pages != null)
                 for (int i = 0; i < pages.Length; i++)
@@ -476,6 +506,7 @@ namespace SuperSmashLike.UI
         {
             _rows.Clear();
             _rowAdjustMap.Clear();
+            _adjusting = false;                    // 【Q13】行列表重建后调整态失效
             ClearRowTextHighlight();
             if (pages == null || _page < 0 || pages[_page] == null) return;
 
@@ -518,7 +549,44 @@ namespace SuperSmashLike.UI
                 }
                 else
                 {
-                    foreach (var s in grp) _rows.Add(s);
+                    // ============================================================
+                    // 【Q19 2026-12-03】一行只能占 **一个** 导航索引（核心修复）
+                    // ------------------------------------------------------------
+                    // 现象（主人实测）：设置页按上下会改变选项 / 隔一个跳一个。
+                    // 根因：旧实现 `foreach (var s in grp) _rows.Add(s);` 把同一视觉行里的
+                    //   所有控件（标签 + 数值 + ◄ + ►）都塞进 _rows。
+                    //   而上下移动用的是 `StepWithin(_row, ±1, …)` —— 索引 ±1，
+                    //   于是"按上/下"是在**同一行的控件之间横着走**，
+                    //   走到数值上就触发了调值，看起来就是"上下却改了选项"；
+                    //   又因为一行占多个索引，换行要按好几下 → "隔一个跳一个"。
+                    // 修法：一行只登记**一个**焦点代表（PickRowFocus 已选出主控件），
+                    //   其余成员记进 _rowGroupMap 仅用于高亮，不再单独占索引。
+                    // ============================================================
+                    // ============================================================
+                    // 【Q21 2026-12-03】设置页顶栏例外：仍然**每个控件一个索引**
+                    // ------------------------------------------------------------
+                    // 回归原因：Q19 把"一行只占一个索引"用在所有行上，顶栏（音频/画面/按键/
+                    //   游戏/返回 五个按钮 y 相同 → 同一视觉行）也被并成 1 个索引，于是
+                    //   MoveSettings 里的 `StepWithin(_row, dx, IsSettingsTopBar)` 扫不到邻居
+                    //   → **左右键切不了 Tab，返回按钮也永远选不到**（实测：row 停在 TabAudio，
+                    //   按右毫无反应，SP tab 一直是 0）。
+                    // 为什么顶栏可以例外而不会重犯 Q19 的毛病：
+                    //   Q19 的根源是「上下移动在**同一行的多个控件之间**横着走」，从而误触调值。
+                    //   而 MoveSettings 的上下移动全部带 `!IsSettingsTopBar` 过滤（内容区）
+                    //   或显式取 FindFirstContentRowIndex / FindTopBarRowIndex（跨层一次），
+                    //   顶栏多占几个索引不会被上下移动碰到；只有"顶栏内左右"会用到它们，
+                    //   这恰好就是我们要的"左右换 Tab"。
+                    // ============================================================
+                    if (IsSettingsTopBar(row))
+                    {
+                        foreach (var s in grp) _rows.Add(s);
+                        _rowGroupMap[row] = grp;
+                    }
+                    else
+                    {
+                        _rows.Add(row);
+                        _rowGroupMap[row] = grp;
+                    }
                 }
             }
         }
@@ -618,11 +686,28 @@ namespace SuperSmashLike.UI
         }
 
         // 【做什么】一行里挑"主控件"作为焦点载体
-        // 【优先级】名字带 Count/Value/Label 的（数值显示）> x 最靠行中心者
-        // 【为什么】焦点落在「−」按钮上时，玩家会误以为只能点减号；
-        //   落在数值控件附近更符合"这一行可以左右调"的直觉。
+        // 【优先级】**可调控件本身**（Slider/Dropdown/Toggle/Button）> 名字带 Count/Value/Label 的 > x 最靠行中心者
+        // 【Q19 2026-12-03】必须把"可调控件本身"提到最前面。
+        //   原因：改成"一行只占一个索引"后，这一行的左右调值完全依赖 `_rows[_row]`
+        //   这个对象的**类型**（`AdjustCurrent` 里用 `is Slider` / `is TMP_Dropdown` 分支）。
+        //   如果挑中的是一个纯文字 Label，左右键就永远调不到值。
+        //   旧实现因为一行占多个索引，迟早会轮到真正的控件，所以问题不明显；
+        //   现在一行只留一个，就必须**保证挑中的是控件本身**。
         private static Selectable PickRowFocus(List<Selectable> grp)
         {
+            // ① 优先：本身可调的控件
+            foreach (var s in grp)
+            {
+                if (s is Slider || s is TMP_Dropdown || s is Toggle) return s;
+            }
+
+            // ② 其次：可点的按钮（姓名行 / 恢复默认这类）
+            foreach (var s in grp)
+            {
+                if (s is Button) return s;
+            }
+
+            // ③ 再次：数值显示控件（旧布局兜底）
             foreach (var s in grp)
             {
                 string n = s.gameObject.name;
@@ -630,7 +715,7 @@ namespace SuperSmashLike.UI
                     return s;
             }
 
-            // 没有命名线索时，取"一行里 x 最靠中间"的那个（数值通常居中）
+            // ④ 兜底：取"一行里 x 最靠中间"的那个（数值通常居中）
             float sumX = 0f;
             int cnt = 0;
             foreach (var s in grp)
@@ -934,34 +1019,25 @@ namespace SuperSmashLike.UI
             if (_row < 0 || _row >= _rows.Count) return;
             var s = _rows[_row];
             if (s == null) return;
-            var tg = s.GetComponent<Toggle>();
-            if (tg != null) { tg.isOn = !tg.isOn; return; }
 
-            // 设置页下拉：按确认 = 往后循环一格
-            // 【Q09 变更】不再弹 TMP 浮层（那会创建全屏 Blocker 并让条目被裁剪框切掉），
-            //   与 SettingsPanel 内保持一致：确认键等价于"右"。
-            var dropdown = s.GetComponent<TMP_Dropdown>();
-            if (dropdown != null && dropdown.options.Count > 0)
+            // 调整态里再按确认 = 确认当前值并退出（不改值，符合"确定"直觉）
+            if (_adjusting)
             {
-                dropdown.value = (dropdown.value + 1) % dropdown.options.Count;
-                RefreshCyclerCaption(dropdown);
+                ExitAdjust();
                 return;
             }
 
-            string nm = s.gameObject.name;
-            int dp = DevIndexFromName(nm);
-            if (dp >= 0) { CycleDevice(dp, 1); return; }
+            // 开关：确认键就是"切换"，不需要调整态（A = 确定，语义最直接）
+            var tg = s.GetComponent<Toggle>();
+            if (tg != null) { tg.isOn = !tg.isOn; return; }
 
-            // 【M18】逐槽位行：按确认 = 循环到下一个类型（与左右键一致，鼠标点击也是这个入口）
-            int slotIdx = SlotIndexFromName(nm);
-            if (slotIdx >= 0) { CycleSlot(slotIdx, 1); return; }
-
-            // 【重点·可调行按 J 不触发 onClick】PlayerDec/AiDec 这类"减号"按钮
-            //   本身挂了 onClick = ChangeXxx(-1)。若这里直接 Invoke onClick，
-            //   玩家按 J 想"确认进入"却变成了"减 1"。可调行只用左右调值。
-            if (_rowAdjustMap.ContainsKey(s))
+            // 【Q13 核心】可调行按确认 = **进入调整态**，而不是"顺序切换选项"。
+            //   旧实现在下面几条分支里直接改值（下拉 +1 / DevP 循环 / Slot 循环），
+            //   于是手柄 A（以及键盘 J）按下去看起来像"顺序切换选项"。
+            //   现在统一改语义，具体调值只发生在调整态内的左右键（AdjustCurrent）。
+            if (IsRowAdjustable(s))
             {
-                // 可调行没有"确认"语义：什么都不做（左右才是它的操作方式）
+                EnterAdjust();
                 return;
             }
 
@@ -974,14 +1050,102 @@ namespace SuperSmashLike.UI
                 // 继续在当前可见页内移动，而不是停留在已隐藏的音频控件上。
                 if (_page == 6 && _settingsPanel != null && pages != null &&
                     _page < pages.Length && pages[_page] != null && pages[_page].activeSelf)
+                {
                     RebuildRowsKeepSelection();
+
+                    // ============================================================
+                    // 【Q22 2026-12-03】主人要求：在"音频/画面/按键/游戏"这些**父按键**
+                    //   上按确认，就应该直接进入它底下的具体调整项。
+                    //   旧行为只切了页签、焦点还留在顶栏，玩家还得再按一次下才进得去
+                    //   （而上下移动现在被禁止跨层，不补这一步就再也进不去了）。
+                    //   这里切完页签立刻把焦点落到该页第一条内容上。
+                    // ============================================================
+                    if (IsSettingsTabButton(s))
+                    {
+                        int firstContent = FindFirstContentRowIndex();
+                        if (firstContent >= 0 && firstContent < _rows.Count) SelectRow(firstContent);
+                    }
+                }
             }
         }
 
+        // ============================================================
+        // 【Q13 2026-12-03】调整态（与 NavList 的 IsAdjusting 同语义）
+        // ------------------------------------------------------------
+        // 主人反馈："设置界面 / 设备选择界面点 A 键不是确定，而是顺序切换选项"。
+        // 根因：可调行的"确认"被实现成了"改值"（下拉 +1、设备循环、槽位循环）。
+        // 现在把两种语义拆开：
+        //   · 确认键 = 进入调整态（不改值），与"确认"心智一致；
+        //   · 调整态内 ←→ = 连续改值；确认 / 返回 = 退出；↑↓ = 退出并移动焦点。
+        // 这样手柄 A 与键盘 J 的语义完全一致，且和赛事中心的 NavList 行为统一。
+        // ============================================================
+        private bool _adjusting;
+
+        /// <summary>本行是否"可调"（进入调整态后左右改值）。</summary>
+        private bool IsRowAdjustable(Selectable s)
+            => s != null && (_rowAdjustMap.ContainsKey(s) || IsAdjustableRow(s));
+
+        /// <summary>进入调整态：只切换状态与视觉，不改任何数值。</summary>
+        private void EnterAdjust()
+        {
+            if (_adjusting) return;
+            _adjusting = true;
+            ApplyAdjustVisual(true);
+        }
+
+        /// <summary>退出调整态；返回 true 表示本次输入被"退出调整态"消费掉。</summary>
+        private bool ExitAdjust()
+        {
+            if (!_adjusting) return false;
+            _adjusting = false;
+            ApplyAdjustVisual(false);
+            return true;
+        }
+
+        /// <summary>
+        /// 调整态的视觉提示：给焦点加一层更亮更粗的描边（与普通聚焦区分开），
+        /// 让玩家知道"现在左右是调值，不是移动"。
+        /// </summary>
+        private void ApplyAdjustVisual(bool on)
+        {
+            var s = (_row >= 0 && _row < _rows.Count) ? _rows[_row] : null;
+            var img = s != null ? (s.targetGraphic as UnityEngine.UI.Image ?? s.GetComponent<UnityEngine.UI.Image>()) : null;
+            if (img == null) return;
+
+            var o = img.GetComponent<Outline>();
+            if (o == null) o = img.gameObject.AddComponent<Outline>();
+
+            if (on)
+            {
+                var acc = UISkin.Theme != null ? UISkin.Theme.accent : selectionColor;
+                o.effectColor = new Color(acc.r, acc.g, acc.b, 1f);
+                o.effectDistance = new Vector2(5f, -5f);
+                o.enabled = true;
+            }
+            else
+            {
+                // 退回普通聚焦的描边参数（由 ApplyFocusVisual 接管后续刷新）
+                o.effectDistance = new Vector2(3f, -3f);
+            }
+        }
+
+        /// <summary>调整态内左右改值（连续调；按钮类行不参与）。</summary>
         private void AdjustCurrent(int dir)
         {
             if (_rows.Count == 0) return;
+            if (_row < 0 || _row >= _rows.Count) return;
             var s = _rows[_row];
+            if (s == null) return;
+
+            // 【Q13】行级回调优先：设备行 / 槽位行 / 人数行在登记时就绑好了"改值动作"，
+            //   直接用它最可靠 —— 焦点控件可能是"数值 Label"而不是 DevP1 本身，
+            //   按名字判据会漏（旧实现就踩过：焦点落到 Label 上后左右键没反应）。
+            if (_rowAdjustMap.TryGetValue(s, out var rowAdjust) && rowAdjust != null)
+            {
+                rowAdjust(dir);
+                return;
+            }
+
             var tg = s.GetComponent<Toggle>();
             if (tg != null) { tg.isOn = dir > 0; return; }
 
@@ -1001,6 +1165,8 @@ namespace SuperSmashLike.UI
                 RefreshCyclerCaption(dropdown);
                 return;
             }
+
+            // 兜底：按名字判断（旧布局 / 外部生成的控件）
             string nm = s.gameObject.name;
             int dp = DevIndexFromName(nm);
             if (dp >= 0) CycleDevice(dp, dir);
@@ -1042,6 +1208,16 @@ namespace SuperSmashLike.UI
                    item == _settingsPanel.closeButton;
         }
 
+        /// <summary>【Q22】顶栏里真正切换页签的 4 个按钮（不含"返回"）。</summary>
+        private bool IsSettingsTabButton(Selectable item)
+        {
+            if (_settingsPanel == null || item == null) return false;
+            return item == _settingsPanel.tabAudio ||
+                   item == _settingsPanel.tabGraphics ||
+                   item == _settingsPanel.tabControls ||
+                   item == _settingsPanel.tabGameplay;
+        }
+
         private bool IsSettingsAdjustableCurrent()
         {
             if (_rows.Count == 0 || _row < 0 || _row >= _rows.Count) return false;
@@ -1064,59 +1240,69 @@ namespace SuperSmashLike.UI
         {
             if (_rows.Count == 0) return;
 
-            // 【Q10 修复·关键】这里**绝对不能**再调 SyncRowFromSelection()。
-            //   旧实现在移动前同步 `_row = EventSystem 当前选中项`，于是：
-            //     · 面板刚打开时 EventSystem 还停在别的控件（实测是上一个页面的 MuteToggle），
-            //       `_row` 被瞬间改成 9，接着的 ±1 就从 9 开始算 → 表现成"跳到奇怪的位置"；
-            //     · 调完滑块后 EventSystem 选中项没变，下一帧又把这个旧值同步回来，
-            //       于是"只能调一次，然后焦点跳走"。
-            //   现在 `_row` 是唯一权威，EventSystem 的选中态只由 SelectRow() 单向下发。
             _row = Mathf.Clamp(_row, 0, _rows.Count - 1);
             var current = _rows[_row];
             if (current == null) return;
 
             bool onTopBar = IsSettingsTopBar(current);
 
-            // ---- 顶栏行（四个 Tab + 关闭）----
+            // ============================================================
+            // 【Q18 2026-12-03】设置页「层级」修正
+            // ------------------------------------------------------------
+            // 现象（主人实测）：设置界面上下移动会在"子选项和父选项之间"来回跳。
+            // 根因：本方法把顶栏（4 个 Tab + 返回按钮）与内容区当成**同一个一维列表**，
+            //   内容区内 `StepWithin(_row, dy, …)` 会一路扫过顶栏；顶栏 `dy > 0` 又直接
+            //   跳到"第一条内容" —— 两个方向都跨层，所以上下移动会在父子之间乱窜。
+            // 修法：显式两层结构，方向语义固定为
+            //     · 顶栏内：← → 换 Tab（不换页），↓ 进内容区，↑ 留在顶栏
+            //     · 内容区内：↑ 内容是"第一行"则回顶栏，否则上一行；↓ 下一行
+            //     · 任何跨层移动只发生一次，绝不连续跨两层
+            // ============================================================
+
+            // ---- 顶栏行（四个 Tab + 返回）----
             if (onTopBar)
             {
-                if (dy > 0)
-                {
-                    // 下：进入当前页第一条内容（找不到就停在原地）
-                    int first = FindFirstContentRowIndex();
-                    if (first >= 0) SelectRow(first);
-                    return;
-                }
                 if (dx != 0)
                 {
                     int next = StepWithin(_row, dx, IsSettingsTopBar);
                     if (next >= 0) SelectRow(next);
+                    return;
                 }
+                // ============================================================
+                // 【Q22 2026-12-03】主人要求：**上下移动不得跨层**。
+                // 旧行为：顶栏按 ↓ 直接跳进内容区 —— 这样"父按键"和"子按键"之间
+                //   靠上下就能互相到达，体感就是"在父子之间来回移动"。
+                // 现在：顶栏只吃 ← →（换 Tab / 选到"返回"），上下原地不动；
+                //   进入内容区**只有一个入口**：在该 Tab 上按确认（A / J / 回车）。
+                // ============================================================
                 return;
             }
 
             // ---- 内容区 ----
             if (dy < 0)
             {
-                // 上：回到顶栏的当前 Tab（比"原地不动"更符合直觉，也方便切页）
-                int top = FindTopBarRowIndex();
-                if (top >= 0) SelectRow(top);
-                else SelectRow(Mathf.Max(0, _row - 1));
-                return;
-            }
-
-            if (dx != 0)
-            {
-                // 左右：内容区内 ±1（滑块/Dropdown/Toggle 的调值由上层 AdjustCurrent 处理，
-                //       走到这里说明是不可调项，按顺序移动即可）
-                int next = StepWithin(_row, dx, item => !IsSettingsTopBar(item));
-                if (next >= 0) SelectRow(next);
+                // ============================================================
+                // 【Q22 2026-12-03】内容区首行按上**不再回到顶栏**。
+                // 主人要求：上下移动只能在当前层内走，父子层之间不能靠上下互通；
+                //   想回顶栏请按返回（B / K / Esc），那是"取消/退一层"语义，不是上下移动。
+                // ============================================================
+                int prev = StepWithin(_row, -1, item => !IsSettingsTopBar(item));
+                if (prev >= 0) SelectRow(prev);
                 return;
             }
 
             if (dy > 0)
             {
-                int next = StepWithin(_row, dy, item => !IsSettingsTopBar(item));
+                // 下：内容区最后一行 → 原地不动（不回绕到顶栏，避免"从底部又跳回父级"）
+                int next = StepWithin(_row, 1, item => !IsSettingsTopBar(item));
+                if (next >= 0) SelectRow(next);
+                return;
+            }
+
+            if (dx != 0)
+            {
+                // 左右：内容区内 ±1（可调项的调值已在 MoveFocus 里先行处理）
+                int next = StepWithin(_row, dx, item => !IsSettingsTopBar(item));
                 if (next >= 0) SelectRow(next);
             }
         }
@@ -1228,6 +1414,17 @@ namespace SuperSmashLike.UI
         {
             if (_lastConfirmFrame == Time.frameCount) return;
             _lastConfirmFrame = Time.frameCount;
+
+            // 【Q07 2026-12-07】运行时追加的"退出游戏"按钮没有对应 Page，
+            //   旧代码走到 OpenPage(7) 因 pages[7] 为空直接 return —— 表现为
+            //   "手柄/键盘选得中、按 A 却毫无反应"（只有鼠标点能退）。
+            //   这里显式拦下退出按钮，与 onClick 走同一个出口。
+            if (rootButtons != null && rootIndex >= 0 && rootIndex < rootButtons.Length &&
+                rootButtons[rootIndex] != null && rootButtons[rootIndex].name == QuitButtonName)
+            {
+                ConfirmRootButtonQuit();
+                return;
+            }
 
             if (IsCompetitionEntry(rootIndex))
             {
@@ -1411,13 +1608,29 @@ namespace SuperSmashLike.UI
             _personalStats = CreateMenuText(cardGo.transform, "StatsText", "", font, 32f, Color.black,
                 Vector2.zero, new Vector2(1120f, 120f), TextAlignmentOptions.Center);
 
+            // 【Q29 修复 2026-12-05】三个按钮必须按"高度 + 间距"排，不能凭感觉给 y：
+            //   旧值 -70 / -170 / -190 → 后两个只差 20px，而按钮高 88 与 68，
+            //   于是「返回主菜单」直接压在「角色生涯 / 奖杯」上，文字被裁成半截（看着像乱码）。
+            //   新排布：-70（高88）/ -175（高88）/ -280（高68），
+            //   间隙 = 175-70-88 = 17px、280-175-88 = 17px，互不重叠。
+            const float btnH = 88f;
+            const float gap = 16f;
+
+            float y0 = -70f;
+            float y1 = y0 - btnH - gap;                       // -174
+            float y2 = y1 - btnH - gap;                       // -278
+
             CreateMenuButton(contentGo.transform, "PersonalRecordsBtn", "对战记录", font,
-                new Vector2(0f, -70f), new Vector2(520f, 88f), MatchHistoryPanel.Show);
+                new Vector2(0f, y0), new Vector2(520f, btnH), MatchHistoryPanel.Show);
+
+            CreateMenuButton(contentGo.transform, "PersonalCareerBtn", "角色生涯 / 奖杯", font,
+                new Vector2(0f, y1), new Vector2(520f, btnH), CareerPanel.Show);
+
             CreateMenuButton(contentGo.transform, "PersonalBackBtn", "返回主菜单", font,
-                new Vector2(0f, -190f), new Vector2(340f, 68f), ShowRoot);
+                new Vector2(0f, y2), new Vector2(340f, 68f), ShowRoot);
 
             CreateMenuText(contentGo.transform, "Hint", "J / 回车 确定    K / Esc 返回", font, 24f,
-                new Color(0.25f, 0.25f, 0.25f), new Vector2(0f, -292f), new Vector2(1000f, 40f),
+                new Color(0.25f, 0.25f, 0.25f), new Vector2(0f, y2 - 68f), new Vector2(1000f, 40f),
                 TextAlignmentOptions.Center);
 
             UpdatePersonalStats();

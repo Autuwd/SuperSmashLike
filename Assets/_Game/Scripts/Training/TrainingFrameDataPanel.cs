@@ -52,6 +52,19 @@ namespace SuperSmashLike.Training
         {
             if (frameText == null) return;
 
+            // 【Q17 复修 2026-12-05】跟随训练菜单的「帧数据」总开关。
+            //   本面板原来**永远显示**（每帧刷文字），位置又在屏幕左侧中段，
+            //   结果与 TrainingHud 新排的 P1/P2/Combo 信息块叠在一起
+            //   （主人截图里左侧那两行 "待机/连段/伤害" 就是它）。
+            //   现在：开关关着就直接隐藏自己，开关打开才显示。
+            var ctrl = UnityEngine.Object.FindObjectOfType<SuperSmashLike.Training.TrainingModeController>(true);
+            bool wantVisible = ctrl == null || ctrl.FrameDataOn;
+
+            if (frameText.gameObject.activeSelf != wantVisible)
+                frameText.gameObject.SetActive(wantVisible);
+
+            if (!wantVisible) return;
+
             // 【自愈】引用失效（斗士被未经根激活切换的重建替换）→ 重新绑定
             if (p1 == null || p2 == null) BindFighters();
 

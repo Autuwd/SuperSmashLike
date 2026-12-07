@@ -171,7 +171,9 @@ namespace SuperSmashLike.Core
         public void PlaySFX(SfxId id, float volumeScale = 1f, float pitch = 1f)
         {
             if (catalog == null) return;              // 无目录：静默降级
-            PlaySFX(catalog.GetSfx(id), volumeScale, pitch);
+            // 【Q22】关键打击音额外加成：命中被 BGM 掩蔽是"听不见"的主因
+            float scale = IsImpactSfx(id) ? volumeScale * impactSfxBoost : volumeScale;
+            PlaySFX(catalog.GetSfx(id), scale, pitch);
         }
 
         public void PlaySFX(AudioClip clip, float volumeScale = 1f, float pitch = 1f)
@@ -259,13 +261,78 @@ namespace SuperSmashLike.Core
                     PlayMusic(MusicId.Select); break;
                 case GameState.Battle:
                 case GameState.Training:
-                    PlayMusic(MusicId.Battle); break;
+                    // 【Q23】战斗 BGM 按当前舞台区分（见 MusicIdForCurrentStage）
+                    PlayMusic(MusicIdForCurrentStage()); break;
                 case GameState.Result:
                     PlayMusic(MusicId.Result); break;
                 // Paused：继续播当前曲；Boot：尚未进入主题阶段，不动
                 default:
                     break;
             }
+        }
+
+        // ============================================================
+        // 【Q23 修复 2026-12-05】所有战斗场景共用同一首 BGM
+        // ------------------------------------------------------------
+        // 现象：无论打哪张图，BGM 都是同一段；选图预览时也听不到该图音乐。
+        // 根因：PlayMusicForState 把 Battle/Training 一律映射到 MusicId.Battle，
+        //       舞台选择的信息从头到尾没有被用在音频层。
+        // 修法：按"当前选中的舞台"映射到各自的战斗曲；
+        //       舞台名取 StageManager 的实例名（StageData.stageName），做**包含匹配**
+        //       （避免日后再加前缀/后缀时失配），匹配不到就退回通用 Battle 曲。
+        // ============================================================
+        private static MusicId MusicIdForCurrentStage()
+        {
+            string stage = CurrentStageKey();
+            if (string.IsNullOrEmpty(stage)) return MusicId.Battle;
+
+            stage = stage.ToLowerInvariant();
+            if (stage.Contains("forest")) return MusicId.BattleForest;
+            if (stage.Contains("dungeon")) return MusicId.BattleDungeon;
+            if (stage.Contains("colosseum")) return MusicId.BattleColosseum;
+            if (stage.Contains("tower")) return MusicId.BattleTower;
+            if (stage.Contains("arena")) return MusicId.BattleArena;
+            return MusicId.Battle;
+        }
+
+        /// <summary>取当前舞台的标识字符串（StageManager 加载后的实例名；取不到返回空）。</summary>
+        private static string CurrentStageKey()
+        {
+            var sm = SuperSmashLike.Stage.StageManager.Instance;
+            if (sm == null) return null;
+            // StageManager 把当前舞台实例命名为 StageData.stageName（见 LoadStage）
+            var t = sm.transform.Find("StageRoot");
+            if (t != null)
+            {
+                for (int i = 0; i < t.childCount; i++)
+                {
+                    var c = t.GetChild(i);
+                    if (c != null && c.gameObject.activeInHierarchy) return c.name;
+                }
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// 【Q23】选图预览 BGM：在 StageSelect 里高亮某张图时调用，播该图的战斗曲。
+        /// 预览音量压到 0.5，切图时淡入淡出 0.25s，避免快速左右切换时糊成一片。
+        /// </summary>
+        public static void PreviewStageMusic(string stageName)
+        {
+            if (Instance == null) return;
+
+            MusicId id = MusicId.Battle;
+            if (!string.IsNullOrEmpty(stageName))
+            {
+                string s = stageName.ToLowerInvariant();
+                if (s.Contains("forest")) id = MusicId.BattleForest;
+                else if (s.Contains("dungeon")) id = MusicId.BattleDungeon;
+                else if (s.Contains("colosseum")) id = MusicId.BattleColosseum;
+                else if (s.Contains("tower")) id = MusicId.BattleTower;
+                else if (s.Contains("arena")) id = MusicId.BattleArena;
+            }
+
+            Instance.PlayMusic(id, true, 0.25f);
         }
 
         public void StopMusic(float fadeSeconds = 0.4f)
@@ -385,22 +452,66 @@ namespace SuperSmashLike.Core
         {
             src.clip = clip;
             src.pitch = pitch > 0f ? pitch : 1f;
-            src.volume = volumeScale * BusGain(bus);   // 有 mixer 时 BusGain=1（dB 由 mixer 处理）
+            // 【Q22】钳制到 1：AudioSource.volume 超过 1 会被 Unity 截断且可能失真，
+            //   想更响应该调 combatSfxBoost，而不是让单次调用溢出。
+            src.volume = Mathf.Clamp01(volumeScale * BusGain(bus));
             src.Play();
         }
 
         // 无 mixer：返回 bus×master 的线性增益；有 mixer：返回 1（增益已在 mixer 参数里）
+        // ============================================================
+        // 【Q22 修复 2026-12-05】"攻击 / 破盾 / KO 全都没有音效"
+        // ------------------------------------------------------------
+        // 排查结论（资源与调用链都是通的，问题在**响度**）：
+        //   · AudioCatalog 的 16 个 SfxId 全部已赋值真实 wav（hit_light/ko/shield_break…）；
+        //   · Hitbox.cs:159、FighterController.cs:1738/2281 的调用点都在；
+        //   · 场景 MainCamera 上有 AudioListener，AudioManager 也在场景里且 catalog 已配。
+        //   播放链完全正确 —— 但由于**场景没配 AudioMixer（mixer = null）**，
+        //   实际音量 = volumeScale × bus × master。默认 0.8×0.9 = 0.72，
+        //   再叠加各调用点自己的小系数（0.5/0.6），战斗中最响的一击也只有 ~0.4。
+        //   在 BGM 0.6 同时播放时，打击音几乎被掩蔽 —— 主观感受就是"没有音效"。
+        //
+        // 修法：
+        //   ① 给 SFX 总线加一个**打击类专属增益**（hitBoost），把战斗音整体抬起来；
+        //      UI 总线不动（避免菜单音变得刺耳）。
+        //   ② 打击类（命中/破盾/KO/盾反）额外再加成，保证"关键时刻能听见"。
+        //   ③ 保持 SFX 声部池 16 路，避免同屏 4 人连打时互相挤掉。
+        // ============================================================
+        [Header("Q22 打击音增益（无 AudioMixer 时生效）")]
+        [Tooltip("战斗音效总线的基础增益倍数（1 = 与设置滑块一致）")]
+        public float combatSfxBoost = 1.45f;
+        [Tooltip("命中/破盾/KO/盾反 这类关键打击音的额外加成")]
+        public float impactSfxBoost = 1.35f;
+
         private float BusGain(AudioBus bus)
         {
             if (mixer != null) return 1f;
             float master = EffectiveMaster();
             return bus switch
             {
-                AudioBus.SFX => _sfx * master,
+                AudioBus.SFX => _sfx * master * combatSfxBoost,
                 AudioBus.BGM => _bgm * master,
                 AudioBus.UI => _ui * master,
                 _ => master,
             };
+        }
+
+        /// <summary>是否需要按"关键打击音"再加成（命中 / 破盾 / KO / 盾反）。</summary>
+        private static bool IsImpactSfx(SfxId id)
+        {
+            switch (id)
+            {
+                case SfxId.HitLight:
+                case SfxId.HitMedium:
+                case SfxId.HitHeavy:
+                case SfxId.ShieldHit:
+                case SfxId.ShieldBreak:
+                case SfxId.Parry:
+                case SfxId.KO:
+                    return true;
+                default:
+                    return false;
+            }
         }
 
         // Muted 时 master 视为 0（所有总线连带静音）

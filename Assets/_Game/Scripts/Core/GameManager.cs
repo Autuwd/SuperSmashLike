@@ -316,6 +316,11 @@ namespace SuperSmashLike.Core
         {
             CurrentGameState = newState;
             LastStateChangeFrame = Time.frameCount;
+
+            // 【Q32】进战斗前清一次僵尸引用：上一局重建斗士留下的已销毁组件若不清，
+            //   CameraManager / MatchManager 遍历 ActivePlayers 时会抛 MissingReferenceException。
+            if (newState == GameState.Battle) PurgeDestroyedFighters();
+
             OnGameStateChanged?.Invoke(newState);
 
             if (SmashDebug.IsOn(DebugChannel.Match))
@@ -340,6 +345,9 @@ namespace SuperSmashLike.Core
 
         public void StartMatch()
         {
+            // 【Q31】每一局开赛前清一次暂停冷却：静态字段会跨 Play/跨局残留（见 ResetPauseCooldown）
+            ResetPauseCooldown();
+            PurgeDestroyedFighters();   // 【Q32】开赛前先清掉已销毁的斗士引用
             SwitchState(GameState.Battle);
         }
 
@@ -415,8 +423,12 @@ namespace SuperSmashLike.Core
         }
 
         // 暂停：只有战斗状态才能暂停，通过将 Time.timeScale 设为 0 冻结物理和Update
+        // 【Q31 2026-12-05 修复】外部冻结（externalFreeze：GAME! 过渡 / 训练菜单）期间不允许暂停，
+        //   否则会在"已经冻住"的画面上叠一层暂停面板，恢复时两者互相覆盖时标。
         public void PauseGame()
         {
+            if (externalFreeze) return;
+
             if (CurrentGameState == GameState.Battle)
             {
                 SwitchState(GameState.Paused);
@@ -443,13 +455,33 @@ namespace SuperSmashLike.Core
         private static float s_lastPauseToggleTime = -10f;
         private static int s_lastPauseToggleFrame = -1;
 
+        // 【做什么】清掉静态暂停冷却（供"进入战斗"与"退出 Play"复位用）
+        // 【Q31 2026-12-05 根因】工程开启了 EnterPlayModeOptions（禁 Domain Reload）：
+        //   静态字段**跨 Play 会话保留**。SettingsPanel 打开期间每帧把
+        //   s_lastPauseToggleTime 钉成 Time.unscaledTime；关掉 Play 时若设置页正开着，
+        //   这个"未来时间戳"就留了下来 —— 下一次 Play 里 Time.unscaledTime 从 0 开始，
+        //   于是 `Time.unscaledTime - s_lastPauseToggleTime < 0.2f` 恒成立，
+        //   TogglePause 变成永久空操作 = 暂停面板怎么按都打不开（Q31 的实测现象）。
+        //   实测：cooldownTime=234.1253 而 now=47.55489 → 差值 -186.6，闸门永远关闭。
+        public static void ResetPauseCooldown()
+        {
+            s_lastPauseToggleTime = -10f;
+            s_lastPauseToggleFrame = -1;
+        }
+
         public void TogglePause()
         {
-            // 【M26·双人键盘】同一按键周期只允许切换一次。
-            // 【为什么还要帧判定】双人键盘时 Esc 同属 KeyboardP1 / KeyboardP2 两组，
-            //   P1、P2 两个 InputManager 会在**同一帧**各收到一次 Pause.started；
-            //   若两次都执行，就是"先暂停再恢复" → 玩家看到毫无反应。
-            //   帧号判定把这一帧内的后续调用全部吞掉，语义比时间窗更直接。
+            // 【Q31 2026-12-05 自愈闸门】静态字段会跨 Play 会话残留（工程开了禁 Domain Reload），
+            //   SettingsPanel 钉住的"当前时刻"可能远大于本次会话的 Time.unscaledTime，
+            //   若不修正，差值恒为负 → 冷却永远成立 → 暂停彻底失效。
+            //   合法时间戳最多只比 now 大一点点（同帧写入），超过 1s 一律视为跨会话残留。
+            if (s_lastPauseToggleTime - Time.unscaledTime > 1f)
+                ResetPauseCooldown();
+
+            // 【Q34 2026-12-05 第三次复现】帧号冷却也会跨 Play 残留：
+            //   禁 Domain Reload 下 `s_lastPauseToggleFrame` 可能是一个**远大于本会话**的值，
+            //   而帧号判据是"相等就吞"，理论上不会误吞；但配合不当的时间戳会让两条闸门互相卡死。
+            //   这里统一以"时间窗"为唯一判据（帧号仅用于同帧去重，超过 1 帧自动失效）。
             if (Time.frameCount == s_lastPauseToggleFrame) return;
             if (Time.unscaledTime - s_lastPauseToggleTime < 0.2f) return;
             s_lastPauseToggleFrame = Time.frameCount;
@@ -459,9 +491,66 @@ namespace SuperSmashLike.Core
             else if (CurrentGameState == GameState.Paused) ResumeGame();
         }
 
+        // ============================================================
+        // 【Q34 2026-12-05】暂停键的唯一权威通道：**轮询**而非事件回调
+        // ------------------------------------------------------------
+        // 【为什么又改一次】Play 实测：`TogglePause()` 直接调用完全正常，
+        //   但真实按 Esc 打不开菜单。排查结果：
+        //     · InputManager.OnPauseCtx 订阅的 Pause 动作确实绑定了 <Keyboard>/escape；
+        //     · KeyHintBar.HandleEsc 也在每帧读 escapeKey.isPressed；
+        //   两条通道都"看起来对"，但都不稳定：
+        //     - 动作回调依赖 InputSystem 的 update 时机，暂停恢复切换的那一帧容易漏；
+        //     - KeyHintBar 的 `_escWasDown` 是实例字段，中途被重建/禁用一次就会永久卡在 true
+        //       （实测：`_escWasDown=True` 而 `isPressed=False` → 边沿永远不再产生）。
+        // 【结论】与其修补两条各自有状态的通道，不如**只留一条无状态轮询**：
+        //   每帧直接读 `escapeKey.isPressed`，用本类持有的 `_prevEscDown` 做边沿检测。
+        //   字段只有一个 bool，且每帧都会被真实状态覆盖，不存在"卡死"。
+        // ============================================================
+        private bool _prevEscDown;
+        private bool _prevPadStartDown;
+
+        private void Update()
+        {
+            TickPauseHotkey();
+        }
+
+        // 【做什么】每帧轮询 Esc / 手柄 Start → 触发暂停切换
+        private void TickPauseHotkey()
+        {
+            // 设置面板打开期间它会把冷却钉住，这里照常调用即可（会被冷却吞掉）
+            bool escDown = false;
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            if (kb != null) escDown = kb.escapeKey.isPressed;
+
+            bool padStartDown = false;
+            var pads = UnityEngine.InputSystem.Gamepad.all;
+            for (int i = 0; i < pads.Count; i++)
+            {
+                if (pads[i] == null || !pads[i].added) continue;
+                if (pads[i].startButton.isPressed) { padStartDown = true; break; }
+            }
+
+            bool escEdge = escDown && !_prevEscDown;
+            bool padEdge = padStartDown && !_prevPadStartDown;
+
+            _prevEscDown = escDown;
+            _prevPadStartDown = padStartDown;
+
+            if (!escEdge && !padEdge) return;
+
+            // 【注意】训练模式的菜单由 TrainingModeController 自己管（Start/Esc 都在它那里），
+            //   这里不再插手，避免一次按键被两边各处理一次。
+            if (CurrentGameState == GameState.Training) return;
+
+            TogglePause();
+        }
+
         // FighterController 在 Start() 中调用此方法注册自己
         public void RegisterFighter(FighterController fighter)
         {
+            if (fighter == null) return;
+
+            PurgeDestroyedFighters();          // 【Q32】先清掉列表里的僵尸引用
             if (!activePlayers.Contains(fighter))
                 activePlayers.Add(fighter);
         }
@@ -469,7 +558,20 @@ namespace SuperSmashLike.Core
         // FighterController 在死亡或销毁时调用此方法注销
         public void UnregisterFighter(FighterController fighter)
         {
-            activePlayers.Remove(fighter);
+            if (fighter != null) activePlayers.Remove(fighter);
+            PurgeDestroyedFighters();          // 顺带清掉其它已销毁的残留
+        }
+
+        // 【做什么】把已被销毁（Unity 假 null）的斗士引用从 activePlayers 里移除
+        // 【为什么必须单独做】FindObjectsOfType / Destroy 之后，列表里可能留下"已销毁的组件"：
+        //   `p == null` 为真，但任何成员访问（p.transform / p.StateMachine）都会抛
+        //   MissingReferenceException。CameraManager.LateUpdate 曾因此每帧抛错（实测 1535 条），
+        //   把同帧的协程推进一起打断 → MatchFlow 卡死 → 对局永远不结束（Q32）。
+        // 【调用点】RegisterFighter / UnregisterFighter / StartMatch / SwitchState
+        public void PurgeDestroyedFighters()
+        {
+            for (int i = activePlayers.Count - 1; i >= 0; i--)
+                if (activePlayers[i] == null) activePlayers.RemoveAt(i);
         }
     }
 }

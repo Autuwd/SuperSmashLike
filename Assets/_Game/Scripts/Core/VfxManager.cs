@@ -92,6 +92,12 @@ namespace SuperSmashLike.Core
         [Tooltip("招式/角色专属特效是否也按伤害分级缩放：开启则重击的专属特效更大，关闭则固定 1 倍")]
         public bool scaleOverrideByTier = true;
 
+        [Header("Q13/Q14 程序化兜底配色（无预制体时使用）")]
+        [Tooltip("破盾爆发色（青白 = 护盾碎裂）")]
+        public Color shieldBreakColor = new Color(0.55f, 0.90f, 1f, 1f);
+        [Tooltip("KO 爆发色（金红 = 击飞出界）")]
+        public Color koColor = new Color(1f, 0.72f, 0.25f, 1f);
+
         #endregion
 
         #region 3. Unity 生命周期
@@ -127,14 +133,45 @@ namespace SuperSmashLike.Core
         public GameObject SpawnShieldHit(Vector3 position)
             => Spawn(shieldHitFx, position, shieldFxScale);
 
+        // ============================================================
+        // 【Q13 修复 2026-12-05】破盾没有任何表现
+        // ------------------------------------------------------------
+        // 现象：盾被打碎时盾直接消失，玩家分不清"被打碎"还是"自己收盾"。
+        // 根因：这里虽然调 SpawnShieldBreak，但
+        //   ① `shieldBreakFx` 字段**默认是空的**（向导没配就永远是 null）；
+        //   ② 空值时退回 hitHeavyFx → 观感与普通重击完全一样，等于"没有破盾表现"。
+        // 修法：**加程序化兜底爆发**（不依赖任何预制体/美术资源）：
+        //   一圈向外扩散的碎片粒子 + 一道闪光环，用代码生成，保证一定有可见反馈。
+        //   有正式预制体时仍然优先用它（美术效果更好）。
+        // ============================================================
         public GameObject SpawnShieldBreak(Vector3 position)
-            => Spawn(shieldBreakFx != null ? shieldBreakFx : hitHeavyFx, position, shieldFxScale * 1.4f);
+        {
+            var fx = Spawn(shieldBreakFx, position, shieldFxScale * 1.4f);
+            if (fx != null) return fx;
+
+            // 无预制体 → 程序化兜底（见下方注释）
+            SpawnProceduralBurst(position, shieldBreakColor, 18, 7f, 0.55f);
+            return null;
+        }
 
         public GameObject SpawnParry(Vector3 position)
             => Spawn(parryFx != null ? parryFx : shieldBreakFx, position, shieldFxScale * 1.2f);
 
+        // 【Q14 修复 2026-12-05】KO 特效
+        // ------------------------------------------------------------
+        // 现象：击飞出界毫无表现，下一帧直接进结算。
+        // 根因同上：`koFx` 默认空值 → 退回 hitHeavyFx，出界的那一下被"普通重击特效"顶替，
+        //   画面读不出"这一击结束了".
+        // 修法：程序化兜底 = 更大更慢的冲击波 + 放射线，配合相机白闪（Kill 里已有）。
         public GameObject SpawnKO(Vector3 position)
-            => Spawn(koFx != null ? koFx : hitHeavyFx, position, koFxScale);
+        {
+            var fx = Spawn(koFx, position, koFxScale);
+            if (fx != null) return fx;
+
+            SpawnProceduralBurst(position, koColor, 32, 13f, 0.85f);
+            SpawnProceduralRing(position, koColor, 0.55f);
+            return null;
+        }
 
         // 【做什么】上B 瞬移等"招式自带特效"：优先用招式配置，没有则退回中击特效
         public GameObject SpawnMoveFx(GameObject overridePrefab, Vector3 position)
@@ -219,6 +256,106 @@ namespace SuperSmashLike.Core
                 if (total > life) life = total;
             }
             return life;
+        }
+
+        // ============================================================
+        // Q13 / Q14 程序化兜底特效
+        // ------------------------------------------------------------
+        // 【为什么要有】清单这两条的根因是"该有的特效预制体从来没被配进场景"，
+        //   只加载预制体空值检查无法产生任何可见反馈。
+        //   这里用代码生成粒子（不依赖任何美术资源），保证"破盾/出界"一定有表现。
+        // 【为什么不用 ObjectPooler】这些是极轻量的临时特效（几十个粒子、<1s 自毁），
+        //   池化反而要维护一套"程序化特效池"，收益不抵复杂度。
+        // ============================================================
+
+        /// <summary>向外飞散的碎片爆发（破盾 / KO 共用，参数控制规模）。</summary>
+        private void SpawnProceduralBurst(Vector3 pos, Color color, int count, float speed, float life)
+        {
+            var go = new GameObject("[FxBurst]");
+            go.transform.position = pos;
+            var ps = go.AddComponent<ParticleSystem>();
+
+            // 必须先 Stop 再改 main（运行中的粒子系统改 main 会告警）
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+            var main = ps.main;
+            main.duration = 0.12f;
+            main.loop = false;
+            main.startLifetime = life;
+            main.startSpeed = speed;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.12f, 0.32f);
+            main.startColor = color;
+            main.gravityModifier = 0.35f;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.maxParticles = Mathf.Max(32, count * 2);
+            main.stopAction = ParticleSystemStopAction.Destroy;   // 播完自毁，无需外部回收
+
+            // 球形发射：碎片朝四面八方飞
+            var emission = ps.emission;
+            emission.enabled = false;   // 不用持续发射，下面一次性 Emit
+
+            var shape = ps.shape;
+            shape.enabled = true;
+            shape.shapeType = ParticleSystemShapeType.Sphere;
+            shape.radius = 0.15f;
+
+            var colorOverLifetime = ps.colorOverLifetime;
+            colorOverLifetime.enabled = true;
+            var grad = new Gradient();
+            grad.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(color, 1f) },
+                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0f, 1f) });
+            colorOverLifetime.color = new ParticleSystem.MinMaxGradient(grad);
+
+            var sizeOverLifetime = ps.sizeOverLifetime;
+            sizeOverLifetime.enabled = true;
+            sizeOverLifetime.size = new ParticleSystem.MinMaxCurve(1f,
+                AnimationCurve.EaseInOut(0f, 1f, 1f, 0.15f));
+
+            ps.Play(true);
+            ps.Emit(count);
+        }
+
+        /// <summary>向外扩张的圆环（KO 专用：给"这一击结束"加节奏感）。</summary>
+        private void SpawnProceduralRing(Vector3 pos, Color color, float life)
+        {
+            var go = new GameObject("[FxRing]");
+            go.transform.position = pos;
+            var ps = go.AddComponent<ParticleSystem>();
+
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+            var main = ps.main;
+            main.duration = 0.1f;
+            main.loop = false;
+            main.startLifetime = life;
+            main.startSpeed = 5.5f;          // 沿圆环法线向外扩张
+            main.startSize = new ParticleSystem.MinMaxCurve(0.5f, 0.7f);
+            main.startColor = color;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.maxParticles = 64;
+            main.stopAction = ParticleSystemStopAction.Destroy;
+
+            var emission = ps.emission;
+            emission.enabled = false;
+
+            // 圆环发射：沿水平面一圈
+            var shape = ps.shape;
+            shape.enabled = true;
+            shape.shapeType = ParticleSystemShapeType.Circle;
+            shape.radius = 0.2f;
+            shape.rotation = new Vector3(90f, 0f, 0f);   // 立起来，俯视角下可见
+
+            var col = ps.colorOverLifetime;
+            col.enabled = true;
+            var g = new Gradient();
+            g.SetKeys(
+                new[] { new GradientColorKey(color, 0f) },
+                new[] { new GradientAlphaKey(0.95f, 0f), new GradientAlphaKey(0f, 1f) });
+            col.color = new ParticleSystem.MinMaxGradient(g);
+
+            ps.Play(true);
+            ps.Emit(36);
         }
 
         #endregion

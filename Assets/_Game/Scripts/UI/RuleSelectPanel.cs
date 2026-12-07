@@ -57,7 +57,6 @@ namespace SuperSmashLike.UI
         private bool _items;
         private bool _advancedOpen;
 
-        private float _gpNextMoveTime;
         private const float GpRepeat = 0.18f;
         private int RowCount => 4 + (_advancedOpen ? 3 : 0);
 
@@ -79,32 +78,25 @@ namespace SuperSmashLike.UI
             if (GameManager.Instance.StateChangedThisFrame) return;
             if (GameManager.Instance.CurrentGameState != GameState.RuleSelect) return;
 
-            var gp = Gamepad.current;
+            // 【Q16 2026-12-03】方向统一走 ResolveAxis：一帧只产生一个方向。
+            //   旧写法把键盘结果先赋给 up/down/left/right，再用 手柄的 if/else if 覆盖，
+            //   摇杆斜向时仍可能两个方向同时为真 → 上下切行的同帧又改了数值。
+            Vector2 axis = MenuInput.ResolveAxis(MenuInput.UpPressed(), MenuInput.DownPressed(),
+                MenuInput.LeftPressed(), MenuInput.RightPressed(), GpRepeat, "rule");
 
-            bool up = Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow);
-            bool down = Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow);
-            bool left = Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow);
-            bool right = Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow);
-
-            // 手柄：上下切行、左右调值（带重复延迟）
-            if (gp != null && Time.unscaledTime >= _gpNextMoveTime)
-            {
-                Vector2 nav = gp.leftStick.ReadValue();
-                Vector2 dpad = gp.dpad.ReadValue();
-                if (dpad.sqrMagnitude > nav.sqrMagnitude) nav = dpad;
-                if (nav.y > 0.5f) { up = true; _gpNextMoveTime = Time.unscaledTime + GpRepeat; }
-                else if (nav.y < -0.5f) { down = true; _gpNextMoveTime = Time.unscaledTime + GpRepeat; }
-                else if (nav.x > 0.5f) { right = true; _gpNextMoveTime = Time.unscaledTime + GpRepeat; }
-                else if (nav.x < -0.5f) { left = true; _gpNextMoveTime = Time.unscaledTime + GpRepeat; }
-            }
+            bool up    = axis.y < 0f;
+            bool down  = axis.y > 0f;
+            bool left  = axis.x < 0f;
+            bool right = axis.x > 0f;
 
             if (up)   { _row = (_row - 1 + RowCount) % RowCount; Refresh(); }
-            if (down) { _row = (_row + 1) % RowCount; Refresh(); }
-            if (left)  { Adjust(-1); Refresh(); }
-            if (right) { Adjust(+1); Refresh(); }
+            else if (down) { _row = (_row + 1) % RowCount; Refresh(); }
+            else if (left)  { Adjust(-1); Refresh(); }
+            else if (right) { Adjust(+1); Refresh(); }
 
-            bool toggleAdv = Input.GetKeyDown(KeyCode.F)
-                          || (gp != null && (gp.leftTrigger.wasPressedThisFrame || gp.buttonNorth.wasPressedThisFrame));
+            // 高级选项：F 键 / 手柄 LT·Y（键盘与手柄语义一致）
+            bool toggleAdv = MenuInput.Down(KeyCode.F, Key.F)
+                          || MenuInput.GamepadLeftTriggerPressed() || MenuInput.GamepadButtonNorthPressed();
             if (toggleAdv)
             {
                 _advancedOpen = !_advancedOpen;
@@ -112,15 +104,10 @@ namespace SuperSmashLike.UI
                 Refresh();
             }
 
-            bool confirm = Input.GetKeyDown(KeyCode.J) || Input.GetKeyDown(KeyCode.Space)
-                        || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Keypad1)
-                        || (gp != null && gp.buttonSouth.wasPressedThisFrame);
-            bool cancel = Input.GetKeyDown(KeyCode.K) || Input.GetKeyDown(KeyCode.Escape)
-                        || Input.GetKeyDown(KeyCode.Keypad2)
-                        || (gp != null && gp.buttonEast.wasPressedThisFrame);
-
-            if (confirm) StartMatch();
-            else if (cancel) Back();
+            // 确认 / 返回：键盘 J·小键盘1·回车·空格 + 手柄 A；键盘 K·小键盘2·Esc + 手柄 B
+            // 【注意】空格在此页不承担其它语义（与选人页不同），保留为"开始"的旧手感。
+            if (MenuInput.SubmitPressed() || MenuInput.Down(KeyCode.Space, Key.Space)) StartMatch();
+            else if (MenuInput.CancelPressed()) Back();
         }
 
         #endregion

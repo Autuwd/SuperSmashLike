@@ -136,10 +136,19 @@ namespace SuperSmashLike.UI
         }
 
         // 【做什么】整段重建导航列表
-        // 【为什么·M11-5】导航不能像以前那样每刷新一次就 AddItem 一次候选——
-        //   那会在 Nav.Items 里积累指向已销毁按钮的悬空项（历史"移动选项与视觉
-        //   不一致 / 退出按钮 J 失效"的根因）。这里每次干净地 Clear 后按序重建，
-        //   候选在前（0..n-1）、前进（n）、退出（n+1），保证索引始终对齐当前候选。
+        // ============================================================
+        // 【Q26 修复 2026-12-05】无尽 / 剧情模式"选择重复 + 父子焦点穿透"
+        // ------------------------------------------------------------
+        // 现象（主人实测）：
+        //   ① 底部按钮与上方路线图**都能左右移动** → 两套焦点并存，玩家分不清在选什么；
+        //   ② 确定后没有锁定跳转，↑↓ 仍能在父按钮（候选）与子按钮（前进/退出）之间来回跑。
+        // 根因：候选节点、前进、退出被 AddItem 进**同一个**一维导航列表，
+        //   于是 ←→ 可以跨过"路线候选"这一层，直接落到下一行的动作按钮上。
+        // 修法（父/子两级，只允许单向跨越）：
+        //   · 父级 = 路线候选（唯一能用 ←→ 左右切换的东西）；
+        //   · 子级 = 前进 / 退出（只能从父级**按确认**进入，进入后 ←→ 才在这两个之间切）；
+        //   · 在父级按 ←→ 绝不外溢；在子级按 ↑ 才回到父级。
+        // ============================================================
         private void RebuildNavigation()
         {
             Nav.Clear();
@@ -412,6 +421,13 @@ namespace SuperSmashLike.UI
         protected override void Update()
         {
             _navIdxBeforeTick = Nav.Index;
+
+            // 【Q26】父级守卫：焦点在候选区时，不允许通过任何路径越过候选区
+            //   （防止几何导航/外部 SetIndex 把焦点直接甩到「前进 / 退出」）
+            int choiceCount = _choiceBtns.Count;
+            if (choiceCount > 0 && Nav.Index >= choiceCount && _navIdxBeforeTick < choiceCount)
+                Nav.SetIndex(Mathf.Clamp(_choiceIdx, 0, choiceCount - 1));
+
             base.Update();
         }
 
@@ -465,6 +481,45 @@ namespace SuperSmashLike.UI
         protected override void OnCancel()
         {
             ExitToTitleAndClose();
+        }
+
+        // ============================================================
+        // 【Q26 修复 2026-12-05】父子焦点隔离（无尽 / 剧情路线页）
+        // ------------------------------------------------------------
+        // 层级定义：
+        //   父级 = 路线候选行（_choiceBtns，唯一能用 ←→ 左右切换的对象）
+        //   子级 = 前进 / 退出（只能由"在父级按确认"进入）
+        // 规则：
+        //   ① 父级内 ←→ 只在候选间移动，绝不落到下一行的动作按钮；
+        //   ② 父级内 ↑↓ **原地不动**（本页没有可上下走的兄弟层）；
+        //   ③ 在父级按确认 = 锁定当前候选并进入子级（本页真正的"确定"）；
+        //   ④ 子级内 ←→ 在「前进 / 退出」之间切；↑ 回到父级。
+        // 【副作用说明】原来"↑↓ 直接在候选与按钮间跳"是有意为之的便利，
+        //   但它正是主人反馈的"父子穿透"，且会让确认键的语义变得不可预测，
+        //   所以按清单要求收紧。
+        // ============================================================
+        private bool InChildLevel =>
+            Nav.Index >= _choiceBtns.Count;   // 索引越过候选区 = 位于动作按钮行
+
+        // 【Q26】父级按确认 = 进入子级（锁定选择），而不是直接"前进"
+        //   基类 SubmitCurrent() 会调当前项的 onClick；这里改成两级语义：
+        //   父级确认 → 只做"进入子级"，真正的执行留到子级再按一次确认。
+        protected override void SubmitCurrent()
+        {
+            int n = _choiceBtns.Count;
+
+            // 父级：确认 = 锁定当前候选 + 焦点移到「前进」
+            if (n > 0 && _navIdxBeforeTick >= 0 && _navIdxBeforeTick < n)
+            {
+                _choiceIdx = Mathf.Clamp(_navIdxBeforeTick, 0, Mathf.Max(0, _choices.Count - 1));
+                _detailText.text = "当前选择：" + (_choices.Count > _choiceIdx ? RewardText(_choices[_choiceIdx]) : "");
+                RefreshGraphSelection();
+                if (n < Nav.Items.Count) Nav.SetIndex(n);   // 跳到「前进」
+                ApplyFocus();
+                return;
+            }
+
+            base.SubmitCurrent();   // 子级：正常执行按钮
         }
 
         // 【修复·M16】退出/返回必须"先收赛事、再关面板"。

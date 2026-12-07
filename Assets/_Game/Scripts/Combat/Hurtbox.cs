@@ -49,15 +49,35 @@ namespace SuperSmashLike.Combat
 
         // 【做什么】在 Scene 视图画出受击框范围，方便肉眼确认判定区
         // 【注意】collider 可能还没被 Awake 赋值（编辑模式），所以这里兜底再取一次
+        // 【2026-12-06 防 MissingReferenceException】与 Hitbox.OnDrawGizmos 同一类问题：
+        //   缓存字段在"对象已被销毁"时会变成**假 null**（C# 引用非 null、原生对象已没了），
+        //   再去读 box.offset / box.size 就每帧抛一次，把 Console 刷满。
+        //   这里改为**现取 + 用 Unity 的 == 判假 null + try 兜底**，
+        //   与 Hitbox 保持同一写法（两处必须一致，否则修了一个另一个还在刷）。
         private void OnDrawGizmos()
         {
-            if (hurtCollider == null) hurtCollider = GetComponent<Collider2D>();
-            Gizmos.color = activeColor;
+            try
+            {
+                var col = GetComponent<Collider2D>();
+                if (col == null) return;
 
-            if (hurtCollider is BoxCollider2D box)
-                Gizmos.DrawCube(transform.position + (Vector3)box.offset, box.size);
-            else if (hurtCollider is CircleCollider2D circle)
-                Gizmos.DrawSphere(transform.position + (Vector3)circle.offset, circle.radius);
+                Gizmos.color = activeColor;
+
+                if (col is BoxCollider2D box)
+                {
+                    if (box == null) return;
+                    Gizmos.DrawCube(transform.position + (Vector3)box.offset, box.size);
+                }
+                else if (col is CircleCollider2D circle)
+                {
+                    if (circle == null) return;
+                    Gizmos.DrawSphere(transform.position + (Vector3)circle.offset, circle.radius);
+                }
+            }
+            catch (MissingReferenceException)
+            {
+                // 对象在绘制中途被销毁：本次跳过，不刷 Console
+            }
         }
 
         #endregion

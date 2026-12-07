@@ -79,3 +79,6 @@ Assets/_Game/Art/StageVerify/M17_dbg_*.png.meta
 # M16 调试期散落在 StageUI 里的截图（未接入任何资产，仅作人工核对）
 Assets/_Game/Art/StageUI/M16_*.png
 Assets/_Game/Art/StageUI/M16_*.png.meta
+
+# M31 验证截图（本地证据，不入库）
+Screenshots/

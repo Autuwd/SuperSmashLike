@@ -51,15 +51,35 @@ namespace SuperSmashLike.Core
         Flank,      // 绕后——跳越过对手，从背后进攻（D5：决策丰富化）
     }
 
+    // 【U29-A2 2026-12-05】对手行为模式（对齐任天堂明星大乱斗训练模式的「CPU 行为」）
+    // ------------------------------------------------------------
+    // 【为什么与 Difficulty 分开】难度改的是"打得好不好"（反应速度、招准不准、会不
+    //   会闪避）；行为模式改的是"**打不打 / 打哪类**"，是练"应对特定局面"用的。
+    //   举例：把难度调到 Expert 但行为设成 Stand，它就只会站着挨打 —— 这是训练需求，
+    //   不是"变笨"。两者必须正交，否则没法单独练某一项。
+    //
+    // 【对照大乱斗】大乱斗训练模式的 CPU 行为选项就是这种"固定行为"：
+    //   不动 / 站立 / 走路 / 跳跃 / 攻击 / 防御 / 回避 …
+    // ------------------------------------------------------------
+    public enum BehaviorMode
+    {
+        Normal = 0,   // 正常：按难度自由对战（默认，行为零变化）
+        Stand = 1,    // 站立不动：完全不动作，纯木桩（练连招最常用）
+        Guard = 2,    // 只防御：永远举盾，练"打盾/破盾"
+        Attack = 3,   // 只攻击：不防御不回避，练"对攻/反击"
+        Evade = 4,    // 只回避：只闪不攻，练"抓空挥"
+        Jump = 5,     // 只跳跃：不断起跳，练"对空"
+    }
+
     // AI 难度档位（D2-①）
     // 【注意】显式给值 0/1/2/3，不靠声明顺序 —— 以后往中间插档位，
     //   不会让 Inspector 里已选好的难度静默变成另一档。
-    public enum Difficulty 
-    { 
-        Easy = 0, 
-        Normal = 1, 
-        Hard = 2, 
-        Expert = 3 
+    public enum Difficulty
+    {
+        Easy = 0,
+        Normal = 1,
+        Hard = 2,
+        Expert = 3
     }
 
     // 【新增 · D5】出招意图：Decide 决定"这一拳是为什么打的"，ChooseStrike 据此挑槽位。
@@ -454,6 +474,102 @@ namespace SuperSmashLike.Core
             Debug.LogWarning($"[CPUPlayer] {msg}");
         }
 
+        // 【U29-A2 2026-12-05】对手行为模式：与难度正交的"固定行为"
+        // ------------------------------------------------------------
+        // 【为什么在 Decide 最前面拦截】行为模式是"覆盖式策略"：
+        //   选了 Stand 就不该再走任何"边缘求生 / 追击 / 择时"分支，
+        //   否则木桩会自己跑回台心，练连招时人跑了。
+        // 【例外】边缘求生**仍然保留**（防止 CPU 自己走出界掉命），
+        //   但那属于"保命"，不是"对战行为"，不影响训练意图。
+        // ------------------------------------------------------------
+        [Header("【U29】训练用行为模式（与大乱斗训练模式对齐）")]
+        [Tooltip("Normal=按难度正常对战；其余为固定行为，专供训练模式使用")]
+        public BehaviorMode behaviorMode = BehaviorMode.Normal;
+
+        [Tooltip("固定行为模式是否仍然执行边缘求生（建议保持 true，避免 CPU 自己掉出界）")]
+        public bool behaviorKeepEdgeSafety = true;
+
+        // 行为模式下重新决策的间隔（秒）。比正常决策慢一点，避免抖动
+        private const float BehaviorDecisionInterval = 0.25f;
+        private float _behaviorTimer;
+
+        /// <summary>当前是否处于"固定行为"模式（非 Normal）。</summary>
+        public bool IsFixedBehavior => behaviorMode != BehaviorMode.Normal;
+
+        // 【做什么】处理固定行为模式；返回 true 表示本 tick 已处理完，调用方应直接返回
+        // 【坑·必读】这里必须**自己算 inBand**，不能复用 Decide 后半段赋值的字段：
+        //   调用顺序是 "TickFixedBehavior → 若未处理才继续 Decide 的后半段"，
+        //   而 `inBand = InAttackBand(p)` 在后半段才执行 → 拦截时读到的是**上一次 tick 的旧值**（初值 false）。
+        //   表现就是"Attack 模式站在攻击距离外发呆，永远不进 Strike"（实测：2 秒后 state 仍为 Idle、moveInput=(0,0)）。
+        private bool TickFixedBehavior(Perception p)
+        {
+            if (!IsFixedBehavior) return false;
+
+            // 本地重算攻击带（不能用字段 inBand，原因见上）
+            bool band = InAttackBand(p);
+
+            // 保命优先：贴边时仍允许回台心（否则木桩会自己走出去掉命）
+            if (behaviorKeepEdgeSafety && p.SelfNearEdge && CanUseEdgeRecovery())
+            {
+                Enter(CPUState.Hop);
+                Act(p);
+                return true;
+            }
+
+            _behaviorTimer -= Time.deltaTime;
+            if (_behaviorTimer > 0f) { Act(p); return true; }
+            _behaviorTimer = BehaviorDecisionInterval;
+
+            switch (behaviorMode)
+            {
+                case BehaviorMode.Stand:
+                    // 站着不动：清掉移动输入，确保真的停住（决策 4Hz / 物理 60Hz，不写≠停下）
+                    me.MoveInput = Vector2.zero;
+                    Enter(CPUState.Idle);
+                    break;
+
+                case BehaviorMode.Guard:
+                    // 只防御：靠近到攻击距离内就举盾，远了先走近
+                    if (band) Enter(CPUState.Guard);
+                    else if (p.Distance > 0.1f) Enter(CPUState.Approach);
+                    else Enter(CPUState.Guard);
+                    break;
+
+                case BehaviorMode.Attack:
+                    // 只攻击：进距离就出手，绝不退、不盾、不闪
+                    if (band) Enter(CPUState.Strike);
+                    else Enter(CPUState.Approach);
+                    break;
+
+                case BehaviorMode.Evade:
+                    // 只回避：对手出手时闪，否则后撤拉开距离
+                    if (p.OpponentAttacking) Enter(CPUState.Evade);
+                    else Enter(CPUState.Retreat);
+                    break;
+
+                case BehaviorMode.Jump:
+                    // 只跳跃：不断起跳（练对空用）
+                    Enter(CPUState.Hop);
+                    break;
+
+                default:
+                    Enter(CPUState.Idle);
+                    break;
+            }
+
+            Act(p);
+            return true;
+        }
+
+        // 【做什么】是否允许用边缘求生（抽取出来便于行为模式复用）
+        private bool CanUseEdgeRecovery()
+        {
+            if (me == null) return false;
+            if (me.IsRespawnLocked) return false;
+            var st = me.StateMachine.CurrentState;
+            return st != FighterState.Dead && st != FighterState.Hit && st != FighterState.Knockback;
+        }
+
         // 执行一次决策
         private void Tick()
         {
@@ -480,6 +596,15 @@ namespace SuperSmashLike.Core
         //   的双向依赖 —— 改一个状态要同时改另一个，越改越乱。
         private void Decide(Perception p)
         {
+            // 【U29-A2 2026-12-05】固定行为模式优先级最高：
+            //   选了 Stand/Guard/Attack/Evade/Jump 就不再走下面的难度决策链。
+            //   【注意】放在"出招冻结"之前 —— 否则 Attack 模式会被出招生命周期卡住，
+            //   表现为"打一拳后发呆到 TotalDuration 结束"，节奏不对。
+            if (IsFixedBehavior)
+            {
+                if (TickFixedBehavior(p)) return;
+            }
+
             // 【重点】出招进行中 → 决策机冻结，让 Act 走 TickStrike 把出招生命周期走完。
             //   不加这条：P4 的冷却判断会在下一个 tick 把 Strike 踢成 Idle，
             //   TickStrike 永远是死代码，出招节奏退化成固定 0.5s 节拍器。

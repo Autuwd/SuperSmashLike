@@ -41,18 +41,16 @@ namespace SuperSmashLike.UI
 
     public static class UINavigator
     {
-        public const float RepeatDelay = 0.18f;
-
-        private static float _nextRepeatTime;
+        public const float RepeatDelay = MenuInput.NavInitialDelay;
 
         // 【做什么】读取本帧导航动作
         // 【优先级】确认 > 返回 > Tab 切换 > 方向
         public static NavAction Poll(bool includeCancel = true)
         {
             // ---- 确认 ----
-            if (MenuInput.KeyboardSubmitPressed()) return NavAction.Submit;
-            var gp = Gamepad.current;
-            if (gp != null && gp.buttonSouth.wasPressedThisFrame) return NavAction.Submit;
+            // 【Q13 2026-12-03】统一走 MenuInput.SubmitPressed()：键盘 J/小键盘1/回车 + 手柄 A。
+            //   旧写法分两条判断，语义等价，但键盘集合里缺回车（提示条却写着"回车 确认"）。
+            if (MenuInput.SubmitPressed()) return NavAction.Submit;
 
             // ---- 返回 ----
             if (includeCancel)
@@ -60,7 +58,7 @@ namespace SuperSmashLike.UI
                 if (MenuInput.Down(KeyCode.K, Key.K) || MenuInput.Down(KeyCode.Keypad2, Key.Numpad2)
                     || MenuInput.Down(KeyCode.Escape, Key.Escape))
                     return NavAction.Cancel;
-                if (gp != null && gp.buttonEast.wasPressedThisFrame) return NavAction.Cancel;
+                if (MenuInput.GamepadButtonEastPressed()) return NavAction.Cancel;
             }
 
             // ---- Tab 切换（Q/E / 手柄 LB/RB / Tab 键 / Shift+Tab）----
@@ -72,39 +70,25 @@ namespace SuperSmashLike.UI
             if (MenuInput.Down(KeyCode.E, Key.E) || (MenuInput.Down(KeyCode.Tab, Key.Tab) && !shift))
                 return NavAction.TabNext;
 
-            if (gp != null)
-            {
-                if (gp.leftShoulder.wasPressedThisFrame) return NavAction.TabPrev;
-                if (gp.rightShoulder.wasPressedThisFrame) return NavAction.TabNext;
-            }
+            if (MenuInput.GamepadLeftShoulderPressed()) return NavAction.TabPrev;
+            if (MenuInput.GamepadRightShoulderPressed()) return NavAction.TabNext;
+            // ---- 方向（键盘即时；手柄带每柄独立重复延迟）----
+            // 【Q17 2026-12-03】键盘与手柄必须走**同一套单轴裁决**：
+            //   旧写法先判键盘四向、再单独调 GamepadNavRepeat 判手柄。
+            //   而 GamepadNavRepeat 返回的是"绝对主轴化"后的向量，与键盘判断顺序不同，
+            //   于是斜向输入会被拆成两帧消费 → 玩家体感"十字键隔一个跳一个"。
+            //   现在统一委托给 ResolveAxis：一帧只产生一个方向，键盘/手柄完全对称。
+            Vector2 axis = MenuInput.ResolveAxis(
+                MenuInput.Down(KeyCode.UpArrow, Key.UpArrow)    || MenuInput.Down(KeyCode.W, Key.W),
+                MenuInput.Down(KeyCode.DownArrow, Key.DownArrow) || MenuInput.Down(KeyCode.S, Key.S),
+                MenuInput.Down(KeyCode.LeftArrow, Key.LeftArrow) || MenuInput.Down(KeyCode.A, Key.A),
+                MenuInput.Down(KeyCode.RightArrow, Key.RightArrow) || MenuInput.Down(KeyCode.D, Key.D),
+                RepeatDelay, "uinav");
 
-            // ---- 方向（键盘即时；手柄带重复延迟）----
-            if (MenuInput.Down(KeyCode.UpArrow, Key.UpArrow) || MenuInput.Down(KeyCode.W, Key.W))
-                return NavAction.Up;
-            if (MenuInput.Down(KeyCode.DownArrow, Key.DownArrow) || MenuInput.Down(KeyCode.S, Key.S))
-                return NavAction.Down;
-            if (MenuInput.Down(KeyCode.LeftArrow, Key.LeftArrow) || MenuInput.Down(KeyCode.A, Key.A))
-                return NavAction.Left;
-            if (MenuInput.Down(KeyCode.RightArrow, Key.RightArrow) || MenuInput.Down(KeyCode.D, Key.D))
-                return NavAction.Right;
-
-            if (gp != null && Time.unscaledTime >= _nextRepeatTime)
-            {
-                Vector2 nav = gp.leftStick.ReadValue();
-                Vector2 dpad = gp.dpad.ReadValue();
-                if (dpad.sqrMagnitude > nav.sqrMagnitude) nav = dpad;
-
-                if (Mathf.Abs(nav.y) > 0.5f)
-                {
-                    _nextRepeatTime = Time.unscaledTime + RepeatDelay;
-                    return nav.y > 0f ? NavAction.Up : NavAction.Down;
-                }
-                if (Mathf.Abs(nav.x) > 0.5f)
-                {
-                    _nextRepeatTime = Time.unscaledTime + RepeatDelay;
-                    return nav.x > 0f ? NavAction.Right : NavAction.Left;
-                }
-            }
+            if (axis.y < 0f) return NavAction.Up;
+            if (axis.y > 0f) return NavAction.Down;
+            if (axis.x < 0f) return NavAction.Left;
+            if (axis.x > 0f) return NavAction.Right;
 
             return NavAction.None;
         }

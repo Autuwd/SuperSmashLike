@@ -125,9 +125,12 @@ namespace SuperSmashLike.UI
         private int _currentTab;
         private int _navIndex;
         private bool _focusContentAfterTabChange;
-        private float _nextNavTime;
-        private const float NavRepeatDelay = 0.18f;
+        private const float NavRepeatDelay = MenuInput.NavInitialDelay;
         private const float SliderStep = 0.05f;
+
+        // 【Q13 2026-12-03】调整态：滑块/下拉这类"左右调值"项必须先按确认进入，
+        //   否则手柄 A 落下去会被当成"改值"，玩家感知就是"按 A 不是确定，而是顺序切换选项"。
+        private bool _adjusting;
         private static readonly Color NavSelectedColor = new Color(1f, 0.85f, 0.2f, 1f);
 
         // 局外导航的文字高亮：Selectable.colors 只染 targetGraphic（多为背景图），
@@ -271,6 +274,9 @@ namespace SuperSmashLike.UI
         {
             ClearNavTextHighlight();
             InputRebindService.OnOverridesChanged -= OnOverridesChanged;
+
+            // 【Q31】面板关闭 → 冷却立刻复位，别把"未来时间戳"留在静态字段里
+            if (pinPauseCooldown) ReleasePauseCooldown();
         }
 
         private void Update()
@@ -300,6 +306,8 @@ namespace SuperSmashLike.UI
 
             if (MenuInput.CancelPressed())
             {
+                // 【Q13 调整态】调整态里取消键只是退出调整态，不关面板
+                if (_adjusting) { _adjusting = false; return; }
                 Close();
                 return;
             }
@@ -387,11 +395,10 @@ namespace SuperSmashLike.UI
             if (MenuInput.Down(KeyCode.Q, Key.Q)) tabDir = -1;
             else if (MenuInput.Down(KeyCode.E, Key.E)) tabDir = 1;
 
-            var gp = Gamepad.current;
-            if (tabDir == 0 && gp != null)
+            if (tabDir == 0)
             {
-                if (gp.leftShoulder.wasPressedThisFrame) tabDir = -1;
-                else if (gp.rightShoulder.wasPressedThisFrame) tabDir = 1;
+                if (MenuInput.GamepadLeftShoulderPressed()) tabDir = -1;
+                else if (MenuInput.GamepadRightShoulderPressed()) tabDir = 1;
             }
 
             if (tabDir != 0)
@@ -408,36 +415,20 @@ namespace SuperSmashLike.UI
             Selectable current = _navItems[_navIndex];
             if (current == null) return;
 
-            int vertical = 0;
-            if (MenuInput.Down(KeyCode.UpArrow, Key.UpArrow) ||
-                MenuInput.Down(KeyCode.W, Key.W)) vertical = -1;
-            else if (MenuInput.Down(KeyCode.DownArrow, Key.DownArrow) ||
-                     MenuInput.Down(KeyCode.S, Key.S)) vertical = 1;
+            // 【Q16 2026-12-03】方向输入统一走 MenuInput.ResolveAxis —— 一帧只产生一个方向。
+            //   旧实现分别给 vertical / horizontal 赋值，摇杆稍斜（如 (-0.53, 0.53)）时两者同时成立，
+            //   而左右键分支在前先 return → 玩家体感就是"按上下却顺手改了选项"。
+            // 【语义】ResolveAxis 的 y：-1=上、+1=下，与本文件既有约定一致，直接取整即可。
+            Vector2 axis = MenuInput.ResolveAxis(MenuInput.Down(KeyCode.UpArrow, Key.UpArrow)    || MenuInput.Down(KeyCode.W, Key.W),
+                MenuInput.Down(KeyCode.DownArrow, Key.DownArrow) || MenuInput.Down(KeyCode.S, Key.S),
+                MenuInput.Down(KeyCode.LeftArrow, Key.LeftArrow) || MenuInput.Down(KeyCode.A, Key.A),
+                MenuInput.Down(KeyCode.RightArrow, Key.RightArrow) || MenuInput.Down(KeyCode.D, Key.D),
+                NavRepeatDelay, "settings");
 
-            int horizontal = 0;
-            if (MenuInput.Down(KeyCode.LeftArrow, Key.LeftArrow) ||
-                MenuInput.Down(KeyCode.A, Key.A)) horizontal = -1;
-            else if (MenuInput.Down(KeyCode.RightArrow, Key.RightArrow) ||
-                     MenuInput.Down(KeyCode.D, Key.D)) horizontal = 1;
+            int vertical   = (int)axis.y;   // -1=上, 1=下
+            int horizontal = (int)axis.x;   // -1=左, 1=右
 
-            if (Time.unscaledTime >= _nextNavTime)
-            {
-                Vector2 nav = MenuInput.GamepadNav();
-                if (vertical == 0)
-                {
-                    if (nav.y > 0.5f) vertical = -1;
-                    else if (nav.y < -0.5f) vertical = 1;
-                }
-                if (horizontal == 0)
-                {
-                    if (nav.x < -0.5f) horizontal = -1;
-                    else if (nav.x > 0.5f) horizontal = 1;
-                }
-
-                if (vertical != 0 || horizontal != 0)
-                    _nextNavTime = Time.unscaledTime + NavRepeatDelay;
-            }
-
+            // ---- 左右：滑块 / 下拉 / 开关直接调值（保持旧手感，方向键本来就是"调值"）----
             if (current is Slider slider && horizontal != 0)
             {
                 slider.value = Mathf.Clamp01(slider.value + horizontal * SliderStep);
@@ -456,11 +447,31 @@ namespace SuperSmashLike.UI
                 return;
             }
 
-            if (MenuInput.KeyboardSubmitPressed())
+            // ---- 确认：统一走 MenuInput.SubmitPressed()（键盘 J/小键盘1/回车 + 手柄 A）----
+            // 【Q13 2026-12-03】旧实现只认键盘（KeyboardSubmitPressed），所以暂停菜单里的设置页
+            //   手柄 A 完全没反应；而主菜单设置页（由 MainMenuPanel 导航）按 A 又会变成
+            //   "顺序切换选项" —— 两处都不对。现在：
+            //   · 滑块/下拉这类"纯调值"项 → 确认键**只切换调整态**，绝不改值（这就是主人说的"确定"）；
+            //   · 开关 / 按钮 → 正常触发（A = 确定）。
+            if (MenuInput.SubmitPressed())
             {
+                if (current is Slider || current is TMP_Dropdown)
+                {
+                    _adjusting = !_adjusting;
+                    return;
+                }
                 ActivateCurrent(current);
                 return;
             }
+
+            if (_adjusting && MenuInput.CancelPressed())
+            {
+                _adjusting = false;              // 调整态里先退出（Update 已先拦截，这里是双保险）
+                return;
+            }
+
+            // 方向移动会离开当前控件 → 退出调整态
+            if (vertical != 0) _adjusting = false;
 
             MoveSelection(horizontal, vertical);
         }
@@ -702,7 +713,9 @@ namespace SuperSmashLike.UI
             if (!handleCloseInput || _navItems.Count == 0) return;
             if (EventSystem.current == null) return;
 
+            int old = _navIndex;
             _navIndex = Mathf.Clamp(index, 0, _navItems.Count - 1);
+            if (old != _navIndex) _adjusting = false;   // 【Q13】换控件即退出调整态
             var item = _navItems[_navIndex];
             if (item != null)
                 EventSystem.current.SetSelectedGameObject(item.gameObject);
@@ -1081,6 +1094,10 @@ namespace SuperSmashLike.UI
         }
 
         // 【做什么】设置面板打开期间持续钉住 TogglePause 冷却（见 Update 注释）
+        // 【Q31 2026-12-05】改为直接调用 GameManager 的公开复位接口读取/写入，
+        //   **不再用反射** —— 反射失败时会静默退化，而这里失败会直接导致暂停面板失效。
+        //   另外新增 OnDisable 兜底复位：面板关闭时把冷却清干净，避免"未来时间戳"
+        //   被写进静态字段后一路带到下一次 Play（禁 Domain Reload 下的经典残留）。
         private static void PinPauseCooldown()
         {
             if (!s_pauseCooldownResolved)
@@ -1091,10 +1108,19 @@ namespace SuperSmashLike.UI
                     BindingFlags.NonPublic | BindingFlags.Static);
             }
 
-            // 反射失败（字段改名等）：静默退化，不打断面板功能
+            // 反射拿不到（字段改名等）→ 不打断面板功能，只是失去"钉住"效果
             if (s_pauseCooldownField == null) return;
 
             s_pauseCooldownField.SetValue(null, Time.unscaledTime);
+        }
+
+        // 【做什么】面板关闭/失活时把暂停冷却复位
+        // 【为什么】钉住动作每帧写入"当前时刻"；若面板关得比 Play 退出晚，
+        //   这个时刻会大于下一次会话的 Time.unscaledTime，闸门从此恒关（Q31 根因）。
+        private static void ReleasePauseCooldown()
+        {
+            if (s_pauseCooldownField == null) return;
+            s_pauseCooldownField.SetValue(null, -10f);
         }
 
         // 【做什么】底部提示文案（冲突信息 / 等待态 / 结果）

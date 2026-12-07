@@ -128,25 +128,54 @@ namespace SuperSmashLike.UI
             var s = GameManager.Instance != null ? GameManager.Instance.CurrentGameState : GameState.Boot;
 
             bool combat = s == GameState.Battle;
-            bool menuLike = !combat && s != GameState.Result;
+            // 【Q16 复修 2026-12-05】训练模式也必须排除。
+            //   上一版只把 `ForceShow` 那条分支关掉了，但 menuLike 仍为 true
+            //   （因为只排除了 Battle），于是训练态**照样显示**这条通栏提示，
+            //   与训练 HUD 自己的快捷键行 + 输入条挤在同一片底部区域。
+            //   现在：训练模式的键位说明完全由 TrainingHud 负责，本组件一律不显示。
+            bool training = s == GameState.Training;
+            bool menuLike = !combat && !training && s != GameState.Result;
 
             // 【Q06】战斗（含暂停叠加在战斗上）绝不显示
             bool show = !combat
+                     && !training                   // 【Q16】训练态交给训练 HUD
                      && !IsMultiplayer               // 【Q03】多人一律隐藏
                      && menuLike;
 
-            // 训练模式：HUD 上叠了训练菜单时需要键位说明，允许 ForceShow 打开
-            if (!show && ForceShow && s == GameState.Training) show = true;
+            // 【保留 ForceShow 语义】其它面板（如暂停菜单）仍可用它临时强制显示；
+            //   但训练态即使 ForceShow 也不打开（避免又叠回底部）。
+            if (!show && ForceShow && !training) show = true;
 
             // 游戏进行中：连面板一起隐藏，不挡视野
             if (background != null) background.enabled = show;
             if (hintText != null) hintText.enabled = show;
 
-            if (iconRenderer != null) iconRenderer.enabled = show;
+            // ============================================================
+            // 【U34/Q06 2026-12-06 真根因】图标行必须用 SetActive，不能用 enabled
+            // ------------------------------------------------------------
+            // 现象（12-06 11:23 训练态截图反证）：`hintText.enabled=False`、
+            //   `background.enabled=False` 都成立，但底部**仍能看到「↑↓ 选择 J 确认」**。
+            // 根因：`iconRenderer.enabled = show` 只停掉了 KeyHintBarIcons 这个 MonoBehaviour，
+            //   它**已经生成了 HintIcon / HintLabel 子物体**，这些子物体各自带 Image/TextMeshProUGUI，
+            //   组件被 disable 后依然正常渲染 → 图标行照样显示在战斗/训练画面上。
+            //   而旧代码只判 hintText.enabled 就以为"已隐藏"，所以 Q06 一直"看起来修了又复发"。
+            // 修法：图标行整条 GameObject 一起 SetActive —— 子物体随之不渲染，
+            //   这是唯一能真正关掉已生成子物体的方式（enabled 只作用于组件自身）。
+            // ============================================================
+            if (iconRenderer != null)
+            {
+                iconRenderer.enabled = show;
+                if (iconRenderer.gameObject.activeSelf != show)
+                    iconRenderer.gameObject.SetActive(show);
+            }
 
             if (!show || hintText == null) return;
 
-            hintText.color = normalColor;
+            // 【Q15 2026-12-05】颜色/文本只在"值真的变了"时写。
+            //   TMP 的 color/text 赋值都会 SetVerticesDirty → 每帧重排重绘，
+            //   在 UI 上看起来就是"底部提示一直闪"。这里加脏检查后，
+            //   静止状态下整条完全不碰 UI 顶点，闪烁消失。
+            if (hintText.color != normalColor) hintText.color = normalColor;
 
             // 【Q02 修复】先决定"这一帧用图标 + 短文字，还是纯文字"：
             //   有图标渲染器时，逐条文字由 KeyHintBarIcons 生成，
@@ -154,22 +183,24 @@ namespace SuperSmashLike.UI
             if (iconRenderer != null)
             {
                 iconRenderer.enabled = true;
-                iconRenderer.SetHints(BuildHints());
+                iconRenderer.SetHints(BuildHints());   // 内部已有签名去重（内容不变直接返回）
 
                 // 若图标全部加载失败，SetHints 会退化并把整段文字写进 label(=hintText)，
                 // 此时它自己已把 label.enabled 置 true，我们不能再覆盖文本。
                 if (iconRenderer.HasAnyIcon)
                 {
-                    hintText.enabled = false;
-                    hintText.text = string.Empty;
+                    if (hintText.enabled) hintText.enabled = false;
+                    // 【Q15】只在非空时才清，避免每帧对 TMP 做一次文本变更
+                    if (!string.IsNullOrEmpty(hintText.text)) hintText.text = string.Empty;
                     return;
                 }
-                hintText.enabled = true;
+                if (!hintText.enabled) hintText.enabled = true;
                 return;   // 文字已由 iconRenderer 的退化路径写好
             }
 
-            hintText.enabled = true;
-            hintText.text = BuildHint();
+            if (!hintText.enabled) hintText.enabled = true;
+            string want = BuildHint();
+            if (hintText.text != want) hintText.text = want;
         }
 
         /// <summary>
@@ -232,74 +263,113 @@ namespace SuperSmashLike.UI
                 }
             }
 
-            // ---- 键盘：方向键有图标，字母键只能写文字 ----
+            // ---- 键盘：一律「键帽 + 图内符号」----
+            // 【Q15 2026-12-05】键位提示改为读 **玩家实际绑定**（InputRebindService），
+            //   不再写死 "J 确认 / K 返回"。原来玩家在设置页把攻击改掉后，
+            //   底部仍显示 J/K —— 这就是清单说的"提示的按键与实际不符"。
+            // 【U34 2026-12-06】用户实测反馈的三条视觉不统一，在这里一次收口：
+            //   ① 上下方向只画一个 → KeycapPair("↑↓")，成对出现；
+            //   ② 「回车有图而 J 是字符」→ 全部走 Keycap()，键帽底 + 图内符号，
+            //      方向/回车/字母键从此是同一套视觉语言，不再图字混用；
+            //   ③ 选人页整排字符 → 同样改键帽。
+            //   【为什么不再用 Synty 的箭头/回车图】那些是黄色裸三角/白色裸箭头，
+            //   在暖褐色条上是"图形"，而字母键只能写字是"文字"，两者永远统一不了；
+            //   现在统一用同一张键帽底（Space 宽键帽承载 ↑↓ / ←→，Button 窄键帽承载单键）。
+            string confirmKey = KeyNameOf("KeyboardP1", "Attack", "J");
+            string cancelKey = KeyNameOf("KeyboardP1", "Special", "K");
+            string movesKey = KeyNameOf("KeyboardP1", "Jump", "空格");
+
             switch (s)
             {
                 case GameState.Title:
                     return new[]
                     {
-                        KeyHintBarIcons.HintEntry.Make(KeyHintBarIcons.KbUp, "选择"),
-                        KeyHintBarIcons.HintEntry.TextOnly("J / 回车 确认"),
+                        KeyHintBarIcons.HintEntry.KeycapPair("↑", "↓", "选择"),
+                        KeyHintBarIcons.HintEntry.Keycap(confirmKey, "确认"),
+                    };
+                case GameState.CharacterSelect:
+                    return new[]
+                    {
+                        KeyHintBarIcons.HintEntry.KeycapPair("↑", "↓", "选择"),
+                        KeyHintBarIcons.HintEntry.Keycap(confirmKey, "确认"),
+                        KeyHintBarIcons.HintEntry.Keycap(cancelKey, "取消"),
+                        KeyHintBarIcons.HintEntry.Keycap(movesKey, "出招表"),
                     };
                 case GameState.StageSelect:
                     return new[]
                     {
-                        KeyHintBarIcons.HintEntry.Make(KeyHintBarIcons.KbLeft, ""),
-                        KeyHintBarIcons.HintEntry.Make(KeyHintBarIcons.KbRight, "切换"),
-                        KeyHintBarIcons.HintEntry.TextOnly("J 确认"),
-                        KeyHintBarIcons.HintEntry.TextOnly("K 返回"),
+                        KeyHintBarIcons.HintEntry.KeycapPair("←", "→", "切换"),
+                        KeyHintBarIcons.HintEntry.Keycap(confirmKey, "确认"),
+                        KeyHintBarIcons.HintEntry.Keycap(cancelKey, "返回"),
                     };
                 case GameState.RuleSelect:
                     return new[]
                     {
-                        KeyHintBarIcons.HintEntry.Make(KeyHintBarIcons.KbUp, "选择"),
-                        KeyHintBarIcons.HintEntry.TextOnly("J 确认"),
-                        KeyHintBarIcons.HintEntry.TextOnly("K 返回"),
+                        KeyHintBarIcons.HintEntry.KeycapPair("↑", "↓", "选择"),
+                        KeyHintBarIcons.HintEntry.Keycap(confirmKey, "确认"),
+                        KeyHintBarIcons.HintEntry.Keycap(cancelKey, "返回"),
                     };
                 case GameState.Training:
                     return new[]
                     {
-                        KeyHintBarIcons.HintEntry.Make(KeyHintBarIcons.KbTab, "切页"),
-                        KeyHintBarIcons.HintEntry.Make(KeyHintBarIcons.KbUp, "选择"),
-                        KeyHintBarIcons.HintEntry.TextOnly("J 确认"),
-                        KeyHintBarIcons.HintEntry.TextOnly("K 关闭"),
+                        KeyHintBarIcons.HintEntry.KeycapPair("Q", "E", "切页"),
+                        KeyHintBarIcons.HintEntry.KeycapPair("↑", "↓", "选择"),
+                        KeyHintBarIcons.HintEntry.Keycap(confirmKey, "确认"),
+                        KeyHintBarIcons.HintEntry.Keycap(cancelKey, "关闭"),
                     };
                 default:
                     return new[]
                     {
-                        KeyHintBarIcons.HintEntry.Make(KeyHintBarIcons.KbUp, "选择"),
-                        KeyHintBarIcons.HintEntry.TextOnly("J 确认"),
-                        KeyHintBarIcons.HintEntry.TextOnly("K 返回"),
+                        KeyHintBarIcons.HintEntry.KeycapPair("↑", "↓", "选择"),
+                        KeyHintBarIcons.HintEntry.Keycap(confirmKey, "确认"),
+                        KeyHintBarIcons.HintEntry.Keycap(cancelKey, "返回"),
                     };
+            }
+        }
+
+        /// <summary>
+        /// 【Q15】取某方案某动作的实际按键名（用于底部提示）。
+        /// 从 InputRebindService 读，玩家重绑后提示会跟着变；失败时回退默认文案。
+        /// </summary>
+        private static string KeyNameOf(string scheme, string action, string fallback)
+        {
+            try
+            {
+                string path = SuperSmashLike.InputSystem.InputRebindService.GetBindingPath(scheme, action);
+                if (string.IsNullOrEmpty(path)) return fallback;
+
+                int slash = path.LastIndexOf('/');
+                if (slash < 0 || slash + 1 >= path.Length) return fallback;
+
+                string key = path.Substring(slash + 1);
+                // 新输入系统的小写键名 → 显示用大写（j → J、space → 空格）
+                if (key == "space") return "空格";
+                if (key == "escape") return "Esc";
+                if (key == "enter" || key == "numpadEnter") return "回车";
+                if (key.StartsWith("numpad"))
+                    return "小键盘" + key.Substring(6);
+                if (key.Length == 1) return key.ToUpperInvariant();
+                return key;
+            }
+            catch
+            {
+                return fallback;
             }
         }
 
         // 【做什么】Esc 兜底：普通对战打开/关闭暂停菜单
         //   挂在常驻 Canvas 上（不依赖 GameManager 的 Update）
-        // 【问题①修复 2026-10-17】切换与去重统一走 GameManager.TogglePause（唯一静态冷却）；
-        //   本类不再自持 0.2s 冷却 —— 否则与输入系统 Pause 动作的通道互不知情、同帧互抵净零。
+        // 【Q34 2026-12-05】整条通道**已停用**，改由 GameManager.TickPauseHotkey 轮询。
+        //   【为什么撤掉】本类的 `_escWasDown` 是实例字段：组件被重建/禁用一次就会
+        //   永久卡在 true（实测 `_escWasDown=True` 而 `escapeKey.isPressed=False`），
+        //   之后边缘永远不再产生 → 玩家看到的就是"Esc 按了没反应"。
+        //   而 GameManager 是常驻单例，它的 `_prevEscDown` 每帧都会被真实状态覆盖，不会卡死。
+        //   保留方法体（置空）是为了让 Update 里的调用点保持编译，不改调用结构。
         private bool _escWasDown;
 
         private void HandleEsc()
         {
-            // 主判据：旧版 Input 读 Esc（本项目 activeInputHandler=Both，旧的可用）；
-            // 备用：新 Input System 的 escapeKey 边缘检测。二者任一触发即可。
-            bool legacyEsc = false;
-            try { legacyEsc = Input.GetKeyDown(KeyCode.Escape); } catch { /* 纯 InputSystem 工程时忽略 */ }
-
-            bool newEsc = false, pauseKey = false;
-            var kb = Keyboard.current;
-            if (kb != null)
-            {
-                bool down = kb.escapeKey.isPressed;
-                newEsc = down && !_escWasDown;
-                _escWasDown = down;
-                pauseKey = kb.pKey.wasPressedThisFrame;   // 备用暂停键 P（Esc 在本机被吞时的替代）
-            }
-
-            if (!legacyEsc && !newEsc && !pauseKey) return;
-
-            GameManager.Instance?.TogglePause();
+            // 停用：见上方注释。暂停热键统一由 GameManager 轮询处理。
         }
 
         private static bool _loggedNoKb;
@@ -311,39 +381,31 @@ namespace SuperSmashLike.UI
         //   现在遍历 Gamepad.all，任一有动作即切到手柄文案；
         //   并且**手柄存在本身就作为弱判据**（接了手柄就优先给手柄提示），
         //   只有明确按了键盘才切回键盘文案。
+        // 【Q15 根治 2026-12-05】改用 MenuInput 的**全局唯一**设备状态
+        // ------------------------------------------------------------
+        // 旧实现自己判一遍（"手柄有动作 + 从没按过键盘"），与出招表/设置页
+        // 各自判的结果经常不一致 → 玩家看到"手柄操作却提示键盘键"。
+        // 现在推进只在 MenuInput.TickDeviceTracker 一处，本类只读结果。
         private void DetectDevice()
         {
-            var pads = Gamepad.all;
-            bool padActuated = false;
+            // 推进全局状态（本组件常驻，每帧都会跑到，适合当唯一驱动点）
+            MenuInput.TickDeviceTracker();
 
-            for (int i = 0; i < pads.Count; i++)
+            _usingGamepad = MenuInput.LastDeviceIsGamepad;
+
+            // 【首次识别】还没有任何输入时：接了手柄就默认给手柄提示，
+            //   否则（纯键盘机器）给键盘提示。这只影响"开机第一帧"的观感。
+            if (!MenuInput.DeviceKnown)
             {
-                var gp = pads[i];
-                if (gp == null || !gp.added) continue;
+                bool anyPad = false;
+                foreach (var gp in Gamepad.all)
+                    if (gp != null && gp.added) { anyPad = true; break; }
 
-                if (gp.buttonSouth.wasPressedThisFrame || gp.buttonEast.wasPressedThisFrame ||
-                    gp.buttonWest.wasPressedThisFrame || gp.buttonNorth.wasPressedThisFrame ||
-                    gp.leftShoulder.wasPressedThisFrame || gp.rightShoulder.wasPressedThisFrame ||
-                    gp.startButton.wasPressedThisFrame || gp.selectButton.wasPressedThisFrame ||
-                    gp.leftTrigger.wasPressedThisFrame || gp.rightTrigger.wasPressedThisFrame ||
-                    gp.dpad.ReadValue().sqrMagnitude > 0.05f ||
-                    gp.leftStick.ReadValue().sqrMagnitude > 0.05f)
-                {
-                    padActuated = true;
-                    break;
-                }
+                _usingGamepad = anyPad;
             }
-
-            var kb = Keyboard.current;
-            bool kbActuated = kb != null && kb.anyKey.wasPressedThisFrame;
-
-            if (kbActuated) _usingGamepad = false;      // 键盘优先（玩家明确在敲键盘）
-            else if (padActuated) _usingGamepad = true; // 手柄有动作 → 切手柄文案
-            else if (pads.Count > 0 && !_usingGamepad && _neverSawKeyboard)
-                _usingGamepad = true;                   // 只接了手柄、从没按过键盘 → 默认手柄
         }
 
-        // 本局是否见过键盘输入（用于给"纯手柄玩家"一个合理默认值）
+        // 本局是否见过键盘输入（保留字段：其它代码可能读取）
         private bool _neverSawKeyboard = true;
 
         private void NoteKeyboard()
@@ -360,12 +422,13 @@ namespace SuperSmashLike.UI
             {
                 case GameState.Title:
                     return _usingGamepad
-                        ? "十字键/摇杆 选择       A 确认"
-                        : "↑↓ 选择       J / 小键盘1 / 回车 确认";
+                        ? "十字键/摇杆 选择       A 确认       Y 训练"
+                        : "↑↓ 选择       J / 小键盘1 / 回车 确认       T 训练";
 
                 case GameState.CharacterSelect:
+                    // 【Q14】补上"手柄玩家也能用键盘"的说明：两者是并列的一一对应关系
                     return _usingGamepad
-                        ? "摇杆/十字键 选择       A 确认       B 取消       X 出招表       LT 随机"
+                        ? "摇杆/十字键 选择       A 确认       B 取消       X 出招表       LT 随机       LB/RB 皮肤"
                         : "单人 WASD/方向键 + J/K/L · 多人 P1 WASD+JKL / P2 方向键+小键盘";
 
                 case GameState.StageSelect:

@@ -274,11 +274,36 @@ public static class TrainingSceneWizard
 
         var buttons = new Button[ROWS];
         var labels = new TextMeshProUGUI[ROWS];
-        string[] rowTexts = { "继续", "CPU（木桩）", "无敌", "慢动作", "判定框", "帧数据面板", "HUD", "重置位置", "退出训练" };
+        string[] rowTexts = { "继续", "CPU（木桩）", "无敌", "慢动作", "判定框", "帧数据面板", "HUD", "位置 / 状态", "退出训练" };
+
+        // ============================================================
+        // 【Q17 修复 2026-12-05】训练菜单"元素互相压住 / 按钮过小 / 字体错误"
+        // ------------------------------------------------------------
+        // 根因（三条叠加）：
+        //   ① **锚点行距与行高矛盾**：旧实现用 `y = 0.83f - i * 0.086f` 归一化锚点
+        //      摆 9 行，但每行固定 `sizeDelta.y = 48`。在 1080p 下 0.086 只有 ~93px，
+        //      减去 48px 行高只剩 45px 间隙 —— 一旦字体/边距稍大就会贴在一起；
+        //      而在 720p 或非 16:9 分辨率下，归一化锚点会整体压缩 → 直接重叠。
+        //   ② **顶部标签栏与第 1 行抢空间**：Tab 在 anchorY 0.95、标题在 0.90、
+        //      旧列表从 0.83 开始，三者垂直区间几乎相接。
+        //   ③ **模板克隆继承了暂停菜单的字号/尺寸**：克隆 PausePanel 按钮后
+        //      只改 sizeDelta，字号与内部 Text 的排版仍是暂停菜单那套，
+        //      于是出现"字比按钮大 / 居中变左对齐"这种"字体错误"的观感。
+        //
+        // 本版做法：**改用像素级绝对布局**（anchorMin=anchorMax 同一点 + anchoredPosition），
+        //   整列按固定行高 56 / 间距 10 居中排布，Top 让出标签栏、Bottom 让出安全边。
+        //   这样任何分辨率下行距与字体都是恒定的比例关系，不会挤成一团。
+        // ============================================================
+        const float RowH = 56f;
+        const float RowGap = 10f;
+        const float ColW = 560f;
+        float totalH = ROWS * RowH + (ROWS - 1) * RowGap;
+        const float listCenterY = -10f;          // 整体略下移，给顶部标签栏让位
+        float topY = listCenterY + totalH * 0.5f - RowH * 0.5f;
 
         for (int i = 0; i < ROWS; i++)
         {
-            float y = 0.83f - i * 0.086f;
+            float y = topY - i * (RowH + RowGap);
 
             GameObject rowGo;
             if (template != null)
@@ -300,10 +325,11 @@ public static class TrainingSceneWizard
             }
 
             var rrt = rowGo.GetComponent<RectTransform>();
-            rrt.anchorMin = rrt.anchorMax = new Vector2(0.5f, y);
+            // 像素级：锚定到父节点中心这一点，靠 anchoredPosition 精确定位
+            rrt.anchorMin = rrt.anchorMax = new Vector2(0.5f, 0.5f);
             rrt.pivot = new Vector2(0.5f, 0.5f);
-            rrt.sizeDelta = new Vector2(540f, 48f);
-            rrt.anchoredPosition = Vector2.zero;
+            rrt.sizeDelta = new Vector2(ColW, RowH);
+            rrt.anchoredPosition = new Vector2(0f, y);
 
             var rbtn = rowGo.GetComponent<Button>();
             rbtn.onClick.RemoveAllListeners();
@@ -311,10 +337,18 @@ public static class TrainingSceneWizard
 
             var rtxt = rowGo.GetComponentInChildren<TextMeshProUGUI>(true);
             if (rtxt == null)
-                rtxt = CreateTmpText($"Label{i}", rowGo.transform, font, new Vector2(0.5f, 0.5f), new Vector2(500f, 42f), TextAlignmentOptions.Left, rowTexts[i]);
+                rtxt = CreateTmpText($"Label{i}", rowGo.transform, font, new Vector2(0.5f, 0.5f), new Vector2(ColW - 60f, RowH - 8f), TextAlignmentOptions.Left, rowTexts[i]);
             else
                 rtxt.text = rowTexts[i];
+
+            // 【Q17】字号与对齐显式归一，不再继承模板（模板来自暂停菜单，字号不稳定）
             rtxt.fontSize = 26;
+            rtxt.alignment = TextAlignmentOptions.Left;
+            var rlrt = rtxt.rectTransform;
+            rlrt.anchorMin = new Vector2(0f, 0f);
+            rlrt.anchorMax = new Vector2(1f, 1f);
+            rlrt.offsetMin = new Vector2(28f, 6f);
+            rlrt.offsetMax = new Vector2(-28f, -6f);
             rtxt.raycastTarget = false;
             labels[i] = rtxt;
         }
@@ -326,11 +360,12 @@ public static class TrainingSceneWizard
         so.FindProperty("framePanel").objectReferenceValue = framePanel;
 
         // 横向标签：训练 / 主菜单
-        var tabTitle = CreateTmpText("TabTitle", menuRoot.transform, font, new Vector2(0.5f, 0.82f), new Vector2(400f, 40f), TextAlignmentOptions.Center, "训练");
-        var tb0 = MakeButton(menuRoot.transform, template, font, "TabBtn0", "训练", new Vector2(0.5f, 0.95f), new Vector2(150f, 44f));
-        tb0.GetComponent<RectTransform>().anchoredPosition = new Vector2(-85f, 0f);
-        var tb1 = MakeButton(menuRoot.transform, template, font, "TabBtn1", "主菜单", new Vector2(0.5f, 0.95f), new Vector2(150f, 44f));
-        tb1.GetComponent<RectTransform>().anchoredPosition = new Vector2(85f, 0f);
+        // 【Q17】标签栏移到最顶部并留足间距（旧值 0.82 的 TabTitle 与第 1 行只差 0.01 锚点）
+        var tabTitle = CreateTmpText("TabTitle", menuRoot.transform, font, new Vector2(0.5f, 0.86f), new Vector2(400f, 40f), TextAlignmentOptions.Center, "训练");
+        var tb0 = MakeButton(menuRoot.transform, template, font, "TabBtn0", "训练", new Vector2(0.5f, 0.94f), new Vector2(160f, 48f));
+        tb0.GetComponent<RectTransform>().anchoredPosition = new Vector2(-90f, 0f);
+        var tb1 = MakeButton(menuRoot.transform, template, font, "TabBtn1", "主菜单", new Vector2(0.5f, 0.94f), new Vector2(160f, 48f));
+        tb1.GetComponent<RectTransform>().anchoredPosition = new Vector2(90f, 0f);
         SetObjectArrayProp(so, "tabButtons", new Button[] { tb0, tb1 });
         so.FindProperty("tabTitle").objectReferenceValue = tabTitle;
 

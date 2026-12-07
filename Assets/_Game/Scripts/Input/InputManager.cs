@@ -159,7 +159,50 @@ namespace SuperSmashLike.InputSystem
             }
 
             ApplyPlayerBinding();
+
+            // 【Q11】首次应用后再兜底重算一次：
+            //   Start 可能早于 Input System 完成全部设备的登记（尤其真机双柄同插），
+            //   下一帧再解析一次能覆盖这个窗口；ApplyPlayerBinding 幂等，多跑无害。
+            if (_deferredRebind == null) _deferredRebind = StartCoroutine(RebindNextFrame());
         }
+
+        private Coroutine _deferredRebind;
+
+        // ============================================================
+        // 【Q11 修复 2026-12-05】双手柄串位 / 只对 P2 生效的根因与修法
+        // ------------------------------------------------------------
+        // 现象：两把实体手柄都只控制 P2，P1 一个键都收不到。
+        // 根因（三条叠加，缺一不可）：
+        //   ① **设备枚举时序**：InputManager.Start 里读 Gamepad.all 时，
+        //      Input System 可能还没把第 2 台手柄注册进来（真机热插拔尤其明显），
+        //      Resolve 于是只看到 1 台 → 两个手柄玩家都退化到 Gamepad.all[0]
+        //      → 同一柄同时驱动两人（degraded=true 的警告被淹没在日志里）。
+        //   ② **没有设备变动重解析**：即使之后第 2 台手柄上线，本组件的
+        //      runtimeActions.devices 仍是旧值，永远停在"共享第 1 柄"。
+        //   ③ **设备池过滤不一致**：选人页用 `gp != null && gp.added` 过滤，
+        //      这里直接 `new List<Gamepad>(Gamepad.all)` —— 手机/编辑器残留的
+        //      未 added 虚拟手柄会被算进池子，把真实手柄的序号整体推后。
+        // 修法：
+        //   · 统一设备池收集（CollectGamepads，与选人页同判据）；
+        //   · 订阅 UnityEngine.InputSystem.InputSystem.onDeviceChange，手柄增减后延时一帧重解析
+        //     （等 Input System 完成内部登记）；
+        //   · Start 里首次应用后，下一帧再兜底重算一次（覆盖"Start 太早"的情况）。
+        // ============================================================
+
+        /// <summary>按与选人页相同的判据收集可用手柄（Q11 统一设备池）。</summary>
+        public static List<Gamepad> CollectGamepads()
+        {
+            var list = new List<Gamepad>(4);
+            foreach (var gp in Gamepad.all)
+                if (gp != null && gp.added) list.Add(gp);
+            return list;
+        }
+
+        /// <summary>本组件当前独占的物理手柄（null = 未独占）；供验证工具读取。</summary>
+        public InputDevice ExclusiveDevice => _exclusiveDevice;
+        /// <summary>本组件认领的手柄序号（-1 = 未认领）。</summary>
+        public int GamepadIndex => _gamepadIndex;
+
 
         // 【做什么】按「本局玩家配置」解析并应用本玩家的绑定（Q05 修复的唯一入口）
         // 【重点】必须在 GameManager 的 slotKinds / playerDevice 都写完之后调用；
@@ -197,7 +240,7 @@ namespace SuperSmashLike.InputSystem
                 if (gm.IsHumanSlot(humans[i])) resolveIds.Add(humans[i]);
             }
 
-            var pads = new List<Gamepad>(Gamepad.all);
+            var pads = CollectGamepads();   // 【Q11】统一判据，排除未登记的虚拟手柄
             var bindings = PlayerInputBinding.Resolve(
                 resolveIds,
                 p => gm.GetDeviceForPlayer(p),
@@ -229,9 +272,21 @@ namespace SuperSmashLike.InputSystem
             // 【Q05 核心】把资产限制到独占设备：
             //   InputActionAsset.devices 非空时，所有绑定只在这一台设备上解析。
             //   这正是"一柄一人"唯一可行的官方手段（bindingMask 只能按分组过滤，分不出实例）。
-            runtimeActions.devices = _exclusiveDevice != null
-                ? new InputDevice[] { _exclusiveDevice }
-                : null;
+            //
+            // 【Q36 修复 2026-12-07】**必须写成 if/else，不能用三元表达式**
+            //   根因：`devices` 的类型是 `ReadOnlyArray<InputDevice>?`（可空）。
+            //   三元表达式的两个分支类型会被统一成 `InputDevice[]`，
+            //   于是 `: null` 被隐式转换成了"包装一个 null 数组的 ReadOnlyArray"——
+            //   `HasValue == true`、`Count == 0`，**不是** null。
+            //   后果：asset 认为"设备列表已限定，且里面一台都没有"→ 所有绑定解析出 0 个控件
+            //   → 键盘和手柄**同时**全灭（表现为"战斗里角色完全不动，但 UI 还能操作"）。
+            //   触发条件：多人局里只要有任何一个玩家没有独占手柄（键盘玩家、手柄不够退化、
+            //   真机手柄未被 Input System 枚举），该玩家就会踩到；单人局走 SetOwnAllSchemes
+            //   不经过这里，所以单人一直是好的。
+            if (_exclusiveDevice != null)
+                runtimeActions.devices = new InputDevice[] { _exclusiveDevice };
+            else
+                runtimeActions.devices = null;   // 朴素 null 才是"不限制设备"
 
             if (gameplayMap != null) { gameplayMap.Disable(); gameplayMap.Enable(); }
 
@@ -239,6 +294,43 @@ namespace SuperSmashLike.InputSystem
                 SmashDebug.Log(DebugChannel.Input,
                     $"[InputManager] 绑定应用 pid={pid} device={device} pad={_gamepadIndex} " +
                     $"独占={(_exclusiveDevice != null ? _exclusiveDevice.name : "无")}");
+        }
+
+        // ============================================================
+        // 【Q11】设备变动后重解析绑定
+        // ------------------------------------------------------------
+        // 为什么必须做：真机双手柄常常是"开局时第 2 台还没枚举完"，
+        //   此时 Resolve 只能看到 1 台 → 两人抢同一柄。
+        //   InputSystem 把设备真正登记进来是在随后的帧里，所以这里
+        //   收到 onDeviceChange 后**延后一帧**再 ApplyPlayerBinding（等登记完成）。
+        // 注意：必须用 unscaled 协程；暂停菜单里也要能自愈。
+        // ============================================================
+        private bool _deviceRebindPending;
+
+        private void HandleDeviceChange(InputDevice device, InputDeviceChange change)
+        {
+            // 只关心手柄的增删/重新启用；键盘变化不影响"一柄一人"的分配
+            if (!(device is Gamepad)) return;
+
+            if (change != InputDeviceChange.Added &&
+                change != InputDeviceChange.Removed &&
+                change != InputDeviceChange.Enabled &&
+                change != InputDeviceChange.Disabled) return;
+
+            if (_deviceRebindPending) return;
+            _deviceRebindPending = true;
+
+            if (isActiveAndEnabled) StartCoroutine(RebindNextFrame());
+        }
+
+        private System.Collections.IEnumerator RebindNextFrame()
+        {
+            // 等一帧：让 Input System 完成新设备的内部登记，再读 Gamepad.all
+            yield return null;
+            _deviceRebindPending = false;
+
+            if (!isActiveAndEnabled) yield break;
+            ApplyPlayerBinding();
         }
 
         // 【做什么】按操作方式（0=键盘P1区 1=键盘P2区 2=手柄）设掩码
@@ -342,6 +434,9 @@ namespace SuperSmashLike.InputSystem
             // M8-D3：重绑定/恢复默认后重新应用覆盖并重启地图（与 OnDisable 对称退订）
             InputRebindService.OnOverridesChanged += HandleOverridesChanged;
 
+            // 【Q11】手柄增减后重解析绑定（真机热插拔 / 开局枚举未完成的自愈）
+            UnityEngine.InputSystem.InputSystem.onDeviceChange += HandleDeviceChange;
+
             gameplayMap.Enable();
 
             if (SmashDebug.IsOn(DebugChannel.Input))
@@ -369,6 +464,7 @@ namespace SuperSmashLike.InputSystem
             gameplayMap.FindAction("Taunt").started -= OnTauntCtx;
             gameplayMap.FindAction("Pause").started -= OnPauseCtx;
             InputRebindService.OnOverridesChanged -= HandleOverridesChanged;
+            UnityEngine.InputSystem.InputSystem.onDeviceChange -= HandleDeviceChange;
 
             gameplayMap.Disable();
         }
@@ -447,16 +543,16 @@ namespace SuperSmashLike.InputSystem
         }
 
         // 【做什么】暂停/恢复切换
-        // 【注意】Escape 同属 KeyboardP1/KeyboardP2 两组 → 两个 InputManager 都会收到。
-        // 【问题①修复 2026-10-17】去重与切换统一收敛到 GameManager.TogglePause 的静态冷却：
-        //   此前本类与 KeyHintBar 各自持冷却、互不知情 → Esc 同帧 Pause→Resume 互抵净零。
-        //   本类不再自持冷却，一次按键周期只允许 TogglePause 切换一次。
+        // 【Q34 2026-12-05】本回调**已停用**：暂停热键统一由 `GameManager.TickPauseHotkey` 轮询。
+        //   【为什么撤掉这条通道】动作回调依赖 InputSystem 的 update 时机，且在
+        //   "Paused → Battle" 切换那一帧容易被吞；更关键的是**双人键盘时 Esc 同属
+        //   KeyboardP1/KeyboardP2 两组**，两个 InputManager 各收一次，只能靠 GameManager 的
+        //   静态冷却去重 —— 一旦冷却被跨会话静态污染，这条通道就整体失效。
+        //   轮询方案只有一个 bool 边沿，不依赖任何订阅生命周期。
+        // 【保留方法】避免改动 OnEnable/OnDisable 的订阅结构（后续要恢复只需改方法体）。
         private void OnPauseCtx(InputAction.CallbackContext ctx)
         {
-            if (GameManager.Instance == null) return;
-
-            SmashDebug.Log(DebugChannel.Input, $"[Pause] 动作触发! state={GameManager.Instance.CurrentGameState}");
-            GameManager.Instance.TogglePause();
+            // 停用：见上方注释。
         }
 
         #endregion

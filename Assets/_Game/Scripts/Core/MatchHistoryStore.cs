@@ -130,6 +130,9 @@ namespace SuperSmashLike.Core
         // ------------------------------------------------------------
 
         // 【做什么】追加一场比赛（最新在前）；空快照/无玩家直接忽略
+        // 【Q30 2026-12-05】改为「**每个模式**各保留最近 30 场」。
+        //   原来全局只留 50 场，锦标赛/联赛/冒险/无尽/普通对战的记录被混在一起，
+        //   打得多了就会出现"挑战模式的记录把普通对战全挤掉"，无法按模式回看。
         public static void Add(MatchStatsSnapshot snapshot)
         {
             if (snapshot == null || snapshot.players == null || snapshot.players.Count == 0)
@@ -138,9 +141,63 @@ namespace SuperSmashLike.Core
             Load();
 
             Data.records.Insert(0, snapshot);
-            TrimToLimit();
+            TrimToLimitPerMode();
             Save();
             OnHistoryChanged?.Invoke();
+        }
+
+        /// <summary>【Q30】每个模式独立保留最近 PerModeLimit 场（其余模式不受影响）。</summary>
+        public const int PerModeLimit = 30;
+
+        private static void TrimToLimitPerMode()
+        {
+            if (Data.records == null) Data.records = new List<MatchStatsSnapshot>();
+
+            var countByMode = new Dictionary<string, int>();
+            // 从新到旧扫描：每个模式数到上限后的条目直接标记删除
+            var keep = new List<MatchStatsSnapshot>(Data.records.Count);
+            for (int i = 0; i < Data.records.Count; i++)
+            {
+                var r = Data.records[i];
+                if (r == null) continue;
+
+                string mode = string.IsNullOrEmpty(r.mode) ? "普通" : r.mode;
+                countByMode.TryGetValue(mode, out int n);
+                if (n >= PerModeLimit) continue;   // 该模式已满 30 场，丢弃更早的
+                countByMode[mode] = n + 1;
+                keep.Add(r);
+            }
+            Data.records = keep;
+        }
+
+        /// <summary>【Q30】按模式过滤后的记录（供对战记录页分模式显示）。</summary>
+        public static List<MatchStatsSnapshot> RecordsOfMode(string mode)
+        {
+            Load();
+            var list = new List<MatchStatsSnapshot>();
+            for (int i = 0; i < Data.records.Count; i++)
+            {
+                var r = Data.records[i];
+                if (r == null) continue;
+                string m = string.IsNullOrEmpty(r.mode) ? "普通" : r.mode;
+                if (m == mode) list.Add(r);
+            }
+            return list;
+        }
+
+        /// <summary>【Q30】当前记录里出现过的全部模式（按首次出现顺序）。</summary>
+        public static List<string> Modes()
+        {
+            Load();
+            var modes = new List<string>();
+            for (int i = 0; i < Data.records.Count; i++)
+            {
+                var r = Data.records[i];
+                if (r == null) continue;
+                string m = string.IsNullOrEmpty(r.mode) ? "普通" : r.mode;
+                if (!modes.Contains(m)) modes.Add(m);
+            }
+            return modes;
         }
 
         public static void Clear()

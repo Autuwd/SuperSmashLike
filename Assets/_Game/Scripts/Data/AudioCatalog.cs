@@ -25,7 +25,24 @@ namespace SuperSmashLike.Core
     }
 
     /// <summary>BGM 标识。数组下标与枚举值一一对应，Count 为数组长度。</summary>
-    public enum MusicId { Title = 0, Select = 1, Battle = 2, Result = 3, Count = 4 }
+    /// <remarks>
+    /// 【Q23 2026-12-05】原来只有 5 个 ID，所有战斗场景共用 MusicId.Battle 一首曲子。
+    /// 主人要求"不同地图 BGM 有差异、选图预览时播对应地图音乐"。
+    /// 这里按**舞台**扩出 5 条战斗曲（与 5 张地图一一对应）。
+    /// 【Migration 纪律】前 5 个值的**顺序与含义必须保持不变**（0-4 是既有资产的下标）：
+    ///   0=Title 1=Select 2=Battle 3=Result 4=Countdown
+    ///   新增战斗曲一律追加在 5 之后，绝不插到中间，否则 catalog 数组会整体错位。
+    /// </remarks>
+    public enum MusicId
+    {
+        Title = 0, Select = 1, Battle = 2, Result = 3, Countdown = 4,
+        BattleArena = 5,       // 天空竞技场
+        BattleForest = 6,      // 迷雾森林
+        BattleDungeon = 7,     // 幽暗地牢
+        BattleColosseum = 8,   // 沙场竞技场
+        BattleTower = 9,       // 云端孤塔
+        Count = 10,
+    }
 
     [CreateAssetMenu(menuName = "SuperSmashLike/Audio Catalog", fileName = "AudioCatalog")]
     public class AudioCatalog : ScriptableObject

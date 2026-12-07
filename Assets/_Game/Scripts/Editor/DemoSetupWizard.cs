@@ -326,6 +326,9 @@ public class DemoSetupWizard : EditorWindow
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.gravityScale = 3f;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        // 【2026-12-06】开插值：物理固定 50Hz，渲染可达 300+FPS，
+        //   不插值时同一物理位置会被连续渲染 ~6 帧再突跳 → 移动"糊/拖影"。
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
 
         // Collider
         var col = fighterRoot.AddComponent<BoxCollider2D>();

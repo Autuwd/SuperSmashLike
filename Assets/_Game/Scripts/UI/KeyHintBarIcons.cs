@@ -55,7 +55,9 @@ namespace SuperSmashLike.UI
             if (entries == null || entries.Length == 0) return string.Empty;
             var sb = new System.Text.StringBuilder();
             foreach (var e in entries)
-                sb.Append(e.iconPath).Append('|').Append(e.text).Append(';');
+                sb.Append(e.iconPath).Append('|').Append(e.iconPathB).Append('|')
+                  .Append(e.caption).Append('|').Append(e.captionB).Append('|')
+                  .Append(e.text).Append(';');
             return sb.ToString();
         }
 
@@ -90,19 +92,66 @@ namespace SuperSmashLike.UI
             float x = 0f;
             bool anyIcon = false;
 
+            // 【U34 2026-12-06】本条目的图标块宽度（单图标 / 成对图标 / 键帽）
             foreach (var e in entries)
             {
                 if (string.IsNullOrEmpty(e.text)) continue;
 
+                // ① 主图标（或键帽）
                 var sp = e.icon != null ? e.icon : LoadIcon(e.iconPath);
+                float blockStart = x;
+
                 if (sp != null)
                 {
-                    var go = BuildIcon(sp);
+                    var go = BuildIcon(sp, iconSize);
                     var rt = go.GetComponent<RectTransform>();
                     rt.anchoredPosition = new Vector2(x, 0f);
-                    x += iconSize + iconGap;
+                    x += iconSize;
                     anyIcon = true;
+
+                    // ② 键帽内符号：叠在键帽正中心（U34「J 是字符」→ 键帽 + 图内符号）
+                    if (!string.IsNullOrEmpty(e.caption))
+                        BuildCaption(e.caption, go.transform, iconSize);
                 }
+
+                // ③ 成对键帽：第二个键帽紧跟其后（↑ ↓ 并排，不再只画一个）
+                if (!string.IsNullOrEmpty(e.captionB))
+                {
+                    var spB2 = e.icon != null ? e.icon : LoadIcon(e.iconPath);
+                    if (spB2 != null)
+                    {
+                        x += iconGap * 0.35f;      // 成对键帽之间收紧，视觉上是一组
+                        var goB = BuildIcon(spB2, iconSize);
+                        var rtB = goB.GetComponent<RectTransform>();
+                        rtB.anchoredPosition = new Vector2(x, 0f);
+                        x += iconSize;
+
+                        BuildCaption(e.captionB, goB.transform, iconSize);
+                        anyIcon = true;
+                    }
+                }
+
+                // ④ 成对图标（保留旧接口：两个不同的 sprite，如 ↑ 图 + ↓ 图）
+                if (!string.IsNullOrEmpty(e.iconPathB))
+                {
+                    var spB = LoadIcon(e.iconPathB);
+                    if (spB != null)
+                    {
+                        // 成对图标略窄，两枚并排后总宽约等于单图标，底部条不变长
+                        float pairSize = iconSize * 0.86f;
+                        // 若主图标缺失（只剩 B），从块起点开始画
+                        if (sp == null) x = blockStart;
+                        else x = blockStart + iconSize * 0.80f;
+
+                        var goB = BuildIcon(spB, pairSize);
+                        var rtB = goB.GetComponent<RectTransform>();
+                        rtB.anchoredPosition = new Vector2(x, 0f);
+                        x += pairSize;
+                        anyIcon = true;
+                    }
+                }
+
+                if (x > blockStart) x += iconGap;
 
                 // 文字紧跟在图标后
                 var txt = BuildText(e.text);
@@ -154,11 +203,45 @@ namespace SuperSmashLike.UI
         public struct HintEntry
         {
             public string iconPath;   // 相对 IconRoot 的路径，可空
+            public string iconPathB;  // 【U34 2026-12-06】成对图标（↑↓ / ←→）的第二个，可空
+            public string caption;    // 【U34】键帽内文字（字母键 J/K/1…），可空
+            public string captionB;   // 【U34】成对键帽时第二个键帽的文字（↓ / → / E），可空
             public Sprite icon;       // 直接给 sprite（优先）
             public string text;
 
             public static HintEntry Make(string iconRelPath, string text)
                 => new HintEntry { iconPath = iconRelPath, text = text };
+
+            /// <summary>【U34】成对图标：如 ↑+↓ 合成一个"选择"条目，不再是单个箭头。</summary>
+            public static HintEntry MakePair(string iconRelPathA, string iconRelPathB, string text)
+                => new HintEntry { iconPath = iconRelPathA, iconPathB = iconRelPathB, text = text };
+
+            /// <summary>
+            /// 【U34 2026-12-06】键帽 + 图内符号（统一视觉的唯一入口）。
+            /// 清单第 1/3/4 条抱怨的"图与字符混用"，根因是**两套载体**：
+            ///   方向/回车走 Synty 的箭头图（黄色裸三角），字母键只能写文字，
+            ///   于是同一行里一半是图、一半是字，颜色和形状都对不上。
+            /// 做法：所有键位都用同一张键帽底（ICON_Input_PC_Button），
+            ///   把 ↑ / ↓ / J / K / 空格 等符号戴进键帽正中。
+            ///   → 形状一致（全是圆角键帽）、颜色一致（浅色键帽 + 深色字）。
+            /// </summary>
+            public static HintEntry Keycap(string keyCaption, string text)
+                => new HintEntry { iconPath = KbKeycap, caption = keyCaption, text = text };
+
+            /// <summary>
+            /// 【U34】成对键帽：两个键帽并排，各戴一个符号（↑ ↓ / ← → / Q E）。
+            /// 【为什么不用 Space 宽键帽】空格图本身是「横条 + 小方块」两段造型，
+            ///   字符落在横条外的透明区，实测截图里完全看不见（11:13 复测）。
+            ///   两个窄键帽并排既能"成对显示"，又保证字符落在实心键帽内。
+            /// </summary>
+            public static HintEntry KeycapPair(string keyCaptionA, string keyCaptionB, string text)
+                => new HintEntry
+                {
+                    iconPath = KbKeycap,
+                    caption = keyCaptionA,
+                    captionB = keyCaptionB,
+                    text = text
+                };
 
             public static HintEntry TextOnly(string text)
                 => new HintEntry { iconPath = null, text = text };
@@ -168,7 +251,7 @@ namespace SuperSmashLike.UI
 
         #region 构建
 
-        private GameObject BuildIcon(Sprite sp)
+        private GameObject BuildIcon(Sprite sp, float size)
         {
             var go = new GameObject("HintIcon", typeof(RectTransform), typeof(Image));
             go.transform.SetParent(iconRow != null ? iconRow : transform, false);
@@ -176,7 +259,7 @@ namespace SuperSmashLike.UI
             var rt = go.GetComponent<RectTransform>();
             rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.pivot = new Vector2(0f, 0.5f);    // 左对齐，便于按 x 累加
-            rt.sizeDelta = new Vector2(iconSize, iconSize);
+            rt.sizeDelta = new Vector2(size, size);
 
             var img = go.GetComponent<Image>();
             img.sprite = sp;
@@ -188,13 +271,73 @@ namespace SuperSmashLike.UI
             //   Synty 的 _Underlay 版是「浅灰底 + 白线稿」，直接压在暖褐色条上
             //   白箭头几乎看不见（实测截图里几乎空）。这里把底衬提亮成暖金，
             //   线稿保持白 → 深底上形成明显对比。
+            // 【U34 2026-12-06】键帽类图标（KbKeycap / KbKeycapWide）例外：
+            //   它们要承载深色字符，染成金色会让「浅底深字」变成「金底金字」看不清，
+            //   所以键帽保持本身的白/灰底（iconTint 白色），字符才有对比度。
             var th = UISkin.Theme;
-            img.color = iconTint != Color.white
-                ? iconTint
-                : (th != null ? new Color(th.accent.r, th.accent.g, th.accent.b, 1f) : Color.white);
+            bool isKeycap = sp.name == KeycapSpriteName;
+            img.color = isKeycap
+                ? Color.white
+                : (iconTint != Color.white
+                    ? iconTint
+                    : (th != null ? new Color(th.accent.r, th.accent.g, th.accent.b, 1f) : Color.white));
 
             _spawned.Add(go);
             return go;
+        }
+
+        /// <summary>
+        /// 【U34】把键帽文字换算成"显示宽度单位"：CJK/全角记 2，ASCII/半角记 1。
+        /// 用于反推能放进键帽的字号（只数 Length 会把「空格」算窄，撑破键帽）。
+        /// </summary>
+        private static float CaptionWidthUnits(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return 1f;
+            float sum = 0f;
+            foreach (char c in s)
+                sum += (c >= 0x2E80) ? 2f : 1f;
+            return Mathf.Max(1f, sum);
+        }
+
+        /// <summary>
+        /// 【U34 2026-12-06】在键帽图标正中叠一个字母（J / K / 1 / 空格…）。
+        /// 目的：解决清单第 3 条「回车有图而 J 是字符」—— 现在所有字母键都有键帽底，
+        ///   字母写在键帽里，与方向键/回车键是同一套视觉语言，不再图/字混用。
+        /// </summary>
+        private void BuildCaption(string caption, Transform parent, float keycapWidth)
+        {
+            var go = new GameObject("HintCaption", typeof(RectTransform), typeof(TextMeshProUGUI));
+            go.transform.SetParent(parent, false);
+
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+            rt.anchoredPosition = Vector2.zero;
+
+            var t = go.GetComponent<TextMeshProUGUI>();
+            t.font = UISkin.BodyFont(t.font);
+            t.text = caption;
+            // 键帽内文字：加粗、深色。
+            // 【长度自适应·按显示宽度算】不能只数 .Length ——
+            //   中文/全角字形宽度约等于字号，ASCII 只有一半。
+            //   实测「空格」两个字按 2 字符算出来的字号仍然撑破键帽（白块被文字顶开），
+            //   所以这里把 CJK 记 2 个单位、ASCII 记 1 个单位来反推字号。
+            float units = CaptionWidthUnits(caption);
+            float capInner = keycapWidth * 0.74f;                    // 键帽内可写宽度
+            float fitSize = capInner / Mathf.Max(1f, units) * 1.7f;
+            float baseSize = keycapWidth * 0.46f;
+            t.fontSize = Mathf.Max(9f, Mathf.Min(baseSize, fitSize));
+            t.fontStyle = FontStyles.Bold;
+            t.color = new Color(0.16f, 0.13f, 0.10f, 1f);   // 深色字压在浅色键帽上
+            t.alignment = TextAlignmentOptions.Center;
+            t.enableWordWrapping = false;
+            t.raycastTarget = false;
+            t.overflowMode = TextOverflowModes.Overflow;
+
+            // 【注意】不上 _spawned：它是键帽的子节点，删父即删子；
+            //   但整体居中时会被当成独立元素平移，所以父图标在 _spawned 里就够了。
         }
 
         private TMP_Text BuildText(string content)
@@ -253,7 +396,6 @@ namespace SuperSmashLike.UI
                     var child = iconRow.GetChild(i);
                     if (child == null) continue;
                     if (child.name != "HintIcon" && child.name != "HintLabel") continue;
-
                     var go = child.gameObject;
                     go.SetActive(false);
                     Destroy(go);
@@ -301,6 +443,16 @@ namespace SuperSmashLike.UI
         public const string KbEnter = "MouseKeyboard/ICON_Input_PC_Enter_Underlay";
         public const string KbTab = "MouseKeyboard/ICON_Input_PC_Tab_Underlay";
         public const string KbSpace = "MouseKeyboard/ICON_Input_PC_Space_Underlay";
+
+        /// <summary>【U34】空键帽（纯方框），用来承载字母键 J / K / 小键盘 1…</summary>
+        public const string KbKeycap = "MouseKeyboard/ICON_Input_PC_Button_Underlay";
+
+        /// <summary>【U34】宽键帽（空格键外形）—— 已弃用：空格图是「横条+小方块」两段造型，
+        /// 字符落在透明区看不见（11:13 实测）。成对方向改由 KeycapPair 两枚窄键帽实现。</summary>
+        public const string KbKeycapWide = "MouseKeyboard/ICON_Input_PC_Space_Underlay";
+
+        // 【U34】判断"这是键帽类图标"用的 sprite 名（BuildIcon 里决定要不要染色）
+        private const string KeycapSpriteName = "ICON_Input_PC_Button_Underlay";
 
         // 手柄（Xbox 包）
         public const string GpA = "Xbox/ICON_Input_Xbox_Button_A_Underlay";

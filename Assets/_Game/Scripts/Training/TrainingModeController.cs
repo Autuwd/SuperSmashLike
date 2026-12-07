@@ -31,7 +31,11 @@ namespace SuperSmashLike.Training
         private bool _inputSoloApplied;
         private bool _menuOpen;
         private FrameMeter[] _frameMeters;   // 场景中的帧数表（仅训练显示）
-        [System.NonSerialized] public bool FrameDataOn = true;   // 帧数表/帧数据 统一开关
+        // 【Q17 复修 2026-12-05】默认改为**关闭**。
+        //   这两块帧数据面板宽度 1000、横跨半个屏幕，开机就显示会压住输入条与底部按钮行
+        //   （主人截图里的重叠就有它一份）。它是诊断面板，应该由玩家在训练菜单里
+        //   显式打开，而不是默认铺在屏幕上。
+        [System.NonSerialized] public bool FrameDataOn = false;   // 帧数表/帧数据 统一开关
 
         // ---- 菜单 / 外部读取的状态 ----
         public bool MenuOpen => _menuOpen;
@@ -85,14 +89,30 @@ namespace SuperSmashLike.Training
             }
 
             var kb = Keyboard.current;
-            if (kb == null) return;
 
-            // Esc：开关训练菜单（不再直接返回标题）
-            if (kb.escapeKey.wasPressedThisFrame)
+            // ============================================================
+            // 【Q24 修复 2026-12-05】训练模式手柄无法打开菜单
+            // ------------------------------------------------------------
+            // 现象：训练里按手柄 Start / 菜单键没反应，键盘 Esc 却可以。
+            // 根因：这里只有 `kb.escapeKey.wasPressedThisFrame` 一条键盘通道，
+            //       **完全没有手柄分支**；而 InputManager 的 Pause 动作在训练里
+            //       被 GameManager 判成"战斗暂停"（训练态不走 Battle），一按就被吞。
+            // 修法：Esc 与手柄 Start / B 走同一个入口（MenuInput 的取消/暂停语义），
+            //       并且在 kb 为空（纯手柄环境）时也能进。
+            // ============================================================
+            bool escPressed = kb != null && kb.escapeKey.wasPressedThisFrame;
+            bool padMenuPressed =
+                SuperSmashLike.UI.MenuInput.GamepadStartPressed() ||   // Start / 菜单键
+                SuperSmashLike.UI.MenuInput.GamepadButtonEastPressed(); // B（与其它面板一致）
+
+            // Esc / 手柄菜单键：开关训练菜单（不再直接返回标题）
+            if (escPressed || padMenuPressed)
             {
                 ToggleMenu();
                 return;
             }
+
+            if (kb == null) return;   // 纯手柄环境：热键（R/T/I/H/F）仍需键盘，故到此为止
 
             // 菜单打开时：热键交给菜单处理，避免误触发
             if (_menuOpen) return;
@@ -144,6 +164,56 @@ namespace SuperSmashLike.Training
             _cpuEnabled = enabled;
             ToggleCpu(enabled);
             RefreshMenu();
+        }
+
+        // ============================================================
+        // 【U29-A2 2026-12-05】对手行为模式（对齐大乱斗训练模式）
+        // ------------------------------------------------------------
+        // 【与"CPU 木桩开关"的关系】
+        //   旧开关只有"CPU 开/关"两态：关 = 完全冻结（不决策），开 = 按难度自由打。
+        //   但练习真正需要的是**中间态**：会动、会防、但不会主动打你（或只打不防）。
+        //   所以新增本组 API，直接写到 CPUPlayer.behaviorMode。
+        // 【为什么写进所有 CPUPlayer】训练模式固定 1v1，但用 FindObjectsOfType 更稳
+        //   （P2 生成时机晚于菜单构建，缓存会漏）。
+        // ============================================================
+        public BehaviorMode CpuBehavior
+        {
+            get { return _cpuBehavior; }
+        }
+
+        private BehaviorMode _cpuBehavior
+            = BehaviorMode.Normal;
+
+        public void SetCpuBehavior(BehaviorMode mode)
+        {
+            _cpuBehavior = mode;
+            ApplyCpuBehaviorToFighters();
+            RefreshMenu();
+        }
+
+        // 【做什么】把当前行为模式写到场上所有 CPUPlayer
+        public void ApplyCpuBehaviorToFighters()
+        {
+            var cpus = UnityEngine.Object.FindObjectsOfType<CPUPlayer>(true);
+            for (int i = 0; i < cpus.Length; i++)
+            {
+                if (cpus[i] == null) continue;
+                cpus[i].behaviorMode = _cpuBehavior;
+            }
+        }
+
+        // 【做什么】行为模式的中文名（菜单显示用）
+        public static string CpuBehaviorName(BehaviorMode m)
+        {
+            switch (m)
+            {
+                case BehaviorMode.Stand: return "站立不动";
+                case BehaviorMode.Guard: return "只防御";
+                case BehaviorMode.Attack: return "只攻击";
+                case BehaviorMode.Evade: return "只回避";
+                case BehaviorMode.Jump: return "只跳跃";
+                default: return "正常对战";
+            }
         }
 
         public void SetHudVisible(bool visible)

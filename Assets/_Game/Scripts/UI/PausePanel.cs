@@ -27,7 +27,7 @@ namespace SuperSmashLike.UI
 
         [Header("Navigation")]
         [Tooltip("方向键在按钮间切换的手柄重复延迟（秒）")]
-        [SerializeField] private float navRepeatDelay = 0.18f;
+        [SerializeField] private float navRepeatDelay = MenuInput.NavInitialDelay;
         [Tooltip("方向键选中的按钮高亮色（明显区别于未选中态）")]
         [SerializeField] private Color selectionColor = new Color(1f, 0.85f, 0.2f, 1f);
 
@@ -37,7 +37,6 @@ namespace SuperSmashLike.UI
 
         private Button[] _navButtons;
         private int _navIndex;
-        private float _nextNavTime;
         private bool _navSelectionActive = true;
 
         #endregion
@@ -85,14 +84,12 @@ namespace SuperSmashLike.UI
                 GameManager.Instance.CurrentGameState != GameState.Paused) return;
             if (_navButtons == null || _navButtons.Length == 0) return;
 
-            var gp = Gamepad.current;
-
             // 出招表打开时：方向键归它切换 Tab；K/小键盘2/手柄B=返回，关闭出招表；
             // 同时清空事件系统选中态，避免按确认键误触发暂停菜单按钮（如误触"继续"）
             if (moveListUI != null && moveListUI.gameObject.activeSelf)
             {
-                if (Input.GetKeyDown(KeyCode.K) || Input.GetKeyDown(KeyCode.Keypad2) ||
-                    (gp != null && gp.buttonEast.wasPressedThisFrame))
+                if (MenuInput.Down(KeyCode.K) || MenuInput.Down(KeyCode.Keypad2) ||
+                    MenuInput.GamepadButtonEastPressed())
                     moveListUI.Close();
 
                 if (_navSelectionActive)
@@ -120,15 +117,17 @@ namespace SuperSmashLike.UI
                 _navSelectionActive = true;
             }
 
-            // 确认 / 返回：键盘 J/小键盘1=确认、K/小键盘2=返回。
-            // 手柄 A 与回车/空格交给 EventSystem；若这里再判 A，会和 EventSystem 同帧重复触发。
-            if (MenuInput.KeyboardSubmitPressed())
+            // 确认 / 返回：键盘 J/小键盘1/回车 + 手柄 A = 确认；K/小键盘2/Esc + 手柄 B = 返回。
+            // 【Q15 2026-12-03】旧实现只判键盘（KeyboardSubmitPressed），把"手柄 A 交给 EventSystem"。
+            //   但 EventSystem 的自动提交已被全局关闭（sendNavigationEvents = false），
+            //   于是暂停菜单里手柄 A 完全没反应。现在与其它面板统一：直接读 A。
+            //   【为什么不会重复触发】EventSystem 不派发 Submit，因此这里就是唯一入口。
+            if (MenuInput.SubmitPressed())
             {
                 ConfirmNav();
                 return;
             }
-            if (Input.GetKeyDown(KeyCode.K) || Input.GetKeyDown(KeyCode.Keypad2) ||
-                (gp != null && gp.buttonEast.wasPressedThisFrame))
+            if (MenuInput.CancelPressed())
             {
                 BackNav();
                 return;
@@ -137,20 +136,17 @@ namespace SuperSmashLike.UI
             int dir = 0;
 
             // 键盘：上下左右（含 WASD）任一键都可切换；左/上=上一个，右/下=下一个
-            if (Input.GetKeyDown(KeyCode.UpArrow)    || Input.GetKeyDown(KeyCode.W) ||
-                Input.GetKeyDown(KeyCode.LeftArrow)  || Input.GetKeyDown(KeyCode.A))
+            if (MenuInput.Down(KeyCode.UpArrow)    || MenuInput.Down(KeyCode.W) ||
+                MenuInput.Down(KeyCode.LeftArrow)  || MenuInput.Down(KeyCode.A))
                 dir = -1;
-            else if (Input.GetKeyDown(KeyCode.DownArrow)  || Input.GetKeyDown(KeyCode.S) ||
-                     Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
+            else if (MenuInput.Down(KeyCode.DownArrow)  || MenuInput.Down(KeyCode.S) ||
+                     MenuInput.Down(KeyCode.RightArrow) || MenuInput.Down(KeyCode.D))
                 dir = 1;
 
-            // 手柄：摇杆优先，其次十字键；边沿 + 重复延迟（防一帧跳多个）
-            if (dir == 0 && gp != null && Time.unscaledTime >= _nextNavTime)
+            // 手柄：摇杆优先，其次十字键；边沿 + 每柄独立重复延迟（防一帧跳多个 / 互锁）
+            if (dir == 0)
             {
-                Vector2 nav = gp.leftStick.ReadValue();
-                Vector2 dpad = gp.dpad.ReadValue();
-                if (dpad.sqrMagnitude > nav.sqrMagnitude) nav = dpad;
-
+                Vector2 nav = MenuInput.GamepadNavRepeat(navRepeatDelay, "pause");
                 if      (nav.y >  0.5f || nav.x < -0.5f) dir = -1;
                 else if (nav.y < -0.5f || nav.x >  0.5f) dir = 1;
             }
@@ -159,7 +155,6 @@ namespace SuperSmashLike.UI
             {
                 _navIndex = (_navIndex + dir + _navButtons.Length) % _navButtons.Length;
                 SelectButton(_navIndex);
-                _nextNavTime = Time.unscaledTime + navRepeatDelay;
             }
         }
 

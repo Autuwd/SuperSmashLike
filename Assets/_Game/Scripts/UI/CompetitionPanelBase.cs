@@ -222,6 +222,9 @@ namespace SuperSmashLike.UI
 
         protected virtual void Update()
         {
+            // 【Q15】设备可能随时切换（玩家放下手柄改用键盘），底栏提示跟随
+            RefreshHintForDevice();
+
             // 打开后极短冷却，避免"上一面板的确认键"顺带触发本面板
             if (Time.unscaledTime < OpenedAt + 0.12f) return;
 
@@ -365,7 +368,9 @@ namespace SuperSmashLike.UI
         #region 提交
 
         // 【做什么】触发当前选中项
-        protected void SubmitCurrent()
+        // 【Q26 2026-12-05】改为 virtual：路线图页需要"父级确认=进入子级"的两级语义，
+        //   由子类接管确认键的行为，其余面板保持原行为不变。
+        protected virtual void SubmitCurrent()
         {
             var item = Nav.Current;
             if (item == null) return;
@@ -565,10 +570,22 @@ namespace SuperSmashLike.UI
             TitleText.alignment = TextAlignmentOptions.Center;
 
             HintText = CreateText(PanelRoot, "Hint",
-                "↑↓ / ←→ 选择     J / 回车 确定     K / Esc 返回", 22f, TextDim,
+                MenuInput_GetNavHint(), 22f, TextDim,
                 new Vector2(0f, -500f), new Vector2(1700f, 36f), FontStyles.Normal);
 
             OpenedAt = Time.unscaledTime;
+        }
+
+        /// <summary>【Q15】底栏提示按当前设备生成（手柄/键盘两套文案）。</summary>
+        private static string MenuInput_GetNavHint()
+            => SuperSmashLike.UI.MenuInput.NavHint;
+
+        /// <summary>【Q15】设备切换后刷新底栏提示（Update 里便宜地调用）。</summary>
+        private void RefreshHintForDevice()
+        {
+            if (HintText == null) return;
+            string want = MenuInput_GetNavHint();
+            if (HintText.text != want) HintText.text = want;
         }
 
         #endregion

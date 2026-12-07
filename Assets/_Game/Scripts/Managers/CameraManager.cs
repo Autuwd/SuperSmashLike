@@ -47,12 +47,68 @@ namespace SuperSmashLike.Managers
         public float focusHeight = 0.5f;
 
         [Header("Zoom (dolly)")]
-        // 【换算依据】透视下"可见高度 = 2 * 距离 * tan(FOV/2)"。
-        //   旧正交 minZoom=8 / maxZoom=20 的可视高度是 16 / 40 世界单位，
-        //   FOV 50 时 tan(25°)=0.4663 → 距离 = 高度 / (2*0.4663) = 17.2 / 42.9，取 17 / 43。
-        public float minDistance = 17f;          // 最近距离（单人/贴在一起时）
-        public float maxDistance = 43f;          // 最远距离（4人分散时）
-        public float zoomSmoothTime = 0.3f;      // 缩放平滑时间（推拉速度）
+        // ============================================================
+        // 【W03 第二次改版 2026-12-06 13:26】改回大乱斗的真正方案
+        // ------------------------------------------------------------
+        // 【上一版为什么错】上一版用"**两人间距 spread**"决定推远：
+        //   spread ≤ nearFieldGrace(7) 就锁死在 minDistance。
+        //   而格斗实战胜负手都在 0~8 格内 → 几乎永远锁最小距离，
+        //   主人实测："现在视角不会随角色远近而缩放了，几乎不会变化"。完全正确，这是设计错。
+        //
+        // 【大乱斗的真实规则（主人这次说清楚了）】
+        //   ① 角色都在画面内 → **画幅不变**（不因为两人靠近就推近、也不因为拉开就乱推）；
+        //   ② 有角色**快要碰到画面边界** → 开始拉远，保证角色不出画；
+        //   ③ 拉远有**上限**（maxDistance）；
+        //   ④ **击飞区在"最大画幅"之外一圈**（不是"当前画幅"之外）——
+        //      这是关键：这样被击飞后角色会先飞出可见画面，但**还没到击飞区**，
+        //      才有空间用返场能力飞回来。上一版绑"当前画幅"导致击飞区随贴脸缩到 ±10，
+        //      一碰就死，返场能力完全没用。
+        //
+        // 【实现】zoom 由 `requiredDistance`（把所有角色框进画面所需的最小距离）决定：
+        //   构图目标：让存活角色都落在画面的 `safeFrameRatio`（0.78 = 78% 宽高）以内。
+        //   需要距离 = 角色包围盒半尺寸 / (tan(FOV/2) × safeFrameRatio)。
+        //   角色都在中心 → required 很小 → 夹到 minDistance（画幅不变）；
+        //   有人跑向边上 → required 增大 → 拉远 → 夹在 maxDistance。
+        // ============================================================
+        public float minDistance = 11f;           // 最近距离（角色都在画面中部时的常态画幅）
+        public float maxDistance = 30f;           // 最远距离（拉远上限，击飞区据此外扩）
+        public float zoomSmoothTime = 0.3f;       // 缩放平滑时间（推拉速度）
+
+        [Tooltip("构图安全框：让角色都落在画面的这个比例以内（0.78 = 78% 宽高）。越小越早拉远")]
+        public float safeFrameRatio = 0.78f;
+
+        [Tooltip("拉远的提前量（世界单位）：角色离边界还有这么远就开始拉，避免贴边才动的突变")]
+        public float edgeLookahead = 2f;
+
+        // ============================================================
+        // 【W03 2026-12-06 第二版】旧序列化值自愈（本项目踩过多次的坑）
+        // ------------------------------------------------------------
+        // 【实测】改完代码后运行态读到的仍是场景里存的值（先后见过 17/43、11/26），
+        //   代码里改字段初值对已存在的场景实例完全无效（排期表 R5-3 那条）。
+        //   不处理的话，主人永远看不到新画幅，会一直说"改了没反应"。
+        // 【做法】运行时把"旧版量程"识别出来并校正到新值。
+        //   判据用旧默认值特征对（17/43 与 11/26），只在这两对上生效，
+        //   不覆盖主人以后手工调过的任何其它值。
+        // ============================================================
+        private void NormalizeLegacyZoomRange()
+        {
+            bool legacyA = Mathf.Approximately(minDistance, 17f) && Mathf.Approximately(maxDistance, 43f);
+            bool legacyB = Mathf.Approximately(minDistance, 11f) && Mathf.Approximately(maxDistance, 26f);
+
+            if (legacyA || legacyB)
+            {
+                minDistance = 11f;
+                maxDistance = 30f;
+
+                if (safeFrameRatio <= 0.01f) safeFrameRatio = 0.78f;
+
+                Debug.Log($"[CameraManager] W03 量程已校正为 min={minDistance} max={maxDistance} safeFrame={safeFrameRatio}");
+            }
+
+            // 新字段在旧场景里是 0（序列化时还不存在）→ 补默认
+            if (safeFrameRatio <= 0.01f) safeFrameRatio = 0.78f;
+            if (edgeLookahead < 0f) edgeLookahead = 2f;
+        }
 
         [Header("Movement")]
         public float moveSmoothTime = 0.15f;                // 移动平滑时间
@@ -109,6 +165,8 @@ namespace SuperSmashLike.Managers
 
         private void Start()
         {
+            NormalizeLegacyZoomRange();   // 【W03】先把场景里的旧量程校正掉，再算首帧机位
+
             if (targetCamera == null) targetCamera = Camera.main;
 
             // 【2026-11-28 方案C】透视相机：这里只做一次配置，之后不再每帧写 orthographicSize。
@@ -135,6 +193,11 @@ namespace SuperSmashLike.Managers
             GameManager gm = GameManager.Instance;
             if (gm == null) return;
 
+            // 【Q25 2026-12-05】演出模式：开局逐个玩家聚焦期间，本组件**完全让出**机位，
+            //   否则 LateUpdate 每帧都会把镜头拽回战斗中心，运镜根本看不出来。
+            //   由 CountdownCameraDirector 在播放前设为 true、结束后设回 false。
+            if (CinematicMode) return;
+
             List<FighterController> activePlayers = gm.ActivePlayers;
             if (activePlayers == null || activePlayers.Count == 0) return;
 
@@ -143,11 +206,8 @@ namespace SuperSmashLike.Managers
             // 1. 所有存活玩家的中心位置
             Vector3 center = CalculateCenter(activePlayers);
 
-            // 2. 玩家分散程度（最远两名玩家的距离）
-            float spread = CalculateSpread(activePlayers);
-
-            // 3. 分散距离映射到推拉距离：0 距离 → minDistance，30 距离 → maxDistance
-            float targetDistance = Mathf.Lerp(minDistance, maxDistance, Mathf.InverseLerp(0f, 30f, spread));
+            // 2. 【W03 第二版】由"角色是否要出画"决定目标距离（不再看两人间距）
+            float targetDistance = ComputeTargetDistance(activePlayers, center);
 
             // 4. 平滑推拉
             currentDistance = Mathf.SmoothDamp(currentDistance, targetDistance, ref zoomVelocity, zoomSmoothTime);
@@ -187,6 +247,53 @@ namespace SuperSmashLike.Managers
 
         #region 4. 公开 API
 
+        // 【Q25 2026-12-05】开局演出模式：true 时本组件不再写相机 transform，
+        //   把控制权让给 CountdownCameraDirector。
+        public bool CinematicMode { get; set; }
+
+        // ============================================================
+        // 【W03 2026-12-06】对外暴露机位状态（供 BlastZone 摆"视野外一圈"用）
+        // ------------------------------------------------------------
+        // 【为什么必须暴露】BlastZone 需要知道"当前视野有多宽"，而可视角只取决于
+        //   相机到注视点的距离 currentDistance —— 这个值只有本组件权威掌握
+        //   （相机 transform 被注视点夹边界后，用 position 反推会算错）。
+        //   所以这里转成只读属性，避免 BlastZone 自己再猜一遍形成第二个真相源。
+        // ============================================================
+        public float CurrentDistance => currentDistance;
+        public Vector3 CurrentLookAt => currentLookAt;
+
+        /// <summary>
+        /// 【Q25】立即把相机拉回"常态战斗机位"（不作平滑过渡）。
+        /// 用于演出结束的那一帧：避免从特写慢慢飘回全景的尴尬。
+        /// </summary>
+        public void RefreshInstant()
+        {
+            CinematicMode = false;
+
+            var gm = GameManager.Instance;
+            var players = gm != null ? gm.ActivePlayers : null;
+            if (players == null || players.Count == 0) return;
+
+            Vector3 center = CalculateCenter(players);
+            float targetDistance = ComputeTargetDistance(players, center);
+
+            currentDistance = targetDistance;
+            zoomVelocity = 0f;
+
+            Vector3 focus = new Vector3(center.x, center.y + focusHeight, center.z);
+            focus.x = Mathf.Clamp(focus.x, cameraBoundsMin.x, cameraBoundsMax.x);
+            focus.y = Mathf.Clamp(focus.y, cameraBoundsMin.y, cameraBoundsMax.y);
+
+            currentLookAt = focus;
+            lookAtVelocity = Vector3.zero;
+            moveVelocity = Vector3.zero;
+            viewInitialized = true;
+
+            Quaternion viewRot = Quaternion.Euler(cameraPitch, 0f, 0f);
+            transform.position = focus + viewRot * Vector3.back * currentDistance;
+            transform.LookAt(focus);
+        }
+
         // 【做什么】触发震屏（命中/重击时调用）
         // 【参数】intensity = 强度；duration = 时长
         // 【注意】多次调用取最大值而不是叠加，避免连续命中震到失控
@@ -213,40 +320,117 @@ namespace SuperSmashLike.Managers
 
         // 【做什么】计算所有存活玩家的平均位置（摄像机跟踪中心）
         // 【注意】死亡角色不参与计算，否则死亡后镜头会被拖住
+        // 【Q32 2026-12-05 修复】必须先剔除"已销毁但还挂在 ActivePlayers 里的僵尸引用"。
+        //   【实测证据】Editor.log 里 1535 条 MissingReferenceException 全部指向本方法第 269 行
+        //     `p.transform.position`：斗士 GameObject 被重建销毁后，列表里留下的组件是
+        //     Unity 的"假 null"—— `p == null` 为真，但直接访问 `p.transform` 会抛异常。
+        //     该异常从 LateUpdate 抛出后，同一帧后续的协程推进被打断，
+        //     表现为 MatchFlow 卡在倒计时阶段、IsMatchActive 永远为 false（= Q32 对局不结束）。
         private Vector3 CalculateCenter(List<FighterController> players)
         {
-            if (players.Count == 0) return Vector3.zero;
-            if (players.Count == 1) return players[0].transform.position;
+            if (players == null || players.Count == 0) return Vector3.zero;
 
             Vector3 sum = Vector3.zero;
             int aliveCount = 0;
 
             foreach (var p in players)
             {
+                if (p == null) continue;                       // 假 null（已销毁）直接跳过
                 if (p.StateMachine.CurrentState == FighterState.Dead) continue;
                 sum += p.transform.position;
                 aliveCount++;
             }
 
-            return aliveCount > 0 ? sum / aliveCount : Vector3.zero;
+            if (aliveCount > 0) return sum / aliveCount;
+
+            // 全部阵亡时退回"第一个有效斗士"的位置，避免镜头瞬移到世界原点
+            foreach (var p in players)
+                if (p != null) return p.transform.position;
+
+            return Vector3.zero;
+        }
+
+        // ============================================================
+        // 【做什么】算出"把所有存活角色框进安全框所需的最小相机距离"（W03 第二版唯一换算入口）
+        // ------------------------------------------------------------
+        // 【为什么不再用 spread】spread 只是"两人间距"，它描述不了"角色在画面里的位置"。
+        //   贴脸时 spread≈0 但两人可能在屏幕左边（该往右跟，不该推近）；
+        //   两人相距 15 格但都在画面中区时也不需要拉远。
+        //   大乱斗看的是**角色相对构图中心的位置**，所以这里改用包围盒半尺寸。
+        // 【几何】透视相机在距离 d 处：
+        //   可见半高 halfH = d·tan(FOV/2)，可见半宽 halfW = halfH·aspect。
+        //   要让半尺寸 (hx, hy) 的角色包围盒落在 safeFrameRatio 之内：
+        //     d·tan(FOV/2)·ratio ≥ hy     →  d ≥ hy / (tan·ratio)
+        //     d·tan(FOV/2)·aspect·ratio ≥ hx → d ≥ hx / (tan·aspect·ratio)
+        //   取两者较大值即"能框住"的最小距离。
+        // 【提前量】给包围盒加 edgeLookahead，让拉远在贴边之前就开始，避免突变。
+        // ============================================================
+        private float ComputeRequiredDistance(List<FighterController> players, Vector3 center)
+        {
+            if (players == null || players.Count == 0) return minDistance;
+
+            float halfX = 0f, halfY = 0f;
+            int alive = 0;
+
+            foreach (var p in players)
+            {
+                if (p == null) continue;
+                if (p.StateMachine != null && p.StateMachine.CurrentState == FighterState.Dead) continue;
+
+                alive++;
+                Vector3 pos = p.transform.position;
+                // 角色自身高度的一半（用包围盒；取不到时给保守值 1.2）
+                float h = 1.2f;
+                var r = p.GetComponentInChildren<Renderer>();
+                if (r != null) h = Mathf.Max(0.5f, r.bounds.extents.y);
+
+                halfX = Mathf.Max(halfX, Mathf.Abs(pos.x - center.x) + 0.6f);
+                halfY = Mathf.Max(halfY, Mathf.Abs(pos.y - center.y) + h);
+            }
+
+            if (alive == 0) return minDistance;
+
+            // 提前量：角色接近边界就提前开始拉远
+            halfX += Mathf.Max(0f, edgeLookahead);
+            halfY += Mathf.Max(0f, edgeLookahead);
+
+            float tan = Mathf.Tan(fieldOfView * 0.5f * Mathf.Deg2Rad);
+            float ratio = Mathf.Clamp(safeFrameRatio, 0.3f, 1f);
+            float aspect = targetCamera != null ? Mathf.Max(1f, targetCamera.aspect) : (16f / 9f);
+
+            float needForY = halfY / Mathf.Max(0.01f, tan * ratio);
+            float needForX = halfX / Mathf.Max(0.01f, tan * aspect * ratio);
+
+            return Mathf.Max(needForY, needForX);
+        }
+
+        // 【做什么】把"需求距离"夹进 [min, max] 得到目标距离
+        private float ComputeTargetDistance(List<FighterController> players, Vector3 center)
+        {
+            float need = ComputeRequiredDistance(players, center);
+            return Mathf.Clamp(need, minDistance, maxDistance);
         }
 
         // 【做什么】计算存活玩家之间的最大距离（决定缩放）
         // 【注意】O(n²) 遍历所有玩家对；当前最多 4 人，性能无压力
         private float CalculateSpread(List<FighterController> players)
         {
-            if (players.Count <= 1) return 0f;
+            if (players == null || players.Count <= 1) return 0f;
 
             float maxDist = 0f;
             for (int i = 0; i < players.Count; i++)
             {
+                var a = players[i];
+                if (a == null) continue;                       // 同 CalculateCenter：跳过僵尸引用
                 for (int j = i + 1; j < players.Count; j++)
                 {
-                    if (players[i].StateMachine.CurrentState == FighterState.Dead
-                        || players[j].StateMachine.CurrentState == FighterState.Dead)
+                    var b = players[j];
+                    if (b == null) continue;
+                    if (a.StateMachine.CurrentState == FighterState.Dead
+                        || b.StateMachine.CurrentState == FighterState.Dead)
                         continue;
 
-                    float dist = Vector3.Distance(players[i].transform.position, players[j].transform.position);
+                    float dist = Vector3.Distance(a.transform.position, b.transform.position);
                     if (dist > maxDist) maxDist = dist;
                 }
             }

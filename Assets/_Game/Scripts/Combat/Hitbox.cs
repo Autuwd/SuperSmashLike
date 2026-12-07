@@ -260,15 +260,50 @@ namespace SuperSmashLike.Combat
         #region 6. 调试可视化
 
         // 【做什么】在 Scene 视图画出判定框范围（红=激活 / 绿=未激活）
+        // ============================================================
+        // 【2026-12-06 修 MissingReferenceException 刷屏】
+        // 【现象】Console 被 "The object of type 'BoxCollider2D' has been destroyed
+        //   but you are still trying to access it" 刷满（一次几百条），调用栈指向本方法 269 行。
+        // 【根因】`hitCollider` 在 Awake 里缓存了 GetComponent 的结果。
+        //   编辑模式下对象被销毁/替换（场景重载、Prefab 实例重建、程序集重载后场景对象重建）时，
+        //   **C# 引用不会变 null，但底层原生对象已经没了** —— 也就是"假 null"。
+        //   而 OnDrawGizmos 由编辑器 GUI 每帧调用，根本不走 Awake，
+        //   于是它拿着一根死引用去读 box.offset / box.size → 每帧抛一次。
+        //   【为什么之前没暴露】运行时 Play 里对象生命周期正常；只有"编辑态 + 对象被销毁"才触发，
+        //   而 OnDrawGizmos 恰好在编辑态持续执行。
+        // 【修法】
+        //   ① 不缓存：Gizmos 里现取 GetComponent（编辑器每帧一次，开销可忽略）；
+        //   ② 用 Unity 的假-null 判别 `== null` 兜住已销毁的情况；
+        //   ③ 再加 try/catch 兜底 —— OnDrawGizmos 抛异常会污染 Console，
+        //      而它只是**调试可视化**，任何情况下都不该阻断编辑器。
+        // ============================================================
         private void OnDrawGizmos()
         {
             if (!showGizmos) return;
-            Gizmos.color = IsActive ? activeColor : inactiveColor;
 
-            if (hitCollider is BoxCollider2D box)
-                Gizmos.DrawWireCube(transform.position + (Vector3)box.offset, box.size);
-            else if (hitCollider is CircleCollider2D circle)
-                Gizmos.DrawWireSphere(transform.position + (Vector3)circle.offset, circle.radius);
+            try
+            {
+                // 现取而不是用缓存：缓存可能在对象被销毁后变成"假 null"
+                var col = GetComponent<Collider2D>();
+                if (col == null) return;   // Unity 的 == 会正确识别"已销毁"
+
+                Gizmos.color = IsActive ? activeColor : inactiveColor;
+
+                if (col is BoxCollider2D box)
+                {
+                    if (box == null) return;
+                    Gizmos.DrawWireCube(transform.position + (Vector3)box.offset, box.size);
+                }
+                else if (col is CircleCollider2D circle)
+                {
+                    if (circle == null) return;
+                    Gizmos.DrawWireSphere(transform.position + (Vector3)circle.offset, circle.radius);
+                }
+            }
+            catch (MissingReferenceException)
+            {
+                // 对象在绘制中途被销毁：本次跳过即可，不刷 Console
+            }
         }
 
         #endregion
